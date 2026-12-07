@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Termodinamika &amp; Mekanika Statistik — Fisika</title>
+ <meta name="description" content="Pengenalan Termodinamika dan Mekanika Statistik: pengertian, sejarah, sub-bidang, hukum, konsep kunci, dan penerapannya.">
+ <script src="/assets/core/head.js"></script>
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Termodinamika &amp; Mekanika Statistik</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Termodinamika &amp; Mekanika Statistik?</h2>
+ <p class="lesson-text"><strong>Termodinamika adalah cabang fisika yang mempelajari energi, panas, kerja, dan entropi pada skala makroskopis — tanpa mempedulikan detail atom per atom. Mekanika statistik menjelaskan fenomena termodinamika tersebut dari perilaku statistik kumpulan partikel pada skala mikroskopis.</strong></p>
+ <p class="lesson-text">Jika mekanika klasik bertanya "bagaimana satu partikel bergerak?", termodinamika bertanya: "bagaimana sistem banyak partikel bertukar energi dengan lingkungannya, dan ke mana arah prosesnya?" Mekanika statistik menjembatani keduanya: "bagaimana hukum makroskopis muncul dari perilaku mikroskopis partikel?"</p>
+ <p class="lesson-text">Istilah "termodinamika" berasal dari kata Yunani <em>thermē</em> ("panas") dan <em>dynamis</em> ("daya"). Awalnya lahir dari studi mesin uap pada abad ke-19; kini menjadi kerangka universal untuk semua sistem dengan banyak derajat kebebasan — dari gas di ruang tertutup sampai lubang hitam.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Termodinamika &amp; Mekanika Statistik</h2>
+ <p class="lesson-text">Termodinamika adalah satu-satunya cabang fisika yang hukum-hukumnya tidak pernah dilanggar. Hukum I dan II tetap berlaku baik di dunia klasik maupun kuantum, baik pada skala atom maupun kosmologis. Karena itu, termodinamika menjadi batas fundamental bagi semua proses fisika — termasuk yang belum ditemukan.</p>
+ <p class="lesson-text">Contohnya, Hukum II Termodinamika menyatakan bahwa entropi total sistem terisolasi tidak pernah berkurang:</p>
+ <p class="lesson-text">$$\Delta S_{\text{total}} \geq 0$$</p>
+ <p class="lesson-text">Dari satu ketidaksamaan ini, kita dapat memahami arah waktu, efisiensi maksimum mesin kalor, dan mengapa pendinginan memerlukan kerja. Sementara itu, mekanika statistik menjelaskan <em>mengapa</em> entropi cenderung meningkat: karena jumlah keadaan mikroskopis yang sesuai dengan keadaan makro "tidak teratur" jauh lebih banyak daripada yang "teratur".</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Termodinamika bersifat fenomenologis — ia menjelaskan apa yang terjadi tanpa harus tahu detail mikroskopisnya. Mekanika statistik bersifat reduksionis — ia menjelaskan fenomena makro dari perilaku mikro. Keduanya tidak saling bertentangan, tetapi saling melengkapi. Hukum termodinamika dapat diturunkan dari mekanika statistik, tetapi dapat dipakai secara mandiri tanpa harus menghitung partikel satu per satu.</p>
+ </div>
+ <p class="lesson-text">Karena itu, termodinamika dan mekanika statistik menjadi fondasi banyak bidang lain. Kimia fisik memakai energi bebas untuk memprediksi arah reaksi. Teknik mesin memakai siklus termodinamika untuk merancang mesin dan pembangkit. Astrofisika memakai statistik untuk memodelkan bintang. Kosmologi memakai entropi untuk memahami arah evolusi alam semesta. Ilmu material memakai mekanika statistik untuk memprediksi sifat padatan dan fase.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Termodinamika &amp; Mekanika Statistik</h2>
+ <p class="lesson-text">Termodinamika lahir dari kebutuhan praktis — memahami mesin uap — lalu dimatangkan menjadi kerangka aksiomatik. Mekanika statistik menyusul pada akhir abad ke-19 dan menjadi dewasa pada abad ke-20.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Tokoh Kunci</th>
+     <th>Kontribusi</th>
+     <th>Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Awal</td>
+     <td>1824</td>
+     <td>Sadi Carnot</td>
+     <td>Efisiensi maksimum mesin kalor, siklus Carnot</td>
+     <td>Réflexions sur la Puissance Motrice du Feu</td>
+    </tr>
+    <tr>
+     <td>Hukum I</td>
+     <td>1840-an</td>
+     <td>Joule, Mayer, Helmholtz</td>
+     <td>Konservasi energi, kesetaraan panas dan kerja</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Hukum II</td>
+     <td>1850–1865</td>
+     <td>Clausius, Kelvin</td>
+     <td>Konsep entropi, arah proses alami</td>
+     <td>Über die bewegende Kraft der Wärme</td>
+    </tr>
+    <tr>
+     <td>Statistik</td>
+     <td>1860–1870</td>
+     <td>Maxwell, Boltzmann</td>
+     <td>Distribusi kecepatan, definisi statistik entropi</td>
+     <td>Vorlesungen über Gastheorie</td>
+    </tr>
+    <tr>
+     <td>Ensembel</td>
+     <td>1902</td>
+     <td>J. Willard Gibbs</td>
+     <td>Formalisme ensembel statistik</td>
+     <td>Elementary Principles in Statistical Mechanics</td>
+    </tr>
+    <tr>
+     <td>Kuantum</td>
+     <td>1924–1926</td>
+     <td>Bose, Einstein, Fermi, Dirac</td>
+     <td>Statistik kuantum untuk boson dan fermion</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Non-Ekuilibrium</td>
+     <td>1931–1945</td>
+     <td>Onsager, Prigogine</td>
+     <td>Relasi resiprokal, struktur disipatif</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Modern</td>
+     <td>1960–sekarang</td>
+     <td>Wilson, Kadanoff</td>
+     <td>Grup renormalisasi, transisi fase</td>
+     <td>—</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Termodinamika Klasik</h3>
+ <p class="lesson-text">Pendekatan fenomenologis yang menggunakan variabel makroskopis (tekanan, volume, suhu, entropi) tanpa mengacu pada struktur atom. Fokus pada hukum-hukum umum dan siklus proses.</p>
+ <ul>
+  <li>Hukum I, II, dan III Termodinamika</li>
+  <li>Potensial termodinamika (U, H, F, G)</li>
+  <li>Siklus mesin kalor dan refrigerasi</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Termodinamika Kimia</h3>
+ <p class="lesson-text">Penerapan termodinamika pada reaksi kimia dan kesetimbangan. Fokus pada energi bebas, entalpi, dan arah reaksi.</p>
+ <ul>
+  <li>Entalpi reaksi dan hukum Hess</li>
+  <li>Energi bebas Gibbs dan spontanitas</li>
+  <li>Kesetimbangan kimia dan tetapan kesetimbangan</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Mekanika Statistik Ekuilibrium</h3>
+ <p class="lesson-text">Menurunkan sifat termodinamika sistem dalam keadaan setimbang dari distribusi probabilitas keadaan mikro. Inti dari pendekatan ini adalah fungsi partisi.</p>
+ <ul>
+  <li>Ensembel mikrokanonik, kanonik, grand kanonik</li>
+  <li>Fungsi partisi dan hubungannya dengan besaran termodinamika</li>
+  <li>Gas ideal klasik dan kuantum</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Mekanika Statistik Kuantum</h3>
+ <p class="lesson-text">Menerapkan statistik pada sistem kuantum di mana partikel identik dan tidak dapat dibedakan. Perilaku bergantung pada spin partikel.</p>
+ <ul>
+  <li>Statistik Fermi–Dirac (fermion)</li>
+  <li>Statistik Bose–Einstein (boson)</li>
+  <li>Kondensasi Bose–Einstein dan gas fermion degenerat</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Transisi Fase dan Fenomena Kritis</h3>
+ <p class="lesson-text">Mempelajari perubahan fase (padat–cair–gas, magnetik, superkonduktor) dan perilaku universal di sekitar titik kritis.</p>
+ <ul>
+  <li>Diagram fase dan titik kritis</li>
+  <li>Eksponen kritis dan kelas universalitas</li>
+  <li>Model Ising dan grup renormalisasi</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Termodinamika Non-Ekuilibrium</h3>
+ <p class="lesson-text">Mempelajari sistem yang tidak dalam kesetimbangan — aliran panas, transport, dan proses ireversibel.</p>
+ <ul>
+  <li>Produksi entropi dan laju disipasi</li>
+  <li>Relasi resiprokal Onsager</li>
+  <li>Struktur disipatif dan sistem jauh dari kesetimbangan</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Objek</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Fisika Statistik</td>
+     <td>Sistem banyak partikel</td>
+     <td>Metode umum untuk materi terkondensasi</td>
+    </tr>
+    <tr>
+     <td>Kosmologi Termal</td>
+     <td>Alam semesta awal</td>
+     <td>Relik radiasi, entropi kosmik, neutrino latar</td>
+    </tr>
+    <tr>
+     <td>Termodinamika Kuantum</td>
+     <td>Sistem kuantum terbuka</td>
+     <td>Kerja, panas, dan entropi pada skala kuantum</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Sistem, Lingkungan, dan Kesetimbangan</h3>
+ <p class="lesson-text">Sistem termodinamika adalah bagian dari alam yang menjadi fokus kajian; lingkungan adalah segala sesuatu di luar sistem. Sistem dapat bersifat terbuka (bertukar materi dan energi), tertutup (hanya energi), atau terisolasi (tidak bertukar apa pun). Kesetimbangan termodinamika tercapai ketika suhu, tekanan, dan potensial kimia seragam dan tidak berubah terhadap waktu.</p>
+
+ <h3 class="lesson-subheading">Hukum I: Konservasi Energi</h3>
+ <p class="lesson-text">Perubahan energi internal sistem sama dengan panas yang masuk dikurangi kerja yang dilakukan sistem:</p>
+ <p class="lesson-text">$$dU = \delta Q - \delta W$$</p>
+ <p class="lesson-text">Untuk proses reversibel dengan kerja tekanan–volume saja, $\delta W = P\,dV$. Tanda $\delta$ dipakai karena $Q$ dan $W$ bukan fungsi keadaan — nilainya bergantung pada lintasan, berbeda dengan $U$.</p>
+
+ <h3 class="lesson-subheading">Hukum II: Entropi dan Arah Waktu</h3>
+ <p class="lesson-text">Entropi didefinisikan melalui proses reversibel sebagai:</p>
+ <p class="lesson-text">$$dS = \frac{\delta Q_{\text{rev}}}{T}$$</p>
+ <p class="lesson-text">Untuk sistem terisolasi, entropi total tidak pernah berkurang. Ini yang memberi arah pada proses alam: panas mengalir dari panas ke dingin, gas mengembang mengisi ruang, dan tinta menyebar dalam air — tetapi tidak sebaliknya.</p>
+
+ <h3 class="lesson-subheading">Hukum III: Entropi pada Nol Mutlak</h3>
+ <p class="lesson-text">Saat suhu mendekati nol mutlak, entropi sistem menuju nilai konstan minimum — biasanya nol untuk kristal sempurna:</p>
+ <p class="lesson-text">$$\lim_{T \to 0} S = 0$$</p>
+ <p class="lesson-text">Hukum ini menjadi dasar definisi skala suhu absolut dan menjelaskan mengapa mencapai $0$ K secara eksak tidak mungkin.</p>
+
+ <h3 class="lesson-subheading">Entropi Statistik Boltzmann</h3>
+ <p class="lesson-text">Boltzmann menghubungkan entropi makroskopis dengan jumlah keadaan mikroskopis $\Omega$ yang sesuai:</p>
+ <p class="lesson-text">$$S = k_B \ln \Omega$$</p>
+ <p class="lesson-text">dengan $k_B \approx 1{,}381 \times 10^{-23}$ J/K. Persamaan ini terukir di batu nisan Boltzmann di Wina. Dari sini terlihat jelas: entropi meningkat karena keadaan mikro "tidak teratur" jauh lebih banyak daripada yang "teratur".</p>
+
+ <h3 class="lesson-subheading">Fungsi Partisi Kanonik</h3>
+ <p class="lesson-text">Untuk sistem pada suhu tetap $T$ yang bertukar energi dengan reservoir, fungsi partisi $Z$ didefinisikan sebagai:</p>
+ <p class="lesson-text">$$Z = \sum_i e^{-\beta E_i}, \qquad \beta = \frac{1}{k_B T}$$</p>
+ <p class="lesson-text">Semua besaran termodinamika dapat diturunkan dari $Z$. Misalnya, energi bebas Helmholtz dan energi internal:</p>
+ <p class="lesson-text">$$F = -k_B T \ln Z, \qquad U = -\frac{\partial \ln Z}{\partial \beta}$$</p>
+ <p class="lesson-text">Fungsi partisi adalah "jembatan" antara mekanika mikroskopis dan termodinamika makroskopis.</p>
+
+ <h3 class="lesson-subheading">Distribusi Maxwell–Boltzmann</h3>
+ <p class="lesson-text">Untuk gas ideal klasik, distribusi kecepatan partikel pada suhu $T$ mengikuti:</p>
+ <p class="lesson-text">$$f(v) = 4\pi \left(\frac{m}{2\pi k_B T}\right)^{3/2} v^2 \exp\!\left(-\frac{m v^2}{2 k_B T}\right)$$</p>
+ <p class="lesson-text">Distribusi ini menjelaskan mengapa hanya sebagian kecil molekul di udara yang bergerak cukup cepat untuk bereaksi — konsep yang mendasari teori kinetik dan kimia reaksi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Teorema dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Hukum-Hukum Termodinamika</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Hukum</th>
+     <th>Pernyataan</th>
+     <th>Implikasi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Hukum 0</td>
+     <td>Jika A setimbang dengan B, dan B setimbang dengan C, maka A setimbang dengan C</td>
+     <td>Mendefinisikan konsep suhu secara operasional</td>
+    </tr>
+    <tr>
+     <td>Hukum I</td>
+     <td>$dU = \delta Q - \delta W$</td>
+     <td>Konservasi energi, definisi energi internal</td>
+    </tr>
+    <tr>
+     <td>Hukum II</td>
+     <td>$\Delta S_{\text{total}} \geq 0$ untuk sistem terisolasi</td>
+     <td>Arah proses, efisiensi mesin kalor terbatas</td>
+    </tr>
+    <tr>
+     <td>Hukum III</td>
+     <td>$S \to 0$ saat $T \to 0$</td>
+     <td>Definisi skala suhu absolut, ketidakmungkinan $0$ K</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Efisiensi Carnot</h3>
+ <p class="lesson-text">Efisiensi maksimum mesin kalor yang bekerja antara dua reservoir bersuhu $T_H$ (panas) dan $T_C$ (dingin) adalah:</p>
+ <p class="lesson-text">$$\eta_{\text{Carnot}} = 1 - \frac{T_C}{T_H}$$</p>
+ <p class="lesson-text">Tidak ada mesin dengan efisiensi lebih tinggi, apa pun rancangan atau bahannya. Ini adalah batas fundamental dari Hukum II, bukan keterbatasan teknologi.</p>
+
+ <h3 class="lesson-subheading">Teorema Ekuipartisi Energi</h3>
+ <p class="lesson-text">Pada kesetimbangan termal, setiap derajat kebebasan yang muncul secara kuadratik dalam Hamiltonian menyumbang rata-rata energi $\tfrac{1}{2} k_B T$ per partikel.</p>
+ <p class="lesson-text">Untuk gas ideal monoatomik (3 derajat translasi):</p>
+ <p class="lesson-text">$$\langle E \rangle = \tfrac{3}{2} k_B T, \qquad C_V = \tfrac{3}{2} N k_B$$</p>
+ <p class="lesson-text">Teorema ini menjelaskan kapasitas panas gas, padatan (hukum Dulong–Petit), dan penyimpangan pada suhu rendah yang memerlukan mekanika kuantum.</p>
+
+ <h3 class="lesson-subheading">Statistik Kuantum: Fermi–Dirac dan Bose–Einstein</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Statistik</th>
+     <th>Partikel</th>
+     <th>Prinsip</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Maxwell–Boltzmann</td>
+     <td>Klasik (dapat dibedakan)</td>
+     <td>Tidak ada batasan populasi</td>
+     <td>Gas ideal pada suhu tinggi</td>
+    </tr>
+    <tr>
+     <td>Fermi–Dirac</td>
+     <td>Fermion (spin setengah bulat)</td>
+     <td>Prinsip eksklusi Pauli: maksimal satu per keadaan</td>
+     <td>Elektron, proton, neutron</td>
+    </tr>
+    <tr>
+     <td>Bose–Einstein</td>
+     <td>Boson (spin bulat)</td>
+     <td>Tidak ada batasan jumlah per keadaan</td>
+     <td>Foton, fonon, atom helium-4</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Teorema Fluktuasi–Disipasi</h3>
+ <p class="lesson-text">Respons sistem terhadap gangguan eksternal (disipasi) berkaitan langsung dengan fluktuasi spontan pada kesetimbangan. Contoh klasiknya adalah relasi Einstein:</p>
+ <p class="lesson-text">$$D = \mu k_B T$$</p>
+ <p class="lesson-text">yang menghubungkan koefisien difusi $D$ dengan mobilitas $\mu$. Teorema ini menjadi dasar pengukuran gaya pada skala mikro (seperti pinset optik) dan pemahaman gerak Brown.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Mesin Kalor dan Pembangkit Listrik</h3>
+ <p class="lesson-text">Turbin uap di pembangkit listrik, mesin pembakaran internal, dan mesin jet semuanya bekerja berdasarkan siklus termodinamika (Rankine, Otto, Brayton, Diesel). Efisiensi Carnot menjadi batas teoretis yang menjadi patokan desain.</p>
+
+ <h3 class="lesson-subheading">Refrigerasi dan Pendinginan</h3>
+ <p class="lesson-text">Kulkas, AC, dan pompa kalor memindahkan panas dari suhu rendah ke suhu tinggi dengan bantuan kerja. Koefisien performa (COP) menjadi ukuran efisiensi. Mekanika statistik menjelaskan mengapa pendinginan memerlukan kerja: entropi total harus tetap meningkat.</p>
+
+ <h3 class="lesson-subheading">Kimia dan Biologi</h3>
+ <p class="lesson-text">Energi bebas Gibbs menentukan apakah reaksi kimia berlangsung spontan. Pelipatan protein, reaksi enzimatik, dan kestabilan membran sel semuanya dipahami melalui prinsip termodinamika dan statistik. Kesetimbangan kimia, laju reaksi, dan afinitas ikatan dapat diturunkan dari fungsi partisi.</p>
+
+ <h3 class="lesson-subheading">Astrofisika dan Kosmologi</h3>
+ <p class="lesson-text">Model bintang memakai persamaan keadaan termodinamika untuk plasma. Radiasi latar gelombang mikro kosmik adalah sisa keadaan setimbang termal alam semesta awal. Lubang hitam memiliki entropi (entropi Bekenstein–Hawking) dan suhu yang nyata — jembatan antara termodinamika, gravitasi, dan mekanika kuantum.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Ilmu material: diagram fase, transisi magnetik, superkonduktor</li>
+  <li>Meteorologi: termodinamika atmosfer, pembentukan awan</li>
+  <li>Elektronika: manajemen panas chip dan perangkat</li>
+  <li>Nanoteknologi: fluktuasi termal pada skala nano</li>
+  <li>Ilmu informasi: entropi informasi, hubungan dengan entropi termodinamika (Landauer)</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Sadi Carnot</h3>
+ <p class="lesson-text">Sadi Carnot (1796–1832) adalah insinyur Prancis yang dalam usia 28 tahun menerbitkan <em>Réflexions sur la Puissance Motrice du Feu</em> (1824), merumuskan batas efisiensi mesin kalor. Ia menunjukkan bahwa efisiensi maksimum hanya bergantung pada suhu reservoir, bukan pada zat kerja — sebuah hasil yang mendahului Hukum II dan menjadi fondasi termodinamika.</p>
+
+ <h3 class="lesson-subheading">Rudolf Clausius</h3>
+ <p class="lesson-text">Clausius (1822–1888) adalah fisikawan Jerman yang memperkenalkan konsep entropi pada 1865 dan merumuskan Hukum II dalam bentuk modern. Pernyataannya — "panas tidak dapat mengalir spontan dari benda dingin ke benda panas" — menjadi salah satu rumusan klasik dari hukum tersebut.</p>
+
+ <h3 class="lesson-subheading">William Thomson (Lord Kelvin)</h3>
+ <p class="lesson-text">Kelvin (1824–1907) adalah fisikawan Inggris yang merumuskan skala suhu absolut dan memberikan kontribusi besar pada termodinamika dan elektromagnetisme. Ia juga merumuskan Hukum II dalam bentuk lain: tidak mungkin membuat mesin yang mengubah seluruh panas menjadi kerja secara siklik.</p>
+
+ <h3 class="lesson-subheading">Ludwig Boltzmann</h3>
+ <p class="lesson-text">Boltzmann (1844–1906) adalah fisikawan Austria yang merumuskan entropi statistik $S = k_B \ln \Omega$ dan menurunkan distribusi kecepatan molekul gas. Ia gigih mempertahankan keberadaan atom ketika banyak fisikawan masih meragukannya. Persamaan Boltzmann untuk transport menjadi fondasi mekanika statistik non-ekuilibrium.</p>
+
+ <h3 class="lesson-subheading">J. Willard Gibbs</h3>
+ <p class="lesson-text">Gibbs (1839–1903) adalah fisikawan matematika Amerika yang merumuskan formalisme ensembel dalam mekanika statistik. Ia memperkenalkan ensembel kanonik dan grand kanonik, serta energi bebas yang kini dikenal sebagai energi bebas Gibbs — besaran kunci dalam kimia fisik.</p>
+
+ <h3 class="lesson-subheading">Max Planck</h3>
+ <p class="lesson-text">Planck (1858–1947) mempelajari radiasi benda hitam dan menemukan bahwa energi harus terkuantisasi untuk menjelaskan spektrumnya. Hasil ini bukan hanya awal mekanika kuantum, tetapi juga tonggak mekanika statistik kuantum — distribusi Planck menggantikan distribusi klasik Rayleigh–Jeans yang gagal.</p>
+
+ <h3 class="lesson-subheading">Enrico Fermi dan Paul Dirac</h3>
+ <p class="lesson-text">Fermi (1901–1954) dan Dirac (1902–1984) secara independen merumuskan statistik untuk partikel dengan spin setengah bulat, yang kini dikenal sebagai statistik Fermi–Dirac. Prinsip eksklusi Pauli — bahwa tidak ada dua fermion yang boleh berada dalam keadaan kuantum yang sama — menjelaskan struktur atom, konduktivitas logam, dan tekanan degenerasi bintang katai putih.</p>
+
+ <h3 class="lesson-subheading">Satyendra Nath Bose dan Albert Einstein</h3>
+ <p class="lesson-text">Bose (1894–1974) mengembangkan statistik untuk foton pada 1924; Einstein memperluasnya ke partikel bermassa dengan spin bulat. Hasilnya adalah statistik Bose–Einstein, yang memprediksi fenomena kondensasi Bose–Einstein — teramati secara eksperimental pada 1995 pada suhu nanokelvin.</p>
+
+ <h3 class="lesson-subheading">Lars Onsager</h3>
+ <p class="lesson-text">Onsager (1903–1976) merumuskan relasi resiprokal untuk proses ireversibel — bahwa koefisien transport silang bersifat simetris. Ia juga memberikan solusi eksak untuk model Ising dua dimensi, tonggak dalam teori transisi fase. Ia menerima Nobel Kimia pada 1968.</p>
+
+ <h3 class="lesson-subheading">Ilya Prigogine</h3>
+ <p class="lesson-text">Prigogine (1917–2003) mengembangkan teori struktur disipatif — bahwa sistem jauh dari kesetimbangan dapat membentuk keteraturan spontan dengan memproduksi entropi. Karyanya menghubungkan termodinamika ireversibel dengan fenomena kompleks seperti sel konveksi Bénard dan sistem biologis. Ia menerima Nobel Kimia pada 1977.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Sistem termodinamika</strong> — bagian alam yang menjadi fokus kajian; dapat bersifat terbuka, tertutup, atau terisolasi.</li>
+  <li><strong>Keadaan setimbang</strong> — kondisi sistem di mana variabel makroskopis tidak berubah terhadap waktu.</li>
+  <li><strong>Energi internal ($U$)</strong> — total energi mikroskopis dalam sistem; fungsi keadaan.</li>
+  <li><strong>Entalpi ($H$)</strong> — $H = U + PV$; berguna untuk proses pada tekanan tetap.</li>
+  <li><strong>Entropi ($S$)</strong> — ukuran ketidakteraturan atau jumlah keadaan mikro yang tersedia; cenderung meningkat.</li>
+  <li><strong>Energi bebas Helmholtz ($F$)</strong> — $F = U - TS$; ukuran kerja maksimum pada suhu dan volume tetap.</li>
+  <li><strong>Energi bebas Gibbs ($G$)</strong> — $G = H - TS$; kriteria spontanitas pada suhu dan tekanan tetap.</li>
+  <li><strong>Fungsi partisi ($Z$)</strong> — jumlah bobot Boltzmann atas semua keadaan mikro; pusat perhitungan statistik.</li>
+  <li><strong>Ensembel statistik</strong> — kumpulan virtual sistem identik dengan kondisi makro yang sama.</li>
+  <li><strong>Keadaan mikro</strong> — konfigurasi spesifik semua partikel (posisi, momentum, atau bilangan kuantum).</li>
+  <li><strong>Keadaan makro</strong> — keadaan yang didefinisikan oleh variabel makroskopis (T, P, V, dll.).</li>
+  <li><strong>Reversibel</strong> — proses ideal yang dapat dibalik tanpa perubahan entropi total.</li>
+  <li><strong>Ireversibel</strong> — proses nyata yang menghasilkan entropi dan tidak dapat dibalik sepenuhnya.</li>
+  <li><strong>Transisi fase</strong> — perubahan mendadak sifat makroskopis (padat–cair, feromagnetik–paramagnetik, dll.).</li>
+  <li><strong>Prinsip eksklusi Pauli</strong> — tidak ada dua fermion yang boleh menempati keadaan kuantum yang sama.</li>
+  <li><strong>Teorema ekuipartisi</strong> — setiap derajat kebebasan kuadratik menyumbang $\tfrac{1}{2} k_B T$ pada energi rata-rata.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
