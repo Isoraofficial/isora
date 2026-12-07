@@ -1,0 +1,270 @@
+/* ==========================================
+   01. FONT FACES
+   ========================================== */
+
+@font-face {
+ font-family: "Atkinson Hyperlegible Next";
+ src: url("/assets/fonts/atkinson.woff2") format("woff2");
+ font-weight: 200 800;
+ font-style: normal;
+ font-display: swap;}
+@font-face {
+ font-family: "Atkinson Hyperlegible Next";
+ src: url("/assets/fonts/atkinson-italic.woff2") format("woff2");
+ font-weight: 200 800;
+ font-style: italic;
+ font-display: swap;}
+@font-face {
+ font-family: "Bricolage Grotesque";
+ src: url("/assets/fonts/bricolage.woff2") format("woff2");
+ font-weight: 200 800;
+ font-style: normal;
+ font-display: swap;}
+@font-face {
+ font-family: "Audiowide";
+ src: url("/assets/fonts/audiowide.woff2") format("woff2");
+ font-weight: 400;
+ font-style: normal;
+ font-display: swap;}
+
+
+/* ==========================================
+   02. DESIGN TOKENS (DARK DEFAULT)
+   ========================================== */
+:root {
+  /* --- COLOR SCALE --- */
+  --100: #090909;
+  --125: #101010;
+  --150: #181818;
+  --175: #1f1f1f;
+  --200: #272727;
+  --225: #2e2e2e;
+  --250: #353535;
+  --275: #3d3d3d;
+  --300: #444444;
+  --325: #4c4c4c;
+  --350: #535353;
+  --375: #5a5a5a;
+  --400: #626262;
+  --425: #696969;
+  --450: #717171;
+  --475: #787878;
+  --500: #808080;
+  --525: #878787;
+  --550: #8e8e8e;
+  --575: #969696;
+  --600: #9d9d9d;
+  --625: #a5a5a5;
+  --650: #acacac;
+  --675: #b3b3b3;
+  --700: #bbbbbb;
+  --725: #c2c2c2;
+  --750: #cacaca;
+  --775: #d1d1d1;
+  --800: #d8d8d8;
+  --825: #e0e0e0;
+  --850: #e7e7e7;
+  --875: #efefef;
+  --900: #f6f6f6;
+  
+  --accent: #22d3ee;
+
+  /* --- TYPOGRAPHY --- */
+  --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-brand: "Audiowide", sans-serif;
+
+  --fz-9: 0.5625rem;      /* 9px */
+  --fz-9-5: 0.59375rem;   /* 9.5px */
+  --fz-10: 0.625rem;      /* 10px */
+  --fz-10-5: 0.65625rem;  /* 10.5px */
+  --fz-11: 0.6875rem;     /* 11px */
+  --fz-11-5: 0.71875rem;  /* 11.5px */
+  --fz-12: 0.75rem;       /* 12px */
+  --fz-12-5: 0.78125rem;  /* 12.5px */
+  --fz-13: 0.8125rem;     /* 13px */
+  --fz-13-5: 0.84375rem;  /* 13.5px */
+  --fz-14: 0.875rem;      /* 14px */
+  --fz-14-5: 0.90625rem;  /* 14.5px */
+  --fz-15: 0.9375rem;     /* 15px */
+  --fz-15-5: 0.96875rem;  /* 15.5px */
+  --fz-16: 1rem;          /* 16px */
+  --fz-16-5: 1.03125rem;  /* 16.5px */
+  --fz-17: 1.0625rem;     /* 17px */
+  --fz-17-5: 1.09375rem;  /* 17.5px */
+  --fz-18: 1.125rem;      /* 18px */
+  --fz-18-5: 1.15625rem;  /* 18.5px */
+  --fz-19: 1.1875rem;     /* 19px */
+  --fz-19-5: 1.21875rem;  /* 19.5px */
+  --fz-20: 1.25rem;       /* 20px */
+  --fz-20-5: 1.28125rem;  /* 20.5px */
+  --fz-21: 1.3125rem;     /* 21px */
+  --fz-21-5: 1.34375rem;  /* 21.5px */
+  --fz-22: 1.375rem;      /* 22px */
+  --fz-22-5: 1.40625rem;  /* 22.5px */
+  --fz-23: 1.4375rem;     /* 23px */
+  --fz-23-5: 1.46875rem;  /* 23.5px */
+  --fz-24: 1.5rem;        /* 24px */
+
+  --fw-normal: 400;
+  --fw-normal-plus: 450;
+  --fw-medium: 500;
+  --fw-medium-plus: 550;
+  --fw-semibold: 600;
+  --fw-semibold-plus: 650;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* --- SEMANTIC MAPPING --- */
+  color-scheme: dark;
+  --background: var(--100);
+  --text: var(--900);
+  --background-nav: rgba(9, 9, 9, 0.7);
+
+  --text-secondary: var(--700);
+  --text-tertiary: var(--600);
+  --text-quaternary: var(--500);
+  --text-faint: var(--400);
+  --text-ghost: var(--300);
+  --text-on-primary: var(--100);
+  
+  --card: #141414;
+  --border: 1px solid var(--250);
+  
+  --text-primary: var(--900); /* Title */
+  --text-secondary: var(--750); /* Paragraf */
+  --text-muted: var(--500); /* Cation */
+  --text-disabled: var(--300); /* Placeholder */
+  --text-inverse: var(--100); /* Invers */
+}
+
+
+/* ==========================================
+   03. THEME — LIGHT OVERRIDE
+   ========================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Pembalikan Skala Warna */
+  --100: #f6f6f6; --900: #090909;
+  --125: #efefef; --875: #101010;
+  --150: #e7e7e7; --850: #181818;
+  --175: #e0e0e0; --825: #1f1f1f;
+  --200: #d8d8d8; --800: #272727;
+  --225: #d1d1d1; --775: #2e2e2e;
+  --250: #cacaca; --750: #353535;
+  --275: #c2c2c2; --725: #3d3d3d;
+  --300: #bbbbbb; --700: #444444;
+  --325: #b3b3b3; --675: #4c4c4c;
+  --350: #acacac; --650: #535353;
+  --375: #a5a5a5; --625: #5a5a5a;
+  --400: #9d9d9d; --600: #626262;
+  --425: #969696; --575: #696969;
+  --450: #8e8e8e; --550: #717171;
+  --475: #878787; --525: #787878;
+
+  /* Override Semantic */
+  --background: var(--100);
+  --text: var(--900);
+  --background-nav-tab: rgba(246, 246, 246, 0.75);
+  --border: 1px solid #e5e5e5;
+  --card: #ffffff;
+  --gradien: rgba(0, 0, 0, 0.06);
+  --gradien2: rgba(0, 0, 0, 0.06);
+}
+
+
+/* ==========================================
+   04. BASE STYLES & RESET
+   ========================================== */
+html {
+  font-size: calc(100% * var(--font-scale, 1));
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  line-height: 1.6;
+  transition: background-color .2s ease, color .2s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.3px;
+}
+
+button,
+input,
+a {
+  font-family: inherit;
+  background: transparent;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+  border: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+
+/* ==========================================
+   05. TYPOGRAPHY & PROSE
+   ========================================== */
+.prose {
+  display: block;
+  font-size: var(--fz-14);
+  font-weight: var(--fw-normal);
+  margin: 6px 0px;
+  line-height: 1.65;
+  width: 100%;
+  color: var(--750);
+}
+
+.prose .katex {
+  color: var(--800);
+}
+
+.prose .katex-display .katex {
+  font-size: var(--fz-18) !important;
+  color: var(--850);
+  padding: 4px 0px;
+}
+
+
+/* ==========================================
+   06. LAYOUT — MAIN
+   ========================================== */
+main {
+  display: block;
+  padding-top: 5%;
+  padding-bottom: 5%;
+  height: 100%;
+  min-height: 100%;
+  width: 90%;
+  margin: 0 auto;
+}
+
+
+/* ==========================================
+   07. ACCESSIBILITY — REDUCED MOTION
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
