@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celah Ganda — Cahaya Berperilaku sebagai Gelombang</title>
+<meta name="description" content="Eksperimen celah ganda: membuktikan bahwa cahaya adalah gelombang melalui pola interferensi. Prosedur, data ilustratif, penentuan panjang gelombang, dan analisis.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+
+<main class="lesson">
+<h1 class="lesson-title">Celah Ganda: Cahaya Berperilaku sebagai Gelombang</h1>
+
+<p class="lesson-text"><strong>Tujuan.</strong> Membuktikan bahwa cahaya memiliki sifat gelombang melalui pola interferensi yang dihasilkan oleh dua celah sempit; lalu menentukan panjang gelombang cahaya $\lambda$ dari geometri pola tersebut.</p>
+<p class="lesson-text"><strong>Variabel.</strong> Variabel bebas: panjang gelombang sumber $\lambda$, jarak antar celah $d$, dan jarak celah ke layar $L$. Variabel terikat: jarak antar pita terang $\Delta y$ pada layar. Variabel kontrol: lebar celah, intensitas sumber, dan posisi layar yang dijaga tetap tegak lurus terhadap berkas.</p>
+<p class="lesson-text"><strong>Hipotesis.</strong> Jika cahaya adalah gelombang, maka dua berkas cahaya koheren yang melewati dua celah akan saling berinterferensi dan membentuk pola pita terang-gelap berselang-seling pada layar. Jarak antar pita terang harus memenuhi $\Delta y = \lambda L / d$; dengan demikian, mengubah $\lambda$, $L$, atau $d$ akan mengubah $\Delta y$ secara terukur dan terprediksi.</p>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Latar Belakang</h2>
+ <p class="lesson-text">Pada akhir abad ke-17, Isaac Newton mengajukan bahwa cahaya tersusun dari partikel-partikel kecil yang ia sebut <em>corpuscles</em>. Pandangan ini begitu berpengaruh sehingga mendominasi fisika selama lebih dari satu abad. Salah satu konsekuensinya: jika cahaya adalah partikel, dua berkas cahaya yang bertemu seharusnya hanya saling menambah terang, bukan saling meniadakan.</p>
+ <p class="lesson-text">Pada <strong>1801</strong>, Thomas Young melakukan eksperimen yang meruntuhkan pandangan tersebut. Ia mengarahkan berkas cahaya koheren ke dua celah sempit yang berdekatan, lalu mengamati layar di belakangnya. Yang tampak bukanlah dua garis terang, melainkan <strong>deretan pita terang dan gelap berselang-seling</strong>—pola interferensi yang hanya dapat dijelaskan jika cahaya berperilaku sebagai gelombang.</p>
+ <p class="lesson-text">Young tidak berhenti pada pengamatan kualitatif. Dari geometri pola pita, ia berhasil menghitung panjang gelombang cahaya. Nilai yang ia peroleh untuk cahaya matahari—sekitar <strong>570 nm</strong>—ternyata sangat dekat dengan nilai modern sekitar 555 nm. Ini adalah salah satu penentuan pertama panjang gelombang cahaya dalam sejarah fisika.</p>
+ <p class="lesson-text">Eksperimen celah ganda kemudian menjadi jauh lebih penting daripada sekadar bukti sifat gelombang cahaya. Pada abad ke-20, versi kuantum dari eksperimen yang sama—dengan elektron atau foton yang ditembakkan <em>satu per satu</em>—mengungkap bahwa partikel tunggal pun dapat berinterferensi dengan dirinya sendiri. Eksperimen ini kini dipandang sebagai salah satu eksperimen paling fundamental dalam fisika.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Dasar Teori</h2>
+ <p class="lesson-text">Mari mulai dari pertanyaan paling dasar: <em>mengapa dua celah menghasilkan pita terang dan gelap?</em> Ketika cahaya koheren melewati kedua celah, masing-masing celah bertindak sebagai sumber gelombang sekunder yang sefase. Di layar, gelombang dari kedua celah bertemu. Bergantung pada selisih jarak tempuh ($\Delta s$) yang mereka lalui, keduanya bisa saling menguatkan atau saling meniadakan.</p>
+ <p class="lesson-text">Syarat interferensi konstruktif (pita terang) adalah selisih lintasan sama dengan kelipatan bulat panjang gelombang:</p>
+ <p class="lesson-text">$$d\sin\theta = m\lambda \qquad m = 0, \pm 1, \pm 2, \dots$$</p>
+ <p class="lesson-text">Sementara interferensi destruktif (pita gelap) terjadi ketika selisih lintasan sama dengan kelipatan ganjil setengah panjang gelombang:</p>
+ <p class="lesson-text">$$d\sin\theta = \left(m + \tfrac{1}{2}\right)\lambda$$</p>
+ <p class="lesson-text">Di sini $d$ adalah jarak antar celah dan $\theta$ adalah sudut deviasi dari garis pusat. Untuk layar yang jauh ($L \gg d$) dan sudut kecil, berlaku pendekatan $\sin\theta \approx \tan\theta = y/L$, dengan $y$ adalah posisi pita pada layar. Dengan demikian, posisi pita terang ke-$m$ adalah:</p>
+ <p class="lesson-text">$$y_m \approx \frac{m\lambda L}{d}$$</p>
+ <p class="lesson-text">Yang paling penting untuk eksperimen ini adalah <strong>jarak antar pita terang yang berdekatan</strong>, yang diperoleh dengan mengurangkan posisi dua pita berurutan:</p>
+ <p class="lesson-text">$$\Delta y = y_{m+1} - y_m = \frac{\lambda L}{d}$$</p>
+ <p class="lesson-text">Persamaan ini menyatakan tiga hubungan yang dapat diuji secara eksperimental:</p>
+ <ul>
+  <li>$\Delta y$ <strong>berbanding lurus dengan $\lambda$</strong>: cahaya merah (panjang gelombang lebih besar) menghasilkan pita yang lebih lebar daripada cahaya biru.</li>
+  <li>$\Delta y$ <strong>berbanding lurus dengan $L$</strong>: menjauhkan layar melebarkan pola.</li>
+  <li>$\Delta y$ <strong>berbanding terbalik dengan $d$</strong>: celah yang lebih rapat menghasilkan pita yang lebih lebar.</li>
+ </ul>
+ <p class="lesson-text">Dengan mengukur $\Delta y$, $L$, dan $d$, panjang gelombang cahaya dapat dihitung secara eksperimental:</p>
+ <p class="lesson-text">$$\lambda = \frac{\Delta y \cdot d}{L}$$</p>
+ <p class="lesson-text">Satu catatan penting: agar pola stabil dan teramati, kedua sumber harus <strong>koheren</strong>—memiliki frekuensi dan fase yang tetap terhadap waktu. Cahaya dari lampu biasa bersifat inkoheren; pola interferensinya berubah terlalu cepat untuk dilihat. Karena itu, dalam praktik digunakan laser atau cahaya monokromatik yang dilewatkan melalui celah tunggal sebagai penyaring koherensi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Alat &amp; Bahan</h2>
+ <ul>
+  <li><strong>Laser helium-neon (He-Ne)</strong> dengan panjang gelombang $\lambda \approx 632{,}8$ nm — sumber cahaya koheren monokromatik.</li>
+  <li><strong>Slide celah ganda</strong> dengan variasi jarak antar celah $d$ (misalnya 0,25 mm, 0,50 mm, dan 1,00 mm) — objek utama yang membelah berkas.</li>
+  <li><strong>Layar putih</strong> (kertas atau papan) — untuk menangkap dan mengamati pola interferensi.</li>
+  <li><strong>Meteran atau penggaris panjang</strong> — untuk mengukur jarak celah ke layar $L$ dan jarak antar pita $\Delta y$.</li>
+  <li><strong>Rel optik atau bangku optik</strong> — untuk menjaga laser, celah, dan layar tetap segaris dan stabil.</li>
+  <li><strong>Jangka sorong</strong> — untuk memverifikasi jarak antar celah $d$ jika spesifikasi pabrik diragukan.</li>
+  <li><strong>Kamera</strong> (opsional) — untuk merekam pola dan mengukur posisi pita secara lebih presisi melalui analisis citra.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Prosedur</h2>
+ <p class="lesson-text">Eksperimen dilakukan dalam tiga tahap: <strong>(A)</strong> pengamatan kualitatif pola interferensi, <strong>(B)</strong> variasi jarak celah ke layar, dan <strong>(C)</strong> Variasi Jarak Antar Celah. Seluruh tahap menggunakan laser yang sama dan celah yang dijaga tetap tegak lurus terhadap berkas.</p>
+
+ <h3 class="lesson-subheading">A. Pengamatan Pola Dasar</h3>
+ <ol>
+  <li>Susun laser, slide celah ganda ($d = 0{,}50$ mm), dan layar pada rel optik. Atur agar berkas laser jatuh tegak lurus pada celah.</li>
+  <li>Letakkan layar pada jarak $L = 1{,}00$ m dari celah. Pastikan ruangan cukup gelap.</li>
+  <li>Amati pola pada layar. Identifikasi pita terang pusat ($m = 0$) dan pita-pita terang di kiri-kanannya.</li>
+  <li>Rekam atau tandai posisi beberapa pita terang berurutan untuk pengukuran nanti.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">B. Variasi Jarak Layar</h3>
+ <ol>
+  <li>Dengan celah $d = 0{,}50$ mm yang sama, ubah jarak layar menjadi $L = 0{,}50$ m, $0{,}75$ m, dan $1{,}50$ m.</li>
+  <li>Untuk setiap jarak, ukur jarak antara pita terang pusat dan pita terang orde pertama ($\Delta y$), atau jarak antara beberapa pita lalu bagi dengan jumlah interval.</li>
+  <li>Catat bagaimana $\Delta y$ berubah terhadap $L$.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">C. Variasi Jarak Antar Celah</h3>
+ <ol>
+  <li>Tetapkan jarak layar $L = 1{,}00$ m. Ganti slide celah dengan $d = 0{,}25$ mm, lalu ukur $\Delta y$.</li>
+  <li>Ulangi untuk $d = 1{,}00$ mm.</li>
+  <li>Bandingkan hasilnya: apakah $\Delta y$ membesar saat celah merapat, sesuai prediksi $\Delta y \propto 1/d$?</li>
+ </ol>
+
+ <figure>
+ <svg viewBox="0 0 620 320" style="max-width:100%; height:auto; width:620px;" xmlns="http://www.w3.org/2000/svg">
+  <!-- laser -->
+  <rect x="20" y="140" width="60" height="20" rx="4" fill="#c0392b" opacity="0.8"/>
+  <text x="50" y="155" text-anchor="middle" font-size="10" fill="#fff">Laser</text>
+  <line x1="80" y1="150" x2="180" y2="150" stroke="#e74c3c" stroke-width="2"/>
+
+  <!-- barrier with slits -->
+  <rect x="180" y="80" width="8" height="140" fill="#555"/>
+  <rect x="180" y="120" width="8" height="10" fill="#fff"/>
+  <rect x="180" y="170" width="8" height="10" fill="#fff"/>
+  <text x="184" y="70" text-anchor="middle" font-size="10" fill="#333">d</text>
+  <line x1="170" y1="125" x2="198" y2="125" stroke="#333" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="170" y1="175" x2="198" y2="175" stroke="#333" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- waves from slits -->
+  <path d="M 188 125 Q 250 90 320 150" fill="none" stroke="#5dade2" stroke-width="1.5" opacity="0.6"/>
+  <path d="M 188 175 Q 250 210 320 150" fill="none" stroke="#5dade2" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- screen -->
+  <line x1="520" y1="40" x2="520" y2="260" stroke="#333" stroke-width="3"/>
+  <text x="530" y="30" font-size="10" fill="#333">Layar</text>
+
+  <!-- fringes on screen -->
+  <line x1="515" y1="150" x2="525" y2="150" stroke="#f1c40f" stroke-width="6"/>
+  <line x1="515" y1="130" x2="525" y2="130" stroke="#f1c40f" stroke-width="3"/>
+  <line x1="515" y1="170" x2="525" y2="170" stroke="#f1c40f" stroke-width="3"/>
+  <line x1="515" y1="110" x2="525" y2="110" stroke="#f1c40f" stroke-width="2"/>
+  <line x1="515" y1="190" x2="525" y2="190" stroke="#f1c40f" stroke-width="2"/>
+
+  <!-- distance L -->
+  <line x1="188" y1="290" x2="520" y2="290" stroke="#555" stroke-width="1"/>
+  <line x1="188" y1="285" x2="188" y2="295" stroke="#555" stroke-width="1"/>
+  <line x1="520" y1="285" x2="520" y2="295" stroke="#555" stroke-width="1"/>
+  <text x="354" y="310" text-anchor="middle" font-size="11" fill="#555" font-style="italic">L</text>
+
+  <!-- fringe spacing -->
+  <line x1="540" y1="130" x2="540" y2="170" stroke="#e67e22" stroke-width="1"/>
+  <text x="548" y="154" font-size="10" fill="#e67e22" font-style="italic">Δy</text>
+
+  <text x="300" y="20" text-anchor="middle" font-size="11" fill="#b8b8b8" font-style="italic">Berkas koheren melewati dua celah dan membentuk pola interferensi pada layar</text>
+ </svg>
+ <figcaption class="visual-caption">Skema eksperimen celah ganda. Berkas laser koheren melewati dua celah berjarak $d$; gelombang dari kedua celah bertemu di layar pada jarak $L$ dan membentuk pita terang-gelap. Jarak antar pita terang $\Delta y$ bergantung pada $\lambda$, $L$, dan $d$ melalui $\Delta y = \lambda L/d$.</figcaption>
+ </figure>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Data &amp; Pengamatan</h2>
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan penting.</strong> Data di bawah ini adalah <strong>ilustrasi perhitungan</strong>, bukan hasil pengukuran nyata. Nilai $\Delta y$ dihitung dari persamaan $\Delta y = \lambda L/d$ dengan $\lambda = 632{,}8$ nm (laser He-Ne). Tujuannya agar pembaca dapat mengikuti alur analisis secara utuh. Dalam eksperimen sungguhan, angka-angka ini akan menyebar karena ketidakpastian pengukuran—lihat bagian Diskusi.</p>
+ </div>
+
+ <h3 class="lesson-subheading">A. Variasi Jarak Layar ($d = 0{,}50$ mm)</h3>
+ <p class="lesson-text">Panjang gelombang $\lambda = 632{,}8$ nm $= 6{,}328 \times 10^{-7}$ m. Jarak antar celah $d = 0{,}50$ mm $= 5{,}0 \times 10^{-4}$ m.</p>
+
+ <div class="box-table">
+  <table>
+   <caption>Tabel 1. Jarak antar pita terang pada berbagai jarak layar (data ilustratif)</caption>
+   <thead>
+    <tr>
+     <th>$L$ (m)</th>
+     <th>$\Delta y$ prediksi (mm)</th>
+     <th>$\Delta y$ pengukuran ilustratif (mm)</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>0,50</td><td>0,633</td><td>0,63</td></tr>
+    <tr><td>0,75</td><td>0,949</td><td>0,95</td></tr>
+    <tr><td>1,00</td><td>1,266</td><td>1,27</td></tr>
+    <tr><td>1,50</td><td>1,898</td><td>1,90</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Variasi Jarak Antar Celah ($L = 1{,}00$ m)</h3>
+
+ <div class="box-table">
+  <table>
+   <caption>Tabel 2. Jarak antar pita terang pada berbagai jarak celah (data ilustratif)</caption>
+   <thead>
+    <tr>
+     <th>$d$ (mm)</th>
+     <th>$\Delta y$ prediksi (mm)</th>
+     <th>$\Delta y$ pengukuran ilustratif (mm)</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>0,25</td><td>2,531</td><td>2,53</td></tr>
+    <tr><td>0,50</td><td>1,266</td><td>1,27</td></tr>
+    <tr><td>1,00</td><td>0,633</td><td>0,63</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Analisis</h2>
+
+ <h3 class="lesson-subheading">A. Hubungan Linear antara $\Delta y$ dan $L$</h3>
+ <p class="lesson-text">Dari Tabel 1, saat jarak layar digandakan dari $0{,}50$ m ke $1{,}00$ m, jarak antar pita juga berlipat dua: dari sekitar $0{,}63$ mm menjadi $1{,}27$ mm. Ini sesuai dengan prediksi $\Delta y = (\lambda/d) \cdot L$, yang menyatakan hubungan linear antara $\Delta y$ dan $L$ dengan kemiringan $\lambda/d$.</p>
+ <p class="lesson-text">Jika kita plot $\Delta y$ terhadap $L$, titik-titik data harus membentuk garis lurus melalui titik asal. Kemiringan garis tersebut adalah $\lambda/d$. Dengan $d = 0{,}50$ mm, kemiringan teoretisnya adalah:</p>
+ <p class="lesson-text">$$\frac{\lambda}{d} = \frac{6{,}328 \times 10^{-7}}{5{,}0 \times 10^{-4}} = 1{,}266 \times 10^{-3}$$</p>
+ <p class="lesson-text">Dalam satuan $\text{mm/m}$, ini berarti $1{,}266$ mm per meter. Data pada Tabel 1 konsisten dengan nilai ini.</p>
+
+ <h3 class="lesson-subheading">B. Hubungan Terbalik antara $\Delta y$ dan $d$</h3>
+ <p class="lesson-text">Tabel 2 menunjukkan pola yang berlawanan: ketika jarak antar celah diperbesar dari $0{,}25$ mm ke $1{,}00$ mm (empat kali lipat), jarak antar pita menyusut dari sekitar $2{,}53$ mm menjadi $0{,}63$ mm (sekitar seperempatnya). Ini sesuai dengan $\Delta y \propto 1/d$.</p>
+ <p class="lesson-text">Penjelasan fisiknya dapat dilihat dari beda fase antara gelombang dari kedua celah pada suatu titik di layar. Beda fase ini sebanding dengan $d \cdot y / (\lambda L)$. Ketika $d$ diperbesar, beda fase berubah lebih cepat terhadap posisi $y$ di layar—artinya satu siklus terang-gelap tercapai dalam jarak yang lebih pendek. Sebaliknya, ketika $d$ diperkecil, beda fase berubah lebih lambat terhadap $y$, sehingga jarak antar pita melebar. Inilah sebabnya $\Delta y$ berbanding terbalik dengan $d$.</p>
+
+ <h3 class="lesson-subheading">C. Menentukan Panjang Gelombang $\lambda$</h3>
+ <p class="lesson-text">Dengan menggunakan data pada $L = 1{,}00$ m dan $d = 0{,}50$ mm dari Tabel 1 ($\Delta y = 1{,}27$ mm), panjang gelombang dapat dihitung dengan membalik persamaan:</p>
+ <p class="lesson-text">$$\lambda = \frac{\Delta y \cdot d}{L} = \frac{(1{,}27 \times 10^{-3})(5{,}0 \times 10^{-4})}{1{,}00}$$</p>
+ <p class="lesson-text">$$\lambda = 6{,}35 \times 10^{-7}\ \text{m} = 635\ \text{nm}$$</p>
+ <p class="lesson-text">Nilai ini sangat dekat dengan panjang gelombang laser He-Ne yang menjadi acuan, yaitu $632{,}8$ nm. Selisih kecil sekitar $0{,}3\%$ sepenuhnya berada dalam batas ketidakpastian pengukuran sederhana (pembacaan posisi pita pada layar, ketidakstabilan jarak, dan pembulatan).</p>
+
+ <figure>
+ <svg viewBox="0 0 520 360" style="max-width:100%; height:auto; width:520px;" xmlns="http://www.w3.org/2000/svg">
+  <!-- axes -->
+  <line x1="60" y1="300" x2="460" y2="300" stroke="#555" stroke-width="1.5"/>
+  <line x1="60" y1="30" x2="60" y2="300" stroke="#555" stroke-width="1.5"/>
+
+  <!-- gridlines -->
+  <line x1="60" y1="240" x2="460" y2="240" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="60" y1="180" x2="460" y2="180" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="60" y1="120" x2="460" y2="120" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="60" y1="60" x2="460" y2="60" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+
+  <line x1="160" y1="30" x2="160" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="260" y1="30" x2="260" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="360" y1="30" x2="360" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+
+  <!-- Y labels -->
+  <text x="52" y="304" text-anchor="end" font-size="10" fill="#555">0</text>
+  <text x="52" y="244" text-anchor="end" font-size="10" fill="#555">0,5</text>
+  <text x="52" y="184" text-anchor="end" font-size="10" fill="#555">1,0</text>
+  <text x="52" y="124" text-anchor="end" font-size="10" fill="#555">1,5</text>
+  <text x="52" y="64" text-anchor="end" font-size="10" fill="#555">2,0</text>
+
+  <!-- X labels -->
+  <text x="60" y="318" text-anchor="middle" font-size="10" fill="#555">0</text>
+  <text x="160" y="318" text-anchor="middle" font-size="10" fill="#555">0,50</text>
+  <text x="260" y="318" text-anchor="middle" font-size="10" fill="#555">1,00</text>
+  <text x="360" y="318" text-anchor="middle" font-size="10" fill="#555">1,50</text>
+  <text x="460" y="318" text-anchor="middle" font-size="10" fill="#555">2,00</text>
+
+  <!-- axis labels -->
+  <text x="260" y="345" text-anchor="middle" font-size="11" fill="#333" font-style="italic">L (m)</text>
+  <text x="20" y="165" text-anchor="middle" font-size="11" fill="#333" font-style="italic" transform="rotate(-90 20 165)">Δy (mm)</text>
+
+  <!-- fit line through origin, slope 1.266 mm/m -->
+  <line x1="60" y1="300" x2="460" y2="48" stroke="#5dade2" stroke-width="2"/>
+
+  <!-- data points: (L, Δy) = (0.50, 0.63), (0.75, 0.95), (1.00, 1.27), (1.50, 1.90) -->
+  <circle cx="160" cy="224.4" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <circle cx="210" cy="186" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <circle cx="260" cy="147.6" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <circle cx="360" cy="72" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+
+  <!-- legend -->
+  <circle cx="280" cy="60" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <text x="292" y="64" font-size="10" fill="#333">Titik data (ilustratif)</text>
+  <line x1="280" y1="80" x2="292" y2="80" stroke="#5dade2" stroke-width="2"/>
+  <text x="298" y="84" font-size="10" fill="#333">Garis fit: Δy ≈ 1,27 · L</text>
+ </svg>
+ <figcaption class="visual-caption">Plot jarak antar pita terang $\Delta y$ terhadap jarak layar $L$ untuk $d = 0{,}50$ mm. Keempat titik data membentuk garis lurus melalui titik asal, sesuai prediksi $\Delta y = (\lambda/d)L$. Kemiringan garis sekitar $1{,}27$ mm/m, yang konsisten dengan $\lambda/d$ untuk laser He-Ne.</figcaption>
+ </figure>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Diskusi &amp; Sumber Kesalahan</h2>
+ <p class="lesson-text">Hasil eksperimen di atas tampak sangat bersih karena datanya dihitung dari rumus. Dalam pengukuran nyata, sejumlah sumber ketidakpastian akan muncul. Menyadari batas-batas ini penting agar kita tidak memberi bobot berlebih pada presisi yang sebenarnya tidak dimiliki peralatan sederhana.</p>
+ <ul>
+  <li><strong>Pembacaan posisi pita</strong> — pita terang memiliki lebar tertentu, bukan garis tak berhingga. Menentukan "pusat" pita secara visual dapat menimbulkan kesalahan 0,1–0,2 mm, yang untuk $\Delta y \approx 1$ mm berarti sekitar 10–20%.</li>
+  <li><strong>Ketidaksejajaran optik</strong> — jika layar tidak tegak lurus terhadap berkas, atau celah tidak sejajar, pola menjadi miring dan jarak antar pita terdistorsi.</li>
+  <li><strong>Ketidaksempurnaan koherensi</strong> — laser yang dipakai mungkin tidak sepenuhnya monokromatik atau memiliki divergensi. Ini melebarkan pita dan mengurangi kontras.</li>
+  <li><strong>Difraksi oleh celah tunggal</strong> — setiap celah memiliki lebar berhingga, sehingga pola interferensi sebenarnya terbungkus dalam pola difraksi celah tunggal. Untuk celah yang cukup sempit, efek ini dapat diabaikan pada pusat pola, tetapi tidak sepenuhnya hilang.</li>
+  <li><strong>Getaran dan ketidakstabilan mekanis</strong> — rel optik yang tidak kaku dapat menyebabkan pola bergeser selama pengukuran.</li>
+ </ul>
+ <p class="lesson-text">Meskipun terdapat sumber kesalahan ini, pola utamanya tetap jelas: $\Delta y$ bertambah terhadap $L$, menyusut terhadap $d$, dan nilai $\lambda$ yang diperoleh dari data berada dalam beberapa persen dari nilai acuan. Perbedaan antara $\Delta y$ pada $L = 0{,}50$ m dan $L = 1{,}50$ m (sekitar $0{,}63$ mm vs. $1{,}90$ mm) terlalu besar untuk dijelaskan oleh kesalahan pembacaan biasa. Dengan kata lain, kesimpulan inti eksperimen ini tahan terhadap ketidakpastian yang wajar.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Eksperimen Terkenal: Elektron Tunggal dan Misteri Pengukuran</h2>
+ <p class="lesson-text">Jika eksperimen Young membuktikan bahwa <em>cahaya</em> adalah gelombang, versi kuantum dari eksperimen yang sama mengungkap sesuatu yang jauh lebih mengejutkan: <strong>partikel materi pun dapat berperilaku sebagai gelombang</strong>.</p>
+ <p class="lesson-text">Pada <strong>1961</strong>, Claus Jönsson dari Jerman melakukan eksperimen celah ganda dengan berkas <strong>elektron</strong>. Hasilnya adalah pola interferensi yang sama seperti yang dihasilkan cahaya. Yang lebih mengejutkan, ketika intensitas elektron diturunkan sedemikian rupa sehingga hanya <strong>satu elektron</strong> yang melewati alat pada satu waktu, pola interferensi tetap muncul—tetapi secara bertahap. Setiap elektron mendarat di layar sebagai satu titik diskrit, namun setelah ribuan titik terkumpul, pola pita terang-gelap yang sama terbentuk.</p>
+ <p class="lesson-text">Fenomena ini menunjukkan bahwa setiap elektron tunggal—meskipun terdeteksi sebagai partikel di layar—telah melewati <em>kedua</em> celah secara bersamaan sebagai gelombang, lalu berinterferensi dengan dirinya sendiri. Ini adalah salah satu hasil yang paling sulit dijelaskan secara klasik, namun justru menjadi inti dari mekanika kuantum.</p>
+ <p class="lesson-text">Puncak dari eksperimen ini adalah apa yang terjadi ketika kita mencoba <strong>mengintip</strong> celah mana yang dilewati partikel. Jika sebuah detektor dipasang untuk menentukan lintasan, pola interferensi <strong>hilang</strong>. Partikel kembali menunjukkan sifat partikelnya seolah-olah interaksi dengan detektor telah mengubah keadaan sistem. Fenomena ini—bahwa pengukuran itu sendiri mengubah hasil—adalah salah satu aspek paling mendalam dan paling banyak diperdebatkan dalam mekanika kuantum.</p>
+ <p class="lesson-text">Dari sudut pandang eksperimen kita di lab, versi kuantum ini berfungsi sebagai validasi ekstrem: prinsip yang sama—superposisi gelombang dan interferensi—yang kita gunakan untuk mengukur panjang gelombang laser ternyata berlaku hingga tingkat partikel tunggal, bahkan untuk elektron yang secara klasik dianggap sebagai "benda" material. Eksperimen celah ganda bukan sekadar demonstrasi optik; ia adalah salah satu jendela paling langsung menuju sifat fundamental dari realitas fisika.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesimpulan</h2>
+ <ul>
+  <li>Cahaya yang melewati dua celah sempit membentuk pola pita terang-gelap yang hanya dapat dijelaskan oleh <strong>interferensi gelombang</strong>. Ini membuktikan sifat gelombang cahaya, sebagaimana pertama ditunjukkan Thomas Young pada 1801.</li>
+  <li>Jarak antar pita terang memenuhi $\Delta y = \lambda L / d$. Data ilustratif kami konsisten dengan hubungan ini: $\Delta y$ bertambah secara linear terhadap $L$ dan menyusut secara terbalik terhadap $d$.</li>
+  <li>Dari data pada $L = 1{,}00$ m dan $d = 0{,}50$ mm, diperoleh $\lambda \approx 635$ nm—sangat dekat dengan panjang gelombang laser He-Ne acuan ($632{,}8$ nm). Selisih kecil ini berada dalam batas ketidakpastian pengukuran sederhana.</li>
+  <li>Nilai panjang gelombang cahaya matahari yang diukur Young ($\sim 570$ nm) juga mendekati nilai modern, menunjukkan bahwa geometri pola interferensi memang dapat digunakan untuk mengukur $\lambda$ secara akurat bahkan dengan peralatan abad ke-19.</li>
+  <li>Versi kuantum dari eksperimen ini—dengan elektron atau foton tunggal—menunjukkan bahwa partikel materi pun dapat berinterferensi dengan dirinya sendiri, dan bahwa pengukuran dapat menghancurkan pola interferensi. Ini menjadikan celah ganda sebagai salah satu eksperimen paling fundamental dalam fisika modern.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

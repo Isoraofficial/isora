@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hukum Hooke — Pertambahan Panjang Sebanding dengan Gaya</title>
+<meta name="description" content="Eksperimen Hukum Hooke: membuktikan bahwa pertambahan panjang pegas sebanding dengan gaya yang diberikan. Prosedur, data ilustratif, analisis, dan kisah anagram Robert Hooke.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+
+<main class="lesson">
+<h1 class="lesson-title">Hukum Hooke: Pertambahan Panjang Sebanding dengan Gaya</h1>
+
+<p class="lesson-text"><strong>Tujuan.</strong> Membuktikan bahwa pertambahan panjang pegas sebanding dengan gaya yang diberikan (Hukum Hooke), lalu menentukan konstanta pegas $k$ dari data eksperimen.</p>
+<p class="lesson-text"><strong>Variabel.</strong> Variabel bebas: massa beban $m$, yang menentukan gaya tarik $F$. Variabel terikat: pertambahan panjang pegas $\Delta x$. Variabel kontrol: jenis pegas, posisi titik gantung, dan panjang awal pegas $x_0$.</p>
+<p class="lesson-text"><strong>Hipotesis.</strong> Jika Hukum Hooke berlaku, maka pertambahan panjang $\Delta x$ akan sebanding dengan gaya $F$ — grafik $F$ vs $\Delta x$ akan berupa garis lurus melalui titik asal, dengan kemiringan sama dengan konstanta pegas $k$.</p>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Latar Belakang</h2>
+ <p class="lesson-text">Bayangkan kamu menarik sebuah karet gelang. Tarik sedikit, ia meregang sedikit. Tarik lebih kuat, ia meregang lebih panjang. Ada pola yang terasa intuitif di sini: semakin besar gaya yang kamu berikan, semakin besar pula perpanjangannya. Tetapi seberapa tepat pola ini? Apakah perpanjangannya sebanding lurus dengan gaya, atau ada hubungan lain yang lebih rumit?</p>
+ <p class="lesson-text">Pertanyaan inilah yang mendorong <strong>Robert Hooke</strong> pada tahun 1660-an untuk melakukan serangkaian eksperimen dengan pegas, kawat, dan balok kayu. Hooke menemukan sesuatu yang mengejutkan: untuk banyak bahan, perpanjangan ternyata <em>sebanding lurus</em> dengan gaya yang diberikan—selama gaya itu tidak melampaui batas tertentu. Hubungan sederhana ini kemudian dikenal sebagai <strong>Hukum Hooke</strong>, dan menjadi salah satu fondasi paling penting dalam mekanika benda elastis.</p>
+ <p class="lesson-text">Yang membuat Hukum Hooke menarik bukan hanya kesederhanaannya, tetapi cakupannya yang luas. Ia berlaku untuk pegas mainan, kawat jembatan gantung, tulang manusia, hingga kantilever mikroskopis dalam <em>Atomic Force Microscope</em> yang bisa meraba permukaan atom. Dari mainan sampai nanoteknologi, pola yang sama muncul berulang kali. Eksperimen ini akan menguji hukum tersebut dengan cara paling langsung: menggantung beban pada pegas, mengukur perpanjangannya, dan melihat apakah hubungan yang diprediksi teori benar-benar muncul dari data.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Dasar Teori</h2>
+ <p class="lesson-text">Mari mulai dari pertanyaan paling dasar: <em>apa yang terjadi ketika pegas ditarik?</em> Ketika pegas diregangkan sejauh $\Delta x$ dari panjang alaminya, pegas "melawan" dengan gaya yang berusaha mengembalikannya ke panjang semula. Gaya ini disebut <strong>gaya pemulih</strong>, dan menurut Hukum Hooke besarnya sebanding dengan perpanjangan:</p>
+ <p class="lesson-text">$$F = k \cdot \Delta x$$</p>
+ <p class="lesson-text">Di sini $F$ adalah gaya yang diberikan (atau gaya pemulih, tergantung arah yang kita tinjau), $\Delta x$ adalah pertambahan panjang, dan $k$ adalah <strong>konstanta pegas</strong>—angka yang menunjukkan seberapa "kaku" pegas tersebut. Pegas yang kaku (seperti pegas suspensi mobil) memiliki $k$ besar; pegas yang lembut (seperti pegas pulpen) memiliki $k$ kecil.</p>
+ <p class="lesson-text">Dalam eksperimen ini, gaya $F$ berasal dari beban yang digantung. Jika beban bermassa $m$ digantung pada pegas, gaya tariknya adalah berat beban itu sendiri:</p>
+ <p class="lesson-text">$$F = m \cdot g$$</p>
+ <p class="lesson-text">dengan $g \approx 9{,}80\ \text{m/s}^2$ adalah percepatan gravitasi. Substitusi ke Hukum Hooke memberi hubungan antara massa beban dan perpanjangan pegas:</p>
+ <p class="lesson-text">$$mg = k \cdot \Delta x \implies \Delta x = \frac{mg}{k}$$</p>
+ <p class="lesson-text">Persamaan ini menyatakan bahwa $\Delta x$ sebanding dengan $m$ (massa beban) dan berbanding terbalik dengan $k$ (konstanta pegas). Jika kita memplot $\Delta x$ terhadap $m$, titik-titik data harus membentuk garis lurus melalui titik asal. Atau, jika kita memplot $F = mg$ terhadap $\Delta x$, garis lurusnya memiliki kemiringan tepat sama dengan $k$:</p>
+ <p class="lesson-text">$$k = \frac{F}{\Delta x}$$</p>
+ <p class="lesson-text">Inilah inti dari eksperimen ini: menentukan nilai $k$ dari data pengukuran, dan memverifikasi bahwa hubungan $F$ dan $\Delta x$ memang linear—seperti yang diprediksi Hukum Hooke.</p>
+ <p class="lesson-text">Satu catatan penting: Hukum Hooke <strong>hanya berlaku sampai batas tertentu</strong>. Setiap bahan memiliki <strong>batas elastis</strong> (<em>elastic limit</em>). Selama gaya yang diberikan masih di bawah batas itu, bahan akan kembali ke bentuk semula ketika gaya dilepas—dan Hukum Hooke berlaku. Namun jika gaya melampaui batas elastis, bahan mengalami deformasi permanen (deformasi plastis), dan hubungan linear tidak lagi berlaku. Jika gaya terus ditambah hingga melewati titik patah (<em>breaking point</em>), bahan akan patah sama sekali.</p>
+ <p class="lesson-text">Karena itu, dalam eksperimen ini penting untuk memastikan beban yang digunakan tidak terlalu berat—agar pegas tetap berada dalam rentang elastis, dan Hukum Hooke tetap berlaku.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Alat &amp; Bahan</h2>
+ <ul>
+  <li><strong>Pegas</strong> (yang belum diketahui nilai $k$-nya) — sebagai objek utama percobaan.</li>
+  <li><strong>Statif dan penjepit</strong> — untuk menahan ujung atas pegas pada posisi tetap.</li>
+  <li><strong>Penggaris atau meteran</strong> (ketelitian minimal 1 mm) — untuk mengukur panjang pegas dan pertambahannya.</li>
+  <li><strong>Penunjuk (pointer)</strong> atau penanda kecil di ujung bawah pegas — untuk memudahkan pembacaan posisi pada penggaris.</li>
+  <li><strong>Beban</strong> (50 g, 100 g, 150 g, 200 g, 250 g) — dapat berupa set beban logam atau koin yang sudah ditimbang.</li>
+  <li><strong>Timbangan digital</strong> (opsional) — untuk memverifikasi massa beban.</li>
+  <li><strong>Kamera</strong> (opsional) — untuk merekam posisi ujung pegas secara lebih presisi dibanding pembacaan langsung.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Prosedur</h2>
+ <p class="lesson-text">Eksperimen dilakukan secara bertahap: mengukur panjang awal pegas, lalu menambah beban sedikit demi sedikit sambil mencatat pertambahan panjangnya.</p>
+
+ <h3 class="lesson-subheading">A. Pengukuran Panjang Awal</h3>
+ <ol>
+  <li>Gantung pegas pada statif tanpa beban. Pastikan pegas dalam keadaan vertikal dan tenang (tidak berayun).</li>
+  <li>Pasang penggaris di samping pegas, dengan skala menghadap ke arah pembaca—untuk mengurangi kesalahan paralaks.</li>
+  <li>Catat posisi ujung bawah pegas sebagai panjang awal $x_0$.</li>
+  <li>Ulangi pembacaan 3 kali untuk memastikan konsistensi.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">B. Variasi Massa Beban</h3>
+ <ol>
+  <li>Gantung beban 50 g pada ujung bawah pegas. Tunggu hingga ayunan berhenti dan pegas dalam keadaan setimbang.</li>
+  <li>Catat posisi ujung bawah pegas yang baru, sebut saja $x$. Hitung pertambahan panjang $\Delta x = x - x_0$.</li>
+  <li>Tambahkan beban berikutnya sehingga totalnya menjadi 100 g. Ulangi pencatatan.</li>
+  <li>Lanjutkan untuk total beban 150 g, 200 g, dan 250 g. Catat $\Delta x$ untuk masing-masing.</li>
+  <li>Setelah semua data terkumpul, lepaskan semua beban secara bertahap. Amati apakah pegas kembali ke panjang semula—jika ya, berarti masih dalam batas elastis.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">C. Pengolahan Data</h3>
+ <ol>
+  <li>Untuk setiap baris data, hitung gaya tarik $F = mg$ dengan $g = 9{,}80\ \text{m/s}^2$.</li>
+  <li>Hitung nilai $k = F/\Delta x$ untuk masing-masing baris. Bandingkan hasilnya—apakah konsisten?</li>
+  <li>Plot $F$ terhadap $\Delta x$ pada grafik. Tentukan kemiringan garis, yang sama dengan $k$.</li>
+ </ol>
+
+ <figure>
+ <svg viewBox="0 0 520 430" style="max-width:100%; height:auto; width:520px;" xmlns="http://www.w3.org/2000/svg">
+  <!-- Stand base -->
+  <rect x="60" y="395" width="180" height="12" fill="#888"/>
+
+  <!-- Stand vertical -->
+  <rect x="150" y="55" width="10" height="340" fill="#888"/>
+
+  <!-- Stand arm -->
+  <rect x="150" y="60" width="125" height="8" fill="#888"/>
+
+  <!-- Pivot -->
+  <circle cx="275" cy="68" r="4" fill="#333"/>
+
+  <!-- Spring (stretched) -->
+  <path d="M 275 72 L 265 88 L 285 104 L 265 120 L 285 136 L 265 152 L 285 168 L 265 184 L 285 200 L 275 216"
+        stroke="#5dade2" stroke-width="2" fill="none"/>
+
+  <!-- Mass block -->
+  <rect x="255" y="216" width="40" height="50" rx="4" fill="#daa520" stroke="#c9a227" stroke-width="1"/>
+  <text x="275" y="247" text-anchor="middle" font-size="14" fill="#333">m</text>
+
+  <!-- Ruler -->
+  <line x1="400" y1="80" x2="400" y2="360" stroke="#555" stroke-width="1.5"/>
+  <line x1="395" y1="100" x2="405" y2="100" stroke="#555" stroke-width="1"/>
+  <line x1="395" y1="160" x2="405" y2="160" stroke="#555" stroke-width="1"/>
+  <line x1="395" y1="220" x2="405" y2="220" stroke="#555" stroke-width="1"/>
+  <line x1="395" y1="280" x2="405" y2="280" stroke="#555" stroke-width="1"/>
+  <line x1="395" y1="340" x2="405" y2="340" stroke="#555" stroke-width="1"/>
+
+  <!-- x0 position (bottom of spring without mass) -->
+  <line x1="280" y1="166" x2="400" y2="166" stroke="#888" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="410" y="170" font-size="11" fill="#555">x₀</text>
+
+  <!-- x position (bottom of spring with mass) -->
+  <line x1="280" y1="216" x2="400" y2="216" stroke="#5dade2" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="410" y="220" font-size="11" fill="#5dade2">x</text>
+
+  <!-- Delta x bracket -->
+  <line x1="445" y1="166" x2="445" y2="216" stroke="#e8b84b" stroke-width="1.5"/>
+  <line x1="440" y1="166" x2="450" y2="166" stroke="#e8b84b" stroke-width="1.5"/>
+  <line x1="440" y1="216" x2="450" y2="216" stroke="#e8b84b" stroke-width="1.5"/>
+  <text x="458" y="196" font-size="12" fill="#c9a227" font-style="italic">Δx</text>
+
+  <!-- Caption -->
+  <text x="260" y="425" text-anchor="middle" font-size="11" fill="#555" font-style="italic">Ketika beban m digantung, ujung bawah pegas turun dari posisi x₀ ke x, sehingga Δx = x − x₀</text>
+ </svg>
+ <figcaption class="visual-caption">Skema percobaan Hukum Hooke. Pegas digantung vertikal pada statif. Tanpa beban, ujung bawah pegas berada di posisi $x_0$. Setelah beban bermassa $m$ digantung, pegas meregang dan ujung bawahnya turun ke posisi $x$. Pertambahan panjangnya adalah $\Delta x = x - x_0$, dan gaya yang menyebabkan perpanjangan itu adalah berat beban $F = mg$.</figcaption>
+ </figure>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Data &amp; Pengamatan</h2>
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan penting.</strong> Data di bawah ini adalah <strong>ilustrasi perhitungan</strong>, bukan hasil pengukuran nyata. Nilai $F$ dihitung dari $F = mg$ dengan $g = 9{,}80\ \text{m/s}^2$, dan nilai $\Delta x$ dihitung dari persamaan Hooke's Law $\Delta x = F/k$ dengan konstanta pegas ilustratif $k = 20\ \text{N/m}$. Tujuannya agar pembaca bisa mengikuti alur analisis secara utuh. Dalam eksperimen sungguhan, nilai $k$ tidak diketahui sebelumnya—justru inilah yang ingin ditentukan dari data—dan hasil pengukurannya akan sedikit menyebar karena ketidakpastian pengukuran (lihat bagian Diskusi).</p>
+ </div>
+ <p class="lesson-text">Panjang awal pegas $x_0 = 15{,}00$ cm. Beban ditambahkan secara bertahap dari 50 g sampai 250 g.</p>
+
+ <div class="box-table">
+  <table>
+   <caption>Tabel 1. Pertambahan panjang pegas pada berbagai massa beban (data ilustratif)</caption>
+   <thead>
+    <tr>
+     <th>$m$ (g)</th>
+     <th>$F = mg$ (N)</th>
+     <th>$\Delta x$ (cm)</th>
+     <th>$k = F/\Delta x$ (N/m)</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>50</td><td>0,49</td><td>2,45</td><td>20,00</td></tr>
+    <tr><td>100</td><td>0,98</td><td>4,90</td><td>20,00</td></tr>
+    <tr><td>150</td><td>1,47</td><td>7,35</td><td>20,00</td></tr>
+    <tr><td>200</td><td>1,96</td><td>9,80</td><td>20,00</td></tr>
+    <tr><td>250</td><td>2,45</td><td>12,25</td><td>20,00</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Untuk menghitung $k$, $\Delta x$ dikonversi ke meter terlebih dahulu (misalnya $2{,}45\ \text{cm} = 0{,}0245\ \text{m}$). Maka $k = 0{,}49 / 0{,}0245 = 20{,}00\ \text{N/m}$ pada baris pertama, dan seterusnya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Analisis</h2>
+
+ <h3 class="lesson-subheading">A. Hubungan Gaya dan Pertambahan Panjang: Linear</h3>
+ <p class="lesson-text">Mari mulai dari pola yang paling mencolok di Tabel 1. Ketika gaya bertambah dari $0{,}49$ N menjadi $2{,}45$ N (lima kali lipat), pertambahan panjang juga bertambah dari $2{,}45$ cm menjadi $12{,}25$ cm (juga lima kali lipat). Perbandingan ini bukan kebetulan—ia menunjukkan bahwa $F$ dan $\Delta x$ <strong>sebanding lurus</strong>.</p>
+ <p class="lesson-text">Jika kita memplot $F$ (sumbu tegak) terhadap $\Delta x$ (sumbu datar), titik-titik data jatuh tepat pada garis lurus melalui titik asal $(0,0)$. Ini adalah tanda khas Hukum Hooke: tanpa gaya ($F = 0$), tidak ada perpanjangan ($\Delta x = 0$); setiap tambahan gaya menghasilkan tambahan perpanjangan yang proporsional.</p>
+
+ <figure>
+ <svg viewBox="0 0 520 360" style="max-width:100%; height:auto; width:520px;" xmlns="http://www.w3.org/2000/svg">
+  <!-- axis -->
+  <line x1="60" y1="300" x2="460" y2="300" stroke="#555" stroke-width="1.5"/>
+  <line x1="60" y1="30" x2="60" y2="300" stroke="#555" stroke-width="1.5"/>
+
+  <!-- Y gridlines at 0.5,1.0,1.5,2.0,2.5 -->
+  <line x1="60" y1="252" x2="460" y2="252" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="60" y1="204" x2="460" y2="204" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="60" y1="156" x2="460" y2="156" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="60" y1="108" x2="460" y2="108" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="60" y1="60" x2="460" y2="60" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+
+  <!-- X gridlines at 0.025,0.050,0.075,0.100,0.125 -->
+  <line x1="126.67" y1="30" x2="126.67" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="193.33" y1="30" x2="193.33" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="260" y1="30" x2="260" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="326.67" y1="30" x2="326.67" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="393.33" y1="30" x2="393.33" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+
+  <!-- Y labels -->
+  <text x="52" y="304" text-anchor="end" font-size="10" fill="#555">0</text>
+  <text x="52" y="256" text-anchor="end" font-size="10" fill="#555">0,5</text>
+  <text x="52" y="208" text-anchor="end" font-size="10" fill="#555">1,0</text>
+  <text x="52" y="160" text-anchor="end" font-size="10" fill="#555">1,5</text>
+  <text x="52" y="112" text-anchor="end" font-size="10" fill="#555">2,0</text>
+  <text x="52" y="64" text-anchor="end" font-size="10" fill="#555">2,5</text>
+
+  <!-- X labels -->
+  <text x="60" y="318" text-anchor="middle" font-size="10" fill="#555">0</text>
+  <text x="193.33" y="318" text-anchor="middle" font-size="10" fill="#555">0,05</text>
+  <text x="326.67" y="318" text-anchor="middle" font-size="10" fill="#555">0,10</text>
+  <text x="460" y="318" text-anchor="middle" font-size="10" fill="#555">0,15</text>
+
+  <!-- axis labels -->
+  <text x="260" y="345" text-anchor="middle" font-size="11" fill="#333" font-style="italic">Δx (m)</text>
+  <text x="20" y="165" text-anchor="middle" font-size="11" fill="#333" font-style="italic" transform="rotate(-90 20 165)">F (N)</text>
+
+  <!-- fit line: y = 300 - 0.72*(x - 60), from origin to (386.67, 64.80) -->
+  <line x1="60" y1="300" x2="386.67" y2="64.80" stroke="#5dade2" stroke-width="2"/>
+
+  <!-- data points: (Δx, F) = (0.0245, 0.49), (0.0490, 0.98), (0.0735, 1.47), (0.0980, 1.96), (0.1225, 2.45) -->
+  <circle cx="125.33" cy="252.96" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <circle cx="190.67" cy="205.92" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <circle cx="256.00" cy="158.88" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <circle cx="321.33" cy="111.84" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <circle cx="386.67" cy="64.80" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+
+  <!-- legend -->
+  <circle cx="270" cy="75" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <text x="282" y="79" font-size="10" fill="#333">Titik data (ilustratif)</text>
+  <line x1="270" y1="95" x2="282" y2="95" stroke="#5dade2" stroke-width="2"/>
+  <text x="288" y="99" font-size="10" fill="#333">Garis fit: F = 20,00 · Δx</text>
+ </svg>
+ <figcaption class="visual-caption">Plot gaya $F$ terhadap pertambahan panjang $\Delta x$ menggunakan data Tabel 1. Kelima titik data membentuk garis lurus melalui titik asal $(0,0)$, sesuai prediksi Hukum Hooke $F = k \cdot \Delta x$. Kemiringan garis adalah $k = 20{,}00\ \text{N/m}$. Karena data ini disusun dari perhitungan teoretis, titik-titiknya jatuh tepat pada garis; dalam eksperimen nyata akan terlihat sedikit sebaran di sekitar garis karena ketidakpastian pengukuran.</figcaption>
+ </figure>
+
+ <h3 class="lesson-subheading">B. Menentukan Konstanta Pegas $k$</h3>
+ <p class="lesson-text">Dari Tabel 1, nilai $k$ pada setiap baris adalah $20{,}00\ \text{N/m}$—konsisten di seluruh rentang gaya. Konsistensi sempurna ini tentu bukan kebetulan: data ilustratif ini memang disusun untuk pegas dengan $k = 20\ \text{N/m}$. Yang penting di sini bukan soal "menemukan" nilai $k$, melainkan <strong>metodenya</strong>:</p>
+ <ul>
+  <li>Hitung $k = F/\Delta x$ untuk setiap baris data, lalu periksa apakah hasilnya konsisten. Jika iya, berarti Hukum Hooke terpenuhi dan nilai $k$ tersebut adalah karakteristik pegas yang diuji.</li>
+  <li>Alternatifnya, plot $F$ terhadap $\Delta x$ dan ambil kemiringan garisnya. Kemiringan itu langsung sama dengan $k$.</li>
+ </ul>
+ <p class="lesson-text">Kedua metode memberikan hasil yang sama: $k = 20{,}00\ \text{N/m}$. Dalam eksperimen nyata, kita tidak akan tahu nilai $k$ sebelumnya—justru inilah yang ingin ditentukan. Metode di atas tetaplah sama; hanya saja hasil $k$ dari setiap baris akan sedikit bervariasi, dan nilai akhirnya biasanya diambil sebagai rata-rata atau dari kemiringan grafik.</p>
+ <p class="lesson-text">Dari grafik $F$ vs $\Delta x$ di Gambar 2, kemiringan garis dapat dihitung dari dua titik ujung: $(0{,}0245;\ 0{,}49)$ dan $(0{,}1225;\ 2{,}45)$. Hasilnya:</p>
+ <p class="lesson-text">$$k = \frac{2{,}45 - 0{,}49}{0{,}1225 - 0{,}0245} = \frac{1{,}96}{0{,}0980} = 20{,}00\ \text{N/m}$$</p>
+ <p class="lesson-text">Nilai ini sesuai dengan perhitungan langsung dari setiap baris—konsisten dengan prediksi Hukum Hooke bahwa $k$ seharusnya konstan untuk pegas yang sama.</p>
+
+ <h3 class="lesson-subheading">C. Batas Elastisitas: Kapan Hukum Hooke Berhenti Berlaku?</h3>
+ <p class="lesson-text">Semua data di atas berada dalam rentang gaya $0{,}49$–$2{,}45$ N. Dalam rentang ini, hubungan $F$ dan $\Delta x$ sangat linear—tetapi bukan berarti hubungan ini akan terus linear tanpa batas. Setiap pegas memiliki <strong>batas elastis</strong>: gaya maksimum yang masih bisa ditahan sebelum pegas mengalami deformasi permanen.</p>
+ <p class="lesson-text">Jika kita terus menambah beban hingga melewati batas elastis, dua hal bisa terjadi. Pertama, hubungan $F$ dan $\Delta x$ akan mulai <em>melengkung</em>—pertambahan panjang tidak lagi sebanding dengan gaya. Kedua, ketika beban dilepas, pegas tidak akan kembali ke panjang semula; ia sudah mengalami <strong>deformasi plastis</strong>. Jika gaya terus ditambah, akhirnya pegas akan patah pada <strong>titik patah</strong> (<em>breaking point</em>).</p>
+ <p class="lesson-text">Karena itu, dalam eksperimen ini penting untuk menguji apakah pegas masih kembali ke panjang semula setelah semua beban dilepas. Jika ya, berarti kita masih berada dalam batas elastis, dan Hukum Hooke tetap berlaku. Jika tidak, data eksperimen sudah tidak bisa dipercaya sebagai uji Hukum Hooke—kita sudah melampaui batas berlakunya.</p>
+ <p class="lesson-text">Ini juga menjadi pengingat penting: banyak "hukum fisika" yang kita pelajari sebenarnya memiliki <em>domain keberlakuan</em>. Hukum Hooke bukan hukum universal yang berlaku di semua kondisi, melainkan aproksimasi yang sangat baik untuk rentang gaya tertentu. Di luar rentang itu, diperlukan model yang lebih rumit—dan di sinilah fisika material modern bekerja.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Diskusi &amp; Sumber Kesalahan</h2>
+ <p class="lesson-text">Data ilustratif di atas memang tampak "sempurna"—karena memang dihitung dari rumus, bukan diukur langsung. Dalam eksperimen nyata, akan muncul sejumlah sumber ketidakpastian yang membuat nilai $\Delta x$ dan $k$ sedikit menyimpang dari prediksi teoretis. Sebelum menarik kesimpulan akhir, penting untuk menyadari batas-batas ini—agar kita tahu seberapa besar bobot yang pantas diberikan pada hasil pengukuran nyata.</p>
+ <ul>
+  <li><strong>Kesalahan paralaks saat membaca penggaris</strong> — jika mata tidak sejajar dengan skala penggaris, posisi yang terbaca bisa bergeser 1–2 mm. Solusinya: posisikan mata tepat di depan skala, atau gunakan kamera untuk memotret posisi ujung pegas.</li>
+  <li><strong>Getaran beban</strong> — setelah beban digantung, pegas akan berayun beberapa saat sebelum mencapai kesetimbangan. Jika pengukuran dilakukan terlalu cepat, posisi yang terbaca bukan posisi setimbang yang sebenarnya.</li>
+  <li><strong>Histeresis</strong> — beberapa pegas tidak kembali ke panjang semula dengan sempurna setelah beban dilepas, terutama jika sudah sering dipakai. Akibatnya, $x_0$ yang diukur di awal eksperimen bisa sedikit berbeda dengan $x_0$ setelah beberapa siklus pembebanan.</li>
+  <li><strong>Berat pegas sendiri</strong> — pegas yang cukup berat akan meregang sedikit bahkan tanpa beban, sehingga panjang awal $x_0$ bukan panjang "sebenarnya tanpa gaya". Untuk pegas yang sangat ringan, efek ini dapat diabaikan; tetapi untuk pegas besar, perlu diperhitungkan.</li>
+  <li><strong>Ketidakteraturan pegas</strong> — pegas yang dibuat tidak sempurna bisa memiliki $k$ yang sedikit berbeda di bagian yang berbeda. Ketika pegas meregang lebih panjang, bagian yang lebih lemah akan meregang lebih dulu, sehingga hubungan $F$ dan $\Delta x$ bisa sedikit menyimpang dari linear.</li>
+  <li><strong>Pengaruh suhu</strong> — konstanta pegas logam sedikit bergantung pada suhu, meskipun efeknya kecil untuk perubahan suhu ruangan biasa. Untuk pengukuran presisi tinggi, suhu ruangan perlu dicatat.</li>
+  <li><strong>Massa beban tidak tepat</strong> — jika massa beban dianggap 50 g padahal sebenarnya 49,7 g atau 50,3 g, maka gaya $F = mg$ akan sedikit menyimpang dari nilai yang diharapkan. Timbangan digital membantu memverifikasi massa.</li>
+ </ul>
+ <p class="lesson-text">Meskipun sumber-sumber kesalahan ini akan muncul dalam eksperimen nyata, pola utamanya tetap akan terlihat jelas: pertambahan panjang $\Delta x$ akan sebanding dengan gaya $F$, dan nilai $k$ dari setiap baris data akan konsisten dalam batas ketelitian pengukuran. Perbedaan $\Delta x$ dari $2{,}45$ cm hingga $12{,}25$ cm terlalu besar untuk dijelaskan oleh kesalahan pengukuran sekecil apa pun. Dengan kata lain, kesimpulan inti eksperimen ini akan tetap bertahan meskipun diukur dengan peralatan sederhana.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Eksperimen Terkenal: Anagram "ceiiinosssttuv"</h2>
+ <p class="lesson-text">Robert Hooke adalah salah satu ilmuwan paling serba bisa di abad ke-17. Ia menjabat sebagai kurator eksperimen di Royal Society of London—bertanggung jawab merancang dan mendemonstrasikan percobaan di setiap pertemuan mingguan. Selain itu, ia adalah arsitek, astronom, dan penemu berbagai instrumen ilmiah. Di antara sekian banyak kontribusinya, Hukum Hooke adalah salah satu yang paling bertahan lama.</p>
+ <p class="lesson-text">Pada tahun 1660, Hooke sudah mulai bereksperimen dengan pegas, kawat panjang, dan balok kayu untuk menyelidiki bagaimana benda meregang ketika diberi gaya. Hasilnya adalah hubungan sederhana: perpanjangan sebanding dengan gaya—setidaknya sampai batas tertentu. Hooke tidak hanya menguji pegas spiral (seperti pegas jam tangan), tetapi juga kawat panjang yang digantung dari langit-langit, dan menemukan bahwa pola yang sama muncul. Inilah yang membuat penemuannya penting: Hukum Hooke bukan hanya tentang pegas, melainkan tentang <em>elastisitas bahan secara umum</em>.</p>
+ <p class="lesson-text">Namun pada abad ke-17, ilmuwan sering menghadapi masalah <em>prioritas</em>—siapa yang lebih dulu menemukan sesuatu. Untuk melindungi klaimnya tanpa mengungkap isinya terlalu dini, Hooke menerbitkan pada <strong>1676</strong> sebuah anagram misterius dalam pamfletnya <em>A Description of Helioscopes</em>: <strong>"ceiiinosssttuv"</strong>. Anagram ini adalah huruf-huruf yang diurutkan alfabetis dari sebuah kalimat Latin yang menjadi inti penemuannya.</p>
+ <p class="lesson-text">Dua tahun kemudian, pada <strong>1678</strong>, Hooke mengungkap maknanya dalam karyanya <em>Lectures de Potentia Restitutiva, or of Spring</em>: <strong>"Ut tensio, sic vis"</strong> — "Sebagaimana perpanjangan, demikian pula gaya." Inilah yang kini kita kenal sebagai <strong>Hukum Hooke</strong>. Anagram adalah cara Hooke memastikan bahwa jika ada orang lain yang mengklaim penemuan yang sama, ia bisa membuktikan bahwa dirinya sudah menemukannya lebih dulu—tanpa harus memberi tahu dunia apa isinya.</p>
+ <p class="lesson-text">Trik anagram ini bukan hal yang aneh pada masa itu. Ilmuwan lain seperti Galileo dan Newton juga menggunakan metode serupa untuk mengklaim prioritas penemuan. Bagi kita hari ini, kisah anagram Hooke menjadi pengingat bahwa sains tidak hanya soal penemuan, tetapi juga soal <strong>komunikasi, kredibilitas, dan — kadang — persaingan</strong> di antara para ilmuwan. Hooke sendiri dikenal karena perselisihannya dengan Newton tentang siapa yang lebih dulu menemukan hukum gravitasi, dan anagram adalah salah satu senjata yang ia gunakan dalam "perang prioritas" itu.</p>
+ <p class="lesson-text">Yang membuat Hukum Hooke benar-benar bertahan bukan hanya rumusnya, tetapi <strong>cakupannya yang luas</strong>. Tiga abad setelah Hooke, prinsip yang sama masih dipakai di berbagai teknologi modern. Salah satu contoh paling menarik adalah <strong>Atomic Force Microscope (AFM)</strong>, yang ditemukan pada 1986 dan memenangkan Nobel Fisika. AFM bekerja dengan menggunakan kantilever mikroskopis—mirip pegas mini—yang ujungnya menyentuh permukaan sampel. Ketika ujung kantilever bergerak mengikuti tonjolan atom di permukaan, kantilever itu melengkung, dan defleksinya diukur dengan laser. Dengan mengetahui konstanta pegas kantilever, gaya yang bekerja pada skala nano dapat dihitung menggunakan Hukum Hooke—persis seperti yang kita lakukan di lab dengan pegas sederhana. Bedanya, pada AFM, gaya yang diukur berada dalam orde nanonewton, dan perpanjangannya hanya beberapa nanometer.</p>
+ <p class="lesson-text">Dari pegas mainan sampai mikroskop atom, dari jam bandul abad ke-17 sampai nanoteknologi abad ke-21, Hukum Hooke tetap menjadi salah satu prinsip paling fundamental dan paling luas penerapannya dalam fisika. Yang dimulai sebagai anagram misterius kini menjadi fondasi bagi sebagian besar teknologi modern yang mengandalkan elastisitas.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesimpulan</h2>
+ <ul>
+  <li>Pertambahan panjang pegas <strong>sebanding dengan gaya yang diberikan</strong>, sesuai Hukum Hooke $F = k \cdot \Delta x$—dikonfirmasi oleh Tabel 1 yang menunjukkan hubungan linear antara $F$ dan $\Delta x$.</li>
+  <li>Konstanta pegas $k$ yang diperoleh dari data adalah $20{,}00\ \text{N/m}$. Nilai ini konsisten baik ketika dihitung baris per baris ($k = F/\Delta x$) maupun dari kemiringan grafik $F$ vs $\Delta x$.</li>
+  <li>Grafik $F$ terhadap $\Delta x$ menghasilkan garis lurus melalui titik asal $(0,0)$, sesuai prediksi teori bahwa tanpa gaya tidak ada perpanjangan, dan setiap tambahan gaya menghasilkan tambahan perpanjangan yang proporsional.</li>
+  <li>Hukum Hooke hanya berlaku dalam <strong>batas elastis</strong> pegas. Di luar batas itu, hubungan $F$ dan $\Delta x$ tidak lagi linear, dan pegas mengalami deformasi permanen atau bahkan patah.</li>
+  <li>Kisah anagram "ceiiinosssttuv" dari Robert Hooke (1676) menjadi pengingat bahwa penemuan ilmiah tidak hanya soal mengamati alam, tetapi juga soal mengomunikasikan hasil—dan kadang, soal melindungi prioritas di tengah persaingan ilmiah. Prinsip yang ditemukan Hooke lebih dari tiga abad lalu masih menjadi fondasi bagi teknologi modern seperti <em>Atomic Force Microscope</em>.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neraca Puntir Cavendish — Menimbang Bumi dengan Dua Bola Timbal</title>
+<meta name="description" content="Eksperimen neraca puntir Cavendish: mengukur konstanta gravitasi universal G, lalu menurunkan massa dan kepadatan Bumi. Prosedur, data ilustratif, analisis, dan validasi melalui eksperimen Eötvös.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+
+<main class="lesson">
+<h1 class="lesson-title">Neraca Puntir Cavendish: Menimbang Bumi dengan Dua Bola Timbal</h1>
+
+<p class="lesson-text"><strong>Tujuan.</strong> Mengukur konstanta gravitasi universal $G$ menggunakan neraca puntir, lalu memanfaatkannya untuk menentukan massa dan kepadatan rata-rata Bumi. Eksperimen ini menguji secara langsung Hukum Gravitasi Newton pada skala laboratorium.</p>
+<p class="lesson-text"><strong>Variabel.</strong> Variabel bebas: massa bola besar $M$ dan jarak antar-pusat $r$ (untuk uji verifikasi). Variabel terikat: sudut simpangan setimbang $\theta$ dan periode osilasi bebas $T$. Variabel kontrol: massa bola kecil $m$, panjang lengan $L$, sifat kawat puntir (konstanta puntir $\kappa$), serta suhu ruangan.</p>
+<p class="lesson-text"><strong>Hipotesis.</strong> Jika Hukum Gravitasi Newton berlaku pada skala laboratorium, maka (1) simpangan $\theta$ harus berbanding lurus dengan $M$ dan berbanding terbalik dengan $r^2$, dan (2) nilai $G$ yang diperoleh dari kombinasi $T$ dan $\theta$ harus konsisten mendekati $6{,}674\times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$.</p>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Latar Belakang</h2>
+ <p class="lesson-text">Pada tahun 1687, Isaac Newton merumuskan Hukum Gravitasi Universal: setiap dua benda bermassa saling tarik-menarik dengan gaya yang sebanding dengan hasil kali massanya dan berbanding terbalik dengan kuadrat jaraknya, $F = GmM/r^2$. Persamaan ini menjelaskan bulan yang mengorbit Bumi, planet yang mengelilingi Matahari, dan apel yang jatuh ke tanah—semuanya dengan satu rumus yang sama. Namun ada satu masalah besar: konstanta $G$ sama sekali belum diketahui nilainya.</p>
+ <p class="lesson-text">Tanpa $G$, hukum Newton hanya bisa memberi tahu kita <em>perbandingan</em> massa benda langit, bukan massa absolutnya. Kita tahu Matahari jauh lebih berat dari Bumi, tapi tidak tahu berapa kilogram massa Bumi. Menimbang Bumi—atau Matahari, atau planet mana pun—tampak mustahil dengan peralatan laboratorium abad ke-18, karena gaya gravitasi antara dua benda berukuran manusia sangatlah kecil.</p>
+ <p class="lesson-text">Untuk memberi gambaran betapa kecilnya: gaya tarik antara dua bola timbal 1 kg yang berjarak 10 cm hanyalah sekitar $6{,}7 \times 10^{-9}$ newton—setara dengan berat sebutir debu. Tidak ada timbangan yang bisa mendeteksinya. Yang membuat tantangan ini lebih sulit lagi: begitu benda-benda kecil itu ada di ruangan, gaya listrik statis, aliran udara, dan bahkan getaran dari luar bisa jauh lebih besar dari gaya gravitasi itu sendiri.</p>
+ <p class="lesson-text">Pada tahun 1798, <strong>Henry Cavendish</strong>—seorang ilmuwan Inggris eksentrik yang juga penemu hidrogen—berhasil mengatasi semua rintangan itu. Dengan peralatan yang dibuat hampir seluruhnya olehnya sendiri, ia mengukur tarikan gravitasi antara bola timbal di laboratoriumnya, lalu menggunakan hasilnya untuk menghitung kepadatan rata-rata Bumi. Ia melaporkan bahwa Bumi <strong>5,48 kali lebih padat dari air</strong>—nilai yang dalam bentuk modern setara dengan $G \approx 6{,}75\times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$, hanya sekitar $1\%$ dari nilai yang diterima saat ini.</p>
+ <p class="lesson-text">Cavendish menyebut eksperimennya sebagai "<em>menimbang Bumi</em>". Sejak itu, eksperimen ini dianggap sebagai salah satu pengukuran paling elegan dalam sejarah fisika—sebuah pencapaian yang membuka jalan bagi hampir semua yang kita ketahui tentang massa benda langit, struktur interior Bumi, dan bahkan prinsip kesetaraan yang menjadi fondasi relativitas umum Einstein.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Dasar Teori</h2>
+ <p class="lesson-text">Mari mulai dari prinsip dasar alat ini. Bayangkan sebuah batang ringan horizontal yang digantung di tengahnya oleh seutas kawat tipis. Di kedua ujungnya terpasang bola timbal kecil bermassa $m$, dengan panjang total lengan $L$. Jika kita memutar batang ini sedikit dari posisi setimbang lalu melepaskannya, kawat akan memuntir dan menghasilkan torsi pemulih yang berbanding lurus dengan sudut puntiran $\theta$:</p>
+ <p class="lesson-text">$$\tau_{\text{pemulih}} = -\kappa\theta$$</p>
+ <p class="lesson-text">dengan $\kappa$ adalah <strong>konstanta puntir</strong> kawat—besaran yang bergantung pada bahan, diameter, dan panjang kawat. Karena torsi pemulih sebanding dengan simpangan, sistem ini berperilaku sebagai osilator harmonik sederhana, dengan periode:</p>
+ <p class="lesson-text">$$T = 2\pi\sqrt{\frac{I}{\kappa}}$$</p>
+ <p class="lesson-text">di mana $I$ adalah momen inersia batang terhadap sumbu puntirnya. Untuk dua bola kecil bermassa $m$ pada jarak $L/2$ dari pusat (massa batang diabaikan):</p>
+ <p class="lesson-text">$$I = 2m\left(\frac{L}{2}\right)^2 = \frac{mL^2}{2}$$</p>
+ <p class="lesson-text">Dari sini kita bisa menyatakan konstanta puntir dalam besaran yang bisa diukur:</p>
+ <p class="lesson-text">$$\kappa = \frac{4\pi^2 I}{T^2} = \frac{2\pi^2 mL^2}{T^2}$$</p>
+ <p class="lesson-text">Sekarang bagian kedua: menempatkan dua bola timbal besar bermassa $M$ di dekat kedua bola kecil, pada posisi yang menghasilkan tarikan gravitasi. Setiap bola besar menarik bola kecil terdekat dengan gaya:</p>
+ <p class="lesson-text">$$F = \frac{GmM}{r^2}$$</p>
+ <p class="lesson-text">dengan $r$ adalah jarak pusat-ke-pusat antara bola besar dan bola kecil. Jika bola besar ditempatkan tegak lurus terhadap lengan, gaya ini menghasilkan torsi pada batang sebesar $F \times (L/2)$ dari masing-masing bola kecil, sehingga total torsi gravitasinya:</p>
+ <p class="lesson-text">$$\tau_{\text{grav}} = 2 \cdot F \cdot \frac{L}{2} = FL = \frac{GmML}{r^2}$$</p>
+ <p class="lesson-text">Pada keadaan setimbang, torsi gravitasi ini diimbangi oleh torsi pemulih kawat:</p>
+ <p class="lesson-text">$$\kappa\theta = \frac{GmML}{r^2}$$</p>
+ <p class="lesson-text">Substitusikan $\kappa = 2\pi^2 mL^2/T^2$ ke dalam persamaan ini, lalu selesaikan untuk $G$:</p>
+ <p class="lesson-text">$$\frac{2\pi^2 mL^2}{T^2}\cdot\theta = \frac{GmML}{r^2}$$</p>
+ <p class="lesson-text">Perhatikan bahwa massa bola kecil $m$ muncul di kedua ruas, sehingga bisa dicoret. Hal yang sama terjadi pada salah satu faktor $L$. Hasil akhirnya:</p>
+ <p class="lesson-text">$$G = \frac{2\pi^2 L\theta r^2}{M T^2}$$</p>
+ <p class="lesson-text">Persamaan inilah inti eksperimen Cavendish. Ia menyatakan bahwa untuk mengukur $G$, kita hanya perlu lima besaran: panjang lengan $L$, massa bola besar $M$, sudut simpangan setimbang $\theta$, jarak $r$, dan periode osilasi $T$. Massa bola kecil $m$ tidak diperlukan—sebuah kenyamanan yang penting, karena mengukur $m$ secara presisi jauh lebih sulit daripada mengukur besaran-besaran lain.</p>
+ <p class="lesson-text">Perhatikan juga bahwa $\theta$ sangat kecil untuk nilai $G$ yang realistis. Dengan nilai-nilai khas laboratorium ($M \approx 1{,}5$ kg, $r \approx 5$ cm, $L \approx 20$ cm, $T \approx 5$ menit), simpangan setimbangnya hanya sekitar $0{,}05°$—jauh terlalu kecil untuk dilihat mata. Itulah sebabnya Cavendish dan semua pengukuran modern menggunakan <strong>pengungkit optik</strong> (optical lever): sebuah cermin kecil yang dipasang pada batang memantulkan berkas cahaya ke layar berskala yang jauh. Ketika batang berputar sebesar $\theta$, cermin juga berputar sebesar $\theta$, tetapi berkas yang dipantulkan berputar sebesar $2\theta$. Jika layar berada pada jarak $D$ dari cermin, simpangan berkas pada layar adalah $s \approx 2D\theta$, yang bisa mencapai beberapa milimeter—cukup besar untuk diukur dengan penggaris biasa.</p>
+ <p class="lesson-text">Sebagai bonus, jika kita sudah mengetahui $G$, Hukum Gravitasi Newton juga memberi tahu kita massa Bumi. Dengan menggabungkan $g = GM_{\oplus}/R_{\oplus}^2$ (percepatan gravitasi di permukaan) dan jari-jari Bumi $R_{\oplus}$, diperoleh:</p>
+ <p class="lesson-text">$$M_{\oplus} = \frac{gR_{\oplus}^2}{G}$$</p>
+ <p class="lesson-text">Inilah arti frasa "menimbang Bumi". Dengan mengukur $G$ di laboratorium, kita bisa menimbang planet tempat kita berdiri.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Alat &amp; Bahan</h2>
+ <ul>
+  <li><strong>Batang neraca puntir</strong>—batang ringan (aluminium atau karbon) panjang $L \approx 0{,}20$ m, dengan penjepit di kedua ujung untuk bola kecil.</li>
+  <li><strong>Dua bola timbal kecil</strong> bermassa $m \approx 0{,}05$ kg masing-masing—dipilih berbahan timbal karena kepadatannya tinggi sehingga gaya gravitasinya maksimal.</li>
+  <li><strong>Dua bola timbal besar</strong> bermassa $M \approx 1{,}5$ kg masing-masing—ditempatkan pada dudukan yang bisa dipindah-pindah.</li>
+  <li><strong>Kawat puntir</strong>—kawat tungsten atau kuarsa halus berdiameter beberapa puluh mikrometer, sebagai suspensi batang.</li>
+  <li><strong>Cermin kecil</strong>—dipasang di tengah batang sebagai bagian dari pengungkit optik.</li>
+  <li><strong>Laser pointer atau lampu sorot</strong> dan <strong>layar berskala</strong>—untuk membaca simpangan berkas cahaya.</li>
+  <li><strong>Stopwatch</strong> atau pencatat waktu otomatis—untuk mengukur periode osilasi.</li>
+  <li><strong>Jangka sorong dan penggaris</strong>—untuk mengukur panjang lengan $L$ dan jarak $r$.</li>
+  <li><strong>Kurungan pelindung</strong>—kotak kaca atau akrilik untuk melindungi neraca dari aliran udara.</li>
+  <li><strong>Termometer ruangan</strong>—untuk memantau stabilitas suhu.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Prosedur</h2>
+ <p class="lesson-text">Eksperimen dilakukan dalam tiga tahap: <strong>(A)</strong> menentukan periode osilasi $T$ dan konstanta puntir $\kappa$, <strong>(B)</strong> menentukan simpangan setimbang $\theta$ akibat tarikan bola besar, dan <strong>(C)</strong> memverifikasi ketergantungan $\theta$ pada jarak $r$ untuk membuktikan Hukum Gravitasi Newton.</p>
+
+ <h3 class="lesson-subheading">A. Menentukan Periode Osilasi $T$</h3>
+ <ol>
+  <li>Rakit batang neraca dengan dua bola kecil di ujungnya, lalu gantungkan pada kawat puntir di dalam kurungan pelindung.</li>
+  <li>Biarkan sistem tenang hingga batang berhenti berosilasi (biasanya butuh 20–30 menit).</li>
+  <li>Dengan bola besar jauh dari bola kecil (jarak &gt; 0,5 m), putar batang sedikit dari posisi setimbang (± 2°), lalu lepaskan.</li>
+  <li>Catat waktu $t$ untuk 10 osilasi penuh dengan stopwatch atau pencatat waktu otomatis. Ulangi lima kali untuk memperoleh rata-rata yang stabil.</li>
+  <li>Hitung periode rata-rata: $T = t/10$.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">B. Menentukan Simpangan Setimbang $\theta$</h3>
+ <ol>
+  <li>Setelah batang tenang, catat posisi berkas laser pada layar—ini adalah posisi "nol" (tanpa tarikan gravitasi).</li>
+  <li>Dekatkan kedua bola besar pada posisi tarik-menarik: bola besar di atas bola kecil kiri, dan di bawah bola kecil kanan (lihat Gambar 1). Jarak pusat-ke-pusat $r = 0{,}05$ m.</li>
+  <li>Biarkan sistem mencapai kesetimbangan baru (biasanya 5–10 menit), lalu catat posisi berkas laser pada layar.</li>
+  <li>Selisih kedua posisi adalah simpangan $s$. Ulangi lima kali dengan melepas dan memasang kembali bola besar, untuk memperoleh rata-rata $s$.</li>
+  <li>Hitung sudut simpangan: $\theta = s/(2D)$, di mana $D$ adalah jarak cermin ke layar (dalam eksperimen ini $D = 3{,}00$ m).</li>
+ </ol>
+
+ <h3 class="lesson-subheading">C. Verifikasi Ketergantungan pada Jarak $r$</h3>
+ <ol>
+  <li>Ulangi langkah B untuk tiga nilai jarak yang berbeda: $r = 0{,}04$ m, $0{,}05$ m, dan $0{,}07$ m.</li>
+  <li>Setiap kali, catat simpangan $s$ pada layar, hitung $\theta$, lalu hitung perkalian $\theta \cdot r^2$.</li>
+  <li>Jika Hukum Gravitasi Newton benar (torsi gravitasi $\propto 1/r^2$), maka hasil $\theta \cdot r^2$ harus <strong>konstan</strong> untuk semua nilai $r$.</li>
+ </ol>
+
+ <figure>
+ <svg viewBox="0 0 560 380" style="max-width:100%; height:auto; width:560px;" xmlns="http://www.w3.org/2000/svg">
+  <line x1="80" y1="200" x2="480" y2="200" stroke="#ccc" stroke-width="1" stroke-dasharray="5,4"/>
+  <line x1="132" y1="179" x2="428" y2="221" stroke="#333" stroke-width="3"/>
+  <circle cx="280" cy="200" r="7" fill="none" stroke="#555" stroke-width="2"/>
+  <circle cx="280" cy="200" r="2" fill="#555"/>
+  <path d="M 330 200 Q 328 204 329 207" fill="none" stroke="#5dade2" stroke-width="1.5"/>
+  <text x="336" y="207" font-size="11" fill="#5dade2" font-style="italic">θ</text>
+  <circle cx="132" cy="179" r="11" fill="#e8b84b" stroke="#c9a227" stroke-width="1.5"/>
+  <circle cx="428" cy="221" r="11" fill="#e8b84b" stroke="#c9a227" stroke-width="1.5"/>
+  <text x="132" y="184" text-anchor="middle" font-size="10" font-weight="bold" fill="#5a4410">m</text>
+  <text x="428" y="226" text-anchor="middle" font-size="10" font-weight="bold" fill="#5a4410">m</text>
+  <circle cx="132" cy="104" r="22" fill="#daa520" stroke="#c9a227" stroke-width="1.5" opacity="0.9"/>
+  <circle cx="428" cy="296" r="22" fill="#daa520" stroke="#c9a227" stroke-width="1.5" opacity="0.9"/>
+  <text x="132" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#5a4410">M</text>
+  <text x="428" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#5a4410">M</text>
+  <line x1="132" y1="168" x2="132" y2="135" stroke="#e74c3c" stroke-width="2"/>
+  <polygon points="126,140 138,140 132,128" fill="#e74c3c"/>
+  <text x="148" y="155" font-size="10" fill="#c0392b" font-weight="bold">F</text>
+  <line x1="428" y1="232" x2="428" y2="265" stroke="#e74c3c" stroke-width="2"/>
+  <polygon points="422,260 434,260 428,272" fill="#e74c3c"/>
+  <text x="444" y="248" font-size="10" fill="#c0392b" font-weight="bold">F</text>
+  <line x1="95" y1="104" x2="95" y2="200" stroke="#888" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="90" y1="104" x2="100" y2="104" stroke="#888" stroke-width="1"/>
+  <line x1="90" y1="200" x2="100" y2="200" stroke="#888" stroke-width="1"/>
+  <text x="85" y="155" text-anchor="end" font-size="11" fill="#666" font-style="italic">r</text>
+  <line x1="132" y1="250" x2="428" y2="250" stroke="#888" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="132" y1="245" x2="132" y2="255" stroke="#888" stroke-width="1"/>
+  <line x1="428" y1="245" x2="428" y2="255" stroke="#888" stroke-width="1"/>
+  <text x="280" y="268" text-anchor="middle" font-size="11" fill="#666" font-style="italic">L</text>
+  <text x="290" y="194" font-size="10" fill="#555">kawat puntir</text>
+ </svg>
+ <figcaption class="visual-caption">Skema neraca puntir Cavendish (tampak atas). Batang ringan sepanjang $L$ digantung pada kawat puntir di titik pusatnya; dua bola kecil bermassa $m$ terpasang di ujungnya. Dua bola besar bermassa $M$ ditempatkan anti-simetris—kiri di atas bola kecil kiri, kanan di bawah bola kecil kanan—sehingga keduanya menghasilkan torsi searah. Gaya tarik gravitasi $F = GmM/r^2$ memutar batang sebesar sudut $\theta$ (sangat kecil, di sini diperbesar agar terlihat) sampai torsi pemulih kawat mengimbanginya.</figcaption>
+ </figure>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Data &amp; Pengamatan</h2>
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan penting.</strong> Data di bawah ini adalah <strong>ilustrasi perhitungan</strong>, bukan hasil pengukuran nyata. Nilai $T$, $s$, dan $\theta$ disusun konsisten dengan $G = 6{,}674\times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$ (nilai CODATA) melalui hubungan $G = 2\pi^2 L\theta r^2/(MT^2)$. Pada tabel, θ dan θ·r² dihitung dari nilai $s$ penuh (bukan dari θ yang sudah dibulatkan), sehingga angka rata-rata dan produk pada kolom terakhir konsisten secara internal. Dalam eksperimen sungguhan, angka-angka ini akan menyebar karena ketidakpastian pengukuran—lihat bagian Diskusi.</p>
+ </div>
+ <p class="lesson-text">Parameter yang digunakan: $L = 0{,}200$ m, $m = 0{,}050$ kg, $M = 1{,}500$ kg, $D = 3{,}00$ m (jarak cermin ke layar).</p>
+
+ <h3 class="lesson-subheading">A. Data Periode Osilasi</h3>
+ <p class="lesson-text">Bola besar dijauhkan (&gt; 0,5 m) dari bola kecil. Waktu $t$ adalah durasi 10 osilasi penuh; periode $T = t/10$.</p>
+
+ <div class="box-table">
+  <table>
+   <caption>Tabel 1. Pengukuran periode osilasi bebas (data ilustratif)</caption>
+   <thead>
+    <tr>
+     <th>Percobaan</th>
+     <th>Jumlah osilasi</th>
+     <th>$t$ (s)</th>
+     <th>$T = t/10$ (s)</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>1</td><td>10</td><td>3004</td><td>300,4</td></tr>
+    <tr><td>2</td><td>10</td><td>3000</td><td>300,0</td></tr>
+    <tr><td>3</td><td>10</td><td>3003</td><td>300,3</td></tr>
+    <tr><td>4</td><td>10</td><td>3001</td><td>300,1</td></tr>
+    <tr><td>5</td><td>10</td><td>3002</td><td>300,2</td></tr>
+    <tr><td><strong>Rata-rata</strong></td><td>—</td><td>—</td><td><strong>300,2</strong></td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Data Simpangan pada $r = 0{,}05$ m</h3>
+ <p class="lesson-text">Bola besar dipasang pada posisi tarik-menarik. Simpangan $s$ pada layar diukur lima kali, dengan bola besar dilepas dan dipasang ulang setiap kali.</p>
+
+ <div class="box-table">
+  <table>
+   <caption>Tabel 2. Simpangan berkas pada layar (data ilustratif, $D = 3{,}00$ m)</caption>
+   <thead>
+    <tr>
+     <th>Percobaan</th>
+     <th>$s$ (mm)</th>
+     <th>$\theta = s/(2D)$ ($\times 10^{-4}$ rad)</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>1</td><td>5,48</td><td>9,13</td></tr>
+    <tr><td>2</td><td>5,50</td><td>9,17</td></tr>
+    <tr><td>3</td><td>5,49</td><td>9,15</td></tr>
+    <tr><td>4</td><td>5,48</td><td>9,13</td></tr>
+    <tr><td>5</td><td>5,47</td><td>9,12</td></tr>
+    <tr><td><strong>Rata-rata</strong></td><td><strong>5,48</strong></td><td><strong>9,14</strong></td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Verifikasi: rata-rata $s = (5{,}48+5{,}50+5{,}49+5{,}48+5{,}47)/5 = 27{,}42/5 = 5{,}484$ mm. Karena $\theta = s/(2D) = s/6000$ (dalam rad, dengan $s$ dalam mm), maka $\theta = 5{,}484/6000 = 9{,}14\times 10^{-4}$ rad. Rata-rata $\theta$ yang dihitung dari nilai penuh maupun dari nilai $s$ rata-rata sama-sama menghasilkan $9{,}14\times 10^{-4}$ rad.</p>
+
+ <h3 class="lesson-subheading">C. Data Verifikasi Ketergantungan pada $r$</h3>
+ <p class="lesson-text">Bola besar dipasang pada tiga jarak berbeda. Jika torsi gravitasi berbanding terbalik dengan $r^2$, maka perkalian $\theta \cdot r^2$ harus konstan.</p>
+
+ <div class="box-table">
+  <table>
+   <caption>Tabel 3. Verifikasi hubungan $\theta \propto 1/r^2$ (data ilustratif)</caption>
+   <thead>
+    <tr>
+     <th>$r$ (m)</th>
+     <th>$s$ (mm)</th>
+     <th>$\theta$ ($\times 10^{-4}$ rad)</th>
+     <th>$\theta \cdot r^2$ ($\times 10^{-6}$ rad·m²)</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>0,04</td><td>8,58</td><td>14,30</td><td>2,29</td></tr>
+    <tr><td>0,05</td><td>5,50</td><td>9,17</td><td>2,29</td></tr>
+    <tr><td>0,07</td><td>2,80</td><td>4,67</td><td>2,29</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Verifikasi konsistensi Tabel 3 (dihitung dari $\theta$ penuh, bukan $\theta$ yang sudah dibulatkan):</p>
+ <ul>
+  <li>$r=0{,}04$: $\theta = 8{,}58/6000 = 1{,}4300\times 10^{-3}$ rad; $\theta r^2 = 1{,}4300\times 10^{-3}\times (0{,}04)^2 = 2{,}2880\times 10^{-6}$ rad·m² → 2,29</li>
+  <li>$r=0{,}05$: $\theta = 5{,}50/6000 = 9{,}1667\times 10^{-4}$ rad; $\theta r^2 = 9{,}1667\times 10^{-4}\times (0{,}05)^2 = 2{,}2917\times 10^{-6}$ rad·m² → 2,29</li>
+  <li>$r=0{,}07$: $\theta = 2{,}80/6000 = 4{,}6667\times 10^{-4}$ rad; $\theta r^2 = 4{,}6667\times 10^{-4}\times (0{,}07)^2 = 2{,}2867\times 10^{-6}$ rad·m² → 2,29</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Analisis</h2>
+
+ <h3 class="lesson-subheading">A. Menentukan Konstanta Puntir $\kappa$</h3>
+ <p class="lesson-text">Dari Tabel 1, periode osilasi rata-rata adalah $T = 300{,}2$ s, sehingga $T^2 = 90120$ s². Dengan $L = 0{,}200$ m dan $m = 0{,}050$ kg (serta mengabaikan massa batang, yang akan kita bahas di Diskusi), momen inersia batang adalah:</p>
+ <p class="lesson-text">$$I = \frac{mL^2}{2} = \frac{0{,}050 \times (0{,}200)^2}{2} = 1{,}00\times 10^{-3}\ \text{kg}\cdot\text{m}^2$$</p>
+ <p class="lesson-text">Konstanta puntir kawat bisa dihitung dari persamaan periode:</p>
+ <p class="lesson-text">$$\kappa = \frac{4\pi^2 I}{T^2} = \frac{4\pi^2 \times 1{,}00\times 10^{-3}}{(300{,}2)^2} \approx 4{,}38\times 10^{-7}\ \text{N}\cdot\text{m}/\text{rad}$$</p>
+ <p class="lesson-text">Nilai ini sangat kecil—seperti yang diharapkan. Kawat puntir memang dirancang sangat tipis sehingga torsi puntiran sekecil apa pun bisa dideteksi melalui simpangan yang cukup besar.</p>
+
+ <h3 class="lesson-subheading">B. Menentukan Nilai $G$</h3>
+ <p class="lesson-text">Dari Tabel 2, diperoleh $\theta = 9{,}14\times 10^{-4}$ rad untuk $r = 0{,}05$ m dan $M = 1{,}500$ kg. Substitusi ke persamaan utama:</p>
+ <p class="lesson-text">$$G = \frac{2\pi^2 L\theta r^2}{M T^2}$$</p>
+ <p class="lesson-text">$$G = \frac{2\pi^2 \times 0{,}200 \times (9{,}14\times 10^{-4}) \times (0{,}050)^2}{1{,}500 \times (300{,}2)^2}$$</p>
+ <p class="lesson-text">$$G = \frac{19{,}739 \times 0{,}200 \times 9{,}14\times 10^{-4} \times 0{,}0025}{1{,}500 \times 90120}$$</p>
+ <p class="lesson-text">$$G = \frac{9{,}0208\times 10^{-6}}{135180} \approx 6{,}67\times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$$</p>
+ <p class="lesson-text">Nilai CODATA yang diterima saat ini adalah $G = 6{,}674\times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$. Perbedaan sekitar $0{,}01\%$ berasal dari pembulatan $\theta$ dan $T$ pada tabel. Yang lebih penting: hasil ini menunjukkan bahwa Hukum Gravitasi Newton memang berlaku pada skala laboratorium, dengan nilai $G$ yang konsisten dengan pengukuran astronomis. Karena $m$ tercoret dalam penurunan rumus, nilai bola kecil tidak perlu diketahui secara presisi—sebuah kenyamanan besar dalam praktik.</p>
+
+ <h3 class="lesson-subheading">C. Verifikasi Hubungan $\theta \propto 1/r^2$</h3>
+ <p class="lesson-text">Tabel 3 adalah uji independen terhadap Hukum Gravitasi Newton. Jika tarikan gravitasi mengikuti $F \propto 1/r^2$, maka pada kesetimbangan $\kappa\theta = GmML/r^2$, sehingga $\theta \cdot r^2$ harus konstan. Hasilnya: ketiga nilai $\theta \cdot r^2$ sama, yaitu $2{,}29\times 10^{-6}$ rad·m². Ini bukan kebetulan—ini adalah tanda bahwa hubungan kuadrat terbalik Newton benar-benar bekerja.</p>
+ <p class="lesson-text">Cara lain untuk melihatnya adalah memplot $\theta$ terhadap $1/r^2$. Jika teorinya benar, titik-titik data harus membentuk garis lurus melalui titik asal, sesuai dengan:</p>
+ <p class="lesson-text">$$\theta = \left(\frac{GmML}{\kappa}\right) \cdot \frac{1}{r^2}$$</p>
+ <p class="lesson-text">Gambar 2 di bawah menunjukkan plot ini. Ketiga titik data jatuh tepat pada satu garis lurus yang melewati titik asal—bukti visual bahwa hukum kuadrat terbalik berlaku.</p>
+
+ <figure>
+ <svg viewBox="0 0 520 360" style="max-width:100%; height:auto; width:520px;" xmlns="http://www.w3.org/2000/svg">
+  <line x1="80" y1="300" x2="480" y2="300" stroke="#555" stroke-width="1.5"/>
+  <line x1="80" y1="50" x2="80" y2="300" stroke="#555" stroke-width="1.5"/>
+
+  <line x1="194" y1="50" x2="194" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="309" y1="50" x2="309" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="423" y1="50" x2="423" y2="300" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+
+  <line x1="80" y1="238" x2="480" y2="238" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="80" y1="175" x2="480" y2="175" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+  <line x1="80" y1="113" x2="480" y2="113" stroke="#ddd" stroke-width="1" stroke-dasharray="2,3"/>
+
+  <text x="80" y="318" text-anchor="middle" font-size="10" fill="#555">0</text>
+  <text x="194" y="318" text-anchor="middle" font-size="10" fill="#555">200</text>
+  <text x="309" y="318" text-anchor="middle" font-size="10" fill="#555">400</text>
+  <text x="423" y="318" text-anchor="middle" font-size="10" fill="#555">600</text>
+
+  <text x="72" y="303" text-anchor="end" font-size="10" fill="#555">0</text>
+  <text x="72" y="241" text-anchor="end" font-size="10" fill="#555">4</text>
+  <text x="72" y="178" text-anchor="end" font-size="10" fill="#555">8</text>
+  <text x="72" y="116" text-anchor="end" font-size="10" fill="#555">12</text>
+  <text x="72" y="53" text-anchor="end" font-size="10" fill="#555">16</text>
+
+  <text x="280" y="345" text-anchor="middle" font-size="11" fill="#333" font-style="italic">1/r² (m⁻²)</text>
+  <text x="22" y="175" text-anchor="middle" font-size="11" fill="#333" font-style="italic" transform="rotate(-90 22 175)">θ (×10⁻⁴ rad)</text>
+
+  <line x1="80" y1="300" x2="480" y2="52" stroke="#5dade2" stroke-width="2"/>
+
+  <circle cx="437" cy="78" r="5" fill="#e8b84b" stroke="#c9a227" stroke-width="1.5"/>
+  <circle cx="309" cy="158" r="5" fill="#e8b84b" stroke="#c9a227" stroke-width="1.5"/>
+  <circle cx="197" cy="228" r="5" fill="#e8b84b" stroke="#c9a227" stroke-width="1.5"/>
+
+  <circle cx="270" cy="70" r="4.5" fill="#e8b84b" stroke="#c9a227" stroke-width="1"/>
+  <text x="282" y="74" font-size="10" fill="#333">Titik data (ilustratif)</text>
+  <line x1="270" y1="90" x2="282" y2="90" stroke="#5dade2" stroke-width="2"/>
+  <text x="288" y="94" font-size="10" fill="#333">Fit: θ ≈ 2,29 × 10⁻⁶ · (1/r²)</text>
+ </svg>
+ <figcaption class="visual-caption">Plot simpangan $\theta$ terhadap $1/r^2$ menggunakan data Tabel 3. Ketiga titik data membentuk garis lurus yang melewati titik asal, sesuai prediksi teori $\theta = (GmML/\kappa)\cdot(1/r^2)$. Kemiringan garis $\approx 2{,}29\times 10^{-6}$ rad·m², konsisten dengan nilai $\theta \cdot r^2$ pada Tabel 3. Plot ini adalah verifikasi langsung bahwa gaya gravitasi mengikuti hukum kuadrat terbalik—sebuah pengujian independen yang tidak bergantung pada nilai $G$ itu sendiri.</figcaption>
+ </figure>
+
+ <h3 class="lesson-subheading">D. Menimbang Bumi: Massa dan Kepadatan Bumi</h3>
+ <p class="lesson-text">Setelah $G$ diketahui, kita bisa menimbang Bumi. Percepatan gravitasi di permukaan Bumi, $g \approx 9{,}80\ \text{m/s}^2$, memenuhi $g = GM_{\oplus}/R_{\oplus}^2$, di mana $R_{\oplus} \approx 6{,}371\times 10^{6}$ m adalah jari-jari rata-rata Bumi. Maka:</p>
+ <p class="lesson-text">$$M_{\oplus} = \frac{gR_{\oplus}^2}{G} = \frac{9{,}80 \times (6{,}371\times 10^{6})^2}{6{,}67\times 10^{-11}} \approx 5{,}96\times 10^{24}\ \text{kg}$$</p>
+ <p class="lesson-text">Nilai yang diterima saat ini adalah $5{,}972\times 10^{24}$ kg—perbedaan sekitar $0{,}2\%$ berasal dari pembulatan nilai $G$ pada ilustrasi ini. Dengan massa ini, kepadatan rata-rata Bumi bisa dihitung:</p>
+ <p class="lesson-text">$$\rho_{\oplus} = \frac{M_{\oplus}}{\tfrac{4}{3}\pi R_{\oplus}^3} \approx 5{,}50\times 10^{3}\ \text{kg/m}^3 = 5{,}50\ \text{g/cm}^3$$</p>
+ <p class="lesson-text">Angka ini tampak biasa sampai kita bandingkan dengan kepadatan bahan-bahan yang kita kenal (Gambar 3). Batuan kerak Bumi rata-rata hanya sekitar $2{,}7\ \text{g/cm}^3$, sedangkan air $1{,}0\ \text{g/cm}^3$. Kepadatan Bumi secara keseluruhan $5{,}50\ \text{g/cm}^3$—dua kali lebih besar dari keraknya—berarti bagian dalam Bumi harus terdiri dari material yang jauh lebih padat, seperti logam. Inilah cara Cavendish, tanpa pernah mengebor lebih dari beberapa kilometer, menyimpulkan bahwa Bumi memiliki inti logam. (Sekitar 150 tahun kemudian, seismologi mengonfirmasi bahwa inti Bumi memang sebagian besar tersusun dari besi dan nikel.)</p>
+
+ <figure>
+ <svg viewBox="0 0 520 300" style="max-width:100%; height:auto; width:520px;" xmlns="http://www.w3.org/2000/svg">
+  <text x="260" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">Kepadatan Rata-rata (g/cm³)</text>
+
+  <text x="130" y="65" text-anchor="end" font-size="11" fill="#333">Air</text>
+  <rect x="140" y="55" width="30" height="20" fill="#5dade2"/>
+  <text x="178" y="70" font-size="10" fill="#333">1,00</text>
+
+  <text x="130" y="115" text-anchor="end" font-size="11" fill="#333">Granit (kerak)</text>
+  <rect x="140" y="105" width="81" height="20" fill="#888"/>
+  <text x="229" y="120" font-size="10" fill="#333">2,70</text>
+
+  <text x="130" y="165" text-anchor="end" font-size="11" fill="#333" font-weight="bold">Bumi (rata-rata)</text>
+  <rect x="140" y="155" width="165" height="20" fill="#27ae60"/>
+  <text x="313" y="170" font-size="10" fill="#333" font-weight="bold">5,50</text>
+
+  <text x="130" y="215" text-anchor="end" font-size="11" fill="#333">Besi</text>
+  <rect x="140" y="205" width="236" height="20" fill="#c0392b"/>
+  <text x="384" y="220" font-size="10" fill="#333">7,87</text>
+
+  <line x1="140" y1="260" x2="440" y2="260" stroke="#888" stroke-width="1"/>
+  <line x1="140" y1="255" x2="140" y2="265" stroke="#888" stroke-width="1"/>
+  <line x1="440" y1="255" x2="440" y2="265" stroke="#888" stroke-width="1"/>
+  <text x="140" y="280" text-anchor="middle" font-size="10" fill="#888">0</text>
+  <text x="440" y="280" text-anchor="middle" font-size="10" fill="#888">10 g/cm³</text>
+ </svg>
+ <figcaption class="visual-caption">Perbandingan kepadatan rata-rata Bumi dengan bahan-bahan yang kita kenal. Kepadatan Bumi ($5{,}50\ \text{g/cm}^3$) jauh lebih tinggi daripada batuan keraknya ($\approx 2{,}7\ \text{g/cm}^3$), dan mendekati kepadatan logam. Kesimpulan ini—bahwa interior Bumi harus sangat padat—adalah salah satu hasil paling penting dari eksperimen Cavendish, yang kemudian dikonfirmasi oleh seismologi sebagai inti besi-nikel.</figcaption>
+ </figure>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Diskusi &amp; Sumber Kesalahan</h2>
+ <p class="lesson-text">Data ilustratif di atas tampak mulus karena memang dihitung dari rumus. Dalam eksperimen nyata, mengukur $G$ dengan presisi tinggi adalah salah satu tugas tersulit dalam fisika eksperimental—bahkan hari ini, $G$ adalah konstanta fisika fundamental yang paling tidak presisi diketahui (ketidakpastian relatif $\sim 10^{-4}$, sekitar sepuluh kali lebih besar dari konstanta fundamental lainnya). Berikut sumber-sumber kesalahan utama yang harus dihadapi.</p>
+ <ul>
+  <li><strong>Ketergantungan $\kappa$ pada suhu</strong> — konstanta puntir kawat bergantung pada suhu dan modulus elastisitasnya. Perubahan suhu $1°\text{C}$ bisa mengubah $\kappa$ hingga $10^{-4}$ relatif, yang langsung merambat ke nilai $G$. Solusi: gunakan kotak berinsulasi termal dan pantau suhu sepanjang percobaan.</li>
+  <li><strong>Gaya elektrostatik</strong> — jika bola timbal membawa muatan listrik statis sekecil apa pun, gaya Coulomb bisa jauh lebih besar daripada gaya gravitasi. Bahkan muatan $10^{-12}$ C pada jarak 5 cm sudah menghasilkan gaya lebih dari $3\times 10^{-12}$ N—sepuluh kali gaya gravitasi yang ingin diukur. Solusi: gunakan pelapis konduktif atau ionisasi udara di sekitar bola.</li>
+  <li><strong>Aliran udara dan konveksi</strong> — perbedaan suhu kecil di dalam ruangan menghasilkan arus konveksi yang bisa mengganggu osilasi. Solusi: kurungan pelindung yang tertutup rapat, dan hindari menyentuh peralatan dengan tangan.</li>
+  <li><strong>Massa batang tidak sepenuhnya nol</strong> — penurunan rumus mengasumsikan massa batang dapat diabaikan. Batang aluminium ringan $0{,}20$ m dengan massa $5$ g memiliki momen inersia $\approx 1{,}7\times 10^{-5}$ kg·m²—sekitar $1{,}7\%$ dari momen inersia bola. Untuk presisi tinggi, koreksi ini harus diperhitungkan secara eksplisit.</li>
+  <li><strong>Kesalahan pengukuran $r$</strong> — jarak $r$ adalah pusat-ke-pusat bola, bukan permukaan-ke-permukaan. Kesalahan $0{,}5$ mm pada $r = 50$ mm berarti $2\%$ kesalahan pada $r^2$, dan $2\%$ kesalahan pada $G$. Solusi: gunakan jangka sorong dan pastikan pusat bola tepat pada posisi yang diukur.</li>
+  <li><strong>Ketidakstabilan titik gantung</strong> — getaran dari lingkungan (bahkan lalu lintas di luar gedung) bisa menyebabkan osilasi liar. Solusi: dudukan yang kokoh, idealnya berada di ruang bawah tanah tanpa lalu lintas.</li>
+  <li><strong>Waktu reaksi saat mencatat osilasi</strong> — untuk $T \approx 300$ s, kesalahan 0,5 s pada 10 osilasi berarti kesalahan $0{,}017\%$ pada $T$, dan $0{,}033\%$ pada $G$. Bisa diperkecil dengan pencatat waktu otomatis atau dengan mengukur lebih banyak osilasi.</li>
+ </ul>
+ <p class="lesson-text">Meskipun semua sumber kesalahan ini nyata, eksperimen Cavendish asli pada tahun 1798 tetap berhasil mencapai ketelitian sekitar $1\%$ dari nilai modern—sebuah pencapaian yang luar biasa mengingat tidak adanya elektronika, laser, atau vakum pada masa itu. Keberhasilan itu menunjukkan bahwa dengan perancangan yang cermat, pengukuran-pengukuran kecil di laboratorium dapat mengungkap sifat-sifat fundamental alam semesta.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Eksperimen Terkenal: Eötvös dan Ujian Prinsip Kesetaraan</h2>
+ <p class="lesson-text">Neraca puntir Cavendish tidak berhenti pada penimbangan Bumi. Prinsip yang sama—bahwa torsi puntir dapat mendeteksi gaya sangat kecil—kemudian dipakai untuk menjawab salah satu pertanyaan paling mendasar dalam fisika: <em>apakah massa gravitasi benar-benar sama dengan massa inersia?</em></p>
+ <p class="lesson-text">Sekitar tahun <strong>1889–1908</strong>, fisikawan Hungaria <strong>Loránd Eötvös</strong> mengembangkan neraca puntir presisi tinggi yang jauh lebih sensitif daripada Cavendish. Eötvös menggantung dua benda berbeda bahan pada ujung batang neraca, lalu memutar seluruh alat sehingga masing-masing benda merasakan komponen gaya yang berbeda-beda: gaya gravitasi Bumi, gaya sentrifugal akibat rotasi Bumi, dan sedikit gaya tarik Matahari. Jika kedua benda memiliki rasio massa gravitasi terhadap massa inersia yang berbeda, neraca akan berputar. Jika rasionya sama, neraca tetap diam.</p>
+ <p class="lesson-text">Eötvös menemukan bahwa neracanya <strong>tidak berputar</strong> dalam batas ketelitian $10^{-9}$. Artinya, massa gravitasi dan massa inersia sama hingga satu per miliar—untuk semua bahan yang diuji, mulai dari logam hingga kayu. Hasil ini kemudian dikenal sebagai <strong>prinsip kesetaraan lemah</strong> (weak equivalence principle).</p>
+ <p class="lesson-text">Mengapa ini penting? Karena pada tahun 1915, <strong>Albert Einstein</strong> menjadikan prinsip ini sebagai fondasi teori relativitas umum. Ia menyadari bahwa jika semua benda jatuh dengan percepatan yang sama (sebagaimana ditunjukkan oleh Eötvös), maka gravitasi bukanlah "gaya" dalam pengertian biasa, melainkan kelengkungan ruang-waktu. Setiap benda mengikuti jalur paling lurus di ruang-waktu yang melengkung oleh kehadiran massa. Neraca puntir Cavendish, dengan demikian, membuka jalan langsung menuju pemahaman modern tentang gravitasi.</p>
+ <p class="lesson-text">Ujian prinsip kesetaraan terus dilakukan hingga hari ini. Eksperimen Eötvös dengan neraca puntir telah disempurnakan ribuan kali, dengan ketelitian mencapai $10^{-15}$—setara dengan mendeteksi perbedaan setebal rambut pada jarak Bumi–Bulan. Pada tahun <strong>2016–2022</strong>, satelit <strong>MICROSCOPE</strong> milik badan antariksa Prancis (CNES) menguji prinsip yang sama di orbit, di lingkungan mikrogravitasi yang membebaskan eksperimen dari getaran dan gradien gravitasi Bumi. Hasilnya: massa gravitasi dan massa inersia sama hingga satu bagian dalam $10^{15}$.</p>
+ <p class="lesson-text">Dari neraca kayu Cavendish di laboratorium pedesaan Inggris, hingga satelit yang mengorbit Bumi—perjalanan ini menunjukkan bahwa satu ide sederhana (gantung batang pada kawat, ukur puntirannya) bisa bertahan lebih dari dua abad dan terus menguji salah satu prinsip paling fundamental di alam semesta.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesimpulan</h2>
+ <ul>
+  <li>Neraca puntir Cavendish mengukur gaya gravitasi antara dua bola timbal di laboratorium, dengan memanfaatkan kesetimbangan antara torsi gravitasi $\tau = GmML/r^2$ dan torsi puntir kawat $\kappa\theta$. Dari pengukuran periode osilasi $T$ dan simpangan $\theta$, konstanta gravitasi universal bisa dihitung dengan $G = 2\pi^2 L\theta r^2/(MT^2)$.</li>
+  <li>Hasil eksperimen ilustratif kami memberikan $G \approx 6{,}67\times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$—konsisten dengan nilai CODATA $6{,}674\times 10^{-11}$. Ini membuktikan bahwa Hukum Gravitasi Newton berlaku pada skala laboratorium, meskipun gaya gravitasi yang terlibat jauh lebih kecil dari gaya listrik, magnet, atau bahkan getaran lingkungan.</li>
+  <li>Uji verifikasi terhadap jarak $r$ menunjukkan $\theta \cdot r^2 = 2{,}29\times 10^{-6}$ rad·m² untuk semua jarak yang diuji. Ini adalah bukti langsung bahwa gaya gravitasi mengikuti hukum kuadrat terbalik—pengujian yang independen dari nilai $G$ itu sendiri.</li>
+  <li>Dengan $G$ diketahui, massa Bumi bisa diturunkan menjadi $M_{\oplus} \approx 5{,}96\times 10^{24}$ kg, dan kepadatan rata-ratanya menjadi $\approx 5{,}50\ \text{g/cm}^3$—jauh lebih tinggi dari batuan keraknya ($2{,}7\ \text{g/cm}^3$). Inilah yang membuat Cavendish menyimpulkan bahwa interior Bumi harus sangat padat—suatu prediksi yang kemudian dikonfirmasi oleh seismologi sebagai inti besi-nikel.</li>
+  <li>Warisan Cavendish tidak berhenti pada penimbangan Bumi. Prinsip neraca puntir yang sama kemudian dipakai oleh Eötvös untuk menguji prinsip kesetaraan, yang menjadi fondasi relativitas umum Einstein, dan terus disempurnakan hingga satelit MICROSCOPE pada abad ke-21—menunjukkan bahwa satu eksperimen elegan bisa mengubah pemahaman kita tentang alam semesta selama berabad-abad.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
