@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Interaksi Manusia-Komputer — Informatika</title>
+ <meta name="description" content="Pengenalan Interaksi Manusia-Komputer (HCI): pengertian, sejarah, prinsip desain, usability, aksesibilitas, dan penerapannya.">
+ <script src="/assets/core/head.js"></script>
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Interaksi Manusia-Komputer</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Interaksi Manusia-Komputer?</h2>
+ <p class="lesson-text"><strong>Interaksi Manusia-Komputer (Human-Computer Interaction, HCI) adalah cabang informatika yang mempelajari desain, evaluasi, dan implementasi sistem interaktif — dengan fokus pada bagaimana manusia menggunakan dan mengalami teknologi, bukan hanya bagaimana teknologi bekerja secara internal.</strong></p>
+ <p class="lesson-text">Jika rekayasa perangkat lunak bertanya "bagaimana membangun sistem yang benar?", HCI bertanya: "bagaimana membangun sistem yang <em>berguna, mudah digunakan, dan menyenangkan</em> bagi manusia?"</p>
+ <p class="lesson-text">Istilah "Human-Computer Interaction" mulai populer pada 1980-an, ditandai oleh buku <em>The Psychology of Human-Computer Interaction</em> (Card, Moran, Newell, 1983) dan konferensi CHI (Computer-Human Interaction) pertama pada 1982. HCI lahir dari pertemuan ilmu komputer, psikologi kognitif, desain, ergonomi, dan sosiologi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Interaksi Manusia-Komputer</h2>
+ <p class="lesson-text">HCI adalah fondasi dari semua produk digital yang digunakan manusia. Sistem yang secara teknis sempurna tetapi sulit digunakan akan gagal di pasar; sebaliknya, sistem yang sederhana tetapi sangat cocok dengan kebutuhan pengguna dapat menjadi sangat sukses. HCI menyediakan kerangka untuk memahami, merancang, dan mengevaluasi interaksi tersebut.</p>
+ <p class="lesson-text">Inti dari HCI adalah pemahaman tentang "human processor" — model yang memandang manusia sebagai sistem pemrosesan informasi dengan persepsi, kognisi, dan aksi motorik. Salah satu model klasik adalah <em>Model Human Processor</em> (Card, Moran, Newell, 1983) yang mendeskripsikan waktu respons manusia dalam tiga tahap:</p>
+ <p class="lesson-text">$$T_{\text{total}} = T_{\text{perceptual}} + T_{\text{cognitive}} + T_{\text{motor}}$$</p>
+ <p class="lesson-text">dengan $T_{\text{perceptual}}$ ≈ 100 ms (persepsi), $T_{\text{cognitive}}$ ≈ 70 ms (kognisi), dan $T_{\text{motor}}$ ≈ 70 ms (aksi motorik). Total ≈ 240 ms untuk satu siklus respons sederhana — inilah sebabnya antarmuka yang membutuhkan lebih dari 100 ms untuk merespons terasa "lambat" bagi pengguna, dan antarmuka yang membutuhkan lebih dari 1 detik terasa mengganggu alur kerja.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">HCI bukan sekadar "membuat antarmuka cantik". Ia mencakup pemahaman mendalam tentang kognisi manusia, model mental pengguna, proses kerja nyata, dan konteks sosial penggunaan. Desain yang baik seringkali tampak sederhana — tetapi di baliknya ada riset pengguna, iterasi, dan evaluasi yang mendalam.</p>
+ </div>
+ <p class="lesson-text">HCI menjadi fondasi banyak bidang lain: desain UX/UI, pengembangan produk digital, aksesibilitas, interaksi berbasis suara, AR/VR, dan bahkan AI yang dapat dipercaya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Interaksi Manusia-Komputer</h2>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Kontribusi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Batch</td>
+     <td>1950–1960-an</td>
+     <td>Interaksi melalui kartu punch; pengguna dan mesin terpisah</td>
+    </tr>
+    <tr>
+     <td>Command Line</td>
+     <td>1960–1970-an</td>
+     <td>Terminal teks; interaksi perintah</td>
+    </tr>
+    <tr>
+     <td>GUI</td>
+     <td>1970–1980-an</td>
+     <td>Xerox PARC, Macintosh, Windows — antarmuka grafis</td>
+    </tr>
+    <tr>
+     <td>WIMP</td>
+     <td>1980-an</td>
+     <td>Windows, Icons, Menus, Pointers — standar interaksi desktop</td>
+    </tr>
+    <tr>
+     <td>Web & Mobile</td>
+     <td>1990–2000-an</td>
+     <td>Interaksi berbasis browser dan sentuhan</td>
+    </tr>
+    <tr>
+     <td>Natural UI</td>
+     <td>2010-an</td>
+     <td>Sentuhan, suara, gestur (Siri, Alexa, touchscreen)</td>
+    </tr>
+    <tr>
+     <td>Immersive & AI</td>
+     <td>2020–sekarang</td>
+     <td>AR/VR, spatial computing, AI sebagai antarmuka</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Desain Antarmuka Pengguna (UI Design)</h3>
+ <p class="lesson-text">Merancang tampilan visual dan elemen interaktif dari sistem.</p>
+ <ul>
+  <li>Layout, tipografi, warna, ikonografi</li>
+  <li>Design system dan komponen UI</li>
+  <li>Prototyping dan wireframing</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Desain Pengalaman Pengguna (UX Design)</h3>
+ <p class="lesson-text">Merancang keseluruhan pengalaman pengguna, bukan hanya tampilan.</p>
+ <ul>
+  <li>User research dan persona</li>
+  <li>User journey dan service design</li>
+  <li>Information architecture</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Evaluasi Usability</h3>
+ <p class="lesson-text">Mengukur seberapa mudah dan efektif sistem digunakan.</p>
+ <ul>
+  <li>Usability testing (moderated, unmoderated)</li>
+  <li>Heuristic evaluation</li>
+  <li>Analitik penggunaan dan A/B testing</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Model Kognitif dan Mental</h3>
+ <p class="lesson-text">Memahami bagaimana pengguna berpikir dan membentuk model mental tentang sistem.</p>
+ <ul>
+  <li>Gulf of execution dan evaluation</li>
+  <li>Mental model dan conceptual model</li>
+  <li>Cognitive load dan attention</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Interaksi Multimodal</h3>
+ <p class="lesson-text">Interaksi melalui berbagai modalitas — suara, gestur, sentuhan, pandangan.</p>
+ <ul>
+  <li>Voice user interface (VUI)</li>
+  <li>Gesture dan touch interaction</li>
+  <li>Eye tracking dan gaze-based interaction</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Aksesibilitas (Accessibility)</h3>
+ <p class="lesson-text">Memastikan sistem dapat digunakan oleh orang dengan beragam kemampuan — termasuk disabilitas.</p>
+ <ul>
+  <li>WCAG (Web Content Accessibility Guidelines)</li>
+  <li>Screen reader dan teknologi asistif</li>
+  <li>Desain inklusif</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Kolaborasi dan Interaksi Sosial</h3>
+ <p class="lesson-text">Desain sistem untuk mendukung kerja sama dan komunikasi antar-manusia.</p>
+ <ul>
+  <li>CSCW (Computer-Supported Cooperative Work)</li>
+  <li>Computer-mediated communication</li>
+  <li>Social computing</li>
+ </ul>
+
+ <h3 class="lesson-subheading">HCI untuk AI dan Agen Cerdas</h3>
+ <p class="lesson-text">Desain interaksi antara manusia dan sistem cerdas, termasuk AI generatif.</p>
+ <ul>
+  <li>Human–AI interaction</li>
+  <li>Explainable AI (XAI) dari perspektif pengguna</li>
+  <li>Trust dan over-reliance pada AI</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>HCI untuk anak dan lansia</td>
+     <td>Desain untuk kelompok usia khusus</td>
+    </tr>
+    <tr>
+     <td>Sustainable HCI</td>
+     <td>Dampak lingkungan teknologi digital</td>
+    </tr>
+    <tr>
+     <td>Persuasive technology</td>
+     <td>Teknologi yang memengaruhi perilaku pengguna</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Prinsip Desain (Nielsen)</h3>
+ <p class="lesson-text">Jakob Nielsen merumuskan sepuluh heuristik usability yang menjadi standar evaluasi antarmuka:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Prinsip</th>
+     <th>Makna</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Visibility of system status</td>
+     <td>Pengguna selalu tahu apa yang sedang terjadi</td>
+    </tr>
+    <tr>
+     <td>Match with real world</td>
+     <td>Bahasa dan konsep sesuai dunia nyata pengguna</td>
+    </tr>
+    <tr>
+     <td>User control &amp; freedom</td>
+     <td>Pengguna dapat membatalkan dan mengulang aksi</td>
+    </tr>
+    <tr>
+     <td>Consistency &amp; standards</td>
+     <td>Konvensi yang konsisten di seluruh sistem</td>
+    </tr>
+    <tr>
+     <td>Error prevention</td>
+     <td>Mencegah error lebih baik daripada pesan error</td>
+    </tr>
+    <tr>
+     <td>Recognition over recall</td>
+     <td>Membuat opsi terlihat, bukan mengingat</td>
+    </tr>
+    <tr>
+     <td>Flexibility &amp; efficiency</td>
+     <td>Mendukung pengguna pemula dan mahir</td>
+    </tr>
+    <tr>
+     <td>Aesthetic &amp; minimalist design</td>
+     <td>Informasi yang relevan, bukan berlebihan</td>
+    </tr>
+    <tr>
+     <td>Help users recognize errors</td>
+     <td>Pesan error yang jelas dan solutif</td>
+    </tr>
+    <tr>
+     <td>Help &amp; documentation</td>
+     <td>Bantuan tersedia saat dibutuhkan</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Gulf of Execution dan Gulf of Evaluation</h3>
+ <p class="lesson-text">Donald Norman memperkenalkan dua "jurang" yang memisahkan pengguna dari sistem:</p>
+ <ul>
+  <li><strong>Gulf of Execution</strong> — jarak antara niat pengguna dan aksi yang diperlukan untuk mewujudkannya</li>
+  <li><strong>Gulf of Evaluation</strong> — jarak antara hasil aksi dan pemahaman pengguna tentang hasil tersebut</li>
+ </ul>
+ <p class="lesson-text">Desain yang baik mempersempit kedua jurang ini — misalnya dengan <em>affordance</em> (petunjuk penggunaan), <em>feedback</em> (respons sistem), dan <em>signifier</em> (penanda makna).</p>
+
+ <h3 class="lesson-subheading">Model Mental dan Conceptual Model</h3>
+ <p class="lesson-text">Model mental adalah representasi internal pengguna tentang bagaimana sistem bekerja. Desain yang baik membantu pengguna membangun model mental yang akurat dan konsisten. Ketika model mental pengguna tidak sesuai dengan model sistem, muncul kebingungan dan error. Metafora antarmuka (misalnya "folder", "desktop", "keranjang belanja") adalah cara untuk menjembatani model mental pengguna dengan sistem.</p>
+
+ <h3 class="lesson-subheading">Usability: Lima Komponen</h3>
+ <p class="lesson-text">Menurut ISO 9241-11, usability mencakup tiga aspek — <em>effectiveness</em> (keberhasilan mencapai tujuan), <em>efficiency</em> (sumber daya yang digunakan), dan <em>satisfaction</em> (kepuasan pengguna). Nielsen menambahkan dua aspek kunci lain: <em>learnability</em> (kemudahan dipelajari) dan <em>memorability</em> (kemudahan diingat). Kelima aspek ini menjadi kerangka standar untuk mengevaluasi kualitas antarmuka.</p>
+
+ <h3 class="lesson-subheading">Fitts's Law</h3>
+ <p class="lesson-text">Hukum Fitts memprediksi waktu yang diperlukan untuk mencapai target (misalnya tombol) berdasarkan ukuran dan jaraknya:</p>
+ <p class="lesson-text">$$T = a + b \log_2\left(1 + \frac{D}{W}\right)$$</p>
+ <p class="lesson-text">dengan $T$ = waktu untuk mencapai target, $D$ = jarak ke target, $W$ = lebar target, dan $a, b$ = konstanta empiris. Hukum ini menjelaskan mengapa tombol besar dan dekat lebih mudah diklik, dan mengapa menu di sudut layar (misalnya pojok kanan atas untuk "tutup") lebih mudah diakses — karena kursor "tertahan" di tepi layar (efek batas tak hingga).</p>
+
+ <h3 class="lesson-subheading">Hick's Law</h3>
+ <p class="lesson-text">Hukum Hick menyatakan bahwa waktu pengambilan keputusan meningkat secara logaritmik dengan jumlah pilihan:</p>
+ <p class="lesson-text">$$T = a + b \log_2(n + 1)$$</p>
+ <p class="lesson-text">dengan $T$ = waktu keputusan, $n$ = jumlah pilihan, dan $a, b$ = konstanta. Implikasi desainnya: terlalu banyak pilihan (misalnya menu dengan 20 item) memperlambat pengguna; kategori atau penyaringan dapat membantu. Namun, terlalu sedikit pilihan juga bisa menyulitkan jika tidak mencakup kebutuhan.</p>
+
+ <h3 class="lesson-subheading">Aksesibilitas: WCAG</h3>
+ <p class="lesson-text">Web Content Accessibility Guidelines (WCAG) menetapkan empat prinsip utama yang disingkat POUR:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Prinsip</th>
+     <th>Makna</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Perceivable</td>
+     <td>Informasi dapat dipersepsikan</td>
+     <td>Teks alternatif untuk gambar, kontras warna memadai</td>
+    </tr>
+    <tr>
+     <td>Operable</td>
+     <td>Antarmuka dapat dioperasikan</td>
+     <td>Navigasi keyboard, waktu cukup</td>
+    </tr>
+    <tr>
+     <td>Understandable</td>
+     <td>Informasi dan operasi dapat dipahami</td>
+     <td>Bahasa jelas, konsisten</td>
+    </tr>
+    <tr>
+     <td>Robust</td>
+     <td>Konten dapat diinterpretasi oleh teknologi asistif</td>
+     <td>Markup semantik, kompatibilitas screen reader</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Hukum dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Hukum Fitts</h3>
+ <p class="lesson-text">Waktu mencapai target sebanding dengan logaritma rasio jarak terhadap lebar target:</p>
+ <p class="lesson-text">$$T = a + b \log_2\left(1 + \frac{D}{W}\right)$$</p>
+ <p class="lesson-text">Hukum ini mendasari keputusan desain seperti ukuran tombol minimum, jarak antar-elemen interaktif, dan penempatan kontrol penting di sudut atau tepi layar.</p>
+
+ <h3 class="lesson-subheading">Hukum Hick–Hyman</h3>
+ <p class="lesson-text">Waktu reaksi meningkat logaritmik terhadap jumlah pilihan:</p>
+ <p class="lesson-text">$$T = a + b \log_2(n + 1)$$</p>
+ <p class="lesson-text">Implikasi: menu panjang memperlambat keputusan. Kategorisasi, pencarian, dan rekomendasi membantu mengurangi beban kognitif.</p>
+
+ <h3 class="lesson-subheading">Hukum Miller (7 ± 2)</h3>
+ <p class="lesson-text">George Miller (1956) mengamati bahwa kapasitas memori kerja manusia terbatas pada sekitar 7 ± 2 item. Dalam desain, ini berarti: kelompokkan informasi menjadi bagian kecil, gunakan chunking, dan hindari menu dengan terlalu banyak item dalam satu tingkat.</p>
+ <p class="lesson-text">Catatan penting: angka 7 ± 2 sering disalahartikan sebagai "aturan desain menu". Penelitian modern menunjukkan kapasitas memori kerja lebih kecil (~4 item), dan yang lebih penting adalah <em>chunking</em> — mengelompokkan informasi menjadi unit bermakna.</p>
+
+ <h3 class="lesson-subheading">Prinsip Feedback</h3>
+ <p class="lesson-text">Setiap aksi pengguna harus menghasilkan respons yang jelas dari sistem. Feedback dapat berupa visual (perubahan warna, animasi), auditori (bunyi), atau haptik (getaran). Lama feedback memengaruhi persepsi kecepatan:</p>
+ <ul>
+  <li>&lt;100 ms — terasa instan</li>
+  <li>~1 detik — terasa responsif tetapi terasa ada jeda</li>
+  <li>&gt;10 detik — pengguna akan beralih ke tugas lain; perlu indikator progres</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Nielsen's Heuristics</h3>
+ <p class="lesson-text">Sepuluh prinsip yang dijelaskan di section sebelumnya menjadi "hukum" de facto dalam evaluasi antarmuka. Meskipun disebut "heuristik" (bukan hukum fisika), prinsip-prinsip ini didukung oleh puluhan tahun penelitian dan pengalaman praktik, dan menjadi kerangka standar dalam <em>heuristic evaluation</em>.</p>
+
+ <h3 class="lesson-subheading">F-Shaped dan Z-Shaped Reading Pattern</h3>
+ <p class="lesson-text">Penelitian eye-tracking menunjukkan bahwa pengguna web membaca dalam pola khas — "F" untuk halaman dengan banyak teks (baris atas, baris kedua, lalu scan vertikal ke bawah) dan "Z" untuk halaman dengan sedikit teks. Prinsip ini memandu penempatan informasi penting di area fokus alami.</p>
+
+ <h3 class="lesson-subheading">Prinsip Aksesibilitas Universal</h3>
+ <p class="lesson-text">Desain yang baik untuk penyandang disabilitas seringkali juga baik untuk semua orang — prinsip yang dikenal sebagai <em>curb cut effect</em> (efek potongan trotoar). Contoh: subtitle yang awalnya untuk tuna rungu, kini dipakai oleh semua orang di lingkungan bising; kontrol suara yang awalnya untuk disabilitas motorik, kini menjadi fitur umum.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Desain Produk Digital</h3>
+ <p class="lesson-text">HCI adalah fondasi desain produk digital — dari aplikasi mobile, situs web, sampai sistem enterprise. Metodologi seperti <em>design thinking</em>, <em>human-centered design</em>, dan <em>double diamond</em> menempatkan pemahaman pengguna sebagai titik awal, diikuti iterasi prototipe dan pengujian.</p>
+
+ <h3 class="lesson-subheading">Aksesibilitas dan Inklusi</h3>
+ <p class="lesson-text">Desain inklusif memastikan produk dapat digunakan oleh semua orang — termasuk penyandang disabilitas penglihatan, pendengaran, motorik, dan kognitif. Regulasi seperti ADA (Amerika Serikat) dan European Accessibility Act mendorong adopsi praktik aksesibilitas sebagai kewajiban, bukan pilihan.</p>
+
+ <h3 class="lesson-subheading">Kesehatan dan Medis</h3>
+ <p class="lesson-text">HCI sangat penting dalam sistem kesehatan — dari rekam medis elektronik yang digunakan dokter sampai aplikasi kesehatan konsumen. Desain yang buruk dapat menyebabkan kesalahan medis; desain yang baik dapat mempercepat diagnosis dan meningkatkan kepatuhan pasien.</p>
+
+ <h3 class="lesson-subheading">Interaksi AI dan Agen Cerdas</h3>
+ <p class="lesson-text">AI generatif menghadirkan paradigma baru dalam HCI — antarmuka percakapan, agen otonom, dan sistem yang dapat bertindak atas nama pengguna. Tantangan HCI baru muncul: bagaimana membangun kepercayaan yang tepat (bukan over-trust atau under-trust), bagaimana menampilkan ketidakpastian, dan bagaimana memungkinkan pengguna tetap mengontrol sistem yang kompleks.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Pendidikan: desain e-learning dan sistem tutor</li>
+  <li>Keuangan: aplikasi perbankan dan perdagangan</li>
+  <li>Pemerintahan: layanan publik digital</li>
+  <li>Otomotif: antarmuka kendaraan dan HUD</li>
+  <li>Industri: antarmuka mesin dan sistem kontrol</li>
+  <li>Hiburan: game, media sosial, streaming</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Douglas Engelbart</h3>
+ <p class="lesson-text">Engelbart (1925–2013) adalah pelopor interaksi manusia-komputer yang pada 1968 mendemonstrasikan "Mother of All Demos" — termasuk mouse, hypertext, video conferencing, dan editing kolaboratif. Ia menerima Turing Award 1997 untuk visinya tentang interaksi manusia-komputer yang augmentatif.</p>
+
+ <h3 class="lesson-subheading">Ivan Sutherland</h3>
+ <p class="lesson-text">Sutherland (1938–) menciptakan Sketchpad (1963) — sistem gambar interaktif pertama yang memungkinkan manipulasi grafis secara langsung. Ia juga merintis HMD dan virtual reality. Ia menerima Turing Award 1988.</p>
+
+ <h3 class="lesson-subheading">Donald Norman</h3>
+ <p class="lesson-text">Norman (1935–) adalah psikolog kognitif dan pionir HCI yang memperkenalkan konsep <em>affordance</em>, <em>signifier</em>, dan gulf of execution/evaluation. Bukunya <em>The Design of Everyday Things</em> (1988) menjadi teks klasik desain dan HCI.</p>
+
+ <h3 class="lesson-subheading">Jakob Nielsen</h3>
+ <p class="lesson-text">Nielsen (1957–) merumuskan sepuluh heuristik usability dan mendirikan Nielsen Norman Group. Ia dijuluki "bapak usability" dan karyanya menjadi standar evaluasi antarmuka di seluruh dunia.</p>
+
+ <h3 class="lesson-subheading">Ben Shneiderman</h3>
+ <p class="lesson-text">Shneiderman (1947–) adalah pionir HCI yang mengembangkan "Eight Golden Rules of Interface Design", visualisasi informasi (treemap), dan kajian tentang human-centered AI. Bukunya <em>Designing the User Interface</em> menjadi rujukan standar di universitas.</p>
+
+ <h3 class="lesson-subheading">Brenda Laurel</h3>
+ <p class="lesson-text">Laurel (1950–) adalah pelopor HCI yang mempelajari narasi dan interaksi, dan mempopulerkan pendekatan teater dalam desain antarmuka. Bukunya <em>Computers as Theatre</em> (1991) mengubah cara berpikir tentang interaksi sebagai pengalaman.</p>
+
+<h3 class="lesson-subheading">Lucy Suchman</h3>
+ <p class="lesson-text">Suchman (1954–) adalah antropolog HCI yang mempelajari interaksi manusia-mesin dalam konteks nyata. Bukunya <em>Plans and Situated Actions</em> (1987) mengkritik model perencanaan dan menekankan pentingnya konteks dalam interaksi.</p>
+
+<h3 class="lesson-subheading">Terry Winograd</h3>
+<p class="lesson-text">Winograd (1946–) adalah ilmuwan komputer dan pionir HCI yang mempelajari desain interaksi, bahasa, dan AI. Bukunya <em>Bringing Design to Software</em> (1996) menjadi rujukan penting dalam desain perangkat lunak.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>HCI (Human-Computer Interaction)</strong> — disiplin yang mempelajari interaksi manusia dan komputer.</li>
+  <li><strong>UI (User Interface)</strong> — antarmuka pengguna; tampilan dan elemen interaktif.</li>
+  <li><strong>UX (User Experience)</strong> — keseluruhan pengalaman pengguna dengan sistem.</li>
+  <li><strong>Usability</strong> — kemudahan dan efektivitas penggunaan sistem.</li>
+  <li><strong>Accessibility</strong> — kemudahan akses untuk semua pengguna, termasuk penyandang disabilitas.</li>
+  <li><strong>Inclusive design</strong> — desain yang inklusif untuk beragam kemampuan dan kebutuhan.</li>
+  <li><strong>Human-centered design</strong> — pendekatan desain yang menempatkan manusia sebagai pusat.</li>
+  <li><strong>Design thinking</strong> — kerangka pemecahan masalah berorientasi pengguna.</li>
+  <li><strong>User research</strong> — riset untuk memahami pengguna, kebutuhan, dan konteks.</li>
+  <li><strong>Persona</strong> — representasi fiksi pengguna berdasarkan riset.</li>
+  <li><strong>User journey</strong> — peta perjalanan pengguna dalam menggunakan sistem.</li>
+  <li><strong>Wireframe</strong> — sketsa kasar tata letak antarmuka.</li>
+  <li><strong>Prototype</strong> — versi awal antarmuka untuk pengujian.</li>
+  <li><strong>Mockup</strong> — representasi visual dari desain akhir.</li>
+  <li><strong>Usability testing</strong> — pengujian sistem dengan pengguna nyata.</li>
+  <li><strong>Heuristic evaluation</strong> — evaluasi antarmuka dengan heuristik usability.</li>
+  <li><strong>A/B testing</strong> — pengujian dua varian desain untuk melihat mana yang lebih efektif.</li>
+  <li><strong>Analytics</strong> — data penggunaan sistem untuk pengukuran dan perbaikan.</li>
+  <li><strong>Affordance</strong> — petunjuk visual tentang cara menggunakan objek.</li>
+  <li><strong>Signifier</strong> — tanda yang menunjukkan makna atau cara penggunaan.</li>
+  <li><strong>Feedback</strong> — respons sistem terhadap aksi pengguna.</li>
+  <li><strong>Gulf of execution</strong> — jarak antara niat pengguna dan aksi yang diperlukan.</li>
+  <li><strong>Gulf of evaluation</strong> — jarak antara hasil aksi dan pemahaman pengguna.</li>
+  <li><strong>Mental model</strong> — representasi internal pengguna tentang sistem.</li>
+  <li><strong>Conceptual model</strong> — model yang dirancang untuk membantu pengguna memahami sistem.</li>
+  <li><strong>Cognitive load</strong> — beban mental untuk memproses informasi.</li>
+  <li><strong>Chunking</strong> — pengelompokan informasi menjadi unit bermakna.</li>
+  <li><strong>WIMP</strong> — Windows, Icons, Menus, Pointers.</li>
+  <li><strong>GUI</strong> — Graphical User Interface.</li>
+  <li><strong>CUI</strong> — Command-line User Interface.</li>
+  <li><strong>VUI</strong> — Voice User Interface.</li>
+  <li><strong>Natural UI</strong> — antarmuka alami (suara, gestur, sentuhan).</li>
+  <li><strong>Multimodal interaction</strong> — interaksi melalui berbagai modalitas.</li>
+  <li><strong>Haptic feedback</strong> — feedback melalui sensasi sentuhan.</li>
+  <li><strong>Responsive design</strong> — desain yang beradaptasi dengan ukuran layar.</li>
+  <li><strong>Design system</strong> — kumpulan standar komponen dan panduan desain.</li>
+  <li><strong>WCAG</strong> — Web Content Accessibility Guidelines.</li>
+  <li><strong>POUR</strong> — Perceivable, Operable, Understandable, Robust (prinsip WCAG).</li>
+  <li><strong>Screen reader</strong> — perangkat lunak yang membacakan konten layar untuk tuna netra.</li>
+  <li><strong>Assistive technology</strong> — teknologi yang membantu penyandang disabilitas.</li>
+  <li><strong>Fitts's Law</strong> — waktu mencapai target berdasarkan jarak dan ukuran.</li>
+  <li><strong>Hick–Hyman Law</strong> — waktu keputusan logaritmik terhadap jumlah pilihan.</li>
+  <li><strong>Miller's Law</strong> — kapasitas memori kerja manusia terbatas.</li>
+  <li><strong>Nielsen's Heuristics</strong> — sepuluh prinsip usability.</li>
+  <li><strong>CSCW</strong> — Computer-Supported Cooperative Work.</li>
+  <li><strong>Human–AI interaction</strong> — interaksi manusia dengan sistem cerdas.</li>
+  <li><strong>Explainable AI (XAI)</strong> — sistem AI yang dapat dijelaskan kepada pengguna.</li>
+  <li><strong>Trust calibration</strong> — keseimbangan yang tepat antara kepercayaan dan kewaspadaan terhadap sistem.</li>
+  <li><strong>Dark pattern</strong> — pola desain manipulatif yang merugikan pengguna.</li>
+  <li><strong>Curb cut effect</strong> — desain untuk disabilitas yang bermanfaat bagi semua.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
