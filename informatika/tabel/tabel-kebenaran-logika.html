@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel Kebenaran Logika — Informatika</title>
+<meta name="description" content="Tabel kebenaran logika lengkap untuk gerbang dasar (AND, OR, NOT) dan gerbang turunan (NAND, NOR, XOR, XNOR) beserta ekspresi Boolean.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main>
+<h1 class="title-page-mid">Tabel Kebenaran Logika</h1>
+
+<p class="lesson-text" style="text-align:center; margin-bottom:1rem;">
+  Tabel kebenaran (<em>truth table</em>) digunakan untuk menunjukkan hasil dari operasi logika berdasarkan semua kemungkinan kombinasi input.<br>
+  Dalam sistem digital: <strong>$1$ = True (Benar / High)</strong> dan <strong>$0$ = False (Salah / Low)</strong>.
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">A. Gerbang Logika Dasar (2 Input)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Input A</th>
+<th>Input B</th>
+<th>AND<br>($\text{A} \cdot \text{B}$)</th>
+<th>OR<br>($\text{A} + \text{B}$)</th>
+<th>XOR<br>($\text{A} \oplus \text{B}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td></tr>
+<tr><td>$0$</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$1$</td></tr>
+<tr><td>$1$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$1$</td></tr>
+<tr><td>$1$</td><td>$1$</td><td>$1$</td><td>$1$</td><td>$0$</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">B. Gerbang Logika Turunan (Universal &amp; Eksklusif)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Input A</th>
+<th>Input B</th>
+<th>NAND<br>($\overline{\text{A} \cdot \text{B}}$)</th>
+<th>NOR<br>($\overline{\text{A} + \text{B}}$)</th>
+<th>XNOR<br>($\overline{\text{A} \oplus \text{B}}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0$</td><td>$0$</td><td>$1$</td><td>$1$</td><td>$1$</td></tr>
+<tr><td>$0$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr>
+<tr><td>$1$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr>
+<tr><td>$1$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$1$</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">C. Gerbang NOT (1 Input)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Input A</th>
+<th>NOT<br>($\bar{\text{A}}$ atau $\neg \text{A}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0$</td><td>$1$</td></tr>
+<tr><td>$1$</td><td>$0$</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">D. Ringkasan Simbol &amp; Ekspresi Boolean</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Gerbang Logika</th>
+<th>Ekspresi Boolean Umum</th>
+<th>Aturan Singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>AND</strong></td><td>$\text{Y} = \text{A} \cdot \text{B}$</td><td>Output $1$ jika <strong>semua</strong> input $1$.</td></tr>
+<tr><td><strong>OR</strong></td><td>$\text{Y} = \text{A} + \text{B}$</td><td>Output $1$ jika <strong>salah satu</strong> atau semua input $1$.</td></tr>
+<tr><td><strong>NOT</strong></td><td>$\text{Y} = \bar{\text{A}}$</td><td>Membalikkan nilai input (Inverter).</td></tr>
+<tr><td><strong>NAND</strong></td><td>$\text{Y} = \overline{\text{A} \cdot \text{B}}$</td><td>Kebalikan dari AND. Output $0$ jika semua input $1$.</td></tr>
+<tr><td><strong>NOR</strong></td><td>$\text{Y} = \overline{\text{A} + \text{B}}$</td><td>Kebalikan dari OR. Output $1$ hanya jika semua input $0$.</td></tr>
+<tr><td><strong>XOR</strong></td><td>$\text{Y} = \text{A} \oplus \text{B}$</td><td>Output $1$ jika jumlah input $1$ adalah <strong>ganjil</strong> (berbeda).</td></tr>
+<tr><td><strong>XNOR</strong></td><td>$\text{Y} = \overline{\text{A} \oplus \text{B}}$</td><td>Output $1$ jika jumlah input $1$ adalah <strong>genap</strong> (sama).</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">E. Hukum De Morgan</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Hukum</th>
+<th>Ekspresi Boolean</th>
+<th>Padanan Gerbang</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Hukum De Morgan I</strong></td><td>$\overline{\text{A} \cdot \text{B}} = \bar{\text{A}} + \bar{\text{B}}$</td><td>NAND setara dengan OR yang inputnya di-NOT kan.</td></tr>
+<tr><td><strong>Hukum De Morgan II</strong></td><td>$\overline{\text{A} + \text{B}} = \bar{\text{A}} \cdot \bar{\text{B}}$</td><td>NOR setara dengan AND yang inputnya di-NOT kan.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:1rem;">
+  <strong>Catatan:</strong>
+</p>
+<ul>
+  <li><strong>NAND</strong> dan <strong>NOR</strong> disebut sebagai <em>Universal Gates</em> (Gerbang Universal) karena kombinasi dari gerbang NAND saja atau NOR saja dapat digunakan untuk membuat semua jenis gerbang logika lainnya (AND, OR, NOT).</li>
+  <li>Simbol <strong>$\cdot$</strong> (titik) pada ekspresi Boolean sering kali dihilangkan. Contoh: $\text{A} \cdot \text{B}$ ditulis sama dengan $\text{AB}$.</li>
+  <li><strong>XOR</strong> (Exclusive OR) sangat penting dalam operasi aritmatika komputer (seperti penjumlahan biner/Adder) dan kriptografi.</li>
+  <li>Tabel kebenaran dapat diperluas untuk lebih dari 2 input. Untuk $n$ input, jumlah baris dalam tabel kebenaran adalah $2^n$. Contoh: 3 input memiliki $2^3 = 8$ baris.</li>
+</ul>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel Sistem Bilangan — Informatika</title>
+<meta name="description" content="Tabel sistem bilangan komputer: Biner, Oktal, Desimal, dan Heksadesimal beserta tabel konversi angka 0-15 dan contoh perhitungannya.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main>
+<h1 class="title-page-mid">Tabel Sistem Bilangan</h1>
+
+<p class="lesson-text" style="text-align:center; margin-bottom:1rem;">
+  Komputer menggunakan sistem bilangan berbasis pangkat (radix) untuk memproses data. Sistem yang paling umum adalah <strong>Biner (Basis 2)</strong>, <strong>Oktal (Basis 8)</strong>, <strong>Desimal (Basis 10)</strong>, dan <strong>Heksadesimal (Basis 16)</strong>.
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">A. Perbandingan Sistem Bilangan</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Sistem Bilangan</th>
+<th>Basis (Radix)</th>
+<th>Digit yang Digunakan</th>
+<th>Awalan / Notasi Umum</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Biner</strong> (Binary)</td><td>$2$</td><td>$0, 1$</td><td><code>0b</code> (contoh: <code>0b1010</code>) atau subskrip 2 ($1010_2$)</td></tr>
+<tr><td><strong>Oktal</strong> (Octal)</td><td>$8$</td><td>$0, 1, 2, 3, 4, 5, 6, 7$</td><td><code>0o</code> (contoh: <code>0o12</code>) atau subskrip 8 ($12_8$)</td></tr>
+<tr><td><strong>Desimal</strong> (Decimal)</td><td>$10$</td><td>$0, 1, 2, 3, 4, 5, 6, 7, 8, 9$</td><td>Tidak ada awalan (standar)</td></tr>
+<tr><td><strong>Heksadesimal</strong> (Hex)</td><td>$16$</td><td>$0-9$ dan $A, B, C, D, E, F$</td><td><code>0x</code> (contoh: <code>0xA</code>) atau subskrip 16 ($A_{16}$)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">B. Tabel Konversi (Desimal 0–16)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Desimal</th>
+<th>Biner (2)</th>
+<th>Oktal (8)</th>
+<th>Heksadesimal (16)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0$</td><td>$0000$</td><td>$0$</td><td>$0$</td></tr>
+<tr><td>$1$</td><td>$0001$</td><td>$1$</td><td>$1$</td></tr>
+<tr><td>$2$</td><td>$0010$</td><td>$2$</td><td>$2$</td></tr>
+<tr><td>$3$</td><td>$0011$</td><td>$3$</td><td>$3$</td></tr>
+<tr><td>$4$</td><td>$0100$</td><td>$4$</td><td>$4$</td></tr>
+<tr><td>$5$</td><td>$0101$</td><td>$5$</td><td>$5$</td></tr>
+<tr><td>$6$</td><td>$0110$</td><td>$6$</td><td>$6$</td></tr>
+<tr><td>$7$</td><td>$0111$</td><td>$7$</td><td>$7$</td></tr>
+<tr><td>$8$</td><td>$1000$</td><td>$10$</td><td>$8$</td></tr>
+<tr><td>$9$</td><td>$1001$</td><td>$11$</td><td>$9$</td></tr>
+<tr><td>$10$</td><td>$1010$</td><td>$12$</td><td>$A$</td></tr>
+<tr><td>$11$</td><td>$1011$</td><td>$13$</td><td>$B$</td></tr>
+<tr><td>$12$</td><td>$1100$</td><td>$14$</td><td>$C$</td></tr>
+<tr><td>$13$</td><td>$1101$</td><td>$15$</td><td>$D$</td></tr>
+<tr><td>$14$</td><td>$1110$</td><td>$16$</td><td>$E$</td></tr>
+<tr><td>$15$</td><td>$1111$</td><td>$17$</td><td>$F$</td></tr>
+<tr><td>$16$</td><td>$10000$</td><td>$20$</td><td>$10$</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">C. Contoh Perhitungan Konversi</h2>
+
+<p class="lesson-text"><strong>1. Biner ke Desimal</strong></p>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Posisi Bit</th>
+<th>$2^4$</th>
+<th>$2^3$</th>
+<th>$2^2$</th>
+<th>$2^1$</th>
+<th>$2^0$</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Nilai Pangkat</td><td>$16$</td><td>$8$</td><td>$4$</td><td>$2$</td><td>$1$</td><td>—</td></tr>
+<tr><td>Biner $11010$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$16 + 8 + 0 + 2 + 0 = \mathbf{26}$</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text"><strong>2. Desimal ke Biner (Pembagian 2)</strong></p>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Desimal</th>
+<th>Dibagi 2</th>
+<th>Sisa (Biner)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$26$</td><td>$13$</td><td>$0$ (bit ke-0)</td></tr>
+<tr><td>$13$</td><td>$6$</td><td>$1$ (bit ke-1)</td></tr>
+<tr><td>$6$</td><td>$3$</td><td>$0$ (bit ke-2)</td></tr>
+<tr><td>$3$</td><td>$1$</td><td>$1$ (bit ke-3)</td></tr>
+<tr><td>$1$</td><td>$0$</td><td>$1$ (bit ke-4)</td></tr>
+<tr><td colspan="3" style="text-align:center"><strong>Baca dari bawah ke atas: 11010</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">D. Trik Konversi Cepat</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Konversi</th>
+<th>Trik Cepat</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Biner ke Oktal</strong></td><td>Kelompokkan biner menjadi 3 bit dari kanan. Contoh: $11010_2 \rightarrow$ <code>011</code> <code>010</code> $\rightarrow 3$ $2 \rightarrow \mathbf{32_8}$</td></tr>
+<tr><td><strong>Biner ke Heksadesimal</strong></td><td>Kelompokkan biner menjadi 4 bit dari kanan. Contoh: $11010_2 \rightarrow$ <code>0001</code> <code>1010</code> $\rightarrow 1$ $A \rightarrow \mathbf{1A_{16}}$</td></tr>
+<tr><td><strong>Oktal ke Biner</strong></td><td>Ubah setiap digit oktal menjadi 3 bit biner. Contoh: $72_8 \rightarrow 7=111$, $2=010 \rightarrow \mathbf{111010_2}$</td></tr>
+<tr><td><strong>Heksadesimal ke Biner</strong></td><td>Ubah setiap digit heksadesimal menjadi 4 bit biner. Contoh: $F3_{16} \rightarrow F=1111$, $3=0011 \rightarrow \mathbf{11110011_2}$</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:1rem;">
+  <strong>Catatan:</strong>
+</p>
+<ul>
+  <li><strong>Basis ($radix$)</strong> menentukan jumlah digit yang digunakan sebelum bilangan "berpindah tempat" (carry). Contoh: pada basis 10, setelah angka 9 adalah 10; pada basis 2, setelah 1 adalah 10.</li>
+  <li>Komputer menggunakan <strong>Biner</strong> karena sirkuit elektroniknya hanya memiliki dua kondisi: hidup (1) atau mati (0).</li>
+  <li><strong>Heksadesimal</strong> sering digunakan dalam pemrograman (seperti untuk kode warna HTML <code>#FF0000</code> atau alamat memori) karena lebih ringkas dibandingkan biner. Satu digit Hex mewakili tepat 4 bit biner (1 Nibble).</li>
+  <li><strong>Oktal</strong> pernah populer pada komputer generasi awal (seperti sistem Unix), tetapi sekarang jarang digunakan, kecuali di sistem izin file Linux (misal: <code>chmod 755</code>).</li>
+</ul>
+
+</main>
+
+</body>
+</html>
