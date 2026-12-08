@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bahasa Pemrograman</title>
+  <meta name="description" content="Daftar lengkap bahasa pemrograman beserta penjelasan, kegunaan, dan contoh sintaks dasarnya.">
+  <script src="/assets/core/head.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    .lang-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .lang-icon {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--175);
+      padding: 6px;
+      flex-shrink: 0;
+    }
+    .lang-title-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .lang-title-group .card-title {
+      margin: 0;
+      line-height: 1.2;
+    }
+    .lang-title-group .card-meta {
+      margin-top: 4px;
+      font-size: var(--fz-13-5);
+      color: var(--600);
+      font-style: italic;
+    }
+    .code-block {
+      background-color: #1e1e1e !important;
+      border: 1px solid #444 !important;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 8px;
+      font-size: var(--fz-13-5);
+    }
+    .code-block pre {
+      margin: 0;
+      padding: 16px;
+      background-color: transparent !important;
+    }
+    .code-block code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background-color: transparent !important;
+    }
+  </style>
+</head>
+<body>
+<script src="/assets/core/nav.js"></script>
+<main>
+  <h1 class="title-page">Bahasa Pemrograman</h1>
+  <div class="search-wrapper">
+    <span class="icon-input-search"></span>
+    <input type="search" id="search" class="search-input" placeholder="Cari bahasa pemrograman..." autocomplete="off">
+  </div>
+  <div class="tag-scroll">
+    <div class="tag-rows">
+      <div class="tag-row" id="tag-row-1"></div>
+      <div class="tag-row" id="tag-row-2"></div>
+    </div>
+  </div>
+  <p class="list-count" id="list-count"></p>
+  <div class="container-card" id="list"></div>
+</main>
+<script src="data.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  if (typeof dataBahasaPemrograman === 'undefined') return;
+  const data = dataBahasaPemrograman;
+
+  const listEl = document.getElementById('list');
+  const searchEl = document.getElementById('search');
+  const tagRow1El = document.getElementById('tag-row-1');
+  const tagRow2El = document.getElementById('tag-row-2');
+  const tagRowsEl = tagRow1El.parentElement;
+  const countEl = document.getElementById('list-count');
+
+  if (!listEl || !searchEl || !tagRow1El || !tagRow2El) return;
+
+  const uniqueTags = [...new Set(data.flatMap(t => t.tag || []))].sort();
+  const allTags = ['Semua', ...uniqueTags];
+  const state = { category: 'Semua', query: '' };
+
+  function stripHTML(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  function renderTags() {
+    const scrollEl = tagRow1El.closest('.tag-scroll');
+    const savedScroll = scrollEl ? scrollEl.scrollLeft : 0;
+
+    tagRow1El.innerHTML = '';
+    tagRow2El.innerHTML = '';
+    if (allTags.length === 0) return;
+
+    const buttons = allTags.map(cat => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tag-btn' + (cat === state.category ? ' active' : '');
+      btn.dataset.category = cat;
+      btn.textContent = cat;
+      return btn;
+    });
+
+    buttons.forEach(btn => tagRow1El.appendChild(btn));
+
+    requestAnimationFrame(() => {
+      const gap = 8;
+      const widths = buttons.map(b => b.getBoundingClientRect().width);
+      const totalWidth = widths.reduce((sum, w) => sum + w + gap, 0);
+
+      let splitIndex = Math.ceil(buttons.length / 2);
+      if (totalWidth > 0 && buttons.length > 1) {
+        const half = totalWidth / 2;
+        let acc = 0;
+        for (let i = 0; i < buttons.length; i++) {
+          acc += widths[i] + gap;
+          if (acc >= half) { splitIndex = i + 1; break; }
+        }
+      }
+
+      buttons.slice(splitIndex).forEach(btn => tagRow2El.appendChild(btn));
+      if (scrollEl) scrollEl.scrollLeft = savedScroll;
+    });
+  }
+
+  function filterData() {
+    const q = state.query.trim().toLowerCase();
+
+    return data.filter(t => {
+      const matchCategory = state.category === 'Semua' || (t.tag && t.tag.includes(state.category));
+
+      const matchQuery =
+        !q ||
+        t.name.toLowerCase().includes(q) ||
+        (t.tag && t.tag.some(tag => tag.toLowerCase().includes(q))) ||
+        (t.creator && t.creator.toLowerCase().includes(q)) ||
+        (t.summary && stripHTML(t.summary).toLowerCase().includes(q)) ||
+        (t.use_cases && t.use_cases.some(u => stripHTML(u).toLowerCase().includes(q)));
+
+      return matchCategory && matchQuery;
+    });
+  }
+
+  function render(items) {
+    listEl.innerHTML = '';
+
+    if (countEl) {
+      countEl.textContent = `Menampilkan ${items.length} bahasa pemrograman`;
+    }
+
+    if (items.length === 0) {
+      listEl.innerHTML = '<p class="empty">Tidak ada bahasa pemrograman yang cocok.</p>';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+
+    items.forEach(t => {
+      const article = document.createElement('article');
+      article.className = 'card';
+
+      let useCasesHTML = '';
+      if (t.use_cases && t.use_cases.length > 0) {
+        useCasesHTML = `
+          <div class="card-box-item">
+            <p class="card-subtext">Kegunaan Utama</p>
+            <ul class="card-list">
+              ${t.use_cases.map(u => `<li>${u}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      let exampleHTML = '';
+      if (t.code_example) {
+        const langClass = t.lang ? `language-${t.lang}` : 'language-plaintext';
+        exampleHTML = `
+          <div class="card-box-item">
+            <p class="card-subtext">Contoh Sintaks</p>
+            <div class="code-block">
+              <pre><code class="${langClass}">${t.code_example}</code></pre>
+            </div>
+          </div>
+        `;
+      }
+      
+
+      article.innerHTML = `
+      /assets/icon/bahasa-pemrogram/${t.img}.svg
+      
+        <div class="lang-header">
+          <img src="/assets/icon/informatika/bahasa-pemrograman/${t.img}.svg" alt="${t.name}" class="lang-icon">
+          <div class="lang-title-group">
+            <h2 class="card-title">${t.name}</h2>
+            <p class="card-meta">Dibuat oleh ${t.creator} (${t.year})</p>
+          </div>
+        </div>
+        <div class="box-tag-chip">
+          ${(t.tag || []).map(tg => `<span class="tag-chip">${tg}</span>`).join('')}
+        </div>
+        <div class="card-box-item">
+          <p class="card-subtext">Ringkasan</p>
+          <p class="card-text">${t.summary}</p>
+        </div>
+        ${useCasesHTML}
+        ${exampleHTML}
+      `;
+
+      frag.appendChild(article);
+    });
+
+    listEl.appendChild(frag);
+
+    if (window.hljs) {
+      document.querySelectorAll('pre code').forEach((el) => {
+        hljs.highlightElement(el);
+      });
+    }
+  }
+
+  tagRowsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.tag-btn');
+    if (!btn) return;
+    if (btn.dataset.category === state.category) return;
+
+    state.category = btn.dataset.category;
+    state.query = '';
+    searchEl.value = '';
+
+    renderTags();
+    render(filterData());
+  });
+
+  let searchTimer;
+  searchEl.addEventListener('input', e => {
+    state.query = e.target.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => render(filterData()), 120);
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderTags, 200);
+  });
+
+  renderTags();
+  render(filterData());
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(renderTags);
+  }
+})();
+</script>
+</body>
+</html>
