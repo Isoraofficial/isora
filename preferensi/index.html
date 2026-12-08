@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Preferensi — Isora</title>
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+
+<main>
+<h1 class="title-page">Preferensi</h1>
+
+<div class="setting-row">
+ <div class="setting-label">
+  <span class="label">Tema</span>
+  <span class="hint">Mode tampilan situs</span>
+ </div>
+ <button id="theme-btn" class="btn" aria-pressed="false" aria-label="Ganti tema"></button>
+</div>
+
+<div class="setting-row">
+ <div class="setting-label">
+  <span class="label">Ukuran Teks</span>
+  <span class="hint" id="font-value">100%</span>
+ </div>
+ <div class="btn-group" role="group" aria-label="Ukuran teks">
+  <button id="font-dec" class="btn-icon" aria-label="Perkecil teks">−</button>
+  <button id="font-reset" class="btn-icon" aria-label="Reset ukuran teks">A</button>
+  <button id="font-inc" class="btn-icon" aria-label="Perbesar teks">+</button>
+ </div>
+</div>
+</main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function renderTheme() {
+      const t = Isora.getTheme();
+      const btn = $('theme-btn');
+      btn.textContent = t === 'dark' ? '🌙 Gelap' : '☀️ Terang';
+      btn.setAttribute('aria-pressed', String(t === 'light'));
+    }
+
+    function renderFont() {
+      const v = Isora.getFontScale();
+      $('font-value').textContent = Math.round(v * 100) + '%';
+      $('font-dec').disabled = Isora.fontAtMin();
+      $('font-inc').disabled = Isora.fontAtMax();
+    }
+
+    $('theme-btn').addEventListener('click', () => {
+      Isora.toggleTheme();
+      renderTheme();
+    });
+
+    $('font-dec').addEventListener('click',  () => { Isora.stepFont(-1); renderFont(); });
+    $('font-inc').addEventListener('click',  () => { Isora.stepFont(1);  renderFont(); });
+    $('font-reset').addEventListener('click', () => { Isora.resetFont(); renderFont(); });
+
+    // Sinkron kalau tab lain ganti setting
+    window.addEventListener('storage', () => { renderTheme(); renderFont(); });
+
+    renderTheme();
+    renderFont();
+  </script>
+</body>
+</html>
