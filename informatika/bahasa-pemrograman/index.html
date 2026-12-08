@@ -5,9 +5,10 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Bahasa Pemrograman</title>
  <meta name="description" content="Daftar lengkap bahasa pemrograman beserta penjelasan, kegunaan, dan contoh sintaks dasarnya.">
+ 
  <script src="/assets/core/head.js"></script>
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
- <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+ <script src="/assets/core/highlight.js"></script>
+
  <style>
     .lang-header {
       display: flex;
@@ -96,7 +97,8 @@
 (function() {
   'use strict';
 
-  var HLJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/';
+  var HLJS_BASE = '/assets/highlight/languages/';
+  
   var EXTRA_LANGS = [
     'fortran', 'lisp', 'scheme', 'racket', 'clojure',
     'cobol', 'pascal', 'smalltalk', 'prolog', 'sml', 'ada',
