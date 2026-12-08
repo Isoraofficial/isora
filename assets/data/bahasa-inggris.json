@@ -1,0 +1,66 @@
+{
+ "id": "bahasa-inggris",
+ "label": "Bahasa Inggris",
+ "path_icon": "/assets/icon/bahasa-inggris/menu-bahasa-inggris.svg",
+ "path_icon_branch": "/assets/icon/bahasa-inggris/menu-cabang.svg",
+ "base_url": "/bahasa-inggris",
+ "data": [
+  { "title": "Grammar", "url": "grammar", "icon": "grammar", "desc": "Tata bahasa Inggris", "children": [
+   { "title": "Noun", "desc": "Kata benda & jenisnya", "tag": ["Parts of Speech"], "url": "noun" },
+   { "title": "Pronoun", "desc": "Kata ganti & jenisnya", "tag": ["Parts of Speech"], "url": "pronoun" },
+   { "title": "Verb", "desc": "Kata kerja & jenisnya", "tag": ["Parts of Speech"], "url": "verb" },
+   { "title": "Adjective", "desc": "Kata sifat & jenisnya", "tag": ["Parts of Speech"], "url": "adjective" },
+   { "title": "Adverb", "desc": "Kata keterangan & jenisnya", "tag": ["Parts of Speech"], "url": "adverb" },
+   { "title": "Preposition", "desc": "Kata depan & jenisnya", "tag": ["Parts of Speech"], "url": "preposition" },
+   { "title": "Conjunction", "desc": "Kata hubung & jenisnya", "tag": ["Parts of Speech"], "url": "conjunction" },
+   { "title": "Interjection", "desc": "Kata seru & jenisnya", "tag": ["Parts of Speech"], "url": "interjection" },
+   { "title": "Present Tense", "desc": "Simple, continuous, perfect, perfect continuous", "tag": ["Tenses"], "url": "present-tense" },
+   { "title": "Past Tense", "desc": "Simple, continuous, perfect, perfect continuous", "tag": ["Tenses"], "url": "past-tense" },
+   { "title": "Future Tense", "desc": "Simple, continuous, perfect, perfect continuous", "tag": ["Tenses"], "url": "future-tense" },
+   { "title": "Past Future Tense", "desc": "Simple, continuous, perfect, perfect continuous", "tag": ["Tenses"], "url": "past-future-tense" },
+   { "title": "Clause", "desc": "Independent, dependent, relative, noun", "tag": ["Sentence"], "url": "clause" },
+   { "title": "Phrase", "desc": "Noun, verb, adjective, adverb, prepositional", "tag": ["Sentence"], "url": "phrase" },
+   { "title": "Sentence Types", "desc": "Declarative, interrogative, imperative, exclamatory", "tag": ["Sentence"], "url": "sentence-types" },
+   { "title": "Sentence Structure", "desc": "Simple, compound, complex, compound-complex", "tag": ["Sentence"], "url": "sentence-structure" },
+   { "title": "Article", "desc": "a, an, the", "tag": ["Modifier"], "url": "article" },
+   { "title": "Determiner", "desc": "this, that, some, many, each", "tag": ["Modifier"], "url": "determiner" },
+   { "title": "Quantifier", "desc": "some, any, much, many, few, little", "tag": ["Modifier"], "url": "quantifier" },
+   { "title": "Subject-Verb Agreement", "desc": "Kesesuaian subjek & kata kerja", "tag": ["Agreement"], "url": "subject-verb-agreement" },
+   { "title": "Passive Voice", "desc": "Kalimat pasif per tense", "tag": ["Voice & Speech"], "url": "passive-voice" },
+   { "title": "Reported Speech", "desc": "Kalimat tak langsung & perubahan", "tag": ["Voice & Speech"], "url": "reported-speech" },
+   { "title": "Conditional", "desc": "If-clause tipe 0, 1, 2, 3 & mixed", "tag": ["Conditional"], "url": "conditional" }
+  ]},
+  { "title": "Vocabulary", "url": "vocabulary", "icon": "vocabulary", "desc": "Kosakata & arti", "children": [
+   { "title": "Word Formation", "desc": "Prefixes, suffixes, root words", "tag": ["Formation"], "url": "word-formation" },
+   { "title": "Collocation", "desc": "Pasangan kata yang lazim", "tag": ["Formation"], "url": "collocation" },
+   { "title": "Idioms", "desc": "Ungkapan bermakna kias", "tag": ["Idioms & Phrases"], "url": "idioms" },
+   { "title": "Phrasal Verbs", "desc": "Verb + particle bermakna khusus", "tag": ["Idioms & Phrases"], "url": "phrasal-verbs" },
+   { "title": "Synonyms & Antonyms", "desc": "Persamaan & lawan kata", "tag": ["Word Relationships"], "url": "synonyms-antonyms" },
+   { "title": "Homonyms", "desc": "Homophones & homographs", "tag": ["Word Relationships"], "url": "homonyms" },
+   { "title": "Confusing Words", "desc": "Kata yang sering tertukar", "tag": ["Word Relationships"], "url": "confusing-words" },
+   { "title": "Academic Word List", "desc": "Kosakata akademik esensial", "tag": ["Academic"], "url": "academic-word-list" },
+   { "title": "Common Misspellings", "desc": "Kata yang sering salah tulis", "tag": ["Academic"], "url": "common-misspellings" }
+  ]},
+  { "title": "Keterampilan", "url": "keterampilan", "icon": "keterampilan", "desc": "Listening, speaking, reading, writing", "children": [
+   { "title": "Listening", "desc": "Menyimak: strategi & latihan", "tag": ["Skill"], "url": "listening" },
+   { "title": "Speaking", "desc": "Berbicara: fluency & pronunciation", "tag": ["Skill"], "url": "speaking" },
+   { "title": "Reading", "desc": "Membaca: skimming, scanning, inference", "tag": ["Skill"], "url": "reading" },
+   { "title": "Writing", "desc": "Menulis: paragraph, essay, email", "tag": ["Skill"], "url": "writing" }
+  ]},
+  { "title": "Tabel", "url": "tabel", "icon": "tabel", "desc": "Referensi tata bahasa", "children": [
+   { "title": "16 Tenses — Rumus & Fungsi", "url": "16-tenses-rumus-fungsi", "icon": "placeholder" },
+   { "title": "Parts of Speech", "url": "parts-of-speech", "icon": "placeholder" },
+   { "title": "Modal Verbs", "url": "modal-verbs", "icon": "placeholder" },
+   { "title": "Conditional Sentences", "url": "conditional-sentences", "icon": "placeholder" },
+   { "title": "Passive Voice per Tenses", "url": "passive-voice-per-tenses", "icon": "placeholder" },
+   { "title": "Reported Speech — Perubahan", "url": "reported-speech-perubahan", "icon": "placeholder" },
+   { "title": "Prepositions of Time & Place", "url": "prepositions-time-place", "icon": "placeholder" },
+   { "title": "Comparative & Superlative", "url": "comparative-superlative", "icon": "placeholder" },
+   { "title": "Pronoun Chart", "url": "pronoun-chart", "icon": "placeholder" },
+   { "title": "WH-Questions", "url": "wh-questions", "icon": "placeholder" },
+   { "title": "Articles (a/an/the)", "url": "articles", "icon": "placeholder" },
+   { "title": "Gerund vs Infinitive", "url": "gerund-vs-infinitive", "icon": "placeholder" },
+   { "title": "Prefixes & Suffixes", "url": "prefixes-suffixes", "icon": "placeholder" }
+  ]}
+ ]
+}

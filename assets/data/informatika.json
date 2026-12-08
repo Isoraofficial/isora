@@ -1,0 +1,42 @@
+{
+ "id": "informatika",
+ "label": "Informatika",
+ "path_icon": "/assets/icon/informatika/menu-informatika.svg",
+ "path_icon_branch": "/assets/icon/informatika/menu-cabang.svg",
+ "base_url": "/informatika",
+ "data": [
+  { "title": "Kajian", "url": "kajian", "icon": "kajian", "desc": "Bacaan konsep & topik", "children": [] },
+  { "title": "Cabang", "url": "cabang", "icon": "cabang", "desc": "Bidang-bidang informatika", "children": [
+   { "title": "Rekayasa Perangkat Lunak", "url": "rekayasa-perangkat-lunak", "icon": "placeholder" },
+   { "title": "Jaringan Komputer", "url": "jaringan-komputer", "icon": "placeholder" },
+   { "title": "Kecerdasan Buatan", "url": "kecerdasan-buatan", "icon": "placeholder" },
+   { "title": "Grafika Komputer", "url": "grafika-komputer", "icon": "placeholder" },
+   { "title": "Interaksi Manusia-Komputer", "url": "interaksi-manusia-komputer", "icon": "placeholder" },
+   { "title": "Keamanan Siber", "url": "keamanan-siber", "icon": "placeholder" },
+   { "title": "Sistem Terdistribusi", "url": "sistem-terdistribusi", "icon": "placeholder" }
+  ]},
+  { "title": "Algoritma & Struktur Data", "url": "algoritma-dan-struktur-data", "icon": "algoritma-dan-struktur-data", "desc": "Logika & struktur data", "children": [] },
+  { "title": "Teori Komputasi", "url": "teori-komputasi", "icon": "teori-komputasi", "desc": "Dasar-dasar komputasi", "children": [] },
+  { "title": "Bahasa Pemrograman", "url": "bahasa-pemrograman", "icon": "bahasa-pemrograman", "desc": "Macam-macam bahasa kode", "children": [] },
+  { "title": "Sintaks & Simbol", "url": "sintaks-dan-simbol", "icon": "sintaks-dan-simbol", "desc": "Aturan penulisan kode", "children": [] },
+  { "title": "Tabel", "url": "tabel", "icon": "tabel", "desc": "Referensi kode & data", "children": [
+   { "title": "Kode ASCII & Unicode", "url": "kode-ascii-dan-unicode", "icon": "placeholder" },
+   { "title": "Sistem Bilangan", "url": "sistem-bilangan", "icon": "placeholder" },
+   { "title": "Tabel Kebenaran Logika", "url": "tabel-kebenaran-logika", "icon": "placeholder" },
+   { "title": "Satuan Penyimpanan Data", "url": "satuan-penyimpanan-data", "icon": "placeholder" },
+   { "title": "Kompleksitas Algoritma (Big O)", "url": "kompleksitas-algoritma", "icon": "placeholder" },
+   { "title": "Struktur Data", "url": "struktur-data", "icon": "placeholder" },
+   { "title": "Model OSI Layer", "url": "model-osi-layer", "icon": "placeholder" },
+   { "title": "Protokol Jaringan", "url": "protokol-jaringan", "icon": "placeholder" },
+   { "title": "Port Standar Jaringan", "url": "port-standar-jaringan", "icon": "placeholder" },
+   { "title": "Perintah Dasar Windows (CMD)", "url": "perintah-dasar-windows", "icon": "placeholder" },
+   { "title": "Perintah Dasar Linux", "url": "perintah-dasar-linux", "icon": "placeholder" },
+   { "title": "Jenis Serangan Siber", "url": "jenis-serangan-siber", "icon": "placeholder" },
+   { "title": "Algoritma Enkripsi", "url": "algoritma-enkripsi", "icon": "placeholder" }
+  ]},
+  { "title": "Projek & Eksperimen", "url": "projek-dan-eksperimen", "icon": "projek-dan-eksperimen", "desc": "Praktik pembuatan projek", "children": [] },
+  { "title": "Penemuan", "url": "penemuan", "icon": "penemuan", "desc": "Sejarah penemuan teknologi", "children": [] },
+  { "title": "Penerapan", "url": "penerapan", "icon": "penerapan", "desc": "Informatika di dunia nyata", "children": [] },
+  { "title": "Glossarium", "url": "glossarium", "icon": "glossarium", "desc": "Istilah & definisi", "children": [] }
+ ]
+}
