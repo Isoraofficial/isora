@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel Periodik Unsur — Kimia</title>
+<meta name="description" content="Tabel periodik 118 unsur lengkap dengan nomor atom, simbol, nama, dan kategori.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+<style>
+  /* ============ PALET NEON ============ */
+  :root {
+    --alkali:       #ff00aa;
+    --alkaline:     #ff5500;
+    --transition:   #ffdd00;
+    --post:         #99ff00;
+    --metalloid:    #00ffaa;
+    --nonmetal:     #00bbff;
+    --halogen:      #aa00ff;
+    --noble:        #ff66cc;
+    --lanthanide:   #ffaa44;
+    --actinide:     #cc66ff;
+    --bg-table:     #0a0a14;
+  }
+
+  .page-note {
+    text-align: center;
+    color: #8a8aa8;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+  }
+
+  /* ============ WRAPPER ============ */
+  .ptable-wrap {
+    overflow-x: auto;
+    padding: 20px 12px 30px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ptable {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(52px, 1fr));
+    gap: 4px;
+    min-width: 1020px;
+    padding: 20px;
+    background: var(--bg-table);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* ============ ELEMEN ============ */
+  .el {
+    position: relative;
+    background: #05050c;
+    border: 1px solid var(--neon, #445);
+    border-radius: 5px;
+    padding: 3px 2px 4px;
+    text-align: center;
+    line-height: 1;
+    cursor: default;
+    transition:
+      transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.22s ease,
+      background 0.22s ease,
+      border-color 0.22s ease;
+    isolation: isolate;
+  }
+
+  .el .num {
+    display: block;
+    font-size: 7px;
+    color: var(--neon, #888);
+    opacity: 0.75;
+  }
+
+  .el .sym {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 2px 0 1px;
+    text-shadow:
+      0 0 3px var(--neon, #fff),
+      0 0 6px var(--neon, #fff);
+  }
+
+  .el .name {
+    display: block;
+    font-size: 6px;
+    color: var(--neon, #888);
+    opacity: 0.85;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ============ HOVER ============ */
+  .el:hover {
+    transform: scale(1.15);
+    z-index: 100;
+    background: #0d0d1a;
+    border-color: var(--neon);
+    box-shadow: 0 0 8px var(--neon);
+  }
+  .el:hover .num,
+  .el:hover .name {
+    opacity: 1;
+  }
+
+  /* ============ PLACEHOLDER 57-71 / 89-103 ============ */
+  .ph {
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.02);
+    color: #7a7a9a;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* ============ LABEL LANTANIDA / AKTINIDA ============ */
+  .label {
+    grid-column: 1 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #14142a;
+    border: 1px solid rgba(160, 110, 255, 0.4);
+    border-radius: 5px;
+    color: #c8b8ff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .label-lanthanide { grid-row: 9; }
+  .label-actinide  { grid-row: 10; }
+
+  /* ============ SPACER ============ */
+  .spacer {
+    grid-column: 1 / -1;
+    grid-row: 8;
+    height: 14px;
+  }
+
+  /* ============ KATEGORI (warna neon) ============ */
+  .alkali          { --neon: var(--alkali); }
+  .alkaline        { --neon: var(--alkaline); }
+  .transition      { --neon: var(--transition); }
+  .post-transition { --neon: var(--post); }
+  .metalloid       { --neon: var(--metalloid); }
+  .nonmetal        { --neon: var(--nonmetal); }
+  .halogen         { --neon: var(--halogen); }
+  .noble           { --neon: var(--noble); }
+  .lanthanide      { --neon: var(--lanthanide); }
+  .actinide        { --neon: var(--actinide); }
+
+  /* ============ POSISI GRID ============ */
+  .e1   { grid-area: 1 / 1;  }   .e2   { grid-area: 1 / 18; }
+  .e3   { grid-area: 2 / 1;  }   .e4   { grid-area: 2 / 2;  }
+  .e5   { grid-area: 2 / 13; }   .e6   { grid-area: 2 / 14; }
+  .e7   { grid-area: 2 / 15; }   .e8   { grid-area: 2 / 16; }
+  .e9   { grid-area: 2 / 17; }   .e10  { grid-area: 2 / 18; }
+  .e11  { grid-area: 3 / 1;  }   .e12  { grid-area: 3 / 2;  }
+  .e13  { grid-area: 3 / 13; }   .e14  { grid-area: 3 / 14; }
+  .e15  { grid-area: 3 / 15; }   .e16  { grid-area: 3 / 16; }
+  .e17  { grid-area: 3 / 17; }   .e18  { grid-area: 3 / 18; }
+  .e19  { grid-area: 4 / 1;  }   .e20  { grid-area: 4 / 2;  }
+  .e21  { grid-area: 4 / 3;  }   .e22  { grid-area: 4 / 4;  }
+  .e23  { grid-area: 4 / 5;  }   .e24  { grid-area: 4 / 6;  }
+  .e25  { grid-area: 4 / 7;  }   .e26  { grid-area: 4 / 8;  }
+  .e27  { grid-area: 4 / 9;  }   .e28  { grid-area: 4 / 10; }
+  .e29  { grid-area: 4 / 11; }   .e30  { grid-area: 4 / 12; }
+  .e31  { grid-area: 4 / 13; }   .e32  { grid-area: 4 / 14; }
+  .e33  { grid-area: 4 / 15; }   .e34  { grid-area: 4 / 16; }
+  .e35  { grid-area: 4 / 17; }   .e36  { grid-area: 4 / 18; }
+  .e37  { grid-area: 5 / 1;  }   .e38  { grid-area: 5 / 2;  }
+  .e39  { grid-area: 5 / 3;  }   .e40  { grid-area: 5 / 4;  }
+  .e41  { grid-area: 5 / 5;  }   .e42  { grid-area: 5 / 6;  }
+  .e43  { grid-area: 5 / 7;  }   .e44  { grid-area: 5 / 8;  }
+  .e45  { grid-area: 5 / 9;  }   .e46  { grid-area: 5 / 10; }
+  .e47  { grid-area: 5 / 11; }   .e48  { grid-area: 5 / 12; }
+  .e49  { grid-area: 5 / 13; }   .e50  { grid-area: 5 / 14; }
+  .e51  { grid-area: 5 / 15; }   .e52  { grid-area: 5 / 16; }
+  .e53  { grid-area: 5 / 17; }   .e54  { grid-area: 5 / 18; }
+  .e55  { grid-area: 6 / 1;  }   .e56  { grid-area: 6 / 2;  }
+  .ph57 { grid-area: 6 / 3;  }   .e72  { grid-area: 6 / 4;  }
+  .e73  { grid-area: 6 / 5;  }   .e74  { grid-area: 6 / 6;  }
+  .e75  { grid-area: 6 / 7;  }   .e76  { grid-area: 6 / 8;  }
+  .e77  { grid-area: 6 / 9;  }   .e78  { grid-area: 6 / 10; }
+  .e79  { grid-area: 6 / 11; }   .e80  { grid-area: 6 / 12; }
+  .e81  { grid-area: 6 / 13; }   .e82  { grid-area: 6 / 14; }
+  .e83  { grid-area: 6 / 15; }   .e84  { grid-area: 6 / 16; }
+  .e85  { grid-area: 6 / 17; }   .e86  { grid-area: 6 / 18; }
+  .e87  { grid-area: 7 / 1;  }   .e88  { grid-area: 7 / 2;  }
+  .ph89 { grid-area: 7 / 3;  }   .e104 { grid-area: 7 / 4;  }
+  .e105 { grid-area: 7 / 5;  }   .e106 { grid-area: 7 / 6;  }
+  .e107 { grid-area: 7 / 7;  }   .e108 { grid-area: 7 / 8;  }
+  .e109 { grid-area: 7 / 9;  }   .e110 { grid-area: 7 / 10; }
+  .e111 { grid-area: 7 / 11; }   .e112 { grid-area: 7 / 12; }
+  .e113 { grid-area: 7 / 13; }   .e114 { grid-area: 7 / 14; }
+  .e115 { grid-area: 7 / 15; }   .e116 { grid-area: 7 / 16; }
+  .e117 { grid-area: 7 / 17; }   .e118 { grid-area: 7 / 18; }
+
+  .e57  { grid-area: 9 / 3;  }   .e58  { grid-area: 9 / 4;  }
+  .e59  { grid-area: 9 / 5;  }   .e60  { grid-area: 9 / 6;  }
+  .e61  { grid-area: 9 / 7;  }   .e62  { grid-area: 9 / 8;  }
+  .e63  { grid-area: 9 / 9;  }   .e64  { grid-area: 9 / 10; }
+  .e65  { grid-area: 9 / 11; }   .e66  { grid-area: 9 / 12; }
+  .e67  { grid-area: 9 / 13; }   .e68  { grid-area: 9 / 14; }
+  .e69  { grid-area: 9 / 15; }   .e70  { grid-area: 9 / 16; }
+  .e71  { grid-area: 9 / 17; }
+
+  .e89  { grid-area: 10 / 3;  }  .e90  { grid-area: 10 / 4;  }
+  .e91  { grid-area: 10 / 5;  }  .e92  { grid-area: 10 / 6;  }
+  .e93  { grid-area: 10 / 7;  }  .e94  { grid-area: 10 / 8;  }
+  .e95  { grid-area: 10 / 9;  }  .e96  { grid-area: 10 / 10; }
+  .e97  { grid-area: 10 / 11; }  .e98  { grid-area: 10 / 12; }
+  .e99  { grid-area: 10 / 13; }  .e100 { grid-area: 10 / 14; }
+  .e101 { grid-area: 10 / 15; }  .e102 { grid-area: 10 / 16; }
+  .e103 { grid-area: 10 / 17; }
+
+  /* ============ LEGENDA ============ */
+  .section-title {
+    text-align: center;
+    margin-top: 2rem;
+    letter-spacing: 1.5px;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    justify-content: center;
+    margin: 1.2rem auto;
+    max-width: 900px;
+    font-size: 12px;
+  }
+
+  .legend .item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #c0c0d8;
+  }
+
+  .legend .box {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--neon);
+    border-radius: 3px;
+    background: #05050c;
+    box-shadow: 0 0 4px var(--neon);
+  }
+
+  .note-list {
+    font-size: 0.88rem;
+    color: #a8a8c0;
+    padding-left: 1.4rem;
+    max-width: 900px;
+    margin: 1rem auto;
+    line-height: 1.6;
+  }
+  .note-list li { margin-bottom: 0.5rem; }
+  .note-list strong { color: #e0e0f0; }
+
+  .note-lead {
+    color: #d0d0e0;
+    font-size: 0.9rem;
+    max-width: 900px;
+    margin: 1rem auto 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main>
+<h1 class="title-page-mid">Tabel Periodik Unsur</h1>
+
+<p class="page-note">
+  Arahkan kursor pada kotak untuk melihat nama lengkap. Nomor atom di atas, simbol di tengah, nama di bawah.
+</p>
+
+<div class="ptable-wrap">
+<div class="ptable">
+
+  <!-- ===== PERIODE 1 ===== -->
+  <div class="el nonmetal e1" title="Hidrogen — Nonlogam"><span class="num">1</span><span class="sym">H</span><span class="name">Hidrogen</span></div>
+  <div class="el noble e2" title="Helium — Gas mulia"><span class="num">2</span><span class="sym">He</span><span class="name">Helium</span></div>
+
+  <!-- ===== PERIODE 2 ===== -->
+  <div class="el alkali e3" title="Litium — Logam alkali"><span class="num">3</span><span class="sym">Li</span><span class="name">Litium</span></div>
+  <div class="el alkaline e4" title="Berilium — Logam alkali tanah"><span class="num">4</span><span class="sym">Be</span><span class="name">Berilium</span></div>
+  <div class="el metalloid e5" title="Boron — Metaloid"><span class="num">5</span><span class="sym">B</span><span class="name">Boron</span></div>
+  <div class="el nonmetal e6" title="Karbon — Nonlogam"><span class="num">6</span><span class="sym">C</span><span class="name">Karbon</span></div>
+  <div class="el nonmetal e7" title="Nitrogen — Nonlogam"><span class="num">7</span><span class="sym">N</span><span class="name">Nitrogen</span></div>
+  <div class="el nonmetal e8" title="Oksigen — Nonlogam"><span class="num">8</span><span class="sym">O</span><span class="name">Oksigen</span></div>
+  <div class="el halogen e9" title="Fluorin — Halogen"><span class="num">9</span><span class="sym">F</span><span class="name">Fluorin</span></div>
+  <div class="el noble e10" title="Neon — Gas mulia"><span class="num">10</span><span class="sym">Ne</span><span class="name">Neon</span></div>
+
+  <!-- ===== PERIODE 3 ===== -->
+  <div class="el alkali e11" title="Natrium — Logam alkali"><span class="num">11</span><span class="sym">Na</span><span class="name">Natrium</span></div>
+  <div class="el alkaline e12" title="Magnesium — Logam alkali tanah"><span class="num">12</span><span class="sym">Mg</span><span class="name">Magnesium</span></div>
+  <div class="el post-transition e13" title="Aluminium — Logam pasca-transisi"><span class="num">13</span><span class="sym">Al</span><span class="name">Aluminium</span></div>
+  <div class="el metalloid e14" title="Silikon — Metaloid"><span class="num">14</span><span class="sym">Si</span><span class="name">Silikon</span></div>
+  <div class="el nonmetal e15" title="Fosfor — Nonlogam"><span class="num">15</span><span class="sym">P</span><span class="name">Fosfor</span></div>
+  <div class="el nonmetal e16" title="Belerang — Nonlogam"><span class="num">16</span><span class="sym">S</span><span class="name">Belerang</span></div>
+  <div class="el halogen e17" title="Klorin — Halogen"><span class="num">17</span><span class="sym">Cl</span><span class="name">Klorin</span></div>
+  <div class="el noble e18" title="Argon — Gas mulia"><span class="num">18</span><span class="sym">Ar</span><span class="name">Argon</span></div>
+
+  <!-- ===== PERIODE 4 ===== -->
+  <div class="el alkali e19" title="Kalium — Logam alkali"><span class="num">19</span><span class="sym">K</span><span class="name">Kalium</span></div>
+  <div class="el alkaline e20" title="Kalsium — Logam alkali tanah"><span class="num">20</span><span class="sym">Ca</span><span class="name">Kalsium</span></div>
+  <div class="el transition e21" title="Skandium — Logam transisi"><span class="num">21</span><span class="sym">Sc</span><span class="name">Skandium</span></div>
+  <div class="el transition e22" title="Titanium — Logam transisi"><span class="num">22</span><span class="sym">Ti</span><span class="name">Titanium</span></div>
+  <div class="el transition e23" title="Vanadium — Logam transisi"><span class="num">23</span><span class="sym">V</span><span class="name">Vanadium</span></div>
+  <div class="el transition e24" title="Kromium — Logam transisi"><span class="num">24</span><span class="sym">Cr</span><span class="name">Kromium</span></div>
+  <div class="el transition e25" title="Mangan — Logam transisi"><span class="num">25</span><span class="sym">Mn</span><span class="name">Mangan</span></div>
+  <div class="el transition e26" title="Besi — Logam transisi"><span class="num">26</span><span class="sym">Fe</span><span class="name">Besi</span></div>
+  <div class="el transition e27" title="Kobalt — Logam transisi"><span class="num">27</span><span class="sym">Co</span><span class="name">Kobalt</span></div>
+  <div class="el transition e28" title="Nikel — Logam transisi"><span class="num">28</span><span class="sym">Ni</span><span class="name">Nikel</span></div>
+  <div class="el transition e29" title="Tembaga — Logam transisi"><span class="num">29</span><span class="sym">Cu</span><span class="name">Tembaga</span></div>
+  <div class="el transition e30" title="Zink — Logam transisi"><span class="num">30</span><span class="sym">Zn</span><span class="name">Zink</span></div>
+  <div class="el post-transition e31" title="Galium — Logam pasca-transisi"><span class="num">31</span><span class="sym">Ga</span><span class="name">Galium</span></div>
+  <div class="el metalloid e32" title="Germanium — Metaloid"><span class="num">32</span><span class="sym">Ge</span><span class="name">Germanium</span></div>
+  <div class="el metalloid e33" title="Arsen — Metaloid"><span class="num">33</span><span class="sym">As</span><span class="name">Arsen</span></div>
+  <div class="el nonmetal e34" title="Selenium — Nonlogam"><span class="num">34</span><span class="sym">Se</span><span class="name">Selenium</span></div>
+  <div class="el halogen e35" title="Bromin — Halogen"><span class="num">35</span><span class="sym">Br</span><span class="name">Bromin</span></div>
+  <div class="el noble e36" title="Kripton — Gas mulia"><span class="num">36</span><span class="sym">Kr</span><span class="name">Kripton</span></div>
+
+  <!-- ===== PERIODE 5 ===== -->
+  <div class="el alkali e37" title="Rubidium — Logam alkali"><span class="num">37</span><span class="sym">Rb</span><span class="name">Rubidium</span></div>
+  <div class="el alkaline e38" title="Stronsium — Logam alkali tanah"><span class="num">38</span><span class="sym">Sr</span><span class="name">Stronsium</span></div>
+  <div class="el transition e39" title="Itrium — Logam transisi"><span class="num">39</span><span class="sym">Y</span><span class="name">Itrium</span></div>
+  <div class="el transition e40" title="Zirkonium — Logam transisi"><span class="num">40</span><span class="sym">Zr</span><span class="name">Zirkonium</span></div>
+  <div class="el transition e41" title="Niobium — Logam transisi"><span class="num">41</span><span class="sym">Nb</span><span class="name">Niobium</span></div>
+  <div class="el transition e42" title="Molibdenum — Logam transisi"><span class="num">42</span><span class="sym">Mo</span><span class="name">Molibdenum</span></div>
+  <div class="el transition e43" title="Teknesium — Logam transisi"><span class="num">43</span><span class="sym">Tc</span><span class="name">Teknesium</span></div>
+  <div class="el transition e44" title="Rutenium — Logam transisi"><span class="num">44</span><span class="sym">Ru</span><span class="name">Rutenium</span></div>
+  <div class="el transition e45" title="Rodium — Logam transisi"><span class="num">45</span><span class="sym">Rh</span><span class="name">Rodium</span></div>
+  <div class="el transition e46" title="Paladium — Logam transisi"><span class="num">46</span><span class="sym">Pd</span><span class="name">Paladium</span></div>
+  <div class="el transition e47" title="Perak — Logam transisi"><span class="num">47</span><span class="sym">Ag</span><span class="name">Perak</span></div>
+  <div class="el transition e48" title="Kadmium — Logam transisi"><span class="num">48</span><span class="sym">Cd</span><span class="name">Kadmium</span></div>
+  <div class="el post-transition e49" title="Indium — Logam pasca-transisi"><span class="num">49</span><span class="sym">In</span><span class="name">Indium</span></div>
+  <div class="el post-transition e50" title="Timah — Logam pasca-transisi"><span class="num">50</span><span class="sym">Sn</span><span class="name">Timah</span></div>
+  <div class="el metalloid e51" title="Antimon — Metaloid"><span class="num">51</span><span class="sym">Sb</span><span class="name">Antimon</span></div>
+  <div class="el metalloid e52" title="Telurium — Metaloid"><span class="num">52</span><span class="sym">Te</span><span class="name">Telurium</span></div>
+  <div class="el halogen e53" title="Iodin — Halogen"><span class="num">53</span><span class="sym">I</span><span class="name">Iodin</span></div>
+  <div class="el noble e54" title="Xenon — Gas mulia"><span class="num">54</span><span class="sym">Xe</span><span class="name">Xenon</span></div>
+
+  <!-- ===== PERIODE 6 ===== -->
+  <div class="el alkali e55" title="Sesium — Logam alkali"><span class="num">55</span><span class="sym">Cs</span><span class="name">Sesium</span></div>
+  <div class="el alkaline e56" title="Barium — Logam alkali tanah"><span class="num">56</span><span class="sym">Ba</span><span class="name">Barium</span></div>
+  <div class="ph ph57" title="Lantanida (57–71)">57–71</div>
+  <div class="el transition e72" title="Hafnium — Logam transisi"><span class="num">72</span><span class="sym">Hf</span><span class="name">Hafnium</span></div>
+  <div class="el transition e73" title="Tantalum — Logam transisi"><span class="num">73</span><span class="sym">Ta</span><span class="name">Tantalum</span></div>
+  <div class="el transition e74" title="Wolfram — Logam transisi"><span class="num">74</span><span class="sym">W</span><span class="name">Wolfram</span></div>
+  <div class="el transition e75" title="Renium — Logam transisi"><span class="num">75</span><span class="sym">Re</span><span class="name">Renium</span></div>
+  <div class="el transition e76" title="Osmium — Logam transisi"><span class="num">76</span><span class="sym">Os</span><span class="name">Osmium</span></div>
+  <div class="el transition e77" title="Iridium — Logam transisi"><span class="num">77</span><span class="sym">Ir</span><span class="name">Iridium</span></div>
+  <div class="el transition e78" title="Platina — Logam transisi"><span class="num">78</span><span class="sym">Pt</span><span class="name">Platina</span></div>
+  <div class="el transition e79" title="Emas — Logam transisi"><span class="num">79</span><span class="sym">Au</span><span class="name">Emas</span></div>
+  <div class="el transition e80" title="Raksa — Logam transisi"><span class="num">80</span><span class="sym">Hg</span><span class="name">Raksa</span></div>
+  <div class="el post-transition e81" title="Talium — Logam pasca-transisi"><span class="num">81</span><span class="sym">Tl</span><span class="name">Talium</span></div>
+  <div class="el post-transition e82" title="Timbal — Logam pasca-transisi"><span class="num">82</span><span class="sym">Pb</span><span class="name">Timbal</span></div>
+  <div class="el post-transition e83" title="Bismut — Logam pasca-transisi"><span class="num">83</span><span class="sym">Bi</span><span class="name">Bismut</span></div>
+  <div class="el post-transition e84" title="Polonium — Logam pasca-transisi"><span class="num">84</span><span class="sym">Po</span><span class="name">Polonium</span></div>
+  <div class="el halogen e85" title="Astatin — Halogen"><span class="num">85</span><span class="sym">At</span><span class="name">Astatin</span></div>
+  <div class="el noble e86" title="Radon — Gas mulia"><span class="num">86</span><span class="sym">Rn</span><span class="name">Radon</span></div>
+
+  <!-- ===== PERIODE 7 ===== -->
+  <div class="el alkali e87" title="Fransium — Logam alkali"><span class="num">87</span><span class="sym">Fr</span><span class="name">Fransium</span></div>
+  <div class="el alkaline e88" title="Radium — Logam alkali tanah"><span class="num">88</span><span class="sym">Ra</span><span class="name">Radium</span></div>
+  <div class="ph ph89" title="Aktinida (89–103)">89–103</div>
+  <div class="el transition e104" title="Ruterfordium — Logam transisi"><span class="num">104</span><span class="sym">Rf</span><span class="name">Ruterfordium</span></div>
+  <div class="el transition e105" title="Dubnium — Logam transisi"><span class="num">105</span><span class="sym">Db</span><span class="name">Dubnium</span></div>
+  <div class="el transition e106" title="Seaborgium — Logam transisi"><span class="num">106</span><span class="sym">Sg</span><span class="name">Seaborgium</span></div>
+  <div class="el transition e107" title="Bohrium — Logam transisi"><span class="num">107</span><span class="sym">Bh</span><span class="name">Bohrium</span></div>
+  <div class="el transition e108" title="Hasium — Logam transisi"><span class="num">108</span><span class="sym">Hs</span><span class="name">Hasium</span></div>
+  <div class="el transition e109" title="Meitnerium — Logam transisi"><span class="num">109</span><span class="sym">Mt</span><span class="name">Meitnerium</span></div>
+  <div class="el transition e110" title="Darmstadtium — Logam transisi"><span class="num">110</span><span class="sym">Ds</span><span class="name">Darmstadtium</span></div>
+  <div class="el transition e111" title="Roentgenium — Logam transisi"><span class="num">111</span><span class="sym">Rg</span><span class="name">Roentgenium</span></div>
+  <div class="el transition e112" title="Kopernisium — Logam transisi"><span class="num">112</span><span class="sym">Cn</span><span class="name">Kopernisium</span></div>
+  <div class="el post-transition e113" title="Nihonium — Logam pasca-transisi"><span class="num">113</span><span class="sym">Nh</span><span class="name">Nihonium</span></div>
+  <div class="el post-transition e114" title="Flerovium — Logam pasca-transisi"><span class="num">114</span><span class="sym">Fl</span><span class="name">Flerovium</span></div>
+  <div class="el post-transition e115" title="Moskovium — Logam pasca-transisi"><span class="num">115</span><span class="sym">Mc</span><span class="name">Moskovium</span></div>
+  <div class="el post-transition e116" title="Livermorium — Logam pasca-transisi"><span class="num">116</span><span class="sym">Lv</span><span class="name">Livermorium</span></div>
+  <div class="el halogen e117" title="Tenesin — Halogen"><span class="num">117</span><span class="sym">Ts</span><span class="name">Tenesin</span></div>
+  <div class="el noble e118" title="Oganeson — Gas mulia"><span class="num">118</span><span class="sym">Og</span><span class="name">Oganeson</span></div>
+
+  <!-- ===== SPACER ===== -->
+  <div class="spacer"></div>
+
+  <!-- ===== LANTANIDA ===== -->
+  <div class="label label-lanthanide">Lantanida</div>
+  <div class="el lanthanide e57" title="Lantanum — Lantanida"><span class="num">57</span><span class="sym">La</span><span class="name">Lantanum</span></div>
+  <div class="el lanthanide e58" title="Serium — Lantanida"><span class="num">58</span><span class="sym">Ce</span><span class="name">Serium</span></div>
+  <div class="el lanthanide e59" title="Praseodimium — Lantanida"><span class="num">59</span><span class="sym">Pr</span><span class="name">Praseodimium</span></div>
+  <div class="el lanthanide e60" title="Neodimium — Lantanida"><span class="num">60</span><span class="sym">Nd</span><span class="name">Neodimium</span></div>
+  <div class="el lanthanide e61" title="Prometium — Lantanida"><span class="num">61</span><span class="sym">Pm</span><span class="name">Prometium</span></div>
+  <div class="el lanthanide e62" title="Samarium — Lantanida"><span class="num">62</span><span class="sym">Sm</span><span class="name">Samarium</span></div>
+  <div class="el lanthanide e63" title="Europium — Lantanida"><span class="num">63</span><span class="sym">Eu</span><span class="name">Europium</span></div>
+  <div class="el lanthanide e64" title="Gadolinium — Lantanida"><span class="num">64</span><span class="sym">Gd</span><span class="name">Gadolinium</span></div>
+  <div class="el lanthanide e65" title="Terbium — Lantanida"><span class="num">65</span><span class="sym">Tb</span><span class="name">Terbium</span></div>
+  <div class="el lanthanide e66" title="Disprosium — Lantanida"><span class="num">66</span><span class="sym">Dy</span><span class="name">Disprosium</span></div>
+  <div class="el lanthanide e67" title="Holmium — Lantanida"><span class="num">67</span><span class="sym">Ho</span><span class="name">Holmium</span></div>
+  <div class="el lanthanide e68" title="Erbium — Lantanida"><span class="num">68</span><span class="sym">Er</span><span class="name">Erbium</span></div>
+  <div class="el lanthanide e69" title="Tulium — Lantanida"><span class="num">69</span><span class="sym">Tm</span><span class="name">Tulium</span></div>
+  <div class="el lanthanide e70" title="Iterbium — Lantanida"><span class="num">70</span><span class="sym">Yb</span><span class="name">Iterbium</span></div>
+  <div class="el lanthanide e71" title="Lutesium — Lantanida"><span class="num">71</span><span class="sym">Lu</span><span class="name">Lutesium</span></div>
+
+  <!-- ===== AKTINIDA ===== -->
+  <div class="label label-actinide">Aktinida</div>
+  <div class="el actinide e89" title="Aktinium — Aktinida"><span class="num">89</span><span class="sym">Ac</span><span class="name">Aktinium</span></div>
+  <div class="el actinide e90" title="Torium — Aktinida"><span class="num">90</span><span class="sym">Th</span><span class="name">Torium</span></div>
+  <div class="el actinide e91" title="Protaktinium — Aktinida"><span class="num">91</span><span class="sym">Pa</span><span class="name">Protaktinium</span></div>
+  <div class="el actinide e92" title="Uranium — Aktinida"><span class="num">92</span><span class="sym">U</span><span class="name">Uranium</span></div>
+  <div class="el actinide e93" title="Neptunium — Aktinida"><span class="num">93</span><span class="sym">Np</span><span class="name">Neptunium</span></div>
+  <div class="el actinide e94" title="Plutonium — Aktinida"><span class="num">94</span><span class="sym">Pu</span><span class="name">Plutonium</span></div>
+  <div class="el actinide e95" title="Amerisium — Aktinida"><span class="num">95</span><span class="sym">Am</span><span class="name">Amerisium</span></div>
+  <div class="el actinide e96" title="Kurium — Aktinida"><span class="num">96</span><span class="sym">Cm</span><span class="name">Kurium</span></div>
+  <div class="el actinide e97" title="Berkelium — Aktinida"><span class="num">97</span><span class="sym">Bk</span><span class="name">Berkelium</span></div>
+  <div class="el actinide e98" title="Kalifornium — Aktinida"><span class="num">98</span><span class="sym">Cf</span><span class="name">Kalifornium</span></div>
+  <div class="el actinide e99" title="Einsteinium — Aktinida"><span class="num">99</span><span class="sym">Es</span><span class="name">Einsteinium</span></div>
+  <div class="el actinide e100" title="Fermium — Aktinida"><span class="num">100</span><span class="sym">Fm</span><span class="name">Fermium</span></div>
+  <div class="el actinide e101" title="Mendelevium — Aktinida"><span class="num">101</span><span class="sym">Md</span><span class="name">Mendelevium</span></div>
+  <div class="el actinide e102" title="Nobelium — Aktinida"><span class="num">102</span><span class="sym">No</span><span class="name">Nobelium</span></div>
+  <div class="el actinide e103" title="Lawrensium — Aktinida"><span class="num">103</span><span class="sym">Lr</span><span class="name">Lawrensium</span></div>
+
+</div>
+</div>
+
+<!-- ===== LEGENDA ===== -->
+<h2 class="section-title">Legenda Kategori</h2>
+<div class="legend">
+  <div class="item alkali"><span class="box"></span>Logam alkali</div>
+  <div class="item alkaline"><span class="box"></span>Logam alkali tanah</div>
+  <div class="item transition"><span class="box"></span>Logam transisi</div>
+  <div class="item post-transition"><span class="box"></span>Logam pasca-transisi</div>
+  <div class="item metalloid"><span class="box"></span>Metaloid</div>
+  <div class="item nonmetal"><span class="box"></span>Nonlogam</div>
+  <div class="item halogen"><span class="box"></span>Halogen</div>
+  <div class="item noble"><span class="box"></span>Gas mulia</div>
+  <div class="item lanthanide"><span class="box"></span>Lantanida</div>
+  <div class="item actinide"><span class="box"></span>Aktinida</div>
+</div>
+
+<p class="note-lead"><strong>Catatan:</strong></p>
+<ul class="note-list">
+  <li>Tabel periodik standar 18 golongan × 7 periode, ditambah dua baris terpisah untuk lantanida (57–71) dan aktinida (89–103).</li>
+  <li>Golongan 1 = logam alkali (kecuali H), Golongan 2 = logam alkali tanah, Golongan 17 = halogen, Golongan 18 = gas mulia.</li>
+  <li>Blok-s: golongan 1–2; blok-p: golongan 13–18; blok-d: golongan 3–12; blok-f: lantanida &amp; aktinida.</li>
+  <li>Unsur bernomor 113–118 (Nh, Fl, Mc, Lv, Ts, Og) dan beberapa unsur superberat bersifat sintetis dengan waktu paruh sangat pendek.</li>
+  <li>Tc, Pm, dan unsur-unsur setelah Bi bersifat radioaktif; Np, Pu, dan seterusnya hanya tersedia secara sintetis.</li>
+</ul>
+
+</main>
+
+</body>
+</html>
