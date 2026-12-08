@@ -1,0 +1,128 @@
+(async function() {
+ 'use strict';
+ 
+ let path = window.location.pathname.replace(/^\/isora\/?/, '');
+ path = path.replace(/index\.html$/, '').replace(/\/$/, '');
+ const pathSegments = path.split('/').filter(Boolean);
+ 
+ const mapelId = pathSegments[0];
+ const kategoriUrl = pathSegments[1];
+ 
+ const scriptTag = document.currentScript;
+ 
+ if (scriptTag) {
+  scriptTag.insertAdjacentHTML('beforebegin', `
+    <div class="search-wrapper">
+      <span class="icon-input-search"></span>
+      <input type="search" id="searchInput" class="search-input" placeholder="Cari materi..." autocomplete="off">
+    </div>
+    <div class="tag-scroll">
+      <div class="tag-row" id="tagRow"></div>
+    </div>
+    <p class="list-count" id="materialCount"></p>
+    <div class="container-card" id="materialList"></div>
+  `);
+ }
+ 
+ const searchInput = document.getElementById('searchInput');
+ const tagRowEl = document.getElementById('tagRow');
+ const materialList = document.getElementById('materialList');
+ const materialCount = document.getElementById('materialCount');
+ 
+ if (!mapelId || !kategoriUrl) {
+  materialList.innerHTML = '<p class="empty">URL tidak valid.</p>';
+  return;
+ }
+ 
+ try {
+  const res = await fetch(`/assets/data/${mapelId}.json`);
+  if (!res.ok) throw new Error(`Gagal load data: ${res.status}`);
+  
+  const mapelData = await res.json();
+  const kategoriData = mapelData.data.find(d => d.url === kategoriUrl);
+  
+  if (!kategoriData || !kategoriData.children) {
+   materialList.innerHTML = '<p class="empty">Data kategori tidak ditemukan.</p>';
+   return;
+  }
+  
+  const data = kategoriData.children;
+  
+  const uniqueTags = [...new Set(data.flatMap(item => item.tag))].sort();
+  const allTags = ['Semua', ...uniqueTags];
+  
+  const state = { category: 'Semua', query: '' };
+  
+  function renderTags() {
+   tagRowEl.innerHTML = allTags.map(cat => `
+      <button type="button" class="tag-btn${cat === state.category ? ' active' : ''}" data-category="${cat}">${cat}</button>
+    `).join('');
+  }
+  
+  function filterData() {
+   const q = state.query.trim().toLowerCase();
+   
+   return data.filter(item => {
+    const matchCategory = state.category === 'Semua' || item.tag.includes(state.category);
+    const matchQuery = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.tag.some(t => t.toLowerCase().includes(q));
+    return matchCategory && matchQuery;
+   });
+  }
+  
+  function renderMaterials() {
+   const items = filterData();
+   materialList.innerHTML = '';
+   materialCount.textContent = `Menampilkan ${items.length} materi`;
+   
+   if (items.length === 0) {
+    materialList.innerHTML = '<p class="empty">Tidak ada materi yang cocok.</p>';
+    return;
+   }
+   
+   const frag = document.createDocumentFragment();
+   
+   items.forEach(item => {
+    const link = document.createElement('a');
+    link.className = 'card';
+    link.href = item.url + '.html';
+    link.innerHTML = `
+       <h3 class="card-title">${item.title}</h3>
+       <p class="card-text">${item.desc}</p>
+       <div class="box-tag-chip">
+          ${item.tag.map(t => `<span class="tag-chip">${t}</span>`).join('')}
+        </div>
+      `;
+    frag.appendChild(link);
+   });
+   
+   materialList.appendChild(frag);
+  }
+  
+  tagRowEl.addEventListener('click', e => {
+   const btn = e.target.closest('.tag-btn');
+   if (!btn) return;
+   if (btn.dataset.category === state.category) return;
+   
+   state.category = btn.dataset.category;
+   state.query = '';
+   searchInput.value = '';
+   
+   renderTags();
+   renderMaterials();
+  });
+  
+  let searchTimer;
+  searchInput.addEventListener('input', e => {
+   state.query = e.target.value;
+   clearTimeout(searchTimer);
+   searchTimer = setTimeout(() => renderMaterials(), 120);
+  });
+  
+  renderTags();
+  renderMaterials();
+  
+ } catch (err) {
+  console.error(err);
+  materialList.innerHTML = '<p class="empty">Gagal memuat data.</p>';
+ }
+})();
