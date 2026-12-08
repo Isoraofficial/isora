@@ -4,170 +4,417 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Garis Waktu Sejarah</title>
+ <meta name="description" content="Timeline peristiwa penting dalam sejarah dunia, dari zaman kuno hingga modern.">
  <script src="/assets/core/head.js"></script>
  <style>
-  .timeline {
- position: relative;
- padding-left: 0;
- margin-top: 30px;
-}
+    .timeline {
+      position: relative;
+      margin-top: 24px;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--400);
+      border-radius: 2px;
+    }
 
-.timeline::before {
- content: '';
- position: absolute;
- top: 15px;
- bottom: 0;
- left: 20px;
- width: 2px;
- background: var(--800);
-}
+    .timeline-year-group {
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .timeline-year-group:last-child {
+      margin-bottom: 0;
+    }
 
-.year-group {
- position: relative;
- margin-bottom: 40px;
- padding-left: 50px;
-}
+    .timeline-year-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--125);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: var(--fz-13-5, 14px);
+      margin-bottom: 16px;
+      position: relative;
+      margin-left: -28px;
+      box-shadow: 0 0 0 1px var(--800);
+      z-index: 1;
+    }
 
-.year-marker {
- position: absolute;
- left: 0;
- top: -5px;
- display: inline-block;
- background: var(--900);
- color: var(--100);
- font-size: var(--fz-13);
- font-weight: var(--fw-extrabold);
- padding: 4px 12px;
- border-radius: 20px;
- z-index: 1;
-}
+    .timeline-items {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-.year-content {
- display: flex;
- flex-direction: column;
- margin-top: 35px;
-}
+    .timeline-item {
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 22px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--400);
+      z-index: 1;
+    }
 
-.card {
- margin: 8px 0 10px 8px;
-}
+    /* ===== Event card ===== */
+    .event-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .event-icon {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--175, #f3f4f6);
+      padding: 6px;
+      flex-shrink: 0;
+    }
+    .event-title-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .event-title-group .card-title {
+      margin: 0;
+      line-height: 1.25;
+    }
+    .event-meta {
+      margin-top: 4px;
+      font-size: var(--fz-13-5, 14px);
+      color: var(--600, #6b7280);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .event-meta .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .event-meta .meta-item::before {
+      content: '·';
+      color: var(--600, #6b7280);
+    }
+    .event-meta .meta-item:first-child::before {
+      content: none;
+    }
 
-.event-info{
- display:flex;
- gap:8px;
- align-items: flex-start;
-}
+    .empty {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--600, #6b7280);
+    }
+    .empty code {
+      background: var(--175, #f3f4f6);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
 
-.card-title{
- font-size: var(--fz-14-5);
-}
-
-.event-img {
- width: 60px;
- height: 60px;
- object-fit: cover;
- border-radius: 6px;
- background:var(--150);
- flex-shrink: 0;
- border: var(--border);
- margin-right:4px;
-}
-
-
- </style>
+    @media (max-width: 480px) {
+      .timeline {
+        padding-left: 20px;
+      }
+      .timeline-year-badge {
+        margin-left: -20px;
+        font-size: 13px;
+        padding: 5px 12px;
+      }
+      .timeline-item::before {
+        left: -16px;
+        width: 8px;
+        height: 8px;
+        top: 20px;
+      }
+      .event-icon {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
 </head>
 <body>
 
 <script src="/assets/core/nav.js"></script>
-<main class="lesson">
- <h1 class="title-page">Garis Waktu Sejarah</h1>
- 
- <div class="search-wrapper">
-  <span class="icon-input-search"></span>
-  <input type="search" id="timeline-search" class="search-input" placeholder="Cari peristiwa sejarah..." autocomplete="off">
- </div>
 
- <div id="timeline-container"></div>
+<main>
+<h1 class="title-page">Garis Waktu Sejarah</h1>
+<div class="search-wrapper">
+ <span class="icon-input-search"></span>
+ <input type="search" id="search" class="search-input" placeholder="Cari peristiwa, tokoh, atau lokasi..." autocomplete="off">
+</div>
+
+<div class="tag-scroll">
+ <div class="tag-rows">
+  <div class="tag-row" id="tag-row-1"></div>
+  <div class="tag-row" id="tag-row-2"></div>
+ </div>
+</div>
+
+<p class="list-count" id="list-count">Memuat data...</p>
+
+<div class="timeline" id="timeline"></div>
 </main>
 
-<script src="data.js"></script>
-
 <script>
- document.addEventListener("DOMContentLoaded", () => {
-  const container = document.getElementById("timeline-container");
-  const searchInput = document.getElementById("timeline-search");
-  
-  const basePath = "/assets/icon/sejarah/garis-waktu/";
-  const ext = ".jpg"; 
+(function() { 'use strict';
 
-  function renderTimeline(data) {
-   if (data.length === 0) {
-    container.innerHTML = "<p class='lesson-text'>Tidak ada peristiwa yang cocok dengan pencarian.</p>";
-    return;
-   }
+var IMG_BASE = '/assets/icon/sejarah/garis-waktu/';
 
-   let html = '<div class="timeline">';
+var timelineEl   = document.getElementById('timeline');
+var searchEl     = document.getElementById('search');
+var tagRow1El    = document.getElementById('tag-row-1');
+var tagRow2El    = document.getElementById('tag-row-2');
+var countEl      = document.getElementById('list-count');
 
-   data.forEach(group => {
-    html += `
-     <div class="year-group">
-      <div class="year-marker">${group.year}</div>
-      <div class="year-content">
-    `;
+if (!timelineEl || !searchEl || !tagRow1El || !tagRow2El) return;
 
-    group.events.forEach(event => {
-     const imgSrc = basePath + event.img + ext;
-     
-     html += `
-      <div class="card">
-      <div class="event-info">
-       <img src="${imgSrc}" alt="${event.title}" class="event-img" onerror="this.style.display='none'">
-        <h3 class="card-title">${event.title}</h3>
-        </div>
-        <p class="card-text">${event.desc}</p>
-      </div>
-     `;
+var tagRowsEl = tagRow1El.parentElement;
+var state = {
+    data: [],
+    allCategories: [],
+    category: 'Semua',
+    query: ''
+  };
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fetchData() {
+    return fetch('data.json', { cache: 'no-cache' }).then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
     });
+  }
 
-    html += `
-      </div>
-     </div>
-    `;
+function filterData() {
+ var q = state.query.trim().toLowerCase();
+
+ return state.data.map(function(group) {
+  var events = group.events.filter(function(ev) {
+   var matchCategory = state.category === 'Semua' || (ev.category && ev.category.indexOf(state.category) !== -1);
+
+   var matchQuery = !q || (ev.title    || '').toLowerCase().indexOf(q) !== -1 || (ev.desc     || '').toLowerCase().indexOf(q) !== -1 || (ev.location || '').toLowerCase().indexOf(q) !== -1 || (ev.era      || '').toLowerCase().indexOf(q) !== -1 || (ev.category || []).some(function(c) { return c.toLowerCase().indexOf(q) !== -1; });
+
+     return matchCategory && matchQuery;
    });
 
-   html += '</div>';
-   container.innerHTML = html;
+   return { group: group, events: events };
+  })
+      .filter(function(g) { return g.events.length > 0; });
   }
 
-  function filterTimeline(query) {
-   const lowerQuery = query.toLowerCase();
+function renderTags() {
+ var scrollEl = tagRow1El.closest('.tag-scroll');
+ var savedScroll = scrollEl ? scrollEl.scrollLeft : 0;
 
-   const filteredData = dataGarisWaktu.map(group => {
-    const matchingEvents = group.events.filter(event => 
-     event.title.toLowerCase().includes(lowerQuery) || 
-     event.desc.toLowerCase().includes(lowerQuery)
-    );
+    tagRow1El.innerHTML = '';
+    tagRow2El.innerHTML = '';
+    if (!state.allCategories.length) return;
 
-    if (matchingEvents.length > 0) {
-     return {
-      year: group.year,
-      events: matchingEvents
-     };
+    var buttons = state.allCategories.map(function(cat) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tag-btn' + (cat === state.category ? ' active' : '');
+      btn.dataset.category = cat;
+      btn.textContent = cat;
+      return btn;
+    });
+
+    buttons.forEach(function(btn) { tagRow1El.appendChild(btn); });
+
+    requestAnimationFrame(function() {
+      var gap = 8;
+      var widths = buttons.map(function(b) { return b.getBoundingClientRect().width; });
+      var totalWidth = widths.reduce(function(sum, w) { return sum + w + gap; }, 0);
+
+      var splitIndex = Math.ceil(buttons.length / 2);
+      if (totalWidth > 0 && buttons.length > 1) {
+        var half = totalWidth / 2;
+        var acc = 0;
+        for (var i = 0; i < buttons.length; i++) {
+          acc += widths[i] + gap;
+          if (acc >= half) { splitIndex = i + 1; break; }
+        }
+      }
+
+      buttons.slice(splitIndex).forEach(function(btn) { tagRow2El.appendChild(btn); });
+      if (scrollEl) scrollEl.scrollLeft = savedScroll;
+    });
+  }
+
+  function buildEventCard(ev) {
+    var article = document.createElement('article');
+    article.className = 'card';
+
+    var metaParts = [];
+    if (ev.date)     metaParts.push('<span class="meta-item">' + escapeHtml(ev.date) + '</span>');
+    if (ev.location) metaParts.push('<span class="meta-item">' + escapeHtml(ev.location) + '</span>');
+    if (ev.era)      metaParts.push('<span class="meta-item">' + escapeHtml(ev.era) + '</span>');
+
+    var iconHtml = ev.img
+      ? '<img src="' + IMG_BASE + escapeHtml(ev.img) + '.svg" ' +
+          'alt="' + escapeHtml(ev.title) + '" ' +
+          'class="event-icon" loading="lazy" ' +
+          'onerror="this.style.display=\'none\'">'
+      : '';
+
+    var tagsHtml = (ev.category && ev.category.length)
+      ? '<div class="box-tag-chip">' +
+          ev.category.map(function(c) {
+            return '<span class="tag-chip">' + escapeHtml(c) + '</span>';
+          }).join('') +
+        '</div>'
+      : '';
+
+    article.innerHTML =
+      '<div class="event-header">' +
+        iconHtml +
+        '<div class="event-title-group">' +
+          '<h2 class="card-title">' + escapeHtml(ev.title) + '</h2>' +
+          (metaParts.length ? '<div class="event-meta">' + metaParts.join('') + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<p class="card-text">' + escapeHtml(ev.desc) + '</p>' +
+      tagsHtml;
+
+    return article;
+  }
+
+  function render(groups) {
+    timelineEl.innerHTML = '';
+
+    var totalEvents = groups.reduce(function(sum, g) { return sum + g.events.length; }, 0);
+
+    if (countEl) {
+      countEl.textContent = totalEvents === 0
+        ? 'Tidak ada peristiwa yang cocok'
+        : 'Menampilkan ' + totalEvents + ' peristiwa dalam ' + groups.length + ' periode';
     }
-    
-    return null;
-   }).filter(group => group !== null);
 
-   renderTimeline(filteredData);
+    if (groups.length === 0) {
+      timelineEl.innerHTML = '<p class="empty">Tidak ada peristiwa yang cocok dengan filter.</p>';
+      return;
+    }
+
+    var frag = document.createDocumentFragment();
+
+    groups.slice().sort(function(a, b) {
+      return (a.group.sort_year || 0) - (b.group.sort_year || 0);
+    }).forEach(function(item) {
+      var groupEl = document.createElement('div');
+      groupEl.className = 'timeline-year-group';
+
+      var badge = document.createElement('span');
+      badge.className = 'timeline-year-badge';
+      badge.textContent = item.group.year || '';
+      groupEl.appendChild(badge);
+
+      var itemsEl = document.createElement('div');
+      itemsEl.className = 'timeline-items';
+
+      item.events.forEach(function(ev) {
+        var wrap = document.createElement('div');
+        wrap.className = 'timeline-item';
+        wrap.appendChild(buildEventCard(ev));
+        itemsEl.appendChild(wrap);
+      });
+
+      groupEl.appendChild(itemsEl);
+      frag.appendChild(groupEl);
+    });
+
+    timelineEl.appendChild(frag);
   }
 
-  renderTimeline(dataGarisWaktu);
+  function bindEvents() {
+    tagRowsEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.tag-btn');
+      if (!btn) return;
+      if (btn.dataset.category === state.category) return;
 
-  searchInput.addEventListener("input", (e) => {
-   filterTimeline(e.target.value);
-  });
- });
+      state.category = btn.dataset.category;
+      state.query = '';
+      searchEl.value = '';
+
+      renderTags();
+      render(filterData());
+    });
+
+    var searchTimer;
+    searchEl.addEventListener('input', function(e) {
+      state.query = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function() { render(filterData()); }, 120);
+    });
+
+    var resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderTags, 200);
+    });
+  }
+
+  function init() {
+    if (countEl) countEl.textContent = 'Memuat data...';
+
+    fetchData().then(function(data) {
+      if (!Array.isArray(data) || data.length === 0) {
+        throw new Error('Data kosong atau bukan array');
+      }
+
+      state.data = data;
+
+      var categoriesSet = {};
+      data.forEach(function(group) {
+        (group.events || []).forEach(function(ev) {
+          (ev.category || []).forEach(function(c) { categoriesSet[c] = true; });
+        });
+      });
+      state.allCategories = ['Semua'].concat(Object.keys(categoriesSet).sort());
+
+      bindEvents();
+      renderTags();
+      render(filterData());
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(renderTags);
+      }
+    }).catch(function(err) {
+      console.error('Gagal memuat data:', err);
+      if (countEl) countEl.textContent = '';
+      timelineEl.innerHTML =
+        '<p class="empty">' +
+          'Gagal memuat data. Pastikan <code>data.json</code> ada di folder yang sama ' +
+          'dan halaman diakses lewat server (bukan <code>file://</code>).' +
+        '</p>';
+    });
+  }
+
+  init();
+})();
 </script>
-
 </body>
 </html>
