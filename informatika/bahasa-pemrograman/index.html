@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bahasa Pemrograman</title>
-  <meta name="description" content="Daftar lengkap bahasa pemrograman beserta penjelasan, kegunaan, dan contoh sintaks dasarnya.">
-  <script src="/assets/core/head.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <style>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Bahasa Pemrograman</title>
+ <meta name="description" content="Daftar lengkap bahasa pemrograman beserta penjelasan, kegunaan, dan contoh sintaks dasarnya.">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+ <style>
     .lang-header {
       display: flex;
       align-items: center;
@@ -19,9 +19,6 @@
       width: 48px;
       height: 48px;
       object-fit: contain;
-      border-radius: 8px;
-      background: var(--175);
-      padding: 6px;
       flex-shrink: 0;
     }
     .lang-title-group {
@@ -35,13 +32,13 @@
     }
     .lang-title-group .card-meta {
       margin-top: 4px;
-      font-size: var(--fz-13-5);
+      font-size: var(--fz-13);
       color: var(--600);
       font-style: italic;
     }
     .code-block {
-      background-color: #1e1e1e !important;
-      border: 1px solid #444 !important;
+      background-color: var(--150) !important;
+      border: 1px solid var(--250) !important;
       border-radius: 8px;
       overflow: hidden;
       margin-top: 8px;
@@ -49,69 +46,120 @@
     }
     .code-block pre {
       margin: 0;
-      padding: 16px;
+      padding: 12px;
       background-color: transparent !important;
+      overflow-x: auto;
     }
     .code-block code {
       font-family: 'Consolas', 'Courier New', monospace;
       background-color: transparent !important;
     }
-  </style>
+    .card-text a {
+      text-decoration: underline;
+    }
+    .card-text a:hover {
+      opacity: 0.8;
+    }
+    .empty {
+      text-align: center;
+      padding: 24px;
+      color: var(--600);
+    }
+    .empty code {
+      background: var(--175);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+ </style>
 </head>
 <body>
 <script src="/assets/core/nav.js"></script>
+
 <main>
-  <h1 class="title-page">Bahasa Pemrograman</h1>
-  <div class="search-wrapper">
-    <span class="icon-input-search"></span>
-    <input type="search" id="search" class="search-input" placeholder="Cari bahasa pemrograman..." autocomplete="off">
+ <h1 class="title-page">Bahasa Pemrograman</h1>
+ <div class="search-wrapper">
+  <span class="icon-input-search"></span>
+  <input type="search" id="search" class="search-input" placeholder="Cari bahasa pemrograman..." autocomplete="off">
+ </div>
+ <div class="tag-scroll">
+  <div class="tag-rows">
+   <div class="tag-row" id="tag-row-1"></div>
+   <div class="tag-row" id="tag-row-2"></div>
   </div>
-  <div class="tag-scroll">
-    <div class="tag-rows">
-      <div class="tag-row" id="tag-row-1"></div>
-      <div class="tag-row" id="tag-row-2"></div>
-    </div>
-  </div>
-  <p class="list-count" id="list-count"></p>
-  <div class="container-card" id="list"></div>
+ </div>
+ <p class="list-count" id="list-count">Memuat data...</p>
+ <div class="container-card" id="list"></div>
 </main>
-<script src="data.js"></script>
+
 <script>
 (function() {
   'use strict';
 
-  if (typeof dataBahasaPemrograman === 'undefined') return;
-  const data = dataBahasaPemrograman;
+  var HLJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/';
+  var EXTRA_LANGS = [
+    'fortran', 'lisp', 'scheme', 'racket', 'clojure',
+    'cobol', 'pascal', 'smalltalk', 'prolog', 'sml', 'ada',
+    'matlab', 'ocaml', 'fsharp', 'd', 'erlang', 'crystal',
+    'julia', 'zig', 'nim', 'solidity', 'powershell', 'vbscript',
+    'dart', 'elixir', 'haskell', 'groovy', 'scala', 'x86asm',
+    'verilog', 'vhdl', 'tcl', 'awk', 'haxe', 'elm', 'glsl',
+    'coffeescript', 'brainfuck', 'actionscript'
+  ];
 
-  const listEl = document.getElementById('list');
-  const searchEl = document.getElementById('search');
-  const tagRow1El = document.getElementById('tag-row-1');
-  const tagRow2El = document.getElementById('tag-row-2');
-  const tagRowsEl = tagRow1El.parentElement;
-  const countEl = document.getElementById('list-count');
+  var listEl = document.getElementById('list');
+  var searchEl = document.getElementById('search');
+  var tagRow1El = document.getElementById('tag-row-1');
+  var tagRow2El = document.getElementById('tag-row-2');
+  var countEl = document.getElementById('list-count');
 
   if (!listEl || !searchEl || !tagRow1El || !tagRow2El) return;
 
-  const uniqueTags = [...new Set(data.flatMap(t => t.tag || []))].sort();
-  const allTags = ['Semua', ...uniqueTags];
-  const state = { category: 'Semua', query: '' };
+  var tagRowsEl = tagRow1El.parentElement;
+  var state = { category: 'Semua', query: '', data: [], allTags: [] };
 
-  function stripHTML(html) {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = html;
-    return tmp.textContent || tmp.innerText || '';
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function loadScript(src) {
+    return new Promise(function(resolve) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function() { resolve(true); };
+      s.onerror = function() { resolve(false); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadExtraLangs() {
+    return Promise.all(EXTRA_LANGS.map(function(l) {
+      return loadScript(HLJS_BASE + l + '.min.js');
+    }));
+  }
+
+  function fetchData() {
+    return fetch('data.json', { cache: 'no-cache' }).then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
   }
 
   function renderTags() {
-    const scrollEl = tagRow1El.closest('.tag-scroll');
-    const savedScroll = scrollEl ? scrollEl.scrollLeft : 0;
+    var scrollEl = tagRow1El.closest('.tag-scroll');
+    var savedScroll = scrollEl ? scrollEl.scrollLeft : 0;
 
     tagRow1El.innerHTML = '';
     tagRow2El.innerHTML = '';
-    if (allTags.length === 0) return;
+    if (!state.allTags.length) return;
 
-    const buttons = allTags.map(cat => {
-      const btn = document.createElement('button');
+    var buttons = state.allTags.map(function(cat) {
+      var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tag-btn' + (cat === state.category ? ' active' : '');
       btn.dataset.category = cat;
@@ -119,153 +167,216 @@
       return btn;
     });
 
-    buttons.forEach(btn => tagRow1El.appendChild(btn));
+    buttons.forEach(function(btn) { tagRow1El.appendChild(btn); });
 
-    requestAnimationFrame(() => {
-      const gap = 8;
-      const widths = buttons.map(b => b.getBoundingClientRect().width);
-      const totalWidth = widths.reduce((sum, w) => sum + w + gap, 0);
+    requestAnimationFrame(function() {
+      var gap = 8;
+      var widths = buttons.map(function(b) { return b.getBoundingClientRect().width; });
+      var totalWidth = widths.reduce(function(sum, w) { return sum + w + gap; }, 0);
 
-      let splitIndex = Math.ceil(buttons.length / 2);
+      var splitIndex = Math.ceil(buttons.length / 2);
       if (totalWidth > 0 && buttons.length > 1) {
-        const half = totalWidth / 2;
-        let acc = 0;
-        for (let i = 0; i < buttons.length; i++) {
+        var half = totalWidth / 2;
+        var acc = 0;
+        for (var i = 0; i < buttons.length; i++) {
           acc += widths[i] + gap;
           if (acc >= half) { splitIndex = i + 1; break; }
         }
       }
 
-      buttons.slice(splitIndex).forEach(btn => tagRow2El.appendChild(btn));
+      buttons.slice(splitIndex).forEach(function(btn) { tagRow2El.appendChild(btn); });
       if (scrollEl) scrollEl.scrollLeft = savedScroll;
     });
   }
 
   function filterData() {
-    const q = state.query.trim().toLowerCase();
+    var q = state.query.trim().toLowerCase();
+    return state.data.filter(function(t) {
+      var matchCategory = state.category === 'Semua' ||
+        (t.tags && t.tags.indexOf(state.category) !== -1);
 
-    return data.filter(t => {
-      const matchCategory = state.category === 'Semua' || (t.tag && t.tag.includes(state.category));
-
-      const matchQuery =
-        !q ||
-        t.name.toLowerCase().includes(q) ||
-        (t.tag && t.tag.some(tag => tag.toLowerCase().includes(q))) ||
-        (t.creator && t.creator.toLowerCase().includes(q)) ||
-        (t.summary && stripHTML(t.summary).toLowerCase().includes(q)) ||
-        (t.use_cases && t.use_cases.some(u => stripHTML(u).toLowerCase().includes(q)));
+      var matchQuery = !q ||
+        (t.name || '').toLowerCase().indexOf(q) !== -1 ||
+        (t.tags || []).some(function(tag) { return tag.toLowerCase().indexOf(q) !== -1; }) ||
+        (t.creator || '').toLowerCase().indexOf(q) !== -1 ||
+        (t.summary || '').toLowerCase().indexOf(q) !== -1 ||
+        (t.use_cases || []).some(function(u) { return u.toLowerCase().indexOf(q) !== -1; }) ||
+        (t.paradigm || []).some(function(p) { return p.toLowerCase().indexOf(q) !== -1; });
 
       return matchCategory && matchQuery;
     });
   }
 
-  function render(items) {
-    listEl.innerHTML = '';
+  function renderCard(t) {
+    var article = document.createElement('article');
+    article.className = 'card';
 
-    if (countEl) {
-      countEl.textContent = `Menampilkan ${items.length} bahasa pemrograman`;
+    var langClass = 'language-' + (t.language || 'plaintext');
+
+    var useCasesHTML = '';
+    if (t.use_cases && t.use_cases.length) {
+      useCasesHTML =
+        '<div class="card-box-item">' +
+          '<p class="card-subtext">Kegunaan Utama</p>' +
+          '<ul class="card-list">' +
+            t.use_cases.map(function(u) { return '<li>' + escapeHtml(u) + '</li>'; }).join('') +
+          '</ul>' +
+        '</div>';
     }
 
-    if (items.length === 0) {
+    var exampleHTML = '';
+    if (t.code_example) {
+      exampleHTML =
+        '<div class="card-box-item">' +
+          '<p class="card-subtext">Contoh Sintaks</p>' +
+          '<div class="code-block">' +
+            '<pre><code class="' + langClass + '">' + escapeHtml(t.code_example) + '</code></pre>' +
+          '</div>' +
+        '</div>';
+    }
+
+    var linksHTML = '';
+    if (t.official_site || t.docs) {
+      var parts = [];
+      if (t.official_site) {
+        parts.push('<a href="' + escapeHtml(t.official_site) + '" target="_blank" rel="noopener">Situs Resmi</a>');
+      }
+      if (t.docs) {
+        parts.push('<a href="' + escapeHtml(t.docs) + '" target="_blank" rel="noopener">Dokumentasi</a>');
+      }
+      linksHTML =
+        '<div class="card-box-item">' +
+          '<p class="card-subtext">Tautan</p>' +
+          '<p class="card-text">' + parts.join(' · ') + '</p>' +
+        '</div>';
+    }
+
+    var detailHTML =
+      '<div class="card-box-item">' +
+        '<p class="card-subtext">Detail</p>' +
+        '<ul class="card-list">' +
+          '<li><strong>Paradigma:</strong> ' + escapeHtml((t.paradigm || []).join(', ') || '-') + '</li>' +
+          '<li><strong>Sistem Tipe:</strong> ' + escapeHtml(t.typing || '-') + '</li>' +
+          '<li><strong>Lisensi:</strong> ' + escapeHtml(t.license || '-') + '</li>' +
+        '</ul>' +
+      '</div>';
+
+    article.innerHTML =
+      '<div class="lang-header">' +
+        '<img src="/assets/icon/informatika/bahasa-pemrograman/' + escapeHtml(t.image) + '.svg" ' +
+             'alt="' + escapeHtml(t.name) + '" class="lang-icon" loading="lazy" ' +
+             'onerror="this.style.display=\'none\'">' +
+        '<div class="lang-title-group">' +
+          '<h2 class="card-title">' + escapeHtml(t.name) + '</h2>' +
+          '<p class="card-meta">Dibuat oleh ' + escapeHtml(t.creator) + ' (' + escapeHtml(String(t.year)) + ')</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="box-tag-chip">' +
+        (t.tags || []).map(function(tg) {
+          return '<span class="tag-chip">' + escapeHtml(tg) + '</span>';
+        }).join('') +
+      '</div>' +
+      '<div class="card-box-item">' +
+        '<p class="card-subtext">Ringkasan</p>' +
+        '<p class="card-text">' + escapeHtml(t.summary) + '</p>' +
+      '</div>' +
+      detailHTML +
+      useCasesHTML +
+      exampleHTML +
+      linksHTML;
+
+    var codeEl = article.querySelector('pre code');
+    if (codeEl && window.hljs) {
+      try {
+        hljs.highlightElement(codeEl);
+      } catch (e) {
+        codeEl.classList.remove(langClass);
+      }
+    }
+
+    return article;
+  }
+
+  function render(items) {
+    listEl.innerHTML = '';
+    if (countEl) {
+      countEl.textContent = 'Menampilkan ' + items.length + ' bahasa pemrograman';
+    }
+    if (!items.length) {
       listEl.innerHTML = '<p class="empty">Tidak ada bahasa pemrograman yang cocok.</p>';
       return;
     }
+    var frag = document.createDocumentFragment();
+    items.forEach(function(t) { frag.appendChild(renderCard(t)); });
+    listEl.appendChild(frag);
+  }
 
-    const frag = document.createDocumentFragment();
+  function bindEvents() {
+    tagRowsEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.tag-btn');
+      if (!btn) return;
+      if (btn.dataset.category === state.category) return;
 
-    items.forEach(t => {
-      const article = document.createElement('article');
-      article.className = 'card';
+      state.category = btn.dataset.category;
+      state.query = '';
+      searchEl.value = '';
 
-      let useCasesHTML = '';
-      if (t.use_cases && t.use_cases.length > 0) {
-        useCasesHTML = `
-          <div class="card-box-item">
-            <p class="card-subtext">Kegunaan Utama</p>
-            <ul class="card-list">
-              ${t.use_cases.map(u => `<li>${u}</li>`).join('')}
-            </ul>
-          </div>
-        `;
-      }
-
-      let exampleHTML = '';
-      if (t.code_example) {
-        const langClass = t.lang ? `language-${t.lang}` : 'language-plaintext';
-        exampleHTML = `
-          <div class="card-box-item">
-            <p class="card-subtext">Contoh Sintaks</p>
-            <div class="code-block">
-              <pre><code class="${langClass}">${t.code_example}</code></pre>
-            </div>
-          </div>
-        `;
-      }
-      
-
-      article.innerHTML = `
-        <div class="lang-header">
-          <img src="/assets/icon/informatika/bahasa-pemrograman/${t.img}.svg" alt="${t.name}" class="lang-icon">
-          <div class="lang-title-group">
-            <h2 class="card-title">${t.name}</h2>
-            <p class="card-meta">Dibuat oleh ${t.creator} (${t.year})</p>
-          </div>
-        </div>
-        <div class="box-tag-chip">
-          ${(t.tag || []).map(tg => `<span class="tag-chip">${tg}</span>`).join('')}
-        </div>
-        <div class="card-box-item">
-          <p class="card-subtext">Ringkasan</p>
-          <p class="card-text">${t.summary}</p>
-        </div>
-        ${useCasesHTML}
-        ${exampleHTML}
-      `;
-
-      frag.appendChild(article);
+      renderTags();
+      render(filterData());
     });
 
-    listEl.appendChild(frag);
+    var searchTimer;
+    searchEl.addEventListener('input', function(e) {
+      state.query = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function() { render(filterData()); }, 120);
+    });
 
-    if (window.hljs) {
-      document.querySelectorAll('pre code').forEach((el) => {
-        hljs.highlightElement(el);
-      });
-    }
+    var resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderTags, 200);
+    });
   }
 
-  tagRowsEl.addEventListener('click', e => {
-    const btn = e.target.closest('.tag-btn');
-    if (!btn) return;
-    if (btn.dataset.category === state.category) return;
+  function init() {
+    if (countEl) countEl.textContent = 'Memuat data...';
 
-    state.category = btn.dataset.category;
-    state.query = '';
-    searchEl.value = '';
+    Promise.all([
+      fetchData(),
+      loadExtraLangs().catch(function() { return null; })
+    ]).then(function(results) {
+      var data = results[0];
 
-    renderTags();
-    render(filterData());
-  });
+      if (!Array.isArray(data) || data.length === 0) {
+        throw new Error('Data kosong atau bukan array');
+      }
 
-  let searchTimer;
-  searchEl.addEventListener('input', e => {
-    state.query = e.target.value;
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => render(filterData()), 120);
-  });
+      state.data = data;
+      var uniqueTags = Array.from(new Set(
+        data.reduce(function(acc, t) { return acc.concat(t.tags || []); }, [])
+      )).sort();
+      state.allTags = ['Semua'].concat(uniqueTags);
 
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(renderTags, 200);
-  });
+      bindEvents();
+      renderTags();
+      render(filterData());
 
-  renderTags();
-  render(filterData());
-
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(renderTags);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(renderTags);
+      }
+    }).catch(function(err) {
+      console.error('Gagal memuat data:', err);
+      if (countEl) countEl.textContent = '';
+      listEl.innerHTML =
+        '<p class="empty">' +
+          'Gagal memuat data. Pastikan <code>data.json</code> ada di folder yang sama ' +
+          'dan halaman diakses lewat server (bukan <code>file://</code>).' +
+        '</p>';
+    });
   }
+
+  init();
 })();
 </script>
 </body>
