@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Psikometri — Psikologi</title>
+ <meta name="description" content="Pengenalan Psikometri: pengertian, reliabilitas, validitas, teori klasik, IRT, skala pengukuran, dan penerapannya.">
+ <script src="/assets/core/head.js"></script>
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Psikometri</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Psikometri?</h2>
+ <p class="lesson-text"><strong>Psikometri adalah cabang psikologi yang mempelajari teori dan metode pengukuran konstruk psikologis — kemampuan, sikap, kepribadian, minat, dan atribut mental lainnya — serta pengembangan dan evaluasi instrumen pengukurannya.</strong></p>
+ <p class="lesson-text">Jika cabang psikologi lain bertanya "apa itu X?", psikometri bertanya: "bagaimana kita mengukur X secara andal dan sahih — dan seberapa besar keyakinan kita pada angka yang dihasilkan?"</p>
+ <p class="lesson-text">Istilah "psychometrics" berasal dari kata Yunani <em>ψυχή</em> (<em>psychē</em>, "jiwa") dan <em>μέτρον</em> (<em>metron</em>, "ukuran"). Psikometri lahir pada akhir abad ke-19 — melalui karya Francis Galton tentang perbedaan individu, korelasi Pearson, dan analisis faktor Spearman.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Psikometri</h2>
+ <p class="lesson-text">Psikometri adalah fondasi metodologis bagi hampir semua cabang psikologi. Tanpa pengukuran yang andal dan sahih, temuan penelitian tidak dapat dipercaya, dan keputusan praktis (diagnosis, seleksi karyawan, penempatan siswa) tidak dapat dipertanggungjawabkan.</p>
+ <p class="lesson-text">Inti dari psikometri adalah gagasan bahwa pengukuran psikologis selalu mengandung <em>error</em>. Skor yang teramati ($X$) adalah kombinasi dari skor sebenarnya ($T$) dan error ($E$), dinyatakan dalam Teori Tes Klasik (Classical Test Theory):</p>
+ <p class="lesson-text">$$X = T + E$$</p>
+ <p class="lesson-text">dengan asumsi bahwa error bersifat acak, tidak berkorelasi dengan skor sebenarnya, dan rata-rata error adalah nol. Dari model ini diturunkan konsep reliabilitas sebagai proporsi varians skor sebenarnya terhadap varians skor teramati:</p>
+ <p class="lesson-text">$$\rho_{XX} = \frac{\sigma_T^2}{\sigma_X^2} = 1 - \frac{\sigma_E^2}{\sigma_X^2}$$</p>
+ <p class="lesson-text">dengan $\rho_{XX}$ = reliabilitas, $\sigma_T^2$ = varians skor sebenarnya, $\sigma_X^2$ = varians skor teramati, dan $\sigma_E^2$ = varians error.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Psikometri bukan "statistik psikologi" secara umum. Ia adalah cabang yang secara khusus berfokus pada <em>pengukuran</em> — teori, model, dan metode untuk memastikan bahwa instrumen psikologis menghasilkan data yang dapat dipercaya. Ia menjembatani psikologi dan statistik, dan menjadi tulang punggung bagi psikologi sebagai ilmu kuantitatif.</p>
+ </div>
+ <p class="lesson-text">Psikometri menjadi fondasi bagi psikologi klinis, psikologi pendidikan, psikologi industri-organisasi, dan penelitian psikologi secara umum.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Psikometri</h2>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Kontribusi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Pionir</td>
+     <td>1880-an</td>
+     <td>Galton — pengukuran perbedaan individu</td>
+    </tr>
+    <tr>
+     <td>Korelasi</td>
+     <td>1895</td>
+     <td>Pearson — koefisien korelasi product-moment</td>
+    </tr>
+    <tr>
+     <td>Teori faktor</td>
+     <td>1904</td>
+     <td>Spearman — teori faktor g (inteligensi umum)</td>
+    </tr>
+    <tr>
+     <td>Skala Likert</td>
+     <td>1932</td>
+     <td>Likert — skala sikap</td>
+    </tr>
+    <tr>
+     <td>Alpha</td>
+     <td>1951</td>
+     <td>Cronbach — koefisien alpha untuk konsistensi internal</td>
+    </tr>
+    <tr>
+     <td>IRT</td>
+     <td>1960</td>
+     <td>Rasch — model pengukuran Rasch</td>
+    </tr>
+    <tr>
+     <td>IRT modern</td>
+     <td>1968–1970</td>
+     <td>Lord, Birnbaum — model 2PL, 3PL</td>
+    </tr>
+    <tr>
+     <td>Validitas terpadu</td>
+     <td>1989–1995</td>
+     <td>Messick — teori validitas terpadu</td>
+    </tr>
+    <tr>
+     <td>Modern</td>
+     <td>2000+</td>
+     <td>CFA, IRT, CAT (computerized adaptive testing)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Teori Tes Klasik (CTT)</h3>
+ <p class="lesson-text">Kerangka pengukuran yang mendasarkan analisis pada skor total dan asumsi $X = T + E$.</p>
+ <ul>
+  <li>Reliabilitas dan standard error of measurement</li>
+  <li>Analisis item (difficulty, discrimination)</li>
+  <li>Validitas klasik</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Teori Respons Butir (IRT)</h3>
+ <p class="lesson-text">Kerangka pengukuran modern yang memodelkan probabilitas respons terhadap karakteristik butir dan kemampuan individu.</p>
+ <ul>
+  <li>Model Rasch (1PL)</li>
+  <li>Model 2PL dan 3PL</li>
+  <li>Information function dan computerized adaptive testing (CAT)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Analisis Faktor</h3>
+ <p class="lesson-text">Metode statistik untuk mengidentifikasi dimensi laten yang mendasari data.</p>
+ <ul>
+  <li>Exploratory factor analysis (EFA)</li>
+  <li>Confirmatory factor analysis (CFA)</li>
+  <li>Rotasi faktor dan interpretasi</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Skala Pengukuran</h3>
+ <p class="lesson-text">Klasifikasi tingkat pengukuran data (Stevens, 1946).</p>
+ <ul>
+  <li>Nominal, ordinal, interval, rasio</li>
+  <li>Implikasi statistik dari setiap skala</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Validitas</h3>
+ <p class="lesson-text">Sejauh mana instrumen mengukur apa yang seharusnya diukur.</p>
+ <ul>
+  <li>Content, criterion, dan construct validity</li>
+  <li>Validitas terpadu (Messick)</li>
+  <li>Validitas inkremental dan diferensial</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Reliabilitas</h3>
+ <p class="lesson-text">Konsistensi dan stabilitas pengukuran.</p>
+ <ul>
+  <li>Test–retest, parallel forms, split-half</li>
+  <li>Konsistensi internal (Cronbach's alpha, KR-20)</li>
+  <li>Inter-rater reliability (Cohen's kappa)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Pengembangan Tes</h3>
+ <p class="lesson-text">Proses merancang dan mengembangkan instrumen pengukuran.</p>
+ <ul>
+  <li>Definisi konstruk dan blueprint</li>
+  <li>Penulisan dan analisis butir</li>
+  <li>Pilot study dan revisi</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Standar Skor</h3>
+ <p class="lesson-text">Transformasi skor mentah menjadi skor yang dapat diinterpretasi.</p>
+ <ul>
+  <li>z-score, T-score, stanine, persentil</li>
+  <li>IQ dan skor standar lainnya</li>
+  <li>Norma dan koreksi norma</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Fairness dan Bias Tes</h3>
+ <p class="lesson-text">Analisis keadilan dan bias dalam pengukuran.</p>
+ <ul>
+  <li>Differential item functioning (DIF)</li>
+  <li>Measurement invariance</li>
+  <li>Adaptasi lintas budaya</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Psikometri Komputasional</td>
+     <td>Model IRT kompleks, machine learning</td>
+    </tr>
+    <tr>
+     <td>Psikometri Pendidikan</td>
+     <td>Asesmen skala besar (PISA, TIMSS)</td>
+    </tr>
+    <tr>
+     <td>Psikometri Klinis</td>
+     <td>Validasi instrumen diagnostik</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Teori Tes Klasik (CTT)</h3>
+ <p class="lesson-text">CTT mengasumsikan bahwa skor teramati $X$ adalah jumlah dari skor sebenarnya $T$ dan error $E$. Dari asumsi ini, reliabilitas didefinisikan sebagai:</p>
+ <p class="lesson-text">$$\rho_{XX} = \frac{\sigma_T^2}{\sigma_X^2}$$</p>
+ <p class="lesson-text">dengan $\rho_{XX}$ = koefisien reliabilitas. Nilai reliabilitas berkisar 0–1; nilai ≥ 0,70 umumnya dianggap memadai untuk penelitian, dan ≥ 0,90 untuk keputusan individual (misalnya diagnosis klinis).</p>
+ <p class="lesson-text">Standard error of measurement (SEM) menggambarkan ketidakpastian skor individu:</p>
+ <p class="lesson-text">$$\text{SEM} = \sigma_X \sqrt{1 - \rho_{XX}}$$</p>
+ <p class="lesson-text">dengan $\sigma_X$ = standar deviasi skor teramati. SEM lebih kecil untuk tes yang lebih reliabel — dan dipakai untuk membangun interval kepercayaan di sekitar skor individu.</p>
+
+ <h3 class="lesson-subheading">Konsistensi Internal</h3>
+ <p class="lesson-text">Koefisien alpha Cronbach (1951) mengukur konsistensi internal — seberapa konsisten butir-butir dalam tes mengukur konstruk yang sama:</p>
+ <p class="lesson-text">$$\alpha = \frac{k}{k-1}\left(1 - \frac{\sum_{i=1}^{k}\sigma_i^2}{\sigma_X^2}\right)$$</p>
+ <p class="lesson-text">dengan $k$ = jumlah butir, $\sigma_i^2$ = varians butir ke-$i$, dan $\sigma_X^2$ = varians skor total. Alpha mengasumsikan butir-butir bersifat congeneric (mengukur konstruk yang sama dengan bobot berbeda).</p>
+ <p class="lesson-text">KR-20 (Kuder–Richardson) adalah versi untuk butir dikotomis. Untuk tes dengan butir dikotomis, KR-20 dan alpha memberikan nilai yang sama jika diterapkan pada data yang sesuai.</p>
+
+ <h3 class="lesson-subheading">Rumus Spearman–Brown</h3>
+ <p class="lesson-text">Untuk memprediksi reliabilitas tes setelah panjangnya diubah (ditambah atau dikurangi):</p>
+ <p class="lesson-text">$$r_n = \frac{n \cdot r}{1 + (n-1) \cdot r}$$</p>
+ <p class="lesson-text">dengan $r_n$ = reliabilitas tes baru, $r$ = reliabilitas tes awal, dan $n$ = faktor pengali panjang tes. Contoh: jika tes dengan reliabilitas 0,70 digandakan panjangnya ($n = 2$), reliabilitas menjadi sekitar 0,82. Ini menjelaskan mengapa tes yang lebih panjang cenderung lebih reliabel — dengan diminishing returns.</p>
+
+ <h3 class="lesson-subheading">Validitas</h3>
+ <p class="lesson-text">Validitas bukan sifat instrumen itu sendiri, tetapi kesimpulan yang ditarik dari skor dalam konteks tertentu. Messick (1995) mengusulkan lima aspek validitas dalam teori validitas terpadu:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Pertanyaan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Content</td>
+     <td>Apakah isi tes mencakup domain yang diukur?</td>
+    </tr>
+    <tr>
+     <td>Substantive</td>
+     <td>Apakah proses respons sesuai dengan teori konstruk?</td>
+    </tr>
+    <tr>
+     <td>Structural</td>
+     <td>Apakah skor mencerminkan struktur konstruk?</td>
+    </tr>
+    <tr>
+     <td>Generalizability</td>
+     <td>Apakah skor dapat digeneralisasi lintas waktu, tempat, dan populasi?</td>
+    </tr>
+    <tr>
+     <td>External</td>
+     <td>Apakah skor berkorelasi dengan variabel lain sesuai prediksi?</td>
+    </tr>
+    <tr>
+     <td>Consequential</td>
+     <td>Apakah penggunaan tes memiliki konsekuensi yang diinginkan dan bebas dari efek samping?</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Pembagian klasik validitas: content (seberapa baik isi mewakili domain), criterion (korelasi dengan kriteria eksternal — concurrent atau predictive), dan construct (seberapa baik skor mencerminkan konstruk teoritis — melalui convergent dan discriminant validity).</p>
+
+ <h3 class="lesson-subheading">Teori Respons Butir (IRT)</h3>
+ <p class="lesson-text">IRT memodelkan probabilitas respons butir sebagai fungsi dari karakteristik butir dan kemampuan individu ($\theta$). Model Rasch (1PL) menyatakan:</p>
+ <p class="lesson-text">$$P(\theta) = \frac{1}{1 + e^{-(\theta - b)}}$$</p>
+ <p class="lesson-text">dengan $P(\theta)$ = probabilitas jawaban benar, $\theta$ = kemampuan individu, dan $b$ = tingkat kesulitan butir. Model 2PL menambahkan parameter diskriminasi $a$, dan model 3PL menambahkan parameter tebakan (guessing) $c$:</p>
+ <p class="lesson-text">$$P(\theta) = c + \frac{1-c}{1 + e^{-a(\theta - b)}}$$</p>
+ <p class="lesson-text">Keunggulan IRT dibandingkan CTT: (1) parameter butir tidak bergantung pada sampel, (2) kemampuan individu tidak bergantung pada tes, dan (3) memungkinkan computerized adaptive testing (CAT) — di mana butir dipilih sesuai tingkat kemampuan individu.</p>
+ <p class="lesson-text">Information function suatu butir mengukur seberapa baik butir tersebut mengukur kemampuan pada tingkat $\theta$ tertentu. Informasi tes adalah jumlah informasi butir-butirnya. Semakin tinggi informasi pada rentang tertentu, semakin presisi pengukuran pada rentang tersebut.</p>
+
+ <h3 class="lesson-subheading">Skala Pengukuran (Stevens)</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Skala</th>
+     <th>Ciri</th>
+     <th>Operasi yang Sah</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Nominal</td>
+     <td>Kategori tanpa urutan</td>
+     <td>Kesetaraan</td>
+     <td>Jenis kelamin, agama</td>
+    </tr>
+    <tr>
+     <td>Ordinal</td>
+     <td>Urutan tanpa jarak sama</td>
+     <td>Perbandingan</td>
+     <td>Peringkat, skala Likert</td>
+    </tr>
+    <tr>
+     <td>Interval</td>
+     <td>Jarak sama, tanpa nol absolut</td>
+     <td>Penjumlahan, pengurangan</td>
+     <td>Suhu °C, skor IQ</td>
+    </tr>
+    <tr>
+     <td>Rasio</td>
+     <td>Jarak sama, dengan nol absolut</td>
+     <td>Semua operasi aritmatika</td>
+     <td>Berat, tinggi, waktu reaksi</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Skor Standar</h3>
+ <p class="lesson-text">Skor mentah sering ditransformasi menjadi skor standar agar dapat diinterpretasi relatif terhadap norma:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Skor</th>
+     <th>Rata-rata</th>
+     <th>Standar Deviasi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>z-score</td>
+     <td>0</td>
+     <td>1</td>
+    </tr>
+    <tr>
+     <td>T-score</td>
+     <td>50</td>
+     <td>10</td>
+    </tr>
+    <tr>
+     <td>IQ (Wechsler)</td>
+     <td>100</td>
+     <td>15</td>
+    </tr>
+    <tr>
+     <td>Stanine</td>
+     <td>5</td>
+     <td>2</td>
+    </tr>
+    <tr>
+     <td>Persentil</td>
+     <td>50 (median)</td>
+     <td>—</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Rumus z-score:</p>
+ <p class="lesson-text">$$z = \frac{X - \bar{X}}{s}$$</p>
+ <p class="lesson-text">dengan $X$ = skor mentah, $\bar{X}$ = rata-rata sampel, dan $s$ = standar deviasi sampel. Skor standar memungkinkan perbandingan skor dari tes berbeda dan interpretasi relatif terhadap populasi.</p>
+
+ <h3 class="lesson-subheading">Differential Item Functioning (DIF)</h3>
+ <p class="lesson-text">DIF terjadi ketika individu dengan tingkat kemampuan yang sama tetapi berasal dari kelompok berbeda memiliki probabilitas berbeda untuk menjawab benar suatu butir. DIF tidak otomatis berarti bias — bisa jadi perbedaan relevan (misalnya pengalaman) — tetapi DIF yang sistematis dapat mengindikasikan bias butir dan memerlukan revisi atau penghapusan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Hukum dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Model CTT: X = T + E</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Keterangan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Pernyataan</td>
+     <td>Skor teramati = skor sebenarnya + error acak</td>
+    </tr>
+    <tr>
+     <td>Asumsi</td>
+     <td>Error acak, rata-rata nol, tidak berkorelasi dengan T</td>
+    </tr>
+    <tr>
+     <td>Implikasi</td>
+     <td>Reliabilitas = proporsi varians T terhadap varians X</td>
+    </tr>
+    <tr>
+     <td>Keterbatasan</td>
+     <td>Parameter bergantung sampel; tidak cocok untuk CAT</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Reliabilitas dan SEM</h3>
+ <p class="lesson-text">Reliabilitas menyatakan konsistensi pengukuran; SEM menyatakan ketidakpastian skor individu:</p>
+ <p class="lesson-text">$$\text{SEM} = \sigma_X \sqrt{1 - \rho_{XX}}$$</p>
+ <p class="lesson-text">Interval kepercayaan 95% di sekitar skor individu kira-kira $X \pm 1{,}96 \cdot \text{SEM}$. SEM penting untuk interpretasi skor individu — dua skor yang berbeda kurang dari 1,96·SEM tidak dapat dianggap berbeda secara signifikan.</p>
+
+ <h3 class="lesson-subheading">Alpha Cronbach</h3>
+ <p class="lesson-text">Koefisien konsistensi internal untuk butir congeneric:</p>
+ <p class="lesson-text">$$\alpha = \frac{k}{k-1}\left(1 - \frac{\sum \sigma_i^2}{\sigma_X^2}\right)$$</p>
+ <p class="lesson-text">Alpha bukan ukuran unidimensionalitas — alpha tinggi bisa terjadi meskipun data multidimensi. Untuk analisis dimensi, diperlukan analisis faktor atau IRT.</p>
+
+ <h3 class="lesson-subheading">Spearman–Brown</h3>
+ <p class="lesson-text">Prediksi reliabilitas jika panjang tes diubah:</p>
+ <p class="lesson-text">$$r_n = \frac{n \cdot r}{1 + (n-1) \cdot r}$$</p>
+ <p class="lesson-text">Prinsip ini menjelaskan mengapa menambah butir meningkatkan reliabilitas — dengan diminishing returns. Menggandakan panjang tes dengan reliabilitas awal 0,70 menghasilkan reliabilitas ~0,82; menggandakan lagi menjadi ~0,90.</p>
+
+ <h3 class="lesson-subheading">Model Rasch (1PL)</h3>
+ <p class="lesson-text">Model IRT paling sederhana, dengan satu parameter butir (kesulitan):</p>
+ <p class="lesson-text">$$P(\theta) = \frac{1}{1 + e^{-(\theta - b)}}$$</p>
+ <p class="lesson-text">Model Rasch memiliki sifat <em>specific objectivity</em> — perbandingan kemampuan individu tidak bergantung pada butir yang dipakai, dan perbandingan kesulitan butir tidak bergantung pada sampel individu. Sifat ini menjadikan Rasch populer untuk pengukuran skala besar seperti PISA.</p>
+
+ <h3 class="lesson-subheading">Skala Pengukuran Stevens</h3>
+ <p class="lesson-text">Empat tingkat pengukuran — nominal, ordinal, interval, rasio — menentukan operasi statistik yang sah. Kesalahan umum: memperlakukan data ordinal (misalnya skor Likert) sebagai interval tanpa justifikasi. Analisis statistik parametrik memerlukan setidaknya skala interval; data ordinal memerlukan statistik non-parametrik atau model khusus (misalnya IRT).</p>
+
+ <h3 class="lesson-subheading">Prinsip Validitas Terpadu (Messick)</h3>
+ <p class="lesson-text">Validitas bukan "sifat" instrumen, melainkan kesimpulan yang ditarik dari skor dalam konteks tertentu — dan harus didukung oleh bukti dari berbagai sumber (content, substantive, structural, generalizability, external, consequential). Validasi adalah proses berkelanjutan, bukan properti sekali jadi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Asesmen Pendidikan</h3>
+ <p class="lesson-text">Psikometri menjadi dasar asesmen pendidikan — dari ujian sekolah sampai asesmen internasional seperti PISA dan TIMSS. IRT memungkinkan computerized adaptive testing (CAT), di mana butir dipilih secara adaptif sesuai kemampuan siswa — meningkatkan presisi dan efisiensi pengukuran.</p>
+
+ <h3 class="lesson-subheading">Psikologi Klinis</h3>
+ <p class="lesson-text">Instrumen seperti MMPI, WAIS, BDI (Beck Depression Inventory), dan SCID dikembangkan dan divalidasi dengan prinsip psikometri. Diagnosis klinis memerlukan instrumen yang reliabel dan sahih, karena keputusan tentang individu memiliki konsekuensi besar.</p>
+
+ <h3 class="lesson-subheading">Seleksi Karyawan</h3>
+ <p class="lesson-text">Psikometri dipakai dalam seleksi dan penempatan karyawan — dari tes kemampuan kognitif sampai inventori kepribadian. Validitas prediktif (seberapa baik skor memprediksi kinerja) menjadi kriteria utama. Namun, penggunaan tes harus memperhatikan fairness dan menghindari diskriminasi.</p>
+
+ <h3 class="lesson-subheading">Penelitian Psikologi</h3>
+ <p class="lesson-text">Hampir semua penelitian psikologi kuantitatif bergantung pada instrumen yang dikembangkan dengan prinsip psikometri. Validitas dan reliabilitas instrumen menentukan kualitas data dan kesimpulan yang dapat ditarik.</p>
+
+ <h3 class="lesson-subheading">Pengukuran Sikap dan Opini</h3>
+ <p class="lesson-text">Survei opini publik, penelitian pemasaran, dan studi sikap memakai prinsip psikometri untuk merancang kuesioner yang valid dan reliabel. Skala Likert adalah salah satu format paling banyak dipakai.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Kesehatan: pengukuran kualitas hidup dan gejala klinis</li>
+  <li>Organisasi: survei kepuasan kerja dan budaya organisasi</li>
+  <li>Kebijakan publik: pengukuran dampak program</li>
+  <li>Teknologi: validasi kuesioner UX dan usability</li>
+  <li>Olahraga: pengukuran performa dan motivasi atlet</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Francis Galton</h3>
+ <p class="lesson-text">Galton (1822–1911) adalah polymath Inggris yang meletakkan dasar psikometri — mengukur perbedaan individu dalam kemampuan mental dan fisik, mengembangkan metode statistik untuk menganalisis data, dan memperkenalkan konsep korelasi. Ia juga memperkenalkan penggunaan kuesioner dan teknik pengukuran antropometrik.</p>
+
+ <h3 class="lesson-subheading">Karl Pearson</h3>
+ <p class="lesson-text">Pearson (1857–1936) adalah matematikawan Inggris yang mengembangkan koefisien korelasi product-moment — alat statistik fundamental dalam psikometri. Karyanya tentang distribusi statistik dan pengujian hipotesis meletakkan dasar analisis kuantitatif dalam psikologi.</p>
+
+ <h3 class="lesson-subheading">Charles Spearman</h3>
+ <p class="lesson-text">Spearman (1863–1945) adalah psikolog Inggris yang mengembangkan analisis faktor dan teori inteligensi dua faktor (g dan s). Ia juga mengembangkan rumus Spearman–Brown untuk memprediksi reliabilitas setelah perubahan panjang tes, serta koefisien korelasi peringkat (Spearman's rho).</p>
+
+ <h3 class="lesson-subheading">L.L. Thurstone</h3>
+ <p class="lesson-text">Thurstone (1887–1955) adalah psikolog Amerika yang mengembangkan analisis faktor multiple-factor — menunjukkan bahwa inteligensi terdiri atas beberapa faktor primer, bukan hanya satu faktor g. Ia juga mengembangkan skala Thurstone untuk pengukuran sikap.</p>
+
+ <h3 class="lesson-subheading">Rensis Likert</h3>
+ <p class="lesson-text">Likert (1903–1981) adalah psikolog sosial Amerika yang mengembangkan skala Likert (1932) — format pengukuran sikap dengan butir-butir yang dinilai pada rentang setuju–tidak setuju. Skala ini menjadi salah satu format paling banyak dipakai dalam penelitian psikologi dan survei.</p>
+
+ <h3 class="lesson-subheading">Lee Cronbach</h3>
+ <p class="lesson-text">Cronbach (1916–2001) adalah psikolog Amerika yang mengembangkan koefisien alpha (1951) untuk mengukur konsistensi internal, serta memberikan kontribusi besar pada teori validitas dan metodologi penelitian. Alpha Cronbach menjadi salah satu statistik paling banyak dilaporkan dalam penelitian psikologi.</p>
+
+ <h3 class="lesson-subheading">Georg Rasch</h3>
+ <p class="lesson-text">Rasch (1901–1980) adalah matematikawan Denmark yang mengembangkan model pengukuran Rasch (1960) — model IRT satu parameter dengan sifat <em>specific objectivity</em>. Model ini menjadi fondasi IRT dan banyak dipakai dalam asesmen pendidikan internasional.</p>
+
+ <h3 class="lesson-subheading">Frederic Lord</h3>
+ <p class="lesson-text">Lord (1912–2000) adalah psikometrisi Amerika yang mengembangkan fondasi IRT modern dan teori skor sebenarnya. Karyanya tentang model 2PL dan 3PL menjadi rujukan standar dalam pengukuran psikologis.</p>
+
+ <h3 class="lesson-subheading">Allan Birnbaum</h3>
+ <p class="lesson-text">Birnbaum (1923–2015) adalah psikometrisi Amerika yang mengembangkan model logistik 2PL dan 3PL untuk IRT — memperluas model Rasch dengan parameter diskriminasi dan tebakan. Model-model ini menjadi standar dalam asesmen modern.</p>
+
+ <h3 class="lesson-subheading">David Wechsler</h3>
+ <p class="lesson-text">Wechsler (1896–1981) adalah psikolog Rumania-Amerika yang mengembangkan skala inteligensi Wechsler (WAIS untuk dewasa, WISC untuk anak) — instrumen paling banyak dipakai dalam asesmen inteligensi. Skala Wechsler memakai skor IQ dengan rata-rata 100 dan standar deviasi 15, serta mencakup subtes verbal dan performance.</p>
+
+ <h3 class="lesson-subheading">Samuel Messick</h3>
+ <p class="lesson-text">Messick (1931–1998) adalah psikolog Amerika yang mengembangkan teori validitas terpadu (1989, 1995) — bahwa validitas bukan "sifat" instrumen, tetapi kesimpulan yang harus didukung oleh bukti dari berbagai sumber, termasuk konsekuensi sosial dari penggunaan tes. Teorinya mengubah cara psikometrisi memikirkan validitas.</p>
+
+ <h3 class="lesson-subheading">John Carroll</h3>
+ <p class="lesson-text">Carroll (1916–2003) adalah psikolog Amerika yang mengembangkan Three-Stratum Theory of Cognitive Abilities (1993) — kerangka komprehensif tentang struktur inteligensi manusia berdasarkan analisis faktor ekstensif. Karyanya menjadi rujukan standar dalam studi inteligensi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Psikometri</strong> — cabang psikologi yang mempelajari teori dan metode pengukuran konstruk psikologis.</li>
+  <li><strong>Konstruk</strong> — atribut psikologis yang tidak dapat diamati langsung (inteligensi, kepribadian, sikap).</li>
+  <li><strong>Teori Tes Klasik (CTT)</strong> — kerangka pengukuran dengan asumsi $X = T + E$.</li>
+  <li><strong>Skor teramati ($X$)</strong> — skor yang diperoleh dari instrumen.</li>
+  <li><strong>Skor sebenarnya ($T$)</strong> — skor hipotetis tanpa error.</li>
+  <li><strong>Error ($E$)</strong> — komponen acak yang memengaruhi skor teramati.</li>
+  <li><strong>Reliabilitas</strong> — konsistensi pengukuran.</li>
+  <li><strong>Validitas</strong> — sejauh mana instrumen mengukur apa yang seharusnya diukur.</li>
+  <li><strong>SEM (Standard Error of Measurement)</strong> — ketidakpastian skor individu.</li>
+  <li><strong>Alpha Cronbach</strong> — koefisien konsistensi internal.</li>
+  <li><strong>KR-20</strong> — koefisien konsistensi internal untuk butir dikotomis.</li>
+  <li><strong>Test–retest reliability</strong> — reliabilitas dari pengukuran ulang pada waktu berbeda.</li>
+  <li><strong>Parallel forms reliability</strong> — reliabilitas antara dua versi tes.</li>
+  <li><strong>Split-half reliability</strong> — reliabilitas antara dua paruh tes.</li>
+  <li><strong>Inter-rater reliability</strong> — konsistensi antar-penilai.</li>
+  <li><strong>Cohen's kappa</strong> — statistik untuk kesepakatan antar-penilai.</li>
+  <li><strong>Content validity</strong> — sejauh mana isi tes mencakup domain.</li>
+  <li><strong>Criterion validity</strong> — korelasi skor dengan kriteria eksternal.</li>
+  <li><strong>Concurrent validity</strong> — validitas kriteria diukur pada waktu yang sama.</li>
+  <li><strong>Predictive validity</strong> — validitas kriteria untuk memprediksi masa depan.</li>
+  <li><strong>Construct validity</strong> — sejauh mana skor mencerminkan konstruk teoritis.</li>
+  <li><strong>Convergent validity</strong> — korelasi dengan instrumen yang mengukur konstruk serupa.</li>
+  <li><strong>Discriminant validity</strong> — tidak berkorelasi dengan instrumen yang mengukur konstruk berbeda.</li>
+  <li><strong>Face validity</strong> — seberapa relevan tes tampak bagi pengamat.</li>
+  <li><strong>Validitas terpadu (Messick)</strong> — teori validitas yang mencakup content, substantive, structural, generalizability, external, dan consequential.</li>
+  <li><strong>Teori Respons Butir (IRT)</strong> — kerangka pengukuran modern berbasis model probabilistik.</li>
+  <li><strong>Model Rasch (1PL)</strong> — model IRT dengan satu parameter butir (kesulitan).</li>
+  <li><strong>Model 2PL</strong> — model IRT dengan parameter kesulitan dan diskriminasi.</li>
+  <li><strong>Model 3PL</strong> — model IRT dengan parameter kesulitan, diskriminasi, dan tebakan.</li>
+  <li><strong>Parameter butir</strong> — karakteristik butir dalam IRT ($a$, $b$, $c$).</li>
+  <li><strong>Parameter kemampuan ($\theta$)</strong> — tingkat kemampuan individu dalam IRT.</li>
+  <li><strong>Information function</strong> — presisi butir atau tes pada tingkat $\theta$ tertentu.</li>
+  <li><strong>Computerized adaptive testing (CAT)</strong> — tes adaptif berbasis IRT.</li>
+  <li><strong>Analisis faktor</strong> — metode untuk mengidentifikasi dimensi laten.</li>
+  <li><strong>EFA (Exploratory Factor Analysis)</strong> — analisis faktor eksploratori.</li>
+  <li><strong>CFA (Confirmatory Factor Analysis)</strong> — analisis faktor konfirmatori.</li>
+  <li><strong>Faktor laten</strong> — variabel yang tidak teramati langsung.</li>
+  <li><strong>Factor loading</strong> — korelasi antara butir dan faktor.</li>
+  <li><strong>Eigenvalue</strong> — ukuran varians yang dijelaskan oleh faktor.</li>
+  <li><strong>Scree plot</strong> — grafik untuk menentukan jumlah faktor.</li>
+  <li><strong>Rotasi faktor</strong> — transformasi untuk interpretasi faktor yang lebih jelas.</li>
+  <li><strong>Skala pengukuran</strong> — nominal, ordinal, interval, rasio (Stevens).</li>
+  <li><strong>Nominal</strong> — skala kategori tanpa urutan.</li>
+  <li><strong>Ordinal</strong> — skala dengan urutan tanpa jarak sama.</li>
+  <li><strong>Interval</strong> — skala dengan jarak sama tanpa nol absolut.</li>
+  <li><strong>Rasio</strong> — skala dengan jarak sama dan nol absolut.</li>
+  <li><strong>Skala Likert</strong> — format pengukuran sikap dengan rentang setuju–tidak setuju.</li>
+  <li><strong>Skala Thurstone</strong> — format pengukuran sikap dengan penilaian butir oleh panel ahli.</li>
+  <li><strong>Skala Guttman</strong> — skala kumulatif di mana persetujuan pada satu butir menyiratkan persetujuan pada butir sebelumnya.</li>
+  <li><strong>Skor standar</strong> — skor yang telah ditransformasi relatif terhadap norma.</li>
+  <li><strong>z-score</strong> — skor standar dengan rata-rata 0 dan standar deviasi 1.</li>
+  <li><strong>T-score</strong> — skor standar dengan rata-rata 50 dan standar deviasi 10.</li>
+  <li><strong>IQ</strong> — skor inteligensi dengan rata-rata 100 dan standar deviasi 15 (Wechsler).</li>
+  <li><strong>Stanine</strong> — skor standar dengan skala 1–9.</li>
+  <li><strong>Persentil</strong> — posisi relatif dalam distribusi (0–100).</li>
+  <li><strong>Norma</strong> — data referensi untuk interpretasi skor.</li>
+  <li><strong>DIF (Differential Item Functioning)</strong> — perbedaan fungsi butir antar-kelompok.</li>
+  <li><strong>Measurement invariance</strong> — kesetaraan pengukuran antar-kelompok.</li>
+  <li><strong>Fairness</strong> — keadilan instrumen terhadap semua kelompok.</li>
+  <li><strong>Bias tes</strong> — bias sistematis yang menguntungkan atau merugikan kelompok tertentu.</li>
+  <li><strong>Item difficulty</strong> — proporsi individu yang menjawab benar (dalam CTT).</li>
+  <li><strong>Item discrimination</strong> — kemampuan butir membedakan individu berkemampuan tinggi dan rendah.</li>
+  <li><strong>Item analysis</strong> — analisis karakteristik butir.</li>
+  <li><strong>Blueprint tes</strong> — rencana distribusi butir berdasarkan domain.</li>
+  <li><strong>Reliabilitas konsistensi internal</strong> — konsistensi antar-butir dalam tes.</li>
+  <li><strong>Unidimensionalitas</strong> — asumsi bahwa tes mengukur satu konstruk.</li>
+  <li><strong>Spesific objectivity (Rasch)</strong> — sifat model Rasch di mana perbandingan tidak bergantung pada sampel/butir.</li>
+  <li><strong>PISA</strong> — Programme for International Student Assessment.</li>
+  <li><strong>TIMSS</strong> — Trends in International Mathematics and Science Study.</li>
+  <li><strong>WAIS</strong> — Wechsler Adult Intelligence Scale.</li>
+  <li><strong>WISC</strong> — Wechsler Intelligence Scale for Children.</li>
+  <li><strong>MMPI</strong> — Minnesota Multiphasic Personality Inventory.</li>
+  <li><strong>BDI</strong> — Beck Depression Inventory.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
