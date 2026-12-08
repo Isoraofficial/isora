@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Biokimia — Kimia</title>
+ <meta name="description" content="Pengenalan Biokimia: pengertian, sejarah, sub-bidang, biomolekul, enzim, metabolisme, dan penerapannya dalam kedokteran dan bioteknologi.">
+ <script src="/assets/core/head.js"></script>
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Biokimia</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Biokimia?</h2>
+ <p class="lesson-text"><strong>Biokimia adalah cabang ilmu yang mempelajari reaksi dan proses kimia yang terjadi di dalam makhluk hidup — struktur, fungsi, dan interaksi biomolekul seperti protein, karbohidrat, lipid, dan asam nukleat.</strong></p>
+ <p class="lesson-text">Jika kimia organik bertanya "bagaimana senyawa karbon bereaksi?", biokimia bertanya: "bagaimana senyawa-senyawa itu bekerja bersama dalam sistem hidup — bagaimana enzim mengkatalisis reaksi, bagaimana sel memperoleh dan menggunakan energi, dan bagaimana informasi genetik diwujudkan menjadi molekul fungsional?"</p>
+ <p class="lesson-text">Istilah "biokimia" berasal dari kata Yunani <em>bios</em> ("kehidupan") dan kata Arab <em>al-kīmiyā</em> ("kimia"). Istilah ini mulai populer pada akhir abad ke-19, tetapi sebagai disiplin mandiri baru diakui pada awal abad ke-20 — ketika kimia organik, fisika, dan biologi bertemu untuk menjelaskan fenomena kehidupan pada tingkat molekuler.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Biokimia</h2>
+ <p class="lesson-text">Biokimia adalah "kimia kehidupan". Ia menjelaskan bagaimana makhluk hidup — dari bakteri sampai manusia — menjalankan fungsi vitalnya melalui reaksi kimia yang terkoordinasi. Tidak ada fenomena biologis yang tidak melibatkan molekul dan reaksi kimia.</p>
+ <p class="lesson-text">Inti dari biokimia adalah gagasan bahwa sistem hidup tunduk pada hukum fisika dan kimia yang sama dengan materi tak hidup. Namun sistem hidup juga memiliki ciri khas: mereka mempertahankan organisasi internal jauh dari kesetimbangan termodinamika — yang hanya mungkin terjadi dengan pasokan energi yang terus-menerus. "Mata uang energi" utama sel adalah ATP (adenosin trifosfat). Hidrolisis ATP menjadi ADP dan fosfat melepaskan energi bebas:</p>
+ <p class="lesson-text">$$\text{ATP} + \text{H}_2\text{O} \to \text{ADP} + \text{P}_i + 30{,}5\ \text{kJ/mol}$$</p>
+ <p class="lesson-text">Nilai $\Delta G^\circ$ ini — sekitar $-30{,}5$ kJ/mol pada kondisi standar biokimia (pH 7, 25 °C, 1 M) — memberikan energi bagi sebagian besar proses endergonik di dalam sel.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Biokimia bukan sekadar "kimia organik yang terjadi di makhluk hidup". Ia memiliki kerangka tersendiri — fokus pada kesetimbangan energi, katalisis enzim, regulasi metabolisme, dan struktur makromolekul. Namun biokimia tetap berakar pada prinsip-prinsip kimia dan fisika: hukum termodinamika, ikatan kimia, kinetika, dan mekanika kuantum semuanya berlaku.</p>
+ </div>
+ <p class="lesson-text">Karena itu, biokimia menjadi fondasi banyak bidang lain. Kedokteran memakainya untuk memahami penyakit dan merancang obat. Bioteknologi memakainya untuk rekayasa protein dan produksi biologis. Pertanian memakainya untuk memahami fisiologi tanaman dan ternak. Ilmu pangan memakainya untuk kualitas dan keamanan pangan. Ilmu forensik memakainya untuk identifikasi DNA dan analisis racun.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Biokimia</h2>
+ <p class="lesson-text">Biokimia berkembang dari kimia fisiologis abad ke-18 dan ke-19 menjadi ilmu molekuler modern yang menjembatani kimia dan biologi.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Tokoh Kunci</th>
+     <th>Kontribusi</th>
+     <th>Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kimia Fisiologis</td>
+     <td>1770-an</td>
+     <td>Lavoisier, Priestley</td>
+     <td>Respirasi sebagai pembakaran oksigen</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Fotosintesis</td>
+     <td>1779</td>
+     <td>Jan Ingenhousz</td>
+     <td>Peran cahaya dalam fotosintesis</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Katalisis Enzim</td>
+     <td>1833</td>
+     <td>Payen, Persoz</td>
+     <td>Isolasi amilase (diastase) pertama</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Enzim</td>
+     <td>1877</td>
+     <td>Wilhelm Kühne</td>
+     <td>Istilah "enzim"</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Kinetika Enzim</td>
+     <td>1913</td>
+     <td>Michaelis, Menten</td>
+     <td>Persamaan Michaelis–Menten</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Siklus Metabolik</td>
+     <td>1937</td>
+     <td>Hans Krebs</td>
+     <td>Siklus asam sitrat (Krebs)</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>DNA</td>
+     <td>1953</td>
+     <td>Watson, Crick, Franklin</td>
+     <td>Struktur heliks ganda DNA</td>
+     <td>Molecular Structure of Nucleic Acids</td>
+    </tr>
+    <tr>
+     <td>Protein</td>
+     <td>1958–1960</td>
+     <td>Perutz, Kendrew</td>
+     <td>Struktur tiga dimensi pertama protein</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Kode Genetik</td>
+     <td>1961–1966</td>
+     <td>Nirenberg, Khorana, Holley</td>
+     <td>Pemecahan kode genetik</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>PCR</td>
+     <td>1983</td>
+     <td>Kary Mullis</td>
+     <td>Reaksi berantai polimerase</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Modern</td>
+     <td>1990–sekarang</td>
+     <td>Berbagai laboratorium</td>
+     <td>Genomika, proteomika, CRISPR, cryo-EM</td>
+     <td>—</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Biokimia Struktural</h3>
+ <p class="lesson-text">Mempelajari struktur tiga dimensi biomolekul dan hubungannya dengan fungsi.</p>
+ <ul>
+  <li>Struktur protein (primer, sekunder, tersier, kuaterner)</li>
+  <li>Struktur asam nukleat dan kompleks DNA–protein</li>
+  <li>Metode penentuan struktur: kristalografi sinar-X, NMR, cryo-EM</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Enzimologi</h3>
+ <p class="lesson-text">Mempelajari enzim — katalis biologis yang mempercepat reaksi dengan selektivitas tinggi.</p>
+ <ul>
+  <li>Mekanisme katalisis enzim</li>
+  <li>Kinetika enzim (Michaelis–Menten, inhibisi)</li>
+  <li>Regulasi aktivitas enzim dan koenzim</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Metabolisme</h3>
+ <p class="lesson-text">Mempelajari seluruh reaksi kimia dalam sel — bagaimana nutrisi diubah menjadi energi dan biomolekul.</p>
+ <ul>
+  <li>Glikolisis dan respirasi sel</li>
+  <li>Siklus asam sitrat (Krebs) dan fosforilasi oksidatif</li>
+  <li>Metabolisme lipid, asam amino, dan nukleotida</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Biologi Molekuler</h3>
+ <p class="lesson-text">Mempelajari aliran informasi genetik: replikasi DNA, transkripsi RNA, dan translasi protein.</p>
+ <ul>
+  <li>Replikasi, transkripsi, dan translasi</li>
+  <li>Regulasi ekspresi gen</li>
+  <li>Mutasi dan perbaikan DNA</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Bioenergetika</h3>
+ <p class="lesson-text">Mempelajari transformasi energi dalam sistem hidup — dari fotosintesis sampai sintesis ATP.</p>
+ <ul>
+  <li>Termodinamika reaksi biokimia</li>
+  <li>Fosforilasi oksidatif dan fotofosforilasi</li>
+  <li>Gradien elektrokimia dan transpor membran</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Biokimia Klinis</h3>
+ <p class="lesson-text">Menerapkan biokimia untuk diagnosis, pemantauan, dan pengobatan penyakit.</p>
+ <ul>
+  <li>Penanda biokimia penyakit</li>
+  <li>Gangguan metabolisme bawaan</li>
+  <li>Farmakologi biokimia dan desain obat</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Objek</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Genomika dan Proteomika</td>
+     <td>Genom dan proteom lengkap</td>
+     <td>Sekuensing, analisis fungsi skala besar</td>
+    </tr>
+    <tr>
+     <td>Biokimia Komputasi</td>
+     <td>Model molekuler biologis</td>
+     <td>Docking, simulasi dinamika molekuler</td>
+    </tr>
+    <tr>
+     <td>Biokimia Sintetis</td>
+     <td>Sistem biologis buatan</td>
+     <td>Rekayasa jalur metabolik dan sel sintetis</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Empat Kelas Biomolekul Utama</h3>
+ <p class="lesson-text">Kehidupan dibangun dari empat kelas utama biomolekul, masing-masing dengan fungsi khas:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kelas</th>
+     <th>Monomer</th>
+     <th>Fungsi Utama</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Protein</td>
+     <td>Asam amino</td>
+     <td>Katalisis, struktur, transpor, sinyal</td>
+     <td>Enzim, hemoglobin, antibodi</td>
+    </tr>
+    <tr>
+     <td>Karbohidrat</td>
+     <td>Monosakarida</td>
+     <td>Sumber energi, struktur, pengenalan sel</td>
+     <td>Glukosa, glikogen, selulosa</td>
+    </tr>
+    <tr>
+     <td>Lipid</td>
+     <td>Asam lemak dan gliserol</td>
+     <td>Membran, penyimpanan energi, sinyal</td>
+     <td>Fosfolipid, trigliserida, kolesterol</td>
+    </tr>
+    <tr>
+     <td>Asam Nukleat</td>
+     <td>Nukleotida</td>
+     <td>Penyimpanan dan transmisi informasi genetik</td>
+     <td>DNA, RNA</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Struktur Protein</h3>
+ <p class="lesson-text">Protein memiliki empat tingkat struktur yang menentukan fungsinya:</p>
+ <ul>
+  <li><strong>Struktur primer</strong> — urutan asam amino dalam rantai polipeptida, ditentukan oleh gen</li>
+  <li><strong>Struktur sekunder</strong> — pola lipatan lokal seperti α-heliks dan β-sheet, distabilkan oleh ikatan hidrogen</li>
+  <li><strong>Struktur tersier</strong> — lipatan tiga dimensi keseluruhan satu rantai polipeptida, distabilkan oleh interaksi hidrofobik, ikatan hidrogen, jembatan garam, dan jembatan disulfida</li>
+  <li><strong>Struktur kuaterner</strong> — susunan beberapa rantai polipeptida (subunit) dalam satu kompleks fungsional</li>
+ </ul>
+ <p class="lesson-text">Struktur protein sangat ditentukan oleh lingkungannya. Denaturasi — hilangnya struktur tiga dimensi — dapat disebabkan oleh panas, pH ekstrem, atau pelarut organik, dan biasanya menghilangkan fungsi protein secara permanen.</p>
+
+ <h3 class="lesson-subheading">Kinetika Enzim: Persamaan Michaelis–Menten</h3>
+ <p class="lesson-text">Enzim mempercepat reaksi dengan menurunkan energi aktivasi melalui pembentukan kompleks enzim–substrat. Untuk reaksi enzimatik sederhana:</p>
+ <p class="lesson-text">$$E + S \rightleftharpoons ES \to E + P$$</p>
+ <p class="lesson-text">laju pembentukan produk mengikuti persamaan Michaelis–Menten:</p>
+ <p class="lesson-text">$$v = \frac{V_{\max}\,[S]}{K_m + [S]}$$</p>
+ <p class="lesson-text">dengan $V_{\max}$ laju maksimum, $[S]$ konsentrasi substrat, dan $K_m$ konstanta Michaelis — konsentrasi substrat pada laju setengah maksimum. Nilai $K_m$ adalah ukuran afinitas enzim terhadap substrat: $K_m$ kecil menandakan afinitas tinggi. Enzim dengan $K_m$ kecil mencapai laju maksimum pada konsentrasi substrat rendah.</p>
+
+ <h3 class="lesson-subheading">Bioenergetika: ATP dan Potensial Kimia</h3>
+ <p class="lesson-text">ATP adalah "mata uang energi" universal sel. Hidrolisisnya melepaskan energi bebas yang dapat dipakai untuk menjalankan reaksi endergonik:</p>
+ <p class="lesson-text">$$\text{ATP} + \text{H}_2\text{O} \to \text{ADP} + \text{P}_i \qquad \Delta G^\circ \approx -30{,}5\ \text{kJ/mol}$$</p>
+ <p class="lesson-text">Energi ini dilepaskan karena ikatan fosfat anhidrida dalam ATP memiliki energi bebas hidrolisis yang besar — hasil tolakan elektrostatik antar gugus fosfat bermuatan negatif, stabilisasi produk, dan hidrasi. Dalam sel, ATP diproduksi kembali melalui fosforilasi ADP yang digerakkan oleh gradien proton atau reaksi substrat.</p>
+
+ <h3 class="lesson-subheading">Glikolisis dan Respirasi Sel</h3>
+ <p class="lesson-text">Glikolisis adalah jalur metabolik yang mengubah glukosa menjadi piruvat, menghasilkan ATP dan NADH. Persamaan keseluruhan:</p>
+ <p class="lesson-text">$$\text{Glukosa} + 2\,\text{NAD}^+ + 2\,\text{ADP} + 2\,\text{P}_i \to 2\,\text{Piruvat} + 2\,\text{NADH} + 2\,\text{ATP}$$</p>
+ <p class="lesson-text">Dalam kondisi aerob, piruvat diubah menjadi asetil-KoA yang masuk ke siklus Krebs, dilanjutkan fosforilasi oksidatif di mitokondria. Hasil total per molekul glukosa:</p>
+ <p class="lesson-text">$$\text{Glukosa} + 6\,\text{O}_2 \to 6\,\text{CO}_2 + 6\,\text{H}_2\text{O} \qquad \Delta G^\circ \approx -2.870\ \text{kJ/mol}$$</p>
+ <p class="lesson-text">Sekitar 30–32 molekul ATP dihasilkan dari satu molekul glukosa dalam respirasi aerob — efisiensi sekitar 34% dari energi yang tersedia, jauh lebih tinggi dari mesin pembakaran biasa.</p>
+
+ <h3 class="lesson-subheading">Dogma Sentral Biologi Molekuler</h3>
+ <p class="lesson-text">Aliran informasi genetik mengikuti pola yang dikenal sebagai dogma sentral:</p>
+ <p class="lesson-text">$$\text{DNA} \to \text{RNA} \to \text{Protein}$$</p>
+ <p class="lesson-text">Informasi disimpan dalam DNA, disalin ke RNA melalui transkripsi, lalu diterjemahkan menjadi protein melalui translasi. Proses ini melibatkan kode genetik: setiap tiga nukleotida (kodon) mengode satu asam amino.</p>
+ <p class="lesson-text">Kode genetik bersifat universal (hampir semua organisme memakai kode yang sama), degeneratif (beberapa kodon dapat mengode asam amino yang sama), dan non-tumpang tindih. Ada 64 kodon yang mengode 20 asam amino standar, ditambah tiga kodon stop (UAA, UAG, UGA) dan satu kodon start (AUG).</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Hukum dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Termodinamika dalam Sistem Biologis</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Prinsip</th>
+     <th>Pernyataan</th>
+     <th>Implikasi Biologis</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Hukum I</td>
+     <td>Energi kekal; hanya berubah bentuk</td>
+     <td>Energi kimia makanan diubah menjadi ATP, kerja, dan panas</td>
+    </tr>
+    <tr>
+     <td>Hukum II</td>
+     <td>Entropi total alam semesta selalu meningkat</td>
+     <td>Organisme hidup mempertahankan keteraturan internal dengan meningkatkan entropi lingkungan</td>
+    </tr>
+    <tr>
+     <td>Energi bebas Gibbs</td>
+     <td>$\Delta G = \Delta H - T\Delta S$</td>
+     <td>Reaksi spontan jika $\Delta G < 0$; reaksi endergonik dipasangkan dengan hidrolisis ATP</td>
+    </tr>
+    <tr>
+     <td>Kesetimbangan</td>
+     <td>$\Delta G = 0$ pada kesetimbangan</td>
+     <td>Sistem hidup menjauh dari kesetimbangan dengan pasokan energi terus-menerus</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Persamaan Michaelis–Menten</h3>
+ <p class="lesson-text">Model kinetika enzim yang fundamental:</p>
+ <p class="lesson-text">$$v = \frac{V_{\max}\,[S]}{K_m + [S]}$$</p>
+ <p class="lesson-text">Bentuk linearisasi Lineweaver–Burk memudahkan penentuan parameter secara grafik:</p>
+ <p class="lesson-text">$$\frac{1}{v} = \frac{K_m}{V_{\max}}\cdot\frac{1}{[S]} + \frac{1}{V_{\max}}$$</p>
+ <p class="lesson-text">Dengan memplot $1/v$ terhadap $1/[S]$, diperoleh garis lurus dengan intersep-y $1/V_{\max}$ dan kemiringan $K_m/V_{\max}$.</p>
+
+ <h3 class="lesson-subheading">Jenis Inhibisi Enzim</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis</th>
+     <th>Mekanisme</th>
+     <th>Efek pada $V_{\max}$</th>
+     <th>Efek pada $K_m$</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kompetitif</td>
+     <td>Inhibitor bersaing dengan substrat di situs aktif</td>
+     <td>Tidak berubah</td>
+     <td>Meningkat</td>
+    </tr>
+    <tr>
+     <td>Non-kompetitif</td>
+     <td>Inhibitor terikat di situs alosterik</td>
+     <td>Menurun</td>
+     <td>Tidak berubah</td>
+    </tr>
+    <tr>
+     <td>Unkompetitif</td>
+     <td>Inhibitor hanya terikat pada kompleks ES</td>
+     <td>Menurun</td>
+     <td>Menurun</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Pemahaman jenis inhibisi sangat penting dalam desain obat: banyak obat bekerja sebagai inhibitor enzim kompetitif (misalnya statin pada HMG-CoA reduktase) atau non-kompetitif.</p>
+
+ <h3 class="lesson-subheading">Hukum Beer–Lambert dalam Biokimia</h3>
+ <p class="lesson-text">Konsentrasi biomolekul sering diukur dengan spektrofotometri berdasarkan absorbansi:</p>
+ <p class="lesson-text">$$A = \varepsilon \, b \, c$$</p>
+ <p class="lesson-text">dengan $A$ absorbansi, $\varepsilon$ koefisien serapan molar, $b$ panjang lintasan, dan $c$ konsentrasi. Untuk protein, absorbansi pada 280 nm terutama disebabkan oleh residu triptofan dan tirosin, sehingga dapat dipakai untuk mengukur konsentrasi protein secara cepat.</p>
+
+ <h3 class="lesson-subheading">Persamaan Nernst dan Potensial Membran</h3>
+ <p class="lesson-text">Bioenergetika membran bergantung pada gradien elektrokimia ion, yang dinyatakan dengan persamaan Nernst:</p>
+ <p class="lesson-text">$$\Delta\psi = \frac{RT}{zF} \ln\frac{[X]_{\text{luar}}}{[X]_{\text{dalam}}}$$</p>
+ <p class="lesson-text">dengan $\Delta\psi$ potensial membran, $z$ valensi ion, dan $F$ tetapan Faraday. Gradien proton yang dihasilkan oleh rantai transpor elektron di mitokondria adalah sumber energi untuk sintesis ATP oleh ATP sintase — proses yang dikenal sebagai kemiosmosis.</p>
+
+ <h3 class="lesson-subheading">Prinsip Le Chatelier dalam Regulasi Metabolik</h3>
+ <p class="lesson-text">Jalur metabolik diatur oleh kesetimbangan dan kinetika. Prinsip Le Chatelier menjelaskan bagaimana perubahan kondisi memengaruhi arah reaksi. Namun dalam sistem hidup, regulasi jauh lebih rumit karena melibatkan enzim alosterik, modifikasi kovalen, dan kontrol ekspresi gen — yang secara aktif mengarahkan aliran metabolik sesuai kebutuhan sel.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Kedokteran dan Diagnosis</h3>
+ <p class="lesson-text">Biokimia klinis menyediakan sebagian besar penanda diagnostik modern: pengukuran glukosa darah untuk diabetes, enzim jantung (troponin, CK-MB) untuk serangan jantung, penanda tumor untuk kanker, dan panel lipid untuk risiko kardiovaskular. Pemahaman jalur metabolik juga memungkinkan pengembangan terapi untuk penyakit metabolik seperti fenilketonuria, penyakit Gaucher, dan hiperkolesterolemia.</p>
+
+ <h3 class="lesson-subheading">Desain dan Pengembangan Obat</h3>
+ <p class="lesson-text">Sebagian besar obat modern dirancang berdasarkan struktur protein target — enzim, reseptor, atau transporter. Inhibitor enzim seperti statin, aspirin, dan inhibitor protease HIV bekerja dengan mengikat situs aktif atau situs alosterik enzim. Penemuan obat modern menggabungkan biokimia struktural, skrining komputasi, dan uji aktivitas biologis.</p>
+
+ <h3 class="lesson-subheading">Bioteknologi dan Rekayasa Genetik</h3>
+ <p class="lesson-text">Teknologi DNA rekombinan memungkinkan produksi protein manusia dalam bakteri atau sel kultur — seperti insulin, hormon pertumbuhan, dan antibodi monoklonal. PCR (polymerase chain reaction) merevolusi diagnosis molekuler dan forensik. CRISPR-Cas9 memungkinkan pengeditan gen dengan presisi tinggi, membuka kemungkinan terapi gen untuk penyakit genetik.</p>
+
+ <h3 class="lesson-subheading">Pertanian dan Pangan</h3>
+ <p class="lesson-text">Biokimia tanaman memungkinkan pengembangan varietas unggul dengan hasil tinggi, ketahanan hama, atau kandungan nutrisi yang lebih baik. Biokimia pangan menjelaskan perubahan selama pengolahan dan penyimpanan — reaksi Maillard, oksidasi lipid, dan denaturasi protein — yang memengaruhi rasa, tekstur, dan umur simpan. Enzim dipakai secara luas dalam industri pangan (amilase, protease, lipase).</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Ilmu olahraga: biokimia energi otot, suplemen, dan adaptasi latihan</li>
+  <li>Ilmu forensik: profil DNA, analisis racun, dan identifikasi jaringan</li>
+  <li>Lingkungan: bioremediasi, biokimia mikroba, dan deteksi polutan</li>
+  <li>Bioenergi: produksi biofuel dan bioproses industri</li>
+  <li>Farmasi: formulasi, stabilitas obat, dan uji bioekivalensi</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Antoine Lavoisier dan Jan Ingenhousz</h3>
+ <p class="lesson-text">Lavoisier (1743–1794) menunjukkan bahwa respirasi adalah bentuk pembakaran lambat dengan oksigen, meletakkan dasar biokimia energi. Ingenhousz (1730–1799) menemukan bahwa tumbuhan memerlukan cahaya untuk memurnikan udara (fotosintesis) dan hanya melakukannya di bagian hijau. Keduanya mengubah pemahaman tentang metabolisme energi.</p>
+
+ <h3 class="lesson-subheading">Eduard Buchner</h3>
+ <p class="lesson-text">Buchner (1860–1917) adalah kimiawan Jerman yang pada 1897 menunjukkan bahwa ekstrak ragi bebas sel dapat memfermentasi gula menjadi alkohol. Penemuan ini membuktikan bahwa fermentasi adalah proses enzimatik, bukan fungsi sel hidup yang misterius, dan meletakkan dasar biokimia enzim. Ia menerima Nobel Kimia 1907.</p>
+
+ <h3 class="lesson-subheading">Leonor Michaelis dan Maud Menten</h3>
+ <p class="lesson-text">Michaelis (1875–1949) dan Menten (1879–1960) pada 1913 merumuskan model kinetika enzim yang kini memakai nama mereka — persamaan Michaelis–Menten yang menghubungkan laju reaksi enzimatik dengan konsentrasi substrat. Model ini menjadi dasar enzimologi modern.</p>
+
+ <h3 class="lesson-subheading">Hans Krebs</h3>
+ <p class="lesson-text">Krebs (1900–1981) adalah biokimiawan Jerman-Inggris yang pada 1937 menguraikan siklus asam sitrat (siklus Krebs) — jalur pusat metabolisme energi. Ia juga menemukan siklus urea pada 1932. Ia menerima Nobel Fisiologi atau Kedokteran 1953 untuk penemuan siklus asam sitrat.</p>
+
+ <h3 class="lesson-subheading">Francis Crick dan James Watson</h3>
+ <p class="lesson-text">Crick (1916–2004) dan Watson (1928–) pada 1953 mengusulkan model heliks ganda DNA berdasarkan data difraksi sinar-X Rosalind Franklin dan Maurice Wilkins. Model ini menjelaskan bagaimana informasi genetik dapat disimpan dan direplikasi. Ketiganya (bersama Wilkins) menerima Nobel Fisiologi atau Kedokteran 1962.</p>
+
+ <h3 class="lesson-subheading">Frederick Sanger</h3>
+ <p class="lesson-text">Sanger (1918–2013) adalah biokimiawan Inggris yang mengembangkan metode sekuensing protein (1955) dan DNA (1977). Ia menerima dua Nobel Kimia: 1958 untuk sekuensing protein dan 1980 untuk sekuensing DNA. Karyanya menjadi fondasi genomika modern.</p>
+
+ <h3 class="lesson-subheading">Linus Pauling</h3>
+ <p class="lesson-text">Pauling (1901–1994) menerapkan kimia kuantum pada ikatan kimia dan menjelaskan struktur α-heliks protein. Karyanya tentang ikatan kimia dan struktur biomolekul mengubah biokimia dari deskriptif menjadi molekuler. Ia menerima Nobel Kimia 1954 dan Nobel Perdamaian 1962.</p>
+
+ <h3 class="lesson-subheading">Kary Mullis</h3>
+ <p class="lesson-text">Mullis (1944–2019) mengembangkan PCR (polymerase chain reaction) pada 1983 — teknik yang memungkinkan amplifikasi DNA in vitro dalam jumlah besar. PCR merevolusi diagnosis molekuler, forensik, dan penelitian biologi. Ia menerima Nobel Kimia 1993.</p>
+
+ <h3 class="lesson-subheading">Jennifer Doudna dan Emmanuelle Charpentier</h3>
+ <p class="lesson-text">Doudna (1964–) dan Charpentier (1968–) mengembangkan CRISPR-Cas9 sebagai alat pengeditan gen pada 2012. Teknologi ini memungkinkan modifikasi DNA dengan presisi tinggi dan telah merevolusi penelitian biologi serta membuka jalan bagi terapi gen. Keduanya menerima Nobel Kimia 2020.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Biokimia</strong> — cabang ilmu yang mempelajari reaksi kimia dalam makhluk hidup.</li>
+  <li><strong>Biomolekul</strong> — molekul yang menjadi penyusun dan fungsional dalam sistem hidup.</li>
+  <li><strong>Asam amino</strong> — monomer protein; memiliki gugus amino dan karboksil.</li>
+  <li><strong>Peptida</strong> — rantai pendek asam amino yang dihubungkan oleh ikatan peptida.</li>
+  <li><strong>Protein</strong> — polimer asam amino dengan struktur dan fungsi yang beragam.</li>
+  <li><strong>Enzim</strong> — katalis biologis, biasanya protein, yang mempercepat reaksi dengan selektivitas tinggi.</li>
+  <li><strong>Substrat</strong> — molekul yang diubah oleh enzim dalam reaksi.</li>
+  <li><strong>Situs aktif</strong> — bagian enzim tempat substrat terikat dan reaksi berlangsung.</li>
+  <li><strong>Kofaktor</strong> — molekul non-protein yang diperlukan enzim untuk berfungsi (ion logam atau koenzim).</li>
+  <li><strong>Koenzim</strong> — molekul organik kecil yang membantu kerja enzim (NAD⁺, FAD, koenzim A).</li>
+  <li><strong>Karbohidrat</strong> — biomolekul dengan rumus umum $(\text{CH}_2\text{O})_n$; sumber energi dan struktur.</li>
+  <li><strong>Monosakarida</strong> — gula sederhana seperti glukosa dan fruktosa.</li>
+  <li><strong>Lipid</strong> — biomolekul hidrofobik seperti lemak, fosfolipid, dan steroid.</li>
+  <li><strong>Fosfolipid</strong> — lipid penyusun membran sel, dengan kepala polar dan ekor nonpolar.</li>
+  <li><strong>Asam nukleat</strong> — polimer nukleotida; DNA dan RNA.</li>
+  <li><strong>Nukleotida</strong> — monomer asam nukleat, terdiri atas basa, gula, dan fosfat.</li>
+  <li><strong>DNA</strong> — asam deoksiribonukleat; penyimpan informasi genetik.</li>
+  <li><strong>RNA</strong> — asam ribonukleat; perantara dalam ekspresi gen dan katalis (ribozim).</li>
+  <li><strong>Dogma sentral</strong> — aliran informasi DNA → RNA → protein.</li>
+  <li><strong>Transkripsi</strong> — sintesis RNA dari cetakan DNA.</li>
+  <li><strong>Translasi</strong> — sintesis protein dari mRNA di ribosom.</li>
+  <li><strong>Kodon</strong> — tiga nukleotida mRNA yang mengode satu asam amino.</li>
+  <li><strong>Replikasi</strong> — penggandaan DNA sebelum pembelahan sel.</li>
+  <li><strong>ATP</strong> — adenosin trifosfat; "mata uang energi" sel.</li>
+  <li><strong>Metabolisme</strong> — keseluruhan reaksi kimia dalam sel; mencakup katabolisme dan anabolisme.</li>
+  <li><strong>Katabolisme</strong> — jalur pemecahan molekul untuk menghasilkan energi.</li>
+  <li><strong>Anabolisme</strong> — jalur sintesis molekul dengan menggunakan energi.</li>
+  <li><strong>Glikolisis</strong> — pemecahan glukosa menjadi piruvat menghasilkan ATP dan NADH.</li>
+  <li><strong>Siklus Krebs</strong> — siklus asam sitrat; jalur pusat oksidasi asetil-KoA.</li>
+  <li><strong>Fosforilasi oksidatif</strong> — sintesis ATP yang digerakkan oleh gradien proton di mitokondria.</li>
+  <li><strong>Kemiosmosis</strong> — mekanisme sintesis ATP dengan memanfaatkan gradien proton.</li>
+  <li><strong>Energi bebas Gibbs ($\Delta G$)</strong> — besaran yang menentukan spontanitas reaksi.</li>
+  <li><strong>$K_m$ (konstanta Michaelis)</strong> — konsentrasi substrat pada laju setengah maksimum; ukuran afinitas enzim.</li>
+  <li><strong>$V_{\max}$</strong> — laju maksimum reaksi enzimatik ketika semua enzim terikat substrat.</li>
+  <li><strong>Inhibisi kompetitif</strong> — inhibitor bersaing dengan substrat di situs aktif.</li>
+  <li><strong>Inhibisi non-kompetitif</strong> — inhibitor terikat di situs alosterik.</li>
+  <li><strong>Denaturasi</strong> — hilangnya struktur tiga dimensi protein karena panas, pH, atau pelarut.</li>
+  <li><strong>PCR</strong> — polymerase chain reaction; amplifikasi DNA in vitro.</li>
+  <li><strong>CRISPR-Cas9</strong> — sistem pengeditan gen berbasis RNA pemandu dan enzim Cas9.</li>
+  <li><strong>Genom</strong> — keseluruhan informasi genetik suatu organisme.</li>
+  <li><strong>Proteom</strong> — keseluruhan protein yang diekspresikan oleh suatu sel atau organisme.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
