@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diferensiasi Sel (potensi, sel punca, epigenetik, reprogramming)</title>
+<meta name="description" content="Diferensiasi sel: potensi sel, sel punca, kesetaraan genomik, epigenetik, faktor transkripsi utama, hematopoiesis, reprogramming, dan iPSC.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Diferensiasi Sel (potensi, sel punca, epigenetik, reprogramming)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li>Konsep dasar sel eukariot: membran, inti, organel, dan siklus sel.</li>
+   <li>Struktur DNA dan kromatin: nukleosom, histon, dan kemasan DNA.</li>
+   <li>Regulasi ekspresi gen: promoter, enhancer, dan faktor transkripsi.</li>
+   <li>Transkripsi dan translasi: alur DNA ke RNA ke protein.</li>
+   <li>Siklus sel dan mitosis: pembelahan dan pemeliharaan jumlah kromosom.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Tubuh manusia mengandung sekitar $37$ triliun sel, dengan ratusan tipe yang berbeda bentuk dan fungsinya. Sel otot memanjang dan berkontraksi, neuron bercabang panjang dengan potensial aksi, sel darah merah tidak memiliki inti, dan sel goblet di usus memproduksi lendir. Semua sel ini — meskipun berbeda secara dramatis — berasal dari satu zigot yang sama dan membawa salinan DNA yang hampir identik.</p>
+ <p class="lesson-text">Bagaimana mungkin satu genom tunggal dapat menghasilkan begitu banyak tipe sel? Jawabannya terletak pada <strong>diferensiasi sel</strong> — proses di mana sel memperoleh identitas dan fungsi khusus melalui pola ekspresi gen yang berbeda. Diferensiasi adalah salah satu prinsip paling mendasar dalam biologi perkembangan, dan pemahamannya membuka jalan bagi kedokteran regeneratif, terapi sel punca, dan pemahaman tentang kanker.</p>
+ <p class="lesson-text">Halaman ini membahas diferensiasi sel secara menyeluruh: konsep potensi dan hierarkinya, kesetaraan genomik sebagai dasar diferensiasi, peran sel punca, mekanisme epigenetik dan faktor transkripsi, tahapan diferensiasi, contoh-contoh klasik, serta fenomena reprogramming yang menantang dogma lama bahwa diferensiasi bersifat ireversibel.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Apa Itu Diferensiasi Sel?</h2>
+
+ <h3 class="lesson-subheading">A. Definisi</h3>
+ <p class="lesson-text"><strong>Diferensiasi sel</strong> adalah proses di mana sel yang belum terspesialisasi (misalnya sel punca) memperoleh ciri-ciri khusus yang memungkinkannya menjalankan fungsi tertentu. Diferensiasi melibatkan perubahan morfologi, aktivitas metabolik, dan pola ekspresi gen — tetapi <em>tidak</em> mengubah urutan DNA.</p>
+ <p class="lesson-text">Diferensiasi berbeda dari pembelahan sel. Mitosis menggandakan jumlah sel tanpa mengubah identitasnya; diferensiasi mengubah identitas sel menjadi tipe tertentu. Keduanya sering berjalan bersamaan — sel dapat membelah sambil berdiferensiasi — tetapi merupakan proses yang secara konseptual berbeda.</p>
+
+ <h3 class="lesson-subheading">B. Ciri-Ciri Sel yang Berdiferensiasi</h3>
+ <ul>
+  <li><strong>Morfologi khas</strong> — bentuk, ukuran, dan struktur internal yang spesifik, misalnya silia pada sel epitel saluran napas, atau akson panjang pada neuron.</li>
+  <li><strong>Fungsi khusus</strong> — kemampuan menjalankan fungsi tertentu, misalnya kontraksi (sel otot), sekresi (sel kelenjar), atau konduksi impuls (neuron).</li>
+  <li><strong>Pola ekspresi gen yang khas</strong> — protein-protein tertentu diekspresikan dalam jumlah tinggi, sementara yang lain ditekan.</li>
+  <li><strong>Stabilitas identitas</strong> — sel yang sudah berdiferensiasi umumnya mempertahankan identitasnya melalui pembelahan sel berikutnya (dengan pengecualian tertentu).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Diferensiasi Terminal vs Reversibel</h3>
+ <p class="lesson-text">Sebagian besar sel yang berdiferensiasi secara <strong>terminal</strong> tidak dapat kembali ke keadaan sebelumnya atau berubah menjadi tipe sel lain. Contoh: neuron dan sel otot jantung umumnya berada dalam keadaan diferensiasi terminal.</p>
+ <p class="lesson-text">Namun, beberapa sel dapat berdiferensiasi secara <strong>reversibel</strong> atau berubah menjadi tipe lain:</p>
+ <ul>
+  <li><strong>Transdiferensiasi</strong> — perubahan dari satu tipe sel menjadi tipe lain tanpa kembali ke keadaan sel punca. Contoh: sel hati dapat berubah menjadi sel pankreas dalam kondisi tertentu.</li>
+  <li><strong>Dediferensiasi</strong> — sel yang berdiferensiasi kembali ke keadaan yang lebih primitif. Contoh: sel otot rangka dapat masuk kembali ke siklus sel setelah cedera (pada beberapa spesies), atau sel tumbuhan yang berdiferensiasi dapat membentuk kalus dan menumbuhkan individu baru.</li>
+  <li><strong>Reprogramming</strong> — sel somatik dapat diubah kembali menjadi sel punca berpotensi penuh melalui manipulasi laboratorium (lihat bagian IX).</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Diferensiasi bukan sekadar “perubahan bentuk”.</strong> Pada tingkat molekuler, diferensiasi melibatkan perubahan pola ekspresi ribuan gen, modifikasi epigenetik yang ekstensif, dan restrukturisasi kromatin. Identitas sel baru dipertahankan melalui mekanisme epigenetik yang stabil — itulah sebabnya sel hati yang dibelah tetap menjadi sel hati, bukan kembali menjadi sel punca.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Potensi Sel: Hierarki Kemampuan</h2>
+ <p class="lesson-text">Tidak semua sel memiliki kemampuan diferensiasi yang sama. <strong>Potensi</strong> (atau <em>potency</em>) adalah ukuran seberapa banyak tipe sel yang dapat dihasilkan oleh sebuah sel. Berdasarkan potensinya, sel dapat diklasifikasikan dalam hierarki dari yang paling luas hingga yang paling terbatas.</p>
+
+ <h3 class="lesson-subheading">A. Totipoten</h3>
+ <p class="lesson-text"><strong>Totipoten</strong> adalah sel yang dapat membentuk <em>semua</em> tipe sel dalam organisme, termasuk jaringan ekstraembrionik (plasenta). Zigot adalah contoh klasik sel totipoten; ia dapat membentuk seluruh individu. Setelah beberapa pembelahan, sel-sel pada tahap morula (sekitar 8 sel) masih totipoten, tetapi setelah blastokista terbentuk, potensinya menurun.</p>
+
+ <h3 class="lesson-subheading">B. Pluripoten</h3>
+ <p class="lesson-text"><strong>Pluripoten</strong> adalah sel yang dapat membentuk ketiga lapisan germinal embrio (ektoderm, mesoderm, endoderm) dan karena itu semua tipe sel tubuh, tetapi <em>tidak</em> dapat membentuk jaringan ekstraembrionik. Sel punca embrionik (ESC) yang diisolasi dari massa sel dalam blastokista adalah pluripoten. Sel iPS (induced pluripotent stem cells) juga pluripoten.</p>
+
+ <h3 class="lesson-subheading">C. Multipototen</h3>
+ <p class="lesson-text"><strong>Multipototen</strong> adalah sel yang dapat membentuk beberapa tipe sel dalam satu garis keturunan tertentu, tetapi tidak semua tipe. Sel punca hematopoietik (HSC) di sumsum tulang adalah contoh klasik: ia dapat membentuk semua jenis sel darah (sel darah merah, sel darah putih, trombosit), tetapi tidak dapat membentuk neuron atau sel otot.</p>
+
+ <h3 class="lesson-subheading">D. Oligopototen dan Unipoten</h3>
+ <ul>
+  <li><strong>Oligopototen</strong> — dapat membentuk beberapa tipe sel yang sangat terkait (misalnya prekursor limfoid yang hanya membentuk sel T, B, dan NK).</li>
+  <li><strong>Unipoten</strong> — hanya dapat membentuk satu tipe sel. Contoh: spermatogonia (hanya membentuk sperma), atau sel basal pada epidermis (hanya membentuk keratinosit).</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Potensi</th>
+     <th>Kemampuan</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Totipoten</td>
+     <td>Semua tipe sel + ekstraembrionik</td>
+     <td>Zigot, blastomer awal</td>
+    </tr>
+    <tr>
+     <td>Pluripoten</td>
+     <td>Semua tipe tubuh (3 lapisan germinal)</td>
+     <td>ESC, sel iPS</td>
+    </tr>
+    <tr>
+     <td>Multipototen</td>
+     <td>Beberapa tipe dalam satu garis</td>
+     <td>HSC (semua sel darah)</td>
+    </tr>
+    <tr>
+     <td>Oligopototen</td>
+     <td>Beberapa tipe terkait</td>
+     <td>Prekursor limfoid</td>
+    </tr>
+    <tr>
+     <td>Unipoten</td>
+     <td>Satu tipe sel</td>
+     <td>Spermatogonia, keratinosit basal</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">E. Potensi Bersifat Progresif</h3>
+ <p class="lesson-text">Selama perkembangan, potensi sel <em>menurun</em> secara progresif. Zigot totipoten → blastokista pluripoten → sel punca multipoten di organ → sel prekursor oligopototen → sel berdiferensiasi terminal. Penurunan ini disertai dengan penguncian epigenetik yang semakin ketat — itulah sebabnya sel yang sudah berdiferensiasi terminal sulit dikembalikan ke keadaan primitif.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Kesetaraan Genomik</h2>
+ <p class="lesson-text">Bagaimana mungkin sel otot dan neuron memiliki bentuk dan fungsi yang sangat berbeda jika DNA-nya sama? Konsep ini dikenal sebagai <strong>kesetaraan genomik</strong> (<em>genomic equivalence</em>): semua sel somatik dalam satu organisme memiliki set gen yang sama, dan perbedaan antar tipe sel disebabkan oleh <em>ekspresi</em> gen yang berbeda, bukan oleh perbedaan isi gen.</p>
+
+ <h3 class="lesson-subheading">A. Bukti Kesetaraan Genomik</h3>
+ <p class="lesson-text">Beberapa eksperimen klasik membuktikan prinsip ini:</p>
+ <ul>
+  <li><strong>Kloning Dolly (1996)</strong> — Ian Wilmut dan timnya mengambil inti sel dari sel kelenjar mamari domba dewasa, memasukkannya ke oosit yang telah dikosongkan intinya, dan menghasilkan domba Dolly. Dolly adalah bukti bahwa inti sel dewasa yang telah berdiferensiasi masih memiliki potensi penuh untuk membentuk seluruh individu — artinya, tidak ada DNA yang hilang selama diferensiasi.</li>
+  <li><strong>Transfer inti pada amfibi</strong> — John Gurdon pada 1960-an menunjukkan bahwa inti sel epitel usus berudu dapat membentuk berudu baru ketika dipindahkan ke oosit. Karya ini menjadi dasar bagi Hadiah Nobel 2012 (Gurdon dan Yamanaka).</li>
+  <li><strong>iPSC (2006)</strong> — Shinya Yamanaka menunjukkan bahwa ekspresi empat faktor transkripsi (Oct4, Sox2, Klf4, c-Myc) dapat mengubah fibroblas dewasa menjadi sel pluripoten. Ini adalah bukti langsung bahwa diferensiasi dapat dibalik.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Pengecualian</h3>
+ <p class="lesson-text">Meskipun prinsipnya berlaku secara umum, ada beberapa pengecualian:</p>
+ <ul>
+  <li><strong>Sel B dan T</strong> — mengalami rekombinasi V(D)J yang mengubah urutan DNA pada lokus reseptor antigen. Setiap sel B dan T memiliki urutan DNA yang unik pada lokus tersebut.</li>
+  <li><strong>Sel plasma dan memori</strong> — juga mengalami perubahan DNA melalui <em>class switch recombination</em> dan <em>somatic hypermutation</em>.</li>
+  <li><strong>Beberapa neuron</strong> — dapat mengalami penyisipan retrotransposon (misalnya L1) ke dalam genom, menghasilkan perbedaan urutan DNA antar neuron dalam satu individu.</li>
+  <li><strong>Sel kanker</strong> — seringkali mengalami perubahan genom yang ekstensif, termasuk mutasi, translokasi, dan perubahan jumlah kromosom.</li>
+ </ul>
+ <p class="lesson-text">Pengecualian ini penting, tetapi tidak meruntuhkan prinsip kesetaraan genomik. Sebagian besar sel somatik tetap memiliki DNA yang identik, dan perbedaan antar sel normal terutama disebabkan oleh regulasi ekspresi gen.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Sel Punca</h2>
+ <p class="lesson-text"><strong>Sel punca</strong> (<em>stem cells</em>) adalah sel yang memiliki dua sifat khas: kemampuan untuk <strong>memperbarui diri</strong> (<em>self-renewal</em>) melalui pembelahan, dan kemampuan untuk <strong>berdiferensiasi</strong> menjadi tipe sel khusus. Kombinasi kedua sifat ini membuat sel punca menjadi kunci dalam perkembangan, homeostasis jaringan, dan kedokteran regeneratif.</p>
+
+ <h3 class="lesson-subheading">A. Jenis Sel Punca Berdasarkan Asal</h3>
+ <ul>
+  <li><strong>Sel punca embrionik (ESC)</strong> — diisolasi dari massa sel dalam blastokista (sekitar hari 5–7 setelah fertilisasi). ESC bersifat pluripoten dan dapat membentuk semua tipe sel tubuh. Penggunaannya dalam penelitian dan terapi menimbulkan pertimbangan etis karena melibatkan embrio.</li>
+  <li><strong>Sel punca dewasa (ASC)</strong> — ditemukan di berbagai jaringan tubuh (sumsum tulang, kulit, usus, otak, hati, otot). ASC umumnya multipoten atau unipoten, dan perannya adalah memperbarui jaringan tempatnya berada. Contoh: HSC di sumsum tulang, sel punca neural di otak, sel punca epitel di usus.</li>
+  <li><strong>Sel punca iPS (induced pluripotent stem cells)</strong> — sel somatik dewasa yang diprogram ulang menjadi pluripoten melalui ekspresi faktor transkripsi tertentu. Dibahas lebih rinci di bagian IX.</li>
+  <li><strong>Sel punca janin</strong> — diisolasi dari jaringan janin (misalnya darah tali pusat, cairan amnion). Bersifat pluripoten atau multipoten, dan penggunaannya tidak menimbulkan masalah etis seperti ESC.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Sifat Khas Sel Punca</h3>
+ <ul>
+  <li><strong>Self-renewal</strong> — kemampuan membelah sambil mempertahankan setidaknya satu sel anak yang tetap punca. Pembelahan dapat bersifat simetris (dua sel punca) atau asimetris (satu sel punca, satu sel berdiferensiasi).</li>
+  <li><strong>Potensi diferensiasi</strong> — kemampuan berdiferensiasi menjadi satu atau lebih tipe sel.</li>
+  <li><strong>Kemampuan populasi jangka panjang</strong> — sel punca dapat mempertahankan populasi selama bertahun-tahun (misalnya HSC dapat bertahan seumur hidup).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Niche Sel Punca</h3>
+ <p class="lesson-text">Sel punca tidak bekerja sendirian — mereka berada dalam lingkungan mikro khusus yang disebut <strong>niche</strong>. Niche menyediakan sinyal (faktor pertumbuhan, sitokin, kontak sel–sel, matriks ekstraseluler) yang menjaga keseimbangan antara self-renewal dan diferensiasi. Contoh niche:</p>
+ <ul>
+  <li><strong>Niche HSC</strong> — di sumsum tulang, melibatkan sel stroma, osteoblas, dan matriks ekstraseluler.</li>
+  <li><strong>Niche sel punca usus</strong> — di dasar kripta usus, melibatkan sel Paneth dan sinyal Wnt.</li>
+  <li><strong>Niche sel punca neural</strong> — di zona subventrikular dan girus dentatus, melibatkan astrosit dan pembuluh darah.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Sel punca dan kanker:</strong> Beberapa kanker diyakini berasal dari <em>cancer stem cells</em> (CSC) — subpopulasi sel kanker yang memiliki sifat seperti sel punca (self-renewal, potensi diferensiasi terbatas) dan bertanggung jawab atas resistensi terhadap terapi dan kekambuhan. Hipotesis CSC masih menjadi area penelitian aktif, tetapi konsep ini menunjukkan bahwa sifat-sifat sel punca dapat "disalahgunakan" dalam konteks kanker.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Mekanisme Molekuler Diferensiasi</h2>
+ <p class="lesson-text">Diferensiasi sel adalah hasil dari perubahan pola ekspresi gen yang terkoordinasi. Perubahan ini terjadi melalui tiga mekanisme utama yang saling terkait: faktor transkripsi, epigenetik, dan pensinyalan ekstraseluler.</p>
+
+ <h3 class="lesson-subheading">A. Faktor Transkripsi Utama (Master Regulators)</h3>
+ <p class="lesson-text"><strong>Faktor transkripsi utama</strong> adalah protein regulator yang dapat memicu seluruh program diferensiasi ketika diekspresikan. Mereka sering disebut "saklar" identitas sel karena ekspresi tunggal dapat mengubah nasib sel.</p>
+ <p class="lesson-text">Contoh klasik:</p>
+ <ul>
+  <li><strong>MyoD</strong> — faktor transkripsi yang dapat mengubah fibroblas menjadi sel otot. Ekspresi MyoD mengaktifkan seluruh program gen otot, termasuk gen untuk aktin, miosin, dan protein kontraktil lainnya. MyoD adalah contoh <em>master regulator</em> yang paling banyak dipelajari.</li>
+  <li><strong>Myogenin</strong> — bekerja sama dengan MyoD, mengatur diferensiasi terminal sel otot.</li>
+  <li><strong>Pax6</strong> — master regulator untuk perkembangan mata. Ekspresi ektopik Pax6 pada sayap lalat Drosophila dapat memicu pembentukan mata ektopik — sebuah eksperimen klasik yang menunjukkan sifat "master" dari faktor ini.</li>
+  <li><strong>Oct4, Sox2, Nanog</strong> — faktor transkripsi utama untuk pluripotensi. Mereka membentuk jaringan regulasi yang mempertahankan identitas sel punca embrionik dan menekan gen-gen diferensiasi.</li>
+  <li><strong>GATA1, PU.1</strong> — menentukan nasib sel darah. GATA1 mendorong diferensiasi eritroid, sedangkan PU.1 mendorong diferensiasi mieloid.</li>
+ </ul>
+ <p class="lesson-text">Faktor transkripsi utama sering bekerja dalam <em>jaringan regulasi</em>: mereka mengaktifkan satu sama lain dan menekan gen-gen yang bertentangan, menciptakan keadaan yang stabil dan tidak mudah dibalik. Inilah dasar dari "penguncian" identitas sel.</p>
+
+ <h3 class="lesson-subheading">B. Mekanisme Epigenetik</h3>
+ <p class="lesson-text"><strong>Epigenetik</strong> adalah perubahan ekspresi gen yang diwariskan tetapi tidak melibatkan perubahan urutan DNA. Epigenetik adalah "lapisan kedua" informasi genetik yang memungkinkan sel dengan DNA sama memiliki identitas berbeda.</p>
+ <p class="lesson-text">Mekanisme epigenetik utama:</p>
+ <ul>
+  <li><strong>Metilasi DNA</strong> — penambahan gugus metil pada sitosin (biasanya pada dinukleotida CpG). Metilasi pada promoter umumnya menekan ekspresi gen, sedangkan metilasi pada gen body dapat memiliki efek berbeda. Pola metilasi dipertahankan melalui pembelahan sel oleh <em>maintenance methyltransferase</em> (DNMT1).</li>
+  <li><strong>Modifikasi histon</strong> — asetilasi, metilasi, fosforilasi, ubiquitinasi pada ekor histon. Asetilasi umumnya membuka kromatin dan mengaktifkan transkripsi, sedangkan metilasi dapat mengaktifkan atau menekan tergantung posisinya. Kombinasi modifikasi ini disebut <em>histone code</em>.</li>
+  <li><strong>Remodeling kromatin</strong> — kompleks protein (misalnya SWI/SNF) menggeser atau mengeluarkan nukleosom untuk mengubah aksesibilitas DNA.</li>
+  <li><strong>RNA non-coding</strong> — miRNA dan lncRNA dapat mengatur ekspresi gen pada tingkat transkripsi atau pasca-transkripsi.</li>
+ </ul>
+ <p class="lesson-text">Pola epigenetik bersifat <em>stabil</em> tetapi <em>reversibel</em>. Stabilitas memungkinkan identitas sel dipertahankan melalui pembelahan; reversibilitas memungkinkan diferensiasi dan reprogramming. Keseimbangan ini diatur oleh enzim <em>writer</em> (menambahkan modifikasi), <em>eraser</em> (menghapus), dan <em>reader</em> (mengenali modifikasi).</p>
+
+ <h3 class="lesson-subheading">C. Pensinyalan Ekstraseluler</h3>
+ <p class="lesson-text">Diferensiasi juga dipengaruhi oleh sinyal dari lingkungan ekstraseluler, termasuk:</p>
+ <ul>
+  <li><strong>Faktor pertumbuhan dan sitokin</strong> — misalnya BMP, Wnt, Notch, Hedgehog, dan TGF-$\beta$.</li>
+  <li><strong>Kontak sel–sel</strong> — melalui protein adhesi seperti cadherin dan integrin.</li>
+  <li><strong>Matriks ekstraseluler</strong> — komposisi dan kekakuan matriks dapat mempengaruhi diferensiasi (misalnya matriks kaku mendorong diferensiasi osteogenik, matriks lunak mendorong neurogenik).</li>
+  <li><strong>Gradien morfogen</strong> — konsentrasi morfogen (misalnya asam retinoat) dapat menentukan nasib sel dalam pola ruang.</li>
+ </ul>
+ <p class="lesson-text">Sinyal ekstraseluler bekerja bersama faktor transkripsi internal: sinyal dari luar mengaktifkan jalur transduksi sinyal, yang kemudian mengubah aktivitas faktor transkripsi, yang kemudian mengubah pola ekspresi gen. Kombinasi sinyal dan faktor internal inilah yang menentukan nasib sel dalam konteks ruang dan waktu.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Tahapan Diferensiasi</h2>
+ <p class="lesson-text">Diferensiasi bukan proses yang terjadi secara tiba-tiba, melainkan melalui serangkaian tahapan yang dapat dibedakan secara konseptual.</p>
+
+ <h3 class="lesson-subheading">A. Spesifikasi (Specification)</h3>
+ <p class="lesson-text">Tahap awal di mana sel mulai mengambil nasib tertentu, tetapi masih dapat diubah jika dipindahkan ke lingkungan lain. Spesifikasi bersifat <em>reversibel</em> dan bergantung pada sinyal ekstraseluler. Misalnya, sel yang menerima sinyal tertentu dapat menjadi prekursor neuron, tetapi jika dipindahkan ke lingkungan lain, dapat menjadi tipe sel lain.</p>
+
+ <h3 class="lesson-subheading">B. Determinasi (Determination)</h3>
+ <p class="lesson-text">Tahap di mana nasib sel sudah "terkunci" dan tidak dapat diubah oleh perubahan lingkungan. Determinasi melibatkan perubahan epigenetik yang stabil dan aktivasi jaringan regulasi faktor transkripsi. Sel yang sudah terdeterminasi akan berdiferensiasi sesuai nasibnya meskipun dipindahkan ke lingkungan lain.</p>
+
+ <h3 class="lesson-subheading">C. Diferensiasi</h3>
+ <p class="lesson-text">Tahap di mana sel memperoleh ciri morfologi dan fungsi khas. Diferensiasi melibatkan perubahan besar dalam ekspresi gen, termasuk aktivasi gen-gen spesifik tipe sel dan penekanan gen-gen pluripoten.</p>
+
+ <h3 class="lesson-subheading">D. Matang (Maturation)</h3>
+ <p class="lesson-text">Tahap akhir di mana sel mencapai fungsi penuh. Matang sering melibatkan perubahan morfologi tambahan, misalnya pembentukan akson pada neuron, pembentukan miofibril pada sel otot, atau enukleasi pada eritrosit.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tahap</th>
+     <th>Stabilitas</th>
+     <th>Keterangan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Spesifikasi</td>
+     <td>Reversibel</td>
+     <td>Nasib mulai ditentukan tetapi masih dapat diubah</td>
+    </tr>
+    <tr>
+     <td>Determinasi</td>
+     <td>Stabil</td>
+     <td>Nasib terkunci secara epigenetik</td>
+    </tr>
+    <tr>
+     <td>Diferensiasi</td>
+     <td>Stabil</td>
+     <td>Morfologi dan fungsi khusus muncul</td>
+    </tr>
+    <tr>
+     <td>Maturation</td>
+     <td>Stabil</td>
+     <td>Fungsi penuh tercapai</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Contoh-Contoh Diferensiasi</h2>
+ <p class="lesson-text">Diferensiasi dapat diamati pada banyak sistem biologis, dari yang paling sederhana hingga yang paling kompleks. Berikut beberapa contoh yang paling banyak dipelajari.</p>
+
+ <h3 class="lesson-subheading">A. Hematopoiesis</h3>
+ <p class="lesson-text"><strong>Hematopoiesis</strong> adalah proses pembentukan sel darah, dan merupakan contoh klasik hierarki diferensiasi. Semua sel darah berasal dari <strong>sel punca hematopoietik (HSC)</strong> di sumsum tulang, yang bersifat multipoten. HSC dapat berdiferensiasi melalui dua jalur utama:</p>
+ <ul>
+  <li><strong>Jalur mieloid</strong> — menghasilkan eritrosit, megakariosit (trombosit), monosit/makrofag, neutrofil, eosinofil, dan basofil.</li>
+  <li><strong>Jalur limfoid</strong> — menghasilkan sel T, sel B, dan sel NK (natural killer).</li>
+ </ul>
+ <p class="lesson-text">Setiap tahap diferensiasi melibatkan prekursor yang lebih terbatas potensinya, dan dapat diidentifikasi melalui penanda permukaan (misalnya CD34, CD38) dan faktor transkripsi yang aktif (misalnya GATA1 untuk eritroid, PU.1 untuk mieloid, Pax5 untuk sel B).</p>
+
+ <h3 class="lesson-subheading">B. Diferensiasi Sel Otot</h3>
+ <p class="lesson-text">Sel otot rangka berkembang dari <strong>mioblas</strong> yang berasal dari mesoderm. MyoD dan Myf5 adalah faktor transkripsi utama yang memicu diferensiasi ini. Mioblas berproliferasi, lalu berhenti membelah, berfusi menjadi <strong>miosit</strong> multinukleat, dan membentuk miofibril yang tersusun dari aktin dan miosin. Setelah diferensiasi terminal, sel otot rangka umumnya tidak membelah lagi — tetapi dapat mengalami hipertrofi (pembesaran) sebagai respons terhadap latihan.</p>
+
+ <h3 class="lesson-subheading">C. Diferensiasi Neuron</h3>
+ <p class="lesson-text">Neuron berkembang dari prekursor saraf melalui serangkaian tahap: proliferasi, migrasi, diferensiasi morfologis (pembentukan akson dan dendrit), sinaptogenesis, dan mielinisasi (oleh sel glia). Faktor transkripsi seperti Neurogenin, NeuroD, dan Pax6 berperan dalam menentukan nasib neuron. Neuron dewasa umumnya bersifat post-mitotik (tidak membelah), meskipun ada neurogenesis terbatas di beberapa area otak dewasa (misalnya girus dentatus hipokampus dan zona subventrikular).</p>
+
+ <h3 class="lesson-subheading">D. Diferensiasi Epitel</h3>
+ <p class="lesson-text">Sel epitel usus adalah contoh diferensiasi yang terus berlangsung sepanjang hidup. Sel punca di dasar kripta usus terus membelah dan bermigrasi ke atas, sambil berdiferensiasi menjadi berbagai tipe sel epitel:</p>
+ <ul>
+  <li><strong>Enterosit</strong> — sel absorptif dengan mikrovili.</li>
+  <li><strong>Sel goblet</strong> — memproduksi lendir.</li>
+  <li><strong>Sel Paneth</strong> — memproduksi peptida antimikroba.</li>
+  <li><strong>Sel enteroendokrin</strong> — memproduksi hormon.</li>
+  <li><strong>Sel tuft</strong> — berperan dalam imunitas mukosa.</li>
+ </ul>
+ <p class="lesson-text">Setiap tipe sel ini memiliki morfologi dan fungsi yang berbeda, tetapi semuanya berasal dari sel punca usus yang sama. Pergantian sel epitel usus berlangsung setiap 3–5 hari, menjadikannya salah satu jaringan dengan pembaruan tercepat dalam tubuh.</p>
+
+ <h3 class="lesson-subheading">E. Diferensiasi pada Tumbuhan</h3>
+ <p class="lesson-text">Tumbuhan memiliki <strong>meristem</strong> — jaringan sel punca yang terletak di ujung akar dan tunas (meristem apikal) serta di kambium (meristem lateral). Sel meristem dapat berdiferensiasi menjadi berbagai tipe sel tumbuhan: xilem, floem, epidermis, parenkim, kolenkim, sklerenkim, dan lain-lain. Menariknya, banyak sel tumbuhan dewasa tetap memiliki kemampuan <em>totipoten</em> — satu sel somatik dapat menumbuhkan individu baru dalam kondisi yang sesuai (dasar kultur jaringan tumbuhan).</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Dediferensiasi dan Transdiferensiasi</h2>
+ <p class="lesson-text">Diferensiasi umumnya dianggap sebagai proses satu arah — dari sel punca ke sel dewasa. Namun, beberapa fenomena menunjukkan bahwa proses ini dapat dibalik atau diubah.</p>
+
+ <h3 class="lesson-subheading">A. Dediferensiasi</h3>
+ <p class="lesson-text"><strong>Dediferensiasi</strong> adalah proses di mana sel yang sudah berdiferensiasi kembali ke keadaan yang lebih primitif. Contoh:</p>
+ <ul>
+  <li><strong>Regenerasi pada amfibi</strong> — ketika anggota tubuh salamander diamputasi, sel-sel di sekitar luka mengalami dediferensiasi membentuk <em>blastema</em>, yang kemudian menumbuhkan anggota tubuh baru.</li>
+  <li><strong>Regenerasi pada tumbuhan</strong> — sel somatik tumbuhan dapat berdiferensiasi membentuk kalus dan menumbuhkan individu baru.</li>
+  <li><strong>Kerusakan hati</strong> — hepatosit dapat masuk kembali ke siklus sel dan berproliferasi setelah cedera hati, meskipun mereka bukan sel punca sejati.</li>
+ </ul>
+ <p class="lesson-text">Pada mamalia, dediferensiasi spontan jarang terjadi, tetapi dapat diinduksi secara eksperimental.</p>
+
+ <h3 class="lesson-subheading">B. Transdiferensiasi</h3>
+ <p class="lesson-text"><strong>Transdiferensiasi</strong> adalah perubahan langsung dari satu tipe sel dewasa menjadi tipe sel dewasa lain tanpa melalui keadaan sel punca. Contoh:</p>
+ <ul>
+  <li><strong>Konversi sel hati menjadi sel pankreas</strong> — pada tikus, ekspresi faktor transkripsi Pdx1 dapat mengubah hepatosit menjadi sel $\beta$ pankreas yang memproduksi insulin.</li>
+  <li><strong>Konversi fibroblas menjadi neuron</strong> — ekspresi kombinasi faktor transkripsi (misalnya Ascl1, Brn2, Myt1l) dapat mengubah fibroblas menjadi neuron fungsional.</li>
+  <li><strong>Konversi sel epitel menjadi mesenkim (EMT)</strong> — proses fisiologis penting dalam perkembangan dan penyembuhan luka, tetapi juga berperan dalam metastasis kanker.</li>
+ </ul>
+ <p class="lesson-text">Transdiferensiasi menunjukkan bahwa identitas sel tidak sepenuhnya kaku, dan dapat diubah melalui manipulasi faktor transkripsi atau kondisi lingkungan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IX. Reprogramming dan iPSC</h2>
+ <p class="lesson-text">Penemuan reprogramming sel somatik menjadi sel pluripoten adalah salah satu terobosan paling penting dalam biologi sel modern, dan membuka jalan bagi kedokteran regeneratif.</p>
+
+ <h3 class="lesson-subheading">A. Eksperimen Yamanaka</h3>
+ <p class="lesson-text">Pada 2006, Shinya Yamanaka dan Kazutoshi Takahashi menunjukkan bahwa ekspresi empat faktor transkripsi — <strong>Oct4, Sox2, Klf4, dan c-Myc</strong> (disingkat OSKM) — dapat mengubah fibroblas tikus dewasa menjadi sel yang menyerupai sel punca embrionik. Sel-sel ini disebut <strong>induced pluripotent stem cells (iPSC)</strong>.</p>
+ <p class="lesson-text">Setahun kemudian, pada 2007, kelompok yang sama dan kelompok James Thomson secara independen menghasilkan iPSC manusia. Penemuan ini mengubah paradigma: diferensiasi tidak lagi dianggap sebagai proses satu arah yang tidak dapat dibalik. Yamanaka menerima Hadiah Nobel Kedokteran pada 2012 (bersama John Gurdon) untuk penemuan ini.</p>
+
+ <h3 class="lesson-subheading">B. Mekanisme Reprogramming</h3>
+ <p class="lesson-text">Reprogramming melibatkan perubahan epigenetik yang ekstensif — penghapusan metilasi DNA pada promoter gen pluripoten, aktivasi gen-gen pluripoten, dan penekanan gen-gen diferensiasi. Proses ini memerlukan waktu (biasanya 1–2 minggu untuk tikus, 3–4 minggu untuk manusia) dan efisiensinya rendah (sekitar 0,01%–0,1%).</p>
+ <p class="lesson-text">Meskipun mekanismenya belum sepenuhnya dipahami, reprogramming diketahui melibatkan:</p>
+ <ul>
+  <li>Perubahan metabolik dari oksidatif ke glikolisis (mirip sel punca embrionik).</li>
+  <li>Remodeling kromatin yang ekstensif.</li>
+  <li>Aktivasi jalur pensinyalan yang terkait dengan pluripotensi.</li>
+  <li>Penghapusan penanda epigenetik diferensiasi (metilasi DNA, modifikasi histon).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Aplikasi Klinis Potensial</h3>
+ <p class="lesson-text">iPSC memiliki potensi besar dalam kedokteran:</p>
+ <ul>
+  <li><strong>Terapi penggantian sel</strong> — iPSC dapat dibedakan menjadi neuron untuk penyakit Parkinson, sel $\beta$ pankreas untuk diabetes, kardiomiosit untuk penyakit jantung, atau sel retina untuk degenerasi makula.</li>
+  <li><strong>Model penyakit</strong> — iPSC yang berasal dari pasien dapat digunakan untuk mempelajari penyakit dalam kultur, misalnya ALS, Alzheimer, atau penyakit genetik langka.</li>
+  <li><strong>Skrining obat</strong> — iPSC dapat digunakan untuk menguji toksisitas dan efektivitas obat pada sel manusia.</li>
+  <li><strong>Terapi personalisasi</strong> — iPSC yang berasal dari pasien sendiri dapat menghindari penolakan imun (autologous transplant).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Tantangan iPSC</h3>
+ <ul>
+  <li><strong>Risiko tumorigenik</strong> — terutama karena penggunaan c-Myc (onkogen) pada awalnya. Meskipun versi iPSC modern dapat dibuat tanpa c-Myc, risiko tumorigenik masih menjadi perhatian.</li>
+  <li><strong>Efisiensi rendah</strong> — hanya sebagian kecil sel yang berhasil diprogram ulang.</li>
+  <li><strong>Variabilitas</strong> — iPSC dari sumber berbeda dapat memiliki sifat berbeda, dan konsistensi antar-lini iPSC masih menjadi tantangan.</li>
+  <li><strong>Kestabilan epigenetik</strong> — iPSC dapat mengalami perubahan epigenetik yang tidak sepenuhnya menyerupai ESC.</li>
+  <li><strong>Biaya tinggi</strong> — produksi dan pemeliharaan iPSC masih mahal.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Reprogramming in vivo:</strong> Selain iPSC in vitro, para peneliti juga mengembangkan pendekatan reprogramming <em>in vivo</em> — mengubah sel di dalam tubuh langsung menjadi tipe sel lain. Misalnya, mengubah sel eksokrin pankreas menjadi sel $\beta$ penghasil insulin, atau mengubah sel glia menjadi neuron. Pendekatan ini menjanjikan untuk regenerasi jaringan tanpa transplantasi.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">X. Diferensiasi dan Kanker</h2>
+ <p class="lesson-text">Diferensiasi dan kanker memiliki hubungan yang erat. Kanker sering dianggap sebagai penyakit <em>diferensiasi yang salah</em> — sel kanker kehilangan identitas normalnya dan kembali ke keadaan yang lebih primitif dan proliferatif.</p>
+
+ <h3 class="lesson-subheading">A. Dediferensiasi pada Kanker</h3>
+ <p class="lesson-text">Banyak kanker menunjukkan ciri <strong>dediferensiasi</strong> — sel kanker kehilangan ciri morfologi dan fungsional dari jaringan asalnya. Semakin dediferensiasi suatu tumor, semakin agresif biasanya. Contoh:</p>
+ <ul>
+  <li><strong>Karsinoma</strong> — kanker yang berasal dari sel epitel, sering kehilangan ciri epitel (misalnya E-cadherin) dan memperoleh ciri mesenkim (EMT).</li>
+  <li><strong>Leukemia akut</strong> — sel leukemia terhenti pada tahap diferensiasi awal dan tidak pernah matang.</li>
+  <li><strong>Teratoma</strong> — tumor yang mengandung berbagai tipe jaringan (rambut, gigi, otot, saraf) karena berasal dari sel pluripoten yang berdiferensiasi tidak terkendali.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Terapi Diferensiasi</h3>
+ <p class="lesson-text">Salah satu strategi terapi kanker adalah <strong>terapi diferensiasi</strong> — mendorong sel kanker untuk berdiferensiasi menjadi sel matang yang tidak lagi membelah. Contoh yang paling berhasil:</p>
+ <ul>
+  <li><strong>Asam retinoat</strong> — digunakan pada leukemia promielositik akut (APL). Asam retinoat mendorong diferensiasi promielosit leukemik menjadi neutrofil matang, menghasilkan remisi pada banyak pasien.</li>
+  <li><strong>Inhibitor HDAC</strong> — sedang diuji untuk berbagai kanker, dengan tujuan mengubah pola epigenetik dan memicu diferensiasi.</li>
+  <li><strong>Inhibitor IDH</strong> — pada leukemia dan glioma dengan mutasi IDH, inhibitor ini dapat memicu diferensiasi.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Cancer Stem Cells (CSC)</h3>
+ <p class="lesson-text">Hipotesis <strong>cancer stem cells</strong> menyatakan bahwa sebagian kecil sel dalam tumor memiliki sifat seperti sel punca — self-renewal dan kemampuan menghasilkan berbagai tipe sel dalam tumor. CSC diyakini bertanggung jawab atas resistensi terhadap terapi dan kekambuhan, karena terapi konvensional sering hanya membunuh sel yang cepat membelah, sementara CSC yang lambat membelah dapat bertahan.</p>
+ <p class="lesson-text">Meskipun hipotesis ini masih diperdebatkan, CSC telah diidentifikasi pada beberapa kanker, termasuk leukemia mieloid akut, kanker payudara, dan glioblastoma. Menargetkan CSC adalah salah satu strategi terapi kanker yang sedang aktif diteliti.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira sel yang berdiferensiasi kehilangan DNA.</strong> Semua sel somatik memiliki DNA yang sama (dengan pengecualian tertentu seperti sel B/T). Diferensiasi adalah perubahan ekspresi gen, bukan kehilangan gen.</li>
+  <li><strong>Mengira "totipoten" dan "pluripoten" adalah sinonim.</strong> Totipoten dapat membentuk semua tipe sel <em>plus</em> jaringan ekstraembrionik; pluripoten hanya dapat membentuk semua tipe tubuh tetapi tidak ekstraembrionik.</li>
+  <li><strong>Mengira sel punca dewasa bersifat pluripoten.</strong> Sel punca dewasa umumnya multipoten atau unipoten, bukan pluripoten. Hanya ESC dan iPSC yang pluripoten.</li>
+  <li><strong>Mengira diferensiasi selalu ireversibel.</strong> Meskipun banyak sel berdiferensiasi terminal, ada fenomena dediferensiasi, transdiferensiasi, dan reprogramming yang menunjukkan bahwa diferensiasi dapat dibalik.</li>
+  <li><strong>Mengira satu faktor transkripsi selalu cukup untuk mengubah nasib sel.</strong> Meskipun ada contoh seperti MyoD, sebagian besar perubahan nasib sel memerlukan kombinasi beberapa faktor (misalnya OSKM untuk iPSC).</li>
+  <li><strong>Mengira epigenetik hanya metilasi DNA.</strong> Epigenetik mencakup metilasi DNA, modifikasi histon, remodeling kromatin, dan RNA non-coding. Semuanya bekerja bersama-sama.</li>
+  <li><strong>Mengira iPSC identik dengan ESC.</strong> Meskipun mirip, iPSC dapat memiliki perbedaan epigenetik dan ekspresi gen dibandingkan ESC. Perbedaan ini dapat mempengaruhi diferensiasi dan aplikasi klinisnya.</li>
+  <li><strong>Mengira sel kanker selalu mengalami dediferensiasi total.</strong> Sebagian besar kanker masih mempertahankan beberapa ciri jaringan asalnya, dan tingkat dediferensiasi bervariasi. Kanker yang sangat dediferensiasi (misalnya karsinoma anaplastik) biasanya lebih agresif.</li>
+  <li><strong>Mengira sel punca hanya ada di embrio.</strong> Sel punca dewasa ditemukan di banyak jaringan tubuh (sumsum tulang, kulit, usus, otak, hati, otot) dan berperan penting dalam homeostasis dan perbaikan jaringan.</li>
+  <li><strong>Mengira diferensiasi hanya dipengaruhi oleh faktor internal.</strong> Sinyal ekstraseluler (faktor pertumbuhan, matriks ekstraseluler, kontak sel–sel) berperan sama pentingnya dengan faktor internal dalam menentukan nasib sel.</li>
+  <li><strong>Mengira kloning Dolly membuktikan bahwa semua sel dapat dikloning.</strong> Kloning Dolly berhasil, tetapi efisiensinya sangat rendah dan banyak hewan kloning mengalami masalah kesehatan. Kloning mamalia masih menjadi tantangan teknis yang besar.</li>
+  <li><strong>Mengira terapi sel punca sudah menjadi pengobatan rutin untuk semua penyakit.</strong> Meskipun ada beberapa terapi sel punca yang disetujui (misalnya transplantasi HSC untuk leukemia), sebagian besar aplikasi sel punca masih dalam tahap penelitian klinis.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Diferensiasi sel</strong> adalah proses di mana sel memperoleh identitas dan fungsi khusus melalui perubahan pola ekspresi gen, tanpa mengubah urutan DNA.</li>
+  <li><strong>Kesetaraan genomik</strong> menyatakan bahwa semua sel somatik memiliki DNA yang sama; perbedaan antar tipe sel disebabkan oleh ekspresi gen yang berbeda. Dibuktikan oleh kloning Dolly dan iPSC.</li>
+  <li><strong>Potensi sel</strong> berada dalam hierarki: totipoten (zigot) → pluripoten (ESC, iPSC) → multipoten (HSC) → oligopototen → unipoten. Potensi menurun secara progresif selama perkembangan.</li>
+  <li><strong>Sel punca</strong> memiliki dua sifat khas: self-renewal dan kemampuan berdiferensiasi. Dapat berupa ESC (pluripoten), ASC (multipoten/unipoten), atau iPSC (pluripoten).</li>
+  <li>Mekanisme diferensiasi melibatkan <strong>faktor transkripsi utama</strong> (MyoD, Pax6, Oct4/Sox2/Nanog), <strong>epigenetik</strong> (metilasi DNA, modifikasi histon, remodeling kromatin), dan <strong>sinyal ekstraseluler</strong> (faktor pertumbuhan, matriks, kontak sel).</li>
+  <li>Tahapan diferensiasi: <strong>spesifikasi</strong> (reversibel) → <strong>determinasi</strong> (stabil) → <strong>diferensiasi</strong> → <strong>matang</strong>.</li>
+  <li>Contoh klasik diferensiasi: <strong>hematopoiesis</strong> (semua sel darah dari HSC), <strong>miogenesis</strong> (mioblas menjadi miosit), <strong>neurogenesis</strong> (prekursor saraf menjadi neuron), dan <strong>epitel usus</strong> (sel punca menjadi berbagai tipe sel epitel).</li>
+  <li><strong>Dediferensiasi</strong> (kembali ke keadaan primitif) dan <strong>transdiferensiasi</strong> (perubahan langsung antar tipe sel) menunjukkan bahwa identitas sel tidak sepenuhnya kaku.</li>
+  <li><strong>iPSC</strong> (induced pluripotent stem cells) dibuat oleh Yamanaka (2006) dengan mengekspresikan Oct4, Sox2, Klf4, dan c-Myc pada sel somatik. Membuka jalan bagi kedokteran regeneratif dan model penyakit.</li>
+  <li><strong>Kanker</strong> sering melibatkan dediferensiasi, dan <strong>terapi diferensiasi</strong> (misalnya asam retinoat untuk APL) adalah strategi pengobatan yang menjanjikan. Hipotesis <em>cancer stem cells</em> menunjukkan bahwa subpopulasi sel kanker memiliki sifat seperti sel punca.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

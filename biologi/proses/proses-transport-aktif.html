@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport Aktif (pompa ATPase, transport sekunder, gradien ion)</title>
+<meta name="description" content="Transport aktif: pompa ATPase tipe P, V, F, ABC, transport sekunder simport dan antiport, pompa Na+/K+, Ca2+, H+, serta aplikasi klinis.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Transport Aktif (pompa ATPase, transport sekunder, gradien ion)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li>Struktur membran plasma: fosfolipid bilayer, protein integral dan perifer, kolesterol.</li>
+   <li>Difusi, difusi terfasilitasi, dan osmosis sebagai bentuk transport pasif.</li>
+   <li>Konsep gradien elektrokimia: gradien konsentrasi dan potensial listrik.</li>
+   <li>Struktur dan fungsi ATP sebagai mata uang energi sel.</li>
+   <li>Dasar potensial membran dan potensial aksi pada sel saraf dan otot.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Sel hidup tidak bisa hanya mengandalkan difusi. Jika dibiarkan, ion dan molekul akan menyebar hingga konsentrasinya merata — dan sel akan mati. Untuk mempertahankan komposisi internal yang berbeda dari lingkungannya, sel harus secara aktif "memompa" zat melawan arah alaminya, menggunakan energi metabolik. Proses inilah yang disebut <strong>transport aktif</strong>.</p>
+ <p class="lesson-text">Contoh paling dramatis adalah sel saraf: konsentrasi $\mathrm{K^+}$ di dalam sel sekitar $30$ kali lebih tinggi daripada di luar, sedangkan $\mathrm{Na^+}$ di luar sel sekitar $10$ kali lebih tinggi daripada di dalam. Perbedaan ini tidak muncul dengan sendirinya — ia dibangun dan dipertahankan oleh pompa ion yang menggunakan ATP. Setiap kali neuron menembakkan potensial aksi, sebagian gradien ini "terpakai", dan pompa harus bekerja lebih keras untuk memulihkannya.</p>
+ <p class="lesson-text">Halaman ini membahas transport aktif secara menyeluruh: prinsip dasar dan perbedaannya dengan transport pasif, klasifikasi pompa ATPase (tipe P, V, F, dan ABC), mekanisme rinci pompa Na$^+$/K$^+$ ATPase sebagai prototipe, transport aktif sekunder melalui simport dan antiport, contoh-contoh pompa kalsium dan proton, aplikasi klinis seperti digoksin dan inhibitor pompa proton, serta kesalahan-kesalahan umum yang sering muncul.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Prinsip Dasar Transport Aktif</h2>
+
+ <h3 class="lesson-subheading">A. Definisi</h3>
+ <p class="lesson-text"><strong>Transport aktif</strong> adalah perpindahan zat melalui membran sel yang bergerak <em>melawan</em> gradien konsentrasi atau gradien elektrokimia, dengan menggunakan energi. Energi ini dapat berasal dari hidrolisis ATP (transport aktif primer) atau dari gradien ion yang sudah ada (transport aktif sekunder).</p>
+ <p class="lesson-text">Berbeda dari transport pasif yang mengikuti kecenderungan alami sistem (dari konsentrasi tinggi ke rendah), transport aktif "memaksa" zat bergerak ke arah yang berlawanan. Ini memerlukan energi, tetapi memungkinkan sel mempertahankan komposisi internal yang sangat berbeda dari lingkungannya — sebuah prasyarat untuk kehidupan.</p>
+
+ <h3 class="lesson-subheading">B. Perbandingan dengan Transport Pasif</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Transport Pasif</th>
+     <th>Transport Aktif</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Arah</td>
+     <td>Mengikuti gradien</td>
+     <td>Melawan gradien</td>
+    </tr>
+    <tr>
+     <td>Energi</td>
+     <td>Tidak perlu</td>
+     <td>Perlu (ATP atau gradien ion)</td>
+    </tr>
+    <tr>
+     <td>Protein</td>
+     <td>Opsional (difusi sederhana tidak, difusi terfasilitasi ya)</td>
+     <td>Wajib (pompa atau transporter)</td>
+    </tr>
+    <tr>
+     <td>Saturasi</td>
+     <td>Tidak (kecuali terfasilitasi)</td>
+     <td>Ya, karena jumlah pompa terbatas</td>
+    </tr>
+    <tr>
+     <td>Arah reversible</td>
+     <td>Ya, tergantung gradien</td>
+     <td>Tidak, arah tetap</td>
+    </tr>
+    <tr>
+     <td>Contoh</td>
+     <td>$\mathrm{O_2}$, $\mathrm{CO_2}$, osmosis</td>
+     <td>Pompa Na$^+$/K$^+$, pompa proton</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">C. Mengapa Transport Aktif Penting?</h3>
+ <p class="lesson-text">Tanpa transport aktif, sel tidak akan dapat:</p>
+ <ul>
+  <li><strong>Mempertahankan komposisi ionik internal</strong> — $\mathrm{K^+}$ tinggi di dalam, $\mathrm{Na^+}$ tinggi di luar. Perbedaan ini adalah dasar potensial membran dan potensial aksi.</li>
+  <li><strong>Menjaga volume sel</strong> — tanpa pompa, air akan terus masuk dan sel akan membengkak hingga pecah.</li>
+  <li><strong>Menyerap nutrisi dari konsentrasi rendah</strong> — di usus, glukosa diserap dari lumen (konsentrasi rendah setelah makan) ke dalam sel (konsentrasi tinggi) melalui transport aktif sekunder.</li>
+  <li><strong>Membuang zat toksik</strong> — pompa efluks (ABC transporter) membuang xenobiotik dan produk sisa.</li>
+  <li><strong>Menghasilkan panas</strong> — pada mamalia, sebagian besar panas tubuh berasal dari aktivitas pompa ion, terutama di otot dan jaringan adiposa coklat.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Sumber Energi</h3>
+ <p class="lesson-text">Transport aktif dapat digerakkan oleh beberapa sumber energi:</p>
+ <ul>
+  <li><strong>Hidrolisis ATP</strong> — sumber utama, digunakan oleh pompa ATPase (transport aktif primer).</li>
+  <li><strong>Gradien ion</strong> — energi potensial dari gradien $\mathrm{Na^+}$, $\mathrm{H^+}$, atau ion lain dapat menggerakkan transport zat lain (transport aktif sekunder).</li>
+  <li><strong>Cahaya</strong> — pada bakteriorhodopsin, protein pada arkea halofilik, energi cahaya digunakan untuk memompa proton.</li>
+  <li><strong>Reaksi redoks</strong> — pada rantai transpor elektron, energi dari oksidasi digunakan untuk memompa proton.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Skala energi:</strong> Diperkirakan sekitar $20$–$30\%$ dari seluruh ATP tubuh digunakan oleh pompa Na$^+$/K$^+$ ATPase, dan pada neuron, angka ini bisa mencapai $70\%$. Ini menjadikan pompa ion sebagai salah satu konsumen energi terbesar dalam tubuh — alasan mengapa otak sangat rentan terhadap kekurangan oksigen dan glukosa.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Klasifikasi Transport Aktif</h2>
+ <p class="lesson-text">Berdasarkan sumber energinya, transport aktif dibagi menjadi dua kategori utama: primer dan sekunder.</p>
+
+ <h3 class="lesson-subheading">A. Transport Aktif Primer</h3>
+ <p class="lesson-text"><strong>Transport aktif primer</strong> menggunakan energi dari hidrolisis ATP secara langsung. Protein yang melakukannya disebut <strong>pompa ATPase</strong>. Setiap ATP yang dihidrolisis menghasilkan perubahan konformasi protein yang memindahkan ion atau molekul melawan gradien.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li>Pompa Na$^+$/K$^+$ ATPase</li>
+  <li>Pompa Ca$^{2+}$ (SERCA, PMCA)</li>
+  <li>Pompa H$^+$/K$^+$ ATPase (lambung)</li>
+  <li>Pompa proton V-ATPase (lisosom)</li>
+  <li>Transporter ABC (MDR, CFTR, ABCA1)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Transport Aktif Sekunder</h3>
+ <p class="lesson-text"><strong>Transport aktif sekunder</strong> menggunakan energi dari gradien ion yang sudah ada (biasanya $\mathrm{Na^+}$ atau $\mathrm{H^+}$), yang dibangun oleh pompa ATPase primer. Protein yang melakukannya disebut <strong>transporter sekunder</strong>, dan tidak menggunakan ATP secara langsung.</p>
+ <p class="lesson-text">Ada dua jenis transporter sekunder:</p>
+ <ul>
+  <li><strong>Simport (cotransport)</strong> — dua zat bergerak dalam arah yang sama. Contoh: SGLT1 (Na$^+$ dan glukosa masuk bersama), transporter asam amino dependen Na$^+$.</li>
+  <li><strong>Antiport (exchange)</strong> — dua zat bergerak dalam arah berlawanan. Contoh: NCX (Na$^+$ masuk, Ca$^{2+}$ keluar), NHE (Na$^+$ masuk, H$^+$ keluar).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Klasifikasi Pompa ATPase Primer</h3>
+ <p class="lesson-text">Pompa ATPase diklasifikasikan menjadi empat keluarga berdasarkan struktur dan mekanismenya:</p>
+ <ul>
+  <li><strong>Tipe P (P-type)</strong> — membentuk fosforilasi aspartat selama siklus transport. Contoh: Na$^+$/K$^+$ ATPase, Ca$^{2+}$ ATPase (SERCA, PMCA), H$^+$/K$^+$ ATPase.</li>
+  <li><strong>Tipe V (V-type)</strong> — pompa proton vakuolar, tidak membentuk fosforilasi. Contoh: V-ATPase pada lisosom, vakuola tumbuhan, endosom.</li>
+  <li><strong>Tipe F (F-type)</strong> — ATP synthase (F$_o$F$_1$), biasanya bekerja sebaliknya (sintesis ATP dari gradien proton), tetapi dapat berfungsi sebagai pompa proton dalam kondisi tertentu.</li>
+  <li><strong>ABC (ATP-Binding Cassette)</strong> — transporter dengan domain pengikat ATP. Contoh: P-glikoprotein (MDR), CFTR, ABCA1.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Keluarga</th>
+     <th>Contoh</th>
+     <th>Lokasi</th>
+     <th>Fungsi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Tipe P</td>
+     <td>Na$^+$/K$^+$ ATPase</td>
+     <td>Membran plasma</td>
+     <td>Mempertahankan gradien Na$^+$ dan K$^+$</td>
+    </tr>
+    <tr>
+     <td>Tipe P</td>
+     <td>SERCA</td>
+     <td>Membran RE/SR</td>
+     <td>Menyimpan Ca$^{2+}$ di dalam RE</td>
+    </tr>
+    <tr>
+     <td>Tipe P</td>
+     <td>H$^+$/K$^+$ ATPase</td>
+     <td>Membran sel parietal lambung</td>
+     <td>Sekresi asam lambung</td>
+    </tr>
+    <tr>
+     <td>Tipe V</td>
+     <td>V-ATPase</td>
+     <td>Lisosom, vakuola</td>
+     <td>Mengasamkan lumen organel</td>
+    </tr>
+    <tr>
+     <td>Tipe F</td>
+     <td>ATP synthase</td>
+     <td>Membran mitokondria dalam</td>
+     <td>Sintesis ATP (dan pompa H$^+$)</td>
+    </tr>
+    <tr>
+     <td>ABC</td>
+     <td>P-gp (MDR1)</td>
+     <td>Membran plasma</td>
+     <td>Efluks xenobiotik (resistensi obat)</td>
+    </tr>
+    <tr>
+     <td>ABC</td>
+     <td>CFTR</td>
+     <td>Membran plasma epitel</td>
+     <td>Kanal Cl$^-$ (mutasi → cystic fibrosis)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Pompa Na$^+$/K$^+$ ATPase: Prototipe Pompa Ion</h2>
+ <p class="lesson-text">Pompa Na$^+$/K$^+$ ATPase (juga disebut Na$^+$/K$^+$ pump atau pompa natrium-kalium) adalah pompa ion yang paling banyak dipelajari dan paling penting dalam fisiologi hewan. Ditemukan oleh Jens Skou pada 1957 (Hadiah Nobel Kimia 1997), pompa ini adalah contoh klasik dari transport aktif primer tipe P.</p>
+
+ <h3 class="lesson-subheading">A. Struktur</h3>
+ <p class="lesson-text">Pompa Na$^+$/K$^+$ ATPase terdiri dari dua subunit utama:</p>
+ <ul>
+  <li><strong>Subunit $\alpha$</strong> ($\approx 100$ kDa) — subunit katalitik, mengandung situs pengikatan ATP, situs fosforilasi (aspartat), dan tiga situs pengikatan Na$^+$ serta dua situs pengikatan K$^+$. Terdiri dari 10 segmen transmembran.</li>
+  <li><strong>Subunit $\beta$</strong> ($\approx 55$ kDa) — glikoprotein dengan satu segmen transmembran, berperan dalam pelipatan dan penempatan pompa ke membran. Subunit ini juga berfungsi sebagai molekul adhesi.</li>
+  <li><strong>Subunit $\gamma$</strong> (opsional, pada ginjal) — milik keluarga FXYD, mengatur kinetika pompa.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Siklus Transport (Model Albers–Post)</h3>
+ <p class="lesson-text">Setiap siklus pompa memindahkan <strong>3 Na$^+$ keluar</strong> dan <strong>2 K$^+$ masuk</strong> per ATP yang dihidrolisis. Siklus ini melibatkan dua konformasi utama:</p>
+ <ol>
+  <li><strong>Konformasi E1</strong> — situs pengikatan menghadap ke sitoplasma, dengan afinitas tinggi terhadap Na$^+$. Tiga Na$^+$ terikat.</li>
+  <li><strong>Fosforilasi</strong> — ATP menghidrolisis, gugus fosfat menempel pada residu aspartat (Asp369 pada subunit $\alpha$).</li>
+  <li><strong>Perubahan konformasi ke E2</strong> — situs pengikatan menghadap ke luar, dengan afinitas rendah terhadap Na$^+$ (Na$^+$ dilepaskan) dan afinitas tinggi terhadap K$^+$. Dua K$^+$ terikat.</li>
+  <li><strong>Defosforilasi</strong> — gugus fosfat dilepaskan, memicu perubahan konformasi kembali ke E1.</li>
+  <li><strong>Kembali ke E1</strong> — situs menghadap ke dalam lagi, afinitas K$^+$ menurun, K$^+$ dilepaskan ke sitoplasma. Siklus siap diulang.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">C. Elektrogenik</h3>
+ <p class="lesson-text">Karena memindahkan 3 muatan positif keluar dan 2 muatan positif masuk per siklus, pompa ini menghasilkan <strong>arus listrik neto</strong> — satu muatan positif keluar per ATP. Ini membuat pompa Na$^+$/K$^+$ ATPase bersifat <em>elektrogenik</em>, dan berkontribusi langsung terhadap potensial membran istirahat (sekitar $-10\ \mathrm{mV}$ dari total $-70\ \mathrm{mV}$ pada neuron).</p>
+
+ <h3 class="lesson-subheading">D. Peran Fisiologis</h3>
+ <ul>
+  <li><strong>Mempertahankan gradien Na$^+$ dan K$^+$</strong> — dasar potensial membran istirahat dan potensial aksi.</li>
+  <li><strong>Mengatur volume sel</strong> — dengan memompa Na$^+$ keluar, pompa mencegah akumulasi Na$^+$ intraseluler yang akan menarik air masuk (mencegah pembengkakan sel).</li>
+  <li><strong>Menyediakan gradien untuk transport sekunder</strong> — gradien Na$^+$ yang curam digunakan oleh transporter seperti SGLT (glukosa), NCX (Ca$^{2+}$), dan transporter asam amino.</li>
+  <li><strong>Mengatur pH intraseluler</strong> — melalui pertukaran dengan NHE (Na$^+$/H$^+$ exchanger).</li>
+  <li><strong>Menghasilkan panas</strong> — pada mamalia, aktivitas pompa berkontribusi pada termogenesis, terutama pada otot dan adiposa coklat.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">E. Inhibitor Spesifik</h3>
+ <p class="lesson-text">Pompa Na$^+$/K$^+$ ATPase adalah target obat yang penting:</p>
+ <ul>
+  <li><strong>Ouabain</strong> — glikosida jantung dari tanaman <em>Strophanthus</em>, menghambat pompa dengan mengikat situs K$^+$ dari sisi ekstraseluler.</li>
+  <li><strong>Digoksin dan digitoksin</strong> — glikosida jantung dari <em>Digitalis</em>, digunakan secara klinis untuk gagal jantung. Mekanismenya: inhibisi pompa → peningkatan Na$^+$ intraseluler → penurunan pertukaran Na$^+$/Ca$^{2+}$ (NCX) → peningkatan Ca$^{2+}$ intraseluler → kontraksi jantung lebih kuat (efek inotropik positif).</li>
+  <li><strong>Palitoksin dan maitotoksin</strong> — toksin dari alga dan karang, bekerja pada situs yang sama dengan ouabain.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Mengapa digoksin memperkuat kontraksi jantung?</strong> Inhibisi pompa Na$^+$/K$^+$ meningkatkan Na$^+$ intraseluler. Karena NCX (Na$^+$/Ca$^{2+}$ exchanger) menggunakan gradien Na$^+$ untuk mengeluarkan Ca$^{2+}$, penurunan gradien Na$^+$ membuat NCX kurang efisien. Akibatnya, Ca$^{2+}$ intraseluler meningkat, sehingga retikulum sarkoplasma menyimpan lebih banyak Ca$^{2+}$, dan pada setiap potensial aksi jumlah Ca$^{2+}$ yang dilepaskan lebih besar — kontraksi lebih kuat. Ini adalah contoh bagaimana inhibisi transport aktif dapat memiliki efek terapeutik melalui jalur tidak langsung.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Pompa Kalsium</h2>
+ <p class="lesson-text">Kalsium adalah ion sinyal yang sangat penting, dan konsentrasi sitosoliknya harus dijaga sangat rendah (sekitar $100\ \mathrm{nM}$) dibandingkan dengan konsentrasi ekstraseluler (sekitar $1$–$2\ \mathrm{mM}$). Untuk mempertahankan gradien ini, sel menggunakan dua jenis pompa kalsium ATPase dan satu penukar (exchanger) sekunder.</p>
+
+ <h3 class="lesson-subheading">A. SERCA (Sarco/Endoplasmic Reticulum Ca$^{2+}$ ATPase)</h3>
+ <p class="lesson-text"><strong>SERCA</strong> adalah pompa ATPase tipe P yang memompa Ca$^{2+}$ dari sitosol ke dalam lumen retikulum endoplasma (RE) atau retikulum sarkoplasma (pada sel otot). Setiap ATP memindahkan 2 Ca$^{2+}$.</p>
+ <p class="lesson-text">Fungsi:</p>
+ <ul>
+  <li>Menyimpan Ca$^{2+}$ di dalam RE/SR untuk pelepasan cepat saat sinyal datang.</li>
+  <li>Menurunkan Ca$^{2+}$ sitosolik setelah sinyal, memungkinkan relaksasi otot.</li>
+  <li>Mengatur homeostasis Ca$^{2+}$ secara umum.</li>
+ </ul>
+ <p class="lesson-text">SERCA dihambat oleh <strong>thapsigargin</strong> (toksin dari tumbuhan <em>Thapsia garganica</em>), yang digunakan secara eksperimental untuk memicu respons stres RE dan apoptosis.</p>
+
+ <h3 class="lesson-subheading">B. PMCA (Plasma Membrane Ca$^{2+}$ ATPase)</h3>
+ <p class="lesson-text"><strong>PMCA</strong> adalah pompa ATPase tipe P yang memompa Ca$^{2+}$ dari sitosol ke ruang ekstraseluler. Berafinitas tinggi terhadap Ca$^{2+}$ (memungkinkan pengaturan Ca$^{2+}$ pada konsentrasi rendah), tetapi kapasitasnya lebih rendah dari NCX. Berperan penting dalam menjaga Ca$^{2+}$ sitosolik tetap rendah, terutama pada sel yang tidak memiliki banyak NCX (misalnya eritrosit).</p>
+
+ <h3 class="lesson-subheading">C. NCX (Na$^+$/Ca$^{2+}$ Exchanger)</h3>
+ <p class="lesson-text"><strong>NCX</strong> adalah transporter sekunder yang menggunakan gradien Na$^+$ untuk mengeluarkan Ca$^{2+}$ dari sel. Mekanismenya: 3 Na$^+$ masuk, 1 Ca$^{2+}$ keluar (antiport). NCX berkapasitas tinggi tetapi berafinitas rendah, sehingga efisien saat Ca$^{2+}$ sitosolik tinggi (misalnya setelah potensial aksi pada sel otot jantung).</p>
+ <p class="lesson-text">Pada sel otot jantung, NCX adalah jalur utama untuk mengeluarkan Ca$^{2+}$ setelah kontraksi, dan menjadi target digoksin (lihat catatan sebelumnya).</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Protein</th>
+     <th>Lokasi</th>
+     <th>Mekanisme</th>
+     <th>Peran</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>SERCA</td>
+     <td>Membran RE/SR</td>
+     <td>ATPase tipe P</td>
+     <td>Menyimpan Ca$^{2+}$ di RE; relaksasi otot</td>
+    </tr>
+    <tr>
+     <td>PMCA</td>
+     <td>Membran plasma</td>
+     <td>ATPase tipe P</td>
+     <td>Mengeluarkan Ca$^{2+}$ ke ekstraseluler</td>
+    </tr>
+    <tr>
+     <td>NCX</td>
+     <td>Membran plasma</td>
+     <td>Antiport (3 Na$^+$ masuk, 1 Ca$^{2+}$ keluar)</td>
+     <td>Mengeluarkan Ca$^{2+}$ menggunakan gradien Na$^+$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Pompa Proton</h2>
+ <p class="lesson-text">Pompa proton ($\mathrm{H^+}$) berperan dalam banyak proses biologis, dari pencernaan hingga imunitas seluler.</p>
+
+ <h3 class="lesson-subheading">A. H$^+$/K$^+$ ATPase Lambung</h3>
+ <p class="lesson-text">Sel parietal pada mukosa lambung menggunakan <strong>H$^+$/K$^+$ ATPase</strong> (ATPase tipe P) untuk menyekresi asam klorida ($\mathrm{HCl}$) ke dalam lumen lambung. Pompa ini memindahkan H$^+$ keluar (ke lumen) dan K$^+$ masuk, dengan ATP sebagai energi. Akibatnya, pH lumen lambung bisa mencapai $1$–$2$, jauh lebih rendah daripada pH sitoplasma sel parietal ($\approx 7{,}4$).</p>
+ <p class="lesson-text">Pompa ini adalah target obat golongan <strong>inhibitor pompa proton (PPI)</strong>, seperti omeprazol, esomeprazol, dan lansoprazol — obat yang paling banyak diresepkan untuk tukak lambung, refluks gastroesofageal (GERD), dan infeksi <em>Helicobacter pylori</em>. PPI bekerja dengan membentuk ikatan kovalen dengan pompa setelah diaktifkan oleh pH asam, sehingga inhibisinya bertahan lama (hingga pompa baru disintesis).</p>
+
+ <h3 class="lesson-subheading">B. V-ATPase</h3>
+ <p class="lesson-text"><strong>V-ATPase</strong> (vakuolar ATPase) adalah pompa proton tipe V yang mengasamkan lumen organel intraseluler:</p>
+ <ul>
+  <li><strong>Lisosom</strong> — pH $\approx 4{,}5$–$5{,}0$, penting untuk aktivitas enzim hidrolitik.</li>
+  <li><strong>Endosom</strong> — pH menurun saat endosom matang, penting untuk pelepasan ligan dari reseptor.</li>
+  <li><strong>Vakuola tumbuhan</strong> — pH asam, untuk penyimpanan ion dan metabolit sekunder.</li>
+  <li><strong>Kompartemen Golgi</strong> — pH sedikit asam, penting untuk sortir protein.</li>
+  <li><strong>Membran plasma</strong> — pada beberapa sel khusus (misalnya osteoklas, sel interkalat ginjal), V-ATPase di membran plasma menyekresi H$^+$ ke ruang ekstraseluler.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. H$^+$-ATPase Tumbuhan</h3>
+ <p class="lesson-text">Pada sel tumbuhan dan fungi, pompa H$^+$-ATPase di membran plasma (tipe P) berperan sebagai pompa utama yang membangun gradien proton. Pompa ini analog dengan pompa Na$^+$/K$^+$ pada sel hewan, dan gradien H$^+$ yang dihasilkan digunakan untuk:</p>
+ <ul>
+  <li>Transport sekunder (misalnya penyerapan gula dan asam amino).</li>
+  <li>Pengaturan pH sitosol dan dinding sel (penting untuk pertumbuhan sel).</li>
+  <li>Transduksi sinyal (misalnya respons terhadap auksin).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. F-ATPase (ATP Synthase)</h3>
+ <p class="lesson-text">Meskipun secara struktural terkait dengan pompa proton, <strong>F-ATPase</strong> (ATP synthase) biasanya bekerja <em>sebaliknya</em>: menggunakan gradien proton untuk mensintesis ATP, bukan sebaliknya. Namun, dalam kondisi tertentu (misalnya pada bakteri tanpa oksigen), F-ATPase dapat berfungsi sebagai pompa proton yang menggunakan ATP untuk mempertahankan gradien.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Transporter ABC</h2>
+ <p class="lesson-text"><strong>Transporter ABC</strong> (<em>ATP-Binding Cassette</em>) adalah keluarga besar protein transmembran yang menggunakan ATP untuk mengangkut berbagai substrat melintasi membran. Nama "ABC" merujuk pada domain pengikat ATP yang khas. Keluarga ini ditemukan pada semua organisme, dari bakteri hingga manusia, dan terlibat dalam berbagai fungsi mulai dari penyerapan nutrisi hingga resistensi obat.</p>
+
+ <h3 class="lesson-subheading">A. Struktur Umum</h3>
+ <p class="lesson-text">Transporter ABC memiliki empat domain:</p>
+ <ul>
+  <li><strong>Dua domain transmembran (TMD)</strong> — membentuk jalur transport untuk substrat.</li>
+  <li><strong>Dua domain pengikat nukleotida (NBD)</strong> — di sitoplasma, mengikat dan menghidrolisis ATP.</li>
+ </ul>
+ <p class="lesson-text">Sebagian besar transporter ABC berfungsi sebagai pompa efluks, mengeluarkan substrat dari sel atau dari lumen organel.</p>
+
+ <h3 class="lesson-subheading">B. Contoh Transporter ABC</h3>
+ <ul>
+  <li><strong>P-glikoprotein (P-gp, MDR1, ABCB1)</strong> — pompa efluks yang mengeluarkan berbagai xenobiotik, termasuk obat kemoterapi. Overekspresi P-gp pada sel kanker menyebabkan <strong>multidrug resistance (MDR)</strong>, salah satu tantangan terbesar dalam kemoterapi. P-gp juga diekspresikan di sawar darah–otak, membatasi masuknya obat ke otak.</li>
+  <li><strong>CFTR (Cystic Fibrosis Transmembrane Conductance Regulator)</strong> — kanal Cl$^-$ yang diatur oleh ATP. Mutasi pada CFTR (terutama ΔF508) menyebabkan cystic fibrosis. CFTR adalah satu-satunya transporter ABC yang berfungsi sebagai kanal (bukan pompa), tetapi tetap menggunakan ATP untuk mengatur gating-nya.</li>
+  <li><strong>ABCA1</strong> — mengangkut kolesterol dan fosfolipid ke apolipoprotein A-I, membentuk HDL. Mutasi pada ABCA1 menyebabkan penyakit Tangier (defisiensi HDL).</li>
+  <li><strong>ABCG2 (BCRP)</strong> — pompa efluks yang juga berkontribusi pada resistensi obat.</li>
+  <li><strong>MRP1 (ABCC1)</strong> — transporter untuk konjugat glutathion dan obat-obatan.</li>
+  <li><strong>TAP1/TAP2</strong> — mengangkut peptida dari sitosol ke retikulum endoplasma untuk presentasi oleh MHC kelas I. Defisiensi TAP menyebabkan imunodefisiensi.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Multidrug resistance (MDR):</strong> Kemampuan sel kanker untuk mengembangkan resistensi terhadap berbagai obat kemoterapi yang berbeda secara struktural adalah masalah besar dalam pengobatan kanker. Salah satu mekanisme utamanya adalah overekspresi pompa efluks ABC (terutama P-gp), yang memompa obat keluar dari sel sebelum mencapai target intraselulernya. Strategi untuk mengatasi MDR mencakup pengembangan inhibitor P-gp (beberapa di antaranya sedang diuji klinis) dan desain obat yang tidak menjadi substrat P-gp.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Transport Aktif Sekunder: Simport dan Antiport</h2>
+ <p class="lesson-text">Transport aktif sekunder menggunakan gradien ion (biasanya $\mathrm{Na^+}$ pada sel hewan, $\mathrm{H^+}$ pada sel tumbuhan dan bakteri) untuk menggerakkan transport zat lain. Ini adalah cara sel memanfaatkan energi yang telah "diinvestasikan" oleh pompa ATPase primer.</p>
+
+ <h3 class="lesson-subheading">A. Simport (Cotransport)</h3>
+ <p class="lesson-text">Pada simport, dua zat bergerak dalam arah yang <em>sama</em>. Satu zat bergerak mengikuti gradiennya (biasanya ke dalam sel), dan energi dari pergerakan ini digunakan untuk mengangkut zat lain melawan gradiennya.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>SGLT1 dan SGLT2</strong> (<em>sodium-glucose linked transporter</em>) — mengangkut Na$^+$ dan glukosa masuk ke sel secara bersamaan. Na$^+$ mengikuti gradiennya (ke dalam, karena konsentrasi intraseluler rendah), dan energi ini digunakan untuk mengangkut glukosa melawan gradiennya (dari konsentrasi rendah di lumen usus ke konsentrasi tinggi di dalam sel). SGLT1 ada di usus halus dan ginjal (segmen S3 proksimal); SGLT2 ada di ginjal (segmen S1/S2 proksimal).</li>
+  <li><strong>Transporter asam amino dependen Na$^+$</strong> — mengangkut asam amino dari lumen usus ke sel epitel.</li>
+  <li><strong>NKCC1 dan NKCC2</strong> — mengangkut Na$^+$, K$^+$, dan 2 Cl$^-$ secara bersama-sama. NKCC2 ada di lengkung Henle ginjal dan menjadi target obat diuretik loop (furosemid).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Antiport (Exchange)</h3>
+ <p class="lesson-text">Pada antiport, dua zat bergerak dalam arah yang <em>berlawanan</em>. Satu zat masuk mengikuti gradiennya, dan energi ini digunakan untuk mengeluarkan zat lain melawan gradiennya.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>NCX (Na$^+$/Ca$^{2+}$ exchanger)</strong> — 3 Na$^+$ masuk, 1 Ca$^{2+}$ keluar. Mengeluarkan Ca$^{2+}$ dari sel menggunakan gradien Na$^+$.</li>
+  <li><strong>NHE (Na$^+$/H$^+$ exchanger)</strong> — 1 Na$^+$ masuk, 1 H$^+$ keluar. Mengatur pH intraseluler (mengeluarkan H$^+$ yang dihasilkan metabolisme).</li>
+  <li><strong>AE1 (Anion Exchanger 1)</strong> — Cl$^-$ masuk, HCO$_3^-$ keluar. Berperan penting pada eritrosit untuk mengangkut CO$_2$ dari jaringan ke paru-paru.</li>
+  <li><strong>Antiport Na$^+$/K$^+$ (beberapa transporter)</strong> — meskipun pompa utama adalah Na$^+$/K$^+$ ATPase, ada transporter sekunder yang melakukan pertukaran Na$^+$/K$^+$.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Transporter</th>
+     <th>Jenis</th>
+     <th>Stoikiometri</th>
+     <th>Fungsi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>SGLT1</td>
+     <td>Simport</td>
+     <td>2 Na$^+$ : 1 glukosa</td>
+     <td>Penyerapan glukosa usus</td>
+    </tr>
+    <tr>
+     <td>SGLT2</td>
+     <td>Simport</td>
+     <td>1 Na$^+$ : 1 glukosa</td>
+     <td>Reabsorpsi glukosa ginjal (target SGLT2 inhibitor)</td>
+    </tr>
+    <tr>
+     <td>NCX</td>
+     <td>Antiport</td>
+     <td>3 Na$^+$ : 1 Ca$^{2+}$</td>
+     <td>Mengeluarkan Ca$^{2+}$ (otot jantung)</td>
+    </tr>
+    <tr>
+     <td>NHE</td>
+     <td>Antiport</td>
+     <td>1 Na$^+$ : 1 H$^+$</td>
+     <td>Mengatur pH intraseluler</td>
+    </tr>
+    <tr>
+     <td>NKCC2</td>
+     <td>Simport</td>
+     <td>1 Na$^+$ : 1 K$^+$ : 2 Cl$^-$</td>
+     <td>Reabsorpsi garam di lengkung Henle</td>
+    </tr>
+    <tr>
+     <td>AE1</td>
+     <td>Antiport</td>
+     <td>1 Cl$^-$ : 1 HCO$_3^-$</td>
+     <td>Transport CO$_2$ di eritrosit</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Inhibitor SGLT2:</strong> Obat golongan SGLT2 inhibitor (misalnya dapagliflozin, empagliflozin) menghambat reabsorpsi glukosa di ginjal, sehingga glukosa dikeluarkan melalui urin. Ini adalah terapi baru untuk diabetes tipe 2, dan juga menunjukkan manfaat kardiovaskular dan ginjal pada uji klinis. Mekanisme ini adalah contoh bagaimana pemahaman transport aktif sekunder dapat menghasilkan obat yang efektif.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Perbandingan Transport Aktif Primer dan Sekunder</h2>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Transport Aktif Primer</th>
+     <th>Transport Aktif Sekunder</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Sumber energi</td>
+     <td>Hidrolisis ATP langsung</td>
+     <td>Gradien ion (dibangun oleh pompa primer)</td>
+    </tr>
+    <tr>
+     <td>Protein</td>
+     <td>ATPase (pompa)</td>
+     <td>Transporter sekunder (simport/antiport)</td>
+    </tr>
+    <tr>
+     <td>Contoh</td>
+     <td>Na$^+$/K$^+$ ATPase, SERCA, PMCA, V-ATPase</td>
+     <td>SGLT, NCX, NHE, NKCC</td>
+    </tr>
+    <tr>
+     <td>Ketergantungan pada ATP</td>
+     <td>Langsung</td>
+     <td>Tidak langsung (bergantung pada pompa primer)</td>
+    </tr>
+    <tr>
+     <td>Efek inhibitor</td>
+     <td>Cepat (langsung)</td>
+     <td>Lebih lambat (gradien harus habis dulu)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Kedua bentuk transport aktif bekerja bersama. Pompa primer membangun gradien ion, dan transporter sekunder menggunakan gradien tersebut untuk menggerakkan zat lain. Jika pompa primer dihambat (misalnya oleh ouabain), gradien ion secara perlahan akan habis, dan transport sekunder juga akan terganggu — meskipun tidak secara langsung.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IX. Aplikasi dan Signifikansi Klinis</h2>
+
+ <h3 class="lesson-subheading">A. Glikosida Jantung</h3>
+ <p class="lesson-text">Digoksin dan digitoksin (dari <em>Digitalis purpurea</em>) menghambat pompa Na$^+$/K$^+$ ATPase pada sel otot jantung, meningkatkan Ca$^{2+}$ intraseluler, dan memperkuat kontraksi. Meskipun digunakan selama lebih dari 200 tahun, glikosida jantung kini memiliki peran yang lebih terbatas karena munculnya obat lain (misalnya inhibitor ACE, beta-blocker, dan antagonis aldosteron). Namun, digoksin masih digunakan pada beberapa kasus gagal jantung dan fibrilasi atrium.</p>
+
+ <h3 class="lesson-subheading">B. Inhibitor Pompa Proton</h3>
+ <p class="lesson-text">PPI (omeprazol, esomeprazol, lansoprazol, pantoprazol, rabeprazol) adalah inhibitor H$^+$/K$^+$ ATPase yang sangat efektif untuk menekan sekresi asam lambung. Obat ini digunakan untuk:</p>
+ <ul>
+  <li>Penyakit refluks gastroesofageal (GERD).</li>
+  <li>Tukak lambung dan duodenum.</li>
+  <li>Infeksi <em>Helicobacter pylori</em> (dikombinasikan dengan antibiotik).</li>
+  <li>Sindrom Zollinger–Ellison (gastrinoma).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Inhibitor SGLT2</h3>
+ <p class="lesson-text">Obat golongan SGLT2 inhibitor (dapagliflozin, empagliflozin, canagliflozin) menghambat reabsorpsi glukosa di ginjal, menurunkan kadar glukosa darah, dan memiliki manfaat tambahan pada gagal jantung dan penyakit ginjal kronik. Obat ini adalah salah satu kelas obat terbaru untuk diabetes tipe 2.</p>
+
+ <h3 class="lesson-subheading">D. Resistensi Obat Kanker</h3>
+ <p class="lesson-text">Overekspresi P-gp dan transporter ABC lainnya adalah salah satu mekanisme utama resistensi obat kanker. Banyak penelitian sedang dilakukan untuk mengembangkan inhibitor P-gp atau desain obat yang menghindari efluks oleh P-gp. Pendekatan lain termasuk menggunakan nanopartikel untuk mengantarkan obat langsung ke dalam sel kanker, menghindari pompa efluks.</p>
+
+ <h3 class="lesson-subheading">E. Cystic Fibrosis dan CFTR</h3>
+ <p class="lesson-text">Cystic fibrosis adalah penyakit genetik yang disebabkan oleh mutasi pada CFTR — sebuah kanal Cl$^-$ yang diatur oleh ATP. Mutasi ΔF508 (delesi fenilalanin pada posisi 508) menyebabkan protein salah lipat dan didegradasi. Pengobatan CF telah mengalami kemajuan pesat dengan <strong>CFTR modulator</strong>, seperti ivacaftor (potentiator) dan lumacaftor/tezacaftor (correctors), yang memulihkan sebagian fungsi CFTR. Ini adalah contoh bagaimana pemahaman mekanisme molekuler transport dapat menghasilkan terapi yang mengubah jalannya penyakit.</p>
+
+ <h3 class="lesson-subheading">F. Toksin dan Mekanisme Pertahanan</h3>
+ <p class="lesson-text">Banyak toksin alami menargetkan pompa ion. Ouabain dan palitoksin menghambat pompa Na$^+$/K$^+$; thapsigargin menghambat SERCA; bafilomisin menghambat V-ATPase. Pemahaman toksin ini penting untuk memahami mekanisme keracunan dan untuk pengembangan obat baru.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Hubungan dengan potensial membran:</strong> Pompa Na$^+$/K$^+$ ATPase berkontribusi langsung (melalui sifat elektrogenik) dan tidak langsung (melalui pemeliharaan gradien) terhadap potensial membran istirahat. Tanpa pompa ini, gradien Na$^+$ dan K$^+$ akan hilang, dan sel tidak dapat menghasilkan potensial aksi. Inilah mengapa neuron sangat sensitif terhadap inhibisi pompa Na$^+$/K$^+$ — dan mengapa iskemia (kekurangan ATP) menyebabkan kematian neuron dengan cepat.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira transport aktif selalu menggunakan ATP.</strong> Transport aktif sekunder menggunakan gradien ion, bukan ATP secara langsung. ATP hanya diperlukan untuk membangun gradien (melalui pompa primer).</li>
+  <li><strong>Mengira pompa Na$^+$/K$^+$ memindahkan 1 Na$^+$ dan 1 K$^+$ per ATP.</strong> Sebaliknya: pompa memindahkan 3 Na$^+$ keluar dan 2 K$^+$ masuk per ATP. Stoikiometri ini penting untuk sifat elektrogeniknya.</li>
+  <li><strong>Mengira digoksin bekerja dengan mengaktifkan pompa.</strong> Sebaliknya: digoksin <em>menghambat</em> pompa, yang justru meningkatkan Ca$^{2+}$ intraseluler melalui NCX dan memperkuat kontraksi jantung.</li>
+  <li><strong>Mengira CFTR adalah pompa.</strong> CFTR adalah kanal Cl$^-$, bukan pompa. Meskipun termasuk keluarga ABC, ia menggunakan ATP untuk mengatur gating, bukan untuk memindahkan ion melawan gradien.</li>
+  <li><strong>Mengira SERCA dan PMCA adalah pompa yang sama.</strong> SERCA memompa Ca$^{2+}$ ke dalam RE/SR, sedangkan PMCA memompa Ca$^{2+}$ keluar dari sel. Lokasi dan perannya berbeda.</li>
+  <li><strong>Mengira V-ATPase dan F-ATPase adalah pompa yang sama.</strong> V-ATPase (vakuolar) mengasamkan lumen organel; F-ATPase (ATP synthase) biasanya mensintesis ATP di mitokondria. Keduanya terkait secara struktural tetapi memiliki fungsi yang berbeda.</li>
+  <li><strong>Mengira pompa H$^+$/K$^+$ lambung adalah V-ATPase.</strong> Pompa H$^+$/K$^+$ lambung adalah ATPase tipe P (fosforilasi aspartat), bukan V-ATPase. V-ATPase adalah pompa proton yang tidak melakukan fosforilasi.</li>
+  <li><strong>Mengira SGLT dan GLUT adalah transporter yang sama.</strong> SGLT adalah transporter sekunder (simport Na$^+$-glukosa), sedangkan GLUT adalah transporter difusi terfasilitasi (tidak butuh Na$^+$). Keduanya mengangkut glukosa tetapi mekanismenya berbeda.</li>
+  <li><strong>Mengira P-gp hanya ada di sel kanker.</strong> P-gp juga diekspresikan di sel normal, terutama di sawar darah–otak, usus, hati, dan ginjal. Fungsinya melindungi tubuh dari xenobiotik. Overekspresi pada kanker adalah masalah, tetapi ekspresi normalnya adalah bagian dari pertahanan tubuh.</li>
+  <li><strong>Mengira transport aktif sekunder hanya terjadi pada hewan.</strong> Transport aktif sekunder juga terjadi pada tumbuhan (menggunakan gradien H$^+$) dan bakteri (menggunakan gradien H$^+$ atau Na$^+$).</li>
+  <li><strong>Mengira pompa ion hanya ada di membran plasma.</strong> Banyak pompa ion juga ada di membran organel, seperti SERCA (membran RE/SR), V-ATPase (membran lisosom), dan transporter mitokondria.</li>
+  <li><strong>Mengira inhibisi pompa Na$^+$/K$^+$ hanya mempengaruhi gradien Na$^+$ dan K$^+$.</strong> Karena gradien Na$^+$ digunakan oleh banyak transporter sekunder (NCX, NHE, SGLT, transporter asam amino), inhibisi pompa juga mempengaruhi pH, konsentrasi Ca$^{2+}$, dan penyerapan nutrisi.</li>
+  <li><strong>Mengira ATP digunakan oleh transporter ABC dengan cara yang sama seperti pompa ATPase tipe P.</strong> Transporter ABC menggunakan ATP untuk mengubah konformasi protein, tetapi mekanismenya berbeda dari fosforilasi aspartat pada ATPase tipe P. Transporter ABC tidak membentuk fosforilasi protein.</li>
+  <li><strong>Mengira pompa hanya memindahkan ion.</strong> Beberapa pompa ATPase juga memindahkan molekul besar atau lipid. Contoh: ABCA1 memindahkan kolesterol dan fosfolipid ke apoA-I, dan transporter ABC lainnya memindahkan peptida, obat, dan xenobiotik.</li>
+  <li><strong>Mengira gradien ion hanya penting untuk potensial membran.</strong> Gradien ion juga penting untuk mengatur volume sel, pH intraseluler, transport nutrisi, dan homeostasis kalsium.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Transport aktif</strong> adalah perpindahan zat melalui membran yang bergerak melawan gradien, membutuhkan energi. Berbeda dari transport pasif yang mengikuti gradien dan tidak membutuhkan energi.</li>
+  <li><strong>Transport aktif primer</strong> menggunakan ATP secara langsung, melalui <strong>pompa ATPase</strong>. Contoh: Na$^+$/K$^+$ ATPase, SERCA, PMCA, H$^+$/K$^+$ ATPase, V-ATPase, transporter ABC.</li>
+  <li><strong>Transport aktif sekunder</strong> menggunakan gradien ion (biasanya Na$^+$ atau H$^+$) yang dibangun oleh pompa primer. Melalui <strong>simport</strong> (arah sama) atau <strong>antiport</strong> (arah berlawanan). Contoh: SGLT, NCX, NHE, NKCC.</li>
+  <li>Keluarga pompa ATPase: <strong>tipe P</strong> (fosforilasi aspartat; Na$^+$/K$^+$, SERCA, PMCA, H$^+$/K$^+$), <strong>tipe V</strong> (vakuolar; V-ATPase), <strong>tipe F</strong> (ATP synthase), dan <strong>ABC</strong> (P-gp, CFTR, ABCA1).</li>
+  <li><strong>Pompa Na$^+$/K$^+$ ATPase</strong> memindahkan 3 Na$^+$ keluar dan 2 K$^+$ masuk per ATP. Bersifat <strong>elektrogenik</strong>, mempertahankan gradien ion, mengatur volume sel, dan menyediakan gradien untuk transport sekunder. Inhibitor: ouabain, digoksin.</li>
+  <li>Pompa kalsium: <strong>SERCA</strong> (menyimpan Ca$^{2+}$ di RE/SR), <strong>PMCA</strong> (mengeluarkan Ca$^{2+}$ ke ekstraseluler), dan <strong>NCX</strong> (menggunakan gradien Na$^+$ untuk mengeluarkan Ca$^{2+}$).</li>
+  <li>Pompa proton: <strong>H$^+$/K$^+$ ATPase</strong> (lambung; target PPI), <strong>V-ATPase</strong> (lisosom, vakuola), dan <strong>H$^+$-ATPase</strong> (tumbuhan dan fungi).</li>
+  <li><strong>Transporter ABC</strong> menggunakan ATP untuk mengeluarkan substrat. P-gp berperan dalam multidrug resistance; CFTR adalah kanal Cl$^-$ yang mutasinya menyebabkan cystic fibrosis.</li>
+  <li><strong>Transport sekunder</strong> memungkinkan penyerapan glukosa (SGLT), pengaturan pH (NHE), dan pengeluaran Ca$^{2+}$ (NCX). Inhibitor SGLT2 adalah obat diabetes yang penting.</li>
+  <li>Aplikasi klinis: digoksin (gagal jantung), PPI (GERD), SGLT2 inhibitor (diabetes), CFTR modulator (cystic fibrosis), dan strategi mengatasi MDR pada kanker.</li>
+  <li>Transport aktif adalah salah satu konsumen energi terbesar dalam tubuh — sekitar $20$–$30\%$ dari ATP total, dan hingga $70\%$ pada neuron. Tanpa transport aktif, sel tidak dapat mempertahankan komposisi internalnya dan akan mati.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

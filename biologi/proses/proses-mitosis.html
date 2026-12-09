@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembelahan Mitosis (profase, metafase, anafase, telofase, sitokinesis)</title>
+<meta name="description" content="Pembelahan mitosis secara menyeluruh: struktur kromosom dan sentromer, aparatus mitotik (sentrosom, gelendong, mikrotubulus), tahapan profase, prometafase, metafase, anafase, telofase, sitokinesis hewan dan tumbuhan, kontrol molekuler (MPF, APC/C, separase, SAC), variasi mitosis, serta kesalahan mitosis (nondisjunction, aneuploidi).">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Pembelahan Mitosis (profase, metafase, anafase, telofase, sitokinesis)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li><a class="link-prasyarat" href="proses-siklus-sel">Siklus Sel</a> — memahami fase G1, S, G2, dan M, serta checkpoint siklus sel.</li>
+   <li><a class="link-prasyarat" href="proses-replikasi-dna">Mekanisme Replikasi DNA</a> — memahami bagaimana DNA direplikasi pada fase S, menghasilkan kromatid saudara.</li>
+   <li><a class="link-prasyarat" href="../struktur-dan-fungsi/struktur-kromosom">Struktur Kromosom</a> — memahami kromatid, sentromer, telomer, dan hierarki kemasan DNA.</li>
+   <li><a class="link-prasyarat" href="../struktur-dan-fungsi/mikrotubulus">Mikrotubulus</a> — memahami struktur, polaritas, dan dinamika mikrotubulus.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Ketika sebuah sel hendak membelah, ia harus menyelesaikan pekerjaan yang luar biasa rumit: memisahkan duplikat lengkap genomnya, lalu membagi sitoplasma sehingga setiap sel anak menerima satu salinan yang utuh. Pada manusia, itu berarti memisahkan $46$ kromosom yang masing-masing terdiri dari dua kromatid — seluruhnya $92$ molekul DNA yang panjangnya total sekitar dua meter, yang harus dipaketkan dan dipisahkan dengan presisi tinggi dalam waktu kurang dari satu jam.</p>
+ <p class="lesson-text">Proses pembelahan inti ini disebut <strong>mitosis</strong>. Ia adalah mekanisme yang memastikan bahwa kedua sel anak menerima jumlah kromosom yang <em>sama</em> dengan sel induk — dalam istilah teknis, <strong>ekuasi</strong> (equational division). Setiap kali tubuh Anda menumbuhkan jaringan baru, mengganti sel kulit yang mengelupas, atau menyembuhkan luka, mitosis-lah yang bekerja.</p>
+ <p class="lesson-text">Halaman ini membahas mitosis secara menyeluruh: komponen-komponen struktural yang terlibat (kromosom, sentromer, kinetokor, sentrosom, gelendong mitotik), tahapan demi tahapan (profase, prometafase, metafase, anafase, telofase), proses sitokinesis pada hewan dan tumbuhan, kontrol molekuler yang mengoordinasikannya, variasi mitosis di berbagai organisme, serta kesalahan-kesalahan yang dapat terjadi dan konsekuensinya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Apa Itu Mitosis dan Mengapa Penting?</h2>
+
+ <h3 class="lesson-subheading">A. Definisi</h3>
+ <p class="lesson-text"><strong>Mitosis</strong> adalah proses pembelahan inti sel (kariokinesis) yang menghasilkan dua inti anak, masing-masing dengan jumlah kromosom yang sama dengan inti induk. Mitosis biasanya diikuti oleh <strong>sitokinesis</strong> (pembelahan sitoplasma), sehingga satu sel induk menghasilkan dua sel anak yang identik secara genetik.</p>
+ <p class="lesson-text">Istilah "mitosis" berasal dari bahasa Yunani <em>mitos</em> (benang) dan <em>-osis</em> (proses), merujuk pada penampakan kromosom yang seperti benang selama pembelahan. Istilah ini pertama kali diperkenalkan oleh Walther Flemming pada 1882, bersamaan dengan istilah "kromatin" dan "kromosom".</p>
+
+ <h3 class="lesson-subheading">B. Peran Biologis</h3>
+ <p class="lesson-text">Mitosis memiliki beberapa peran kunci dalam kehidupan:</p>
+ <ul>
+  <li><strong>Pertumbuhan</strong> — organisme multiseluler tumbuh dari satu sel (zigot) menjadi triliunan sel melalui mitosis.</li>
+  <li><strong>Perbaikan jaringan</strong> — luka, cedera, dan sel yang mati digantikan melalui mitosis.</li>
+  <li><strong>Pembaruan sel</strong> — sel-sel yang berumur pendek (misalnya sel epitel usus, sel kulit, sel darah) terus digantikan melalui mitosis.</li>
+  <li><strong>Reproduksi aseksual</strong> — banyak organisme (misalnya Hydra, planaria, banyak tumbuhan) bereproduksi melalui mitosis.</li>
+  <li><strong>Pemeliharaan organisme multiseluler</strong> — sel punca dewasa menggunakan mitosis untuk memperbarui populasi sel punca dan menghasilkan sel-sel berdiferensiasi.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Mitosis Bukan Satu-satunya Pembelahan</h3>
+ <p class="lesson-text">Perlu dicatat bahwa tidak semua pembelahan sel adalah mitosis:</p>
+ <ul>
+  <li><strong>Pembelahan biner (binary fission)</strong> — digunakan oleh prokariot (bakteri dan arkea). Mekanismenya berbeda dari mitosis: tidak ada gelendong mitotik, tidak ada kondensasi kromosom yang kompleks.</li>
+  <li><strong>Meiosis</strong> — pembelahan reduksi yang menghasilkan gamet dengan setengah jumlah kromosom. Mekanismenya mirip mitosis, tetapi dengan dua pembelahan berturut-turut dan rekombinasi genetik.</li>
+  <li><strong>Amitosis</strong> — pembelahan langsung tanpa kondensasi kromosom, ditemukan pada beberapa protozoa dan (kontroversial) pada beberapa sel mamalia. Jarang, dan mekanismenya kurang dipahami.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan penting:</strong> Mitosis adalah pembelahan <em>ekuasi</em> — jumlah kromosom dipertahankan. Pada manusia (diploid, $2n = 46$), sel induk $2n$ menghasilkan dua sel anak $2n$. Berbeda dengan meiosis, yang merupakan pembelahan <em>reduksi</em>: sel induk $2n$ menghasilkan empat sel $n$ (haploid) pada hewan.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Kromosom dan Struktur Terkait</h2>
+ <p class="lesson-text">Untuk memahami mitosis, kita harus terlebih dahulu memahami struktur yang sedang dipisahkan: kromosom. Beberapa istilah penting sering tertukar, dan pemahaman yang tepat tentang masing-masing akan sangat membantu.</p>
+
+ <h3 class="lesson-subheading">A. Kromatid, Kromosom, dan Kromatin</h3>
+ <p class="lesson-text">Pada fase G1, setiap kromosom terdiri dari <em>satu</em> molekul DNA yang terkemas dalam protein histon, disebut <strong>kromatin</strong>. Setelah fase S, DNA direplikasi, dan setiap kromosom kini terdiri dari <em>dua</em> molekul DNA identik yang disebut <strong>kromatid saudara</strong> (<em>sister chromatids</em>), dihubungkan di sentromer.</p>
+ <ul>
+  <li><strong>Kromatin</strong> — kompleks DNA dan protein (terutama histon) yang menyusun kromosom.</li>
+  <li><strong>Kromatid</strong> — satu dari dua salinan identik kromosom yang telah direplikasi, sebelum pemisahan pada anafase.</li>
+  <li><strong>Kromosom</strong> — struktur yang terdiri dari DNA dan protein, terlihat jelas saat sel membelah; secara fungsional, satu molekul DNA dengan semua protein terkait.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Sentromer vs Kinetokor</h3>
+ <p class="lesson-text">Dua istilah ini sering tertukar, padahal merujuk pada hal yang berbeda:</p>
+ <ul>
+  <li><strong>Sentromer</strong> — <em>region DNA</em> tempat kedua kromatid saudara dihubungkan. Pada kromosom mamalia, sentromer terdiri dari DNA satelit berulang (alpha satellite DNA), yang panjangnya bisa mencapai ratusan kilobasa hingga megabasa. Sentromer adalah struktur <em>genetik</em>.</li>
+  <li><strong>Kinetokor</strong> — <em>kompleks protein</em> yang terbentuk di permukaan sentromer. Kinetokor adalah tempat mikrotubulus gelendong menempel. Ia memiliki lapisan dalam (yang berinteraksi dengan DNA sentromer) dan lapisan luar (yang mengikat mikrotubulus). Kinetokor adalah struktur <em>protein</em>.</li>
+ </ul>
+ <p class="lesson-text">Hubungan keduanya: sentromer menyediakan "alamat" DNA untuk pembentukan kinetokor. Tanpa sentromer yang berfungsi, kinetokor tidak terbentuk dengan benar, dan kromosom tidak dapat dipisahkan dengan tepat.</p>
+
+ <h3 class="lesson-subheading">C. Kohesin: Lem Kromatid Saudara</h3>
+ <p class="lesson-text"><strong>Kohesin</strong> adalah kompleks protein berbentuk cincin yang melingkari kedua kromatid saudara, menjaga mereka tetap terikat dari fase S hingga anafase. Kohesin dimuat ke kromosom selama fase G1, dan menjadi "lem" yang menahan kromatid saudara bersama-sama.</p>
+ <p class="lesson-text">Kohesin dilepaskan dalam dua tahap:</p>
+ <ul>
+  <li><strong>Profase</strong> — sebagian besar kohesin di sepanjang lengan kromosom dilepaskan melalui fosforilasi (oleh kinase seperti Plk1 dan Aurora B, dibantu oleh Wapl). Ini memungkinkan kromosom memadat dan kromatid terpisah di sepanjang lengan.</li>
+  <li><strong>Anafase</strong> — kohesin yang tersisa di sentromer diproteksi oleh protein <strong>shugoshin</strong> (Sgo1) selama profase–metafase, kemudian dipotong oleh enzim <strong>separase</strong> pada awal anafase. Pemotongan ini adalah peristiwa kunci yang memungkinkan kromatid saudara terpisah.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Kondensin dan Kondensasi Kromosom</h3>
+ <p class="lesson-text"><strong>Kondensin</strong> adalah kompleks protein yang bertanggung jawab untuk memadatkan kromosom selama mitosis. Pada interfase, kromatin tersebar longgar di nukleus; pada mitosis, kromatin dipadatkan hingga sekitar $10{,}000$ kali lebih padat.</p>
+ <p class="lesson-text">Kondensasi kromosom penting untuk dua alasan:</p>
+ <ul>
+  <li><strong>Mencegah kerusakan fisik</strong> — kromosom yang terurai panjang rentan terhadap gaya mekanik dari gelendong mitotik.</li>
+  <li><strong>Memungkinkan pemisahan yang rapi</strong> — kromosom yang padat dan kompak lebih mudah dipisahkan tanpa kusut.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Struktur</th>
+     <th>Komposisi</th>
+     <th>Fungsi Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kromatin</td>
+     <td>DNA + histon + protein non-histon</td>
+     <td>Bentuk penyimpanan DNA di interfase</td>
+    </tr>
+    <tr>
+     <td>Sentromer</td>
+     <td>DNA satelit berulang</td>
+     <td>Tempat perlekatan kromatid saudara; lokasi pembentukan kinetokor</td>
+    </tr>
+    <tr>
+     <td>Kinetokor</td>
+     <td>Kompleks protein (termasuk Ndc80)</td>
+     <td>Tempat perlekatan mikrotubulus gelendong</td>
+    </tr>
+    <tr>
+     <td>Kohesin</td>
+     <td>Kompleks protein berbentuk cincin</td>
+     <td>Menahan kromatid saudara bersama-sama</td>
+    </tr>
+    <tr>
+     <td>Kondensin</td>
+     <td>Kompleks protein</td>
+     <td>Memadatkan kromosom selama mitosis</td>
+    </tr>
+    <tr>
+     <td>Telomer</td>
+     <td>DNA tandem repeat (TTAGGG pada manusia)</td>
+     <td>Melindungi ujung kromosom dari degradasi dan fusi</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Aparatus Mitotik</h2>
+ <p class="lesson-text">Mitosis membutuhkan "mesin" khusus untuk memisahkan kromosom: <strong>aparatus mitotik</strong>, yang terdiri dari gelendong mitotik dan struktur-struktur yang mengaturnya.</p>
+
+ <h3 class="lesson-subheading">A. Sentrosom</h3>
+ <p class="lesson-text"><strong>Sentrosom</strong> adalah pusat pengorganisasi mikrotubulus (<em>microtubule-organizing center</em>, MTOC) utama pada sel hewan. Sentrosom terdiri dari:</p>
+ <ul>
+  <li><strong>Dua sentriol</strong> — struktur silindris yang tersusun dari mikrotubulus, saling tegak lurus.</li>
+  <li><strong>Material perisentriolar</strong> — awan protein yang mengelilingi sentriol, mengandung $\gamma$-tubulin ring complex ($\gamma$-TuRC) yang menjadi tempat nukleasi mikrotubulus.</li>
+ </ul>
+ <p class="lesson-text">Sentrosom diduplikasi pada fase S, bersamaan dengan replikasi DNA. Pada awal mitosis, kedua sentrosom mulai berpisah dan bergerak ke kutub yang berlawanan, membentuk dua kutub gelendong.</p>
+
+ <h3 class="lesson-subheading">B. Gelendong Mitotik</h3>
+ <p class="lesson-text"><strong>Gelendong mitotik</strong> (<em>mitotic spindle</em>) adalah struktur berbentuk seperti kumparan yang tersusun dari mikrotubulus dan protein motor. Ia bertanggung jawab untuk memisahkan kromatid saudara ke kutub yang berlawanan.</p>
+ <p class="lesson-text">Gelendong memiliki tiga jenis mikrotubulus, masing-masing dengan peran berbeda:</p>
+ <ul>
+  <li><strong>Mikrotubulus astral</strong> — memancar dari kutub menjauh dari gelendong, berinteraksi dengan korteks sel. Berperan penting dalam penempatan gelendong dan penentuan bidang pembelahan.</li>
+  <li><strong>Mikrotubulus kinetokor</strong> (disebut juga serat-K, <em>K-fibers</em>) — terikat pada kinetokor kromosom. Berkas 20–30 mikrotubulus yang bekerja bersama untuk menarik kromatid ke kutub.</li>
+  <li><strong>Mikrotubulus interpolar</strong> (polar) — berasal dari kutub berlawanan dan saling tumpang tindih di tengah gelendong. Berperan dalam pemisahan kutub (anafase B) melalui protein motor seperti kinesin-5 (Eg5).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Protein Motor</h3>
+ <p class="lesson-text">Mikrotubulus saja tidak cukup; gelendong membutuhkan <strong>protein motor</strong> yang bergerak sepanjang mikrotubulus sambil menghasilkan gaya:</p>
+ <ul>
+  <li><strong>Kinesin</strong> — umumnya bergerak menuju ujung plus (+) mikrotubulus. Kinesin-5 (Eg5) bergerak ke arah plus pada mikrotubulus antiparalel, mendorong kutub menjauh. Kinesin-4 dan kinesin-10 berperan dalam pemadatan gelendong.</li>
+  <li><strong>Dynein</strong> — bergerak menuju ujung minus (−). Dynein kortikal menarik mikrotubulus astral, membantu penempatan gelendong. Dynein kinetokor membantu pergerakan kromosom.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Polaritas Mikrotubulus</h3>
+ <p class="lesson-text">Mikrotubulus memiliki polaritas: ujung minus (−) tertanam di sentrosom (atau di kutub gelendong), sedangkan ujung plus (+) memanjang ke arah ekuator sel. Polaritas ini penting untuk arah gerak protein motor:</p>
+ <ul>
+  <li>Kinesin bergerak ke ujung plus — pada mikrotubulus kinetokor, ini berarti menjauh dari kutub.</li>
+  <li>Dynein bergerak ke ujung minus — pada mikrotubulus kinetokor, ini berarti menuju kutub.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan:</strong> Sel tumbuhan tidak memiliki sentrosom. Meskipun begitu, mereka tetap membentuk gelendong mitotik. MTOC pada sel tumbuhan tersebar di permukaan membran inti dan di sitoplasma, dan gelendong terbentuk melalui jalur yang bergantung pada protein seperti augmin dan $\gamma$-TuRC. Ini adalah contoh bahwa prinsip dasar mitosis (pemisahan kromosom oleh gelendong) sama, tetapi detail molekulernya dapat bervariasi antarorganisme.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Tahapan Mitosis</h2>
+ <p class="lesson-text">Mitosis secara konvensional dibagi menjadi lima tahap: <strong>profase</strong>, <strong>prometafase</strong>, <strong>metafase</strong>, <strong>anafase</strong>, dan <strong>telofase</strong>. Beberapa buku ajar menggabungkan prometafase ke dalam profase, menghasilkan empat tahap. Di sini kita membahas kelimanya secara terpisah, karena prometafase memiliki peristiwa molekuler penting yang khas.</p>
+
+ <h3 class="lesson-subheading">A. Profase</h3>
+ <p class="lesson-text">Profase adalah tahap persiapan: kromosom mulai memadat, dan aparatus mitotik mulai terbentuk.</p>
+ <p class="lesson-text">Peristiwa utama:</p>
+ <ul>
+  <li><strong>Kondensasi kromosom</strong> — kondensin mulai memadatkan kromatin menjadi kromosom yang terlihat jelas di bawah mikroskop cahaya. Kromatid saudara tetap terhubung di sentromer, tetapi lengan-lengan mereka mulai terpisah karena kohesin di sepanjang lengan dilepaskan.</li>
+  <li><strong>Nukleolus menghilang</strong> — transkripsi rRNA berhenti, nukleolus terurai.</li>
+  <li><strong>Sentrosom berpisah</strong> — dua sentrosom (hasil duplikasi fase S) mulai bergerak ke kutub yang berlawanan, didorong oleh protein motor kinesin-5 dan gaya dari mikrotubulus astral.</li>
+  <li><strong>Pembentukan gelendong dimulai</strong> — mikrotubulus mulai tumbuh dari kedua sentrosom, membentuk gelendong bipolar awal.</li>
+  <li><strong>Membran inti masih utuh</strong> — meskipun mulai "bergelembung" di beberapa tempat, membran inti masih ada pada akhir profase.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Prometafase</h3>
+ <p class="lesson-text">Prometafase dimulai ketika membran inti terurai, dan kromosom mulai berinteraksi dengan gelendong.</p>
+ <p class="lesson-text">Peristiwa utama:</p>
+ <ul>
+  <li><strong>Pemecahan membran inti</strong> (<em>nuclear envelope breakdown</em>, NEBD) — lamina nukleus (jaringan protein di bawah membran inti) difosforilasi oleh CDK1, menyebabkan lamina terurai dan membran inti terfragmentasi menjadi vesikel-vesikel kecil. Kompleks pori inti juga terurai.</li>
+  <li><strong>Kinetokor menangkap mikrotubulus</strong> — mikrotubulus yang tumbuh secara dinamis "mencari" kinetokor kromosom. Setelah menempel, kinetokor menstabilkan mikrotubulus, membentuk serat-K.</li>
+  <li><strong>Kromosom bergerak</strong> — kromosom mulai bergerak ke arah ekuator sel, didorong oleh interaksi mikrotubulus dengan kinetokor dan oleh protein motor.</li>
+  <li><strong>Koreksi perlekatan</strong> — kinase <strong>Aurora B</strong> di sentromer mendeteksi perlekatan mikrotubulus yang salah (misalnya kedua kinetokor terikat ke kutub yang sama) dan memicu pelepasan mikrotubulus tersebut, memberi kesempatan bagi perlekatan yang benar untuk terbentuk.</li>
+  <li><strong>"Search and capture"</strong> — istilah untuk proses dinamis ini: mikrotubulus terus tumbuh dan menyusut (dynamic instability) hingga menemukan kinetokor yang belum terikat.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Metafase</h3>
+ <p class="lesson-text">Metafase ditandai dengan kesejajaran semua kromosom di bidang ekuator sel.</p>
+ <p class="lesson-text">Peristiwa utama:</p>
+ <ul>
+  <li><strong>Kromosom sejajar di bidang metafase</strong> (<em>metaphase plate</em>) — kromosom tersusun di tengah antara dua kutub gelendong, dengan setiap kromatid saudara menghadap ke kutub yang berbeda.</li>
+  <li><strong>Ketegangan yang seimbang</strong> — setiap kinetokor terikat pada mikrotubulus dari kutub yang berlawanan, dan gaya tarik dari kedua sisi saling menyeimbangkan.</li>
+  <li><strong>Pemeriksaan oleh SAC</strong> — <em>Spindle Assembly Checkpoint</em> memeriksa bahwa setiap kinetokor terikat dengan benar. Selama masih ada kinetokor yang belum terikat, SAC menghasilkan sinyal penghambatan yang menahan anafase.</li>
+  <li><strong>Kromosom paling padat</strong> — pada metafase, kromosom mencapai tingkat kondensasi maksimum, sehingga paling mudah diamati. Karena itu, metafase adalah tahap yang paling sering dipakai untuk analisis kariotipe.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Anafase</h3>
+ <p class="lesson-text">Anafase dimulai dengan pemisahan tiba-tiba kromatid saudara, dan diakhiri ketika kromosom tiba di kutub.</p>
+ <p class="lesson-text">Peristiwa kunci pada awal anafase:</p>
+ <ul>
+  <li><strong>Aktivasi APC/C</strong> — setelah SAC dilepaskan, <em>anaphase-promoting complex/cyclosome</em> (APC/C) diaktifkan, berikatan dengan koaktivator Cdc20.</li>
+  <li><strong>Degradasi securin</strong> — APC/C-Cdc20 mengubikuitinasi securin, yang kemudian didegradasi oleh proteasom.</li>
+  <li><strong>Aktivasi separase</strong> — securin adalah inhibitor separase; ketika securin didegradasi, separase bebas dan aktif.</li>
+  <li><strong>Pemotongan kohesin sentromer</strong> — separase memotong subunit Scc1 dari kohesin di sentromer, membuka "lem" yang menahan kromatid saudara.</li>
+  <li><strong>Pemisahan kromatid</strong> — kromatid saudara terpisah secara tiba-tiba dan mulai bergerak ke kutub yang berlawanan. Sejak saat ini, setiap kromatid disebut <em>kromosom</em> tersendiri (karena sudah terpisah).</li>
+ </ul>
+
+ <p class="lesson-text">Anafase sendiri dibagi menjadi dua sub-tahap:</p>
+ <ul>
+  <li><strong>Anafase A</strong> — kromosom bergerak menuju kutub, didorong oleh pemendekan mikrotubulus kinetokor (depolimerisasi di ujung plus) dan oleh protein motor di kinetokor. Kecepatan gerak sekitar $1\ \mu\mathrm{m/menit}$.</li>
+  <li><strong>Anafase B</strong> — kedua kutub gelendong bergerak saling menjauh, didorong oleh kinesin-5 (Eg5) yang menggeser mikrotubulus interpolar antiparalel, serta oleh dynein yang menarik mikrotubulus astral ke korteks sel.</li>
+ </ul>
+ <p class="lesson-text">Perubahan penting: setelah kromatid terpisah, sel untuk sementara memiliki <em>dua kali</em> jumlah kromosom. Pada manusia, sebelum anafase ada $46$ kromosom (masing-masing dengan $2$ kromatid, jadi $92$ kromatid); setelah pemisahan, ada $92$ kromosom sementara. Setelah sitokinesis, masing-masing sel anak kembali memiliki $46$ kromosom.</p>
+
+ <h3 class="lesson-subheading">E. Telofase</h3>
+ <p class="lesson-text">Telofase adalah tahap "pembersihan": kromosom tiba di kutub, dan struktur sel mulai dipulihkan.</p>
+ <p class="lesson-text">Peristiwa utama:</p>
+ <ul>
+  <li><strong>Dekondensasi kromosom</strong> — kondensin dilepas, dan kromosom mulai terurai kembali menjadi kromatin longgar.</li>
+  <li><strong>Pembentukan kembali membran inti</strong> — vesikel-vesikel membran yang tersebar selama prometafase bergabung kembali, membentuk membran inti baru di sekitar setiap set kromosom. Lamina nukleus didefosforilasi dan terbentuk kembali, kompleks pori inti dipasang ulang.</li>
+  <li><strong>Nukleolus muncul kembali</strong> — transkripsi rRNA dimulai lagi, nukleolus terbentuk di sekitar gen rRNA.</li>
+  <li><strong>Gelendong mulai menghilang</strong> — mikrotubulus gelendong mulai terdepolimerisasi, kecuali yang berada di midzone (yang akan menjadi midbody).</li>
+  <li><strong>Dua inti anak terbentuk</strong> — sel memiliki dua inti, masing-masing dengan $46$ kromosom.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tahap</th>
+     <th>Peristiwa Utama</th>
+     <th>Membran Inti</th>
+     <th>Kromosom</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Profase</td>
+     <td>Kondensasi kromosom, sentrosom berpisah, gelendong mulai terbentuk</td>
+     <td>Utuh</td>
+     <td>Memadat, kromatid terlihat</td>
+    </tr>
+    <tr>
+     <td>Prometafase</td>
+     <td>Membran inti pecah, kinetokor menempel mikrotubulus, koreksi perlekatan</td>
+     <td>Pecah</td>
+     <td>Bergerak menuju ekuator</td>
+    </tr>
+    <tr>
+     <td>Metafase</td>
+     <td>Kromosom sejajar di bidang metafase, SAC memeriksa</td>
+     <td>Pecah</td>
+     <td>Sejajar di ekuator</td>
+    </tr>
+    <tr>
+     <td>Anafase</td>
+     <td>Separase memotong kohesin, kromatid terpisah, kromosom bergerak ke kutub</td>
+     <td>Pecah</td>
+     <td>Bergerak ke kutub</td>
+    </tr>
+    <tr>
+     <td>Telofase</td>
+     <td>Dekondensasi, membran inti terbentuk kembali, nukleolus muncul</td>
+     <td>Terbentuk kembali</td>
+     <td>Terurai menjadi kromatin</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Durasi:</strong> Pada sel mamalia, seluruh fase M biasanya berlangsung sekitar $30$ menit hingga $1$ jam. Profase adalah tahap terpanjang (sekitar $30\%$ durasi), sementara anafase adalah yang terpendek (beberapa menit). Durasi ini bervariasi antarorganisme dan antartipe sel: pada embrio awal <em>Xenopus</em>, seluruh siklus sel bisa selesai dalam $30$ menit, termasuk mitosis yang berlangsung hanya beberapa menit.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Sitokinesis</h2>
+ <p class="lesson-text">Setelah kariokinesis (pembelahan inti) selesai, sel harus membelah sitoplasmanya menjadi dua. Proses ini disebut <strong>sitokinesis</strong>, dan mekanismenya berbeda secara signifikan antara sel hewan dan sel tumbuhan.</p>
+
+ <h3 class="lesson-subheading">A. Sitokinesis pada Sel Hewan</h3>
+ <p class="lesson-text">Pada sel hewan, sitokinesis terjadi melalui pembentukan <strong>cleavage furrow</strong> (lekukan pembelahan), yaitu invaginasi (pelekukan) membran plasma di sekitar ekuator sel.</p>
+ <p class="lesson-text">Mekanisme:</p>
+ <ol>
+  <li><strong>Penentuan bidang pembelahan</strong> — bidang pembelahan ditentukan oleh posisi gelendong mitotik. Sinyal dari mikrotubulus astral dan dari midzone gelendong menentukan di mana cincin kontraktil akan terbentuk.</li>
+  <li><strong>Pembentukan cincin kontraktil</strong> — di korteks sel (di bawah membran plasma), terbentuk cincin yang terdiri dari <strong>aktin</strong> dan <strong>miosin II</strong>. Protein RhoA dan Rho-kinase (ROCK) berperan penting dalam mengaktifkan miosin II dan menumbuhkan aktin.</li>
+  <li><strong>Kontraksi</strong> — cincin aktin–miosin berkontraksi seperti tali yang ditarik, menarik membran plasma ke dalam dan membentuk lekukan.</li>
+  <li><strong>Ingresi</strong> — lekukan terus menyempit hingga membran dari kedua sisi bertemu di tengah, membentuk <strong>midbody</strong> — struktur jembatan tipis yang mengandung sisa-sisa mikrotubulus dan protein.</li>
+  <li><strong>Abscission</strong> — jembatan midbody diputus oleh kompleks ESCRT-III, memisahkan dua sel anak sepenuhnya.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">B. Sitokinesis pada Sel Tumbuhan</h3>
+ <p class="lesson-text">Sel tumbuhan memiliki dinding sel yang kaku, sehingga tidak dapat membentuk lekukan seperti sel hewan. Sebagai gantinya, sel tumbuhan membangun dinding baru di tengah sel.</p>
+ <p class="lesson-text">Mekanisme:</p>
+ <ol>
+  <li><strong>Preprophase band</strong> — sebelum mitosis dimulai, mikrotubulus kortikal membentuk cincin di korteks sel (preprophase band), menandai bidang pembelahan yang akan datang.</li>
+  <li><strong>Phragmoplast</strong> — selama telofase, mikrotubulus dari sisa gelendong membentuk struktur silindris di tengah sel yang disebut <em>phragmoplast</em>. Vesikel-vesikel dari aparatus Golgi bergerak sepanjang mikrotubulus phragmoplast menuju bidang ekuator.</li>
+  <li><strong>Cell plate</strong> — vesikel-vesikel bergabung membentuk lempeng sel (<em>cell plate</em>) yang tumbuh dari tengah ke tepi. Awalnya terdiri dari pektin dan kalosa, kemudian digantikan oleh selulosa.</li>
+  <li><strong>Penyelesaian</strong> — cell plate menyatu dengan dinding sel induk, membagi sel menjadi dua. Selama proses ini, plasmodesmata (saluran antar sel) dapat terbentuk di cell plate, memungkinkan komunikasi antar sel anak.</li>
+ </ol>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Sel Hewan</th>
+     <th>Sel Tumbuhan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Mekanisme</td>
+     <td>Cleavage furrow (lekukan)</td>
+     <td>Cell plate (lempeng sel)</td>
+    </tr>
+    <tr>
+     <td>Struktur utama</td>
+     <td>Cincin aktin–miosin</td>
+     <td>Phragmoplast (mikrotubulus)</td>
+    </tr>
+    <tr>
+     <td>Arah pertumbuhan</td>
+     <td>Dari tepi ke tengah (ingresi)</td>
+     <td>Dari tengah ke tepi</td>
+    </tr>
+    <tr>
+     <td>Asal membran</td>
+     <td>Membran plasma yang melekuk</td>
+     <td>Vesikel Golgi yang bergabung</td>
+    </tr>
+    <tr>
+     <td>Struktur akhir</td>
+     <td>Midbody (sementara)</td>
+     <td>Dinding sel baru</td>
+    </tr>
+    <tr>
+     <td>Kemungkinan asimetri</td>
+     <td>Ya (pembelahan asimetris pada sel punca)</td>
+     <td>Ya (pada pembentukan stomata, rambut akar)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Kontrol Molekuler Mitosis</h2>
+ <p class="lesson-text">Mitosis adalah proses yang sangat teratur, dan keteraturannya dikendalikan oleh mesin molekuler yang rumit. Bagian ini merangkum komponen-komponen kunci.</p>
+
+ <h3 class="lesson-subheading">A. MPF dan CDK1</h3>
+ <p class="lesson-text"><strong>MPF</strong> (<em>Maturation/M-phase Promoting Factor</em>) adalah kompleks siklin B–CDK1 yang menjadi "saklar" masuknya sel ke mitosis. Ketika MPF aktif (pada akhir G2), ia memfosforilasi banyak protein target yang memicu peristiwa mitosis:</p>
+ <ul>
+  <li>Kondensin → kondensasi kromosom.</li>
+  <li>Lamina nukleus → pemecahan membran inti.</li>
+  <li>Protein motor gelendong → pembentukan gelendong.</li>
+  <li>Kompleks Golgi dan retikulum endoplasma → fragmentasi organel.</li>
+ </ul>
+ <p class="lesson-text">Aktivasi MPF diatur oleh fosforilasi (oleh kinase Wee1 yang menghambat, dan Cdc25 yang mengaktifkan). Pada akhir G2, Cdc25 aktif dan Wee1 dihambat, sehingga MPF menjadi aktif secara tiba-tiba — inilah yang memicu masuknya sel ke mitosis.</p>
+
+ <h3 class="lesson-subheading">B. APC/C dan Separase</h3>
+ <p class="lesson-text">Setelah mitosis dimulai, ada mekanisme untuk keluar dari mitosis. Mekanisme ini bergantung pada <strong>APC/C</strong> (<em>anaphase-promoting complex/cyclosome</em>):</p>
+ <ul>
+  <li>APC/C-Cdc20 aktif pada awal anafase, mengubikuitinasi <strong>securin</strong> dan <strong>siklin B</strong>.</li>
+  <li>Degradasi securin membebaskan <strong>separase</strong>, yang kemudian memotong kohesin di sentromer.</li>
+  <li>Degradasi siklin B menonaktifkan MPF, memungkinkan sel keluar dari mitosis (exit).</li>
+ </ul>
+ <p class="lesson-text">Pada akhir mitosis, APC/C mengganti koaktivatornya dari Cdc20 menjadi Cdh1. APC/C-Cdh1 tetap aktif selama G1, menjaga kadar siklin tetap rendah dan memastikan sel tidak kembali ke fase S terlalu cepat.</p>
+
+ <h3 class="lesson-subheading">C. Spindle Assembly Checkpoint (SAC)</h3>
+ <p class="lesson-text"><strong>SAC</strong> adalah mekanisme pengawasan yang memastikan semua kromosom terikat dengan benar sebelum anafase dimulai. Protein-protein kunci meliputi Mad1, Mad2, Bub1, Bub3, BubR1, dan Cdc20.</p>
+ <p class="lesson-text">Mekanisme singkatnya:</p>
+ <ul>
+  <li>Selama masih ada kinetokor yang belum terikat, SAC menghasilkan <strong>Mitotic Checkpoint Complex (MCC)</strong> yang mengikat dan menghambat APC/C-Cdc20.</li>
+  <li>Ketika semua kinetokor sudah terikat (dan berada dalam tegangan yang tepat), sinyal SAC berhenti, MCC tidak terbentuk, dan APC/C-Cdc20 dapat mengaktifkan anafase.</li>
+ </ul>
+ <p class="lesson-text">SAC bukan hanya memeriksa apakah ada kinetokor yang <em>belum</em> terikat; ia juga memeriksa apakah perlekatannya <em>benar</em> (bukan syntelic atau merotelic). Ini adalah lapisan keamanan yang mencegah pemisahan kromosom yang salah.</p>
+
+ <h3 class="lesson-subheading">D. Aurora Kinase</h3>
+ <p class="lesson-text"><strong>Aurora kinase</strong> (Aurora A dan Aurora B pada mamalia) berperan dalam berbagai aspek mitosis:</p>
+ <ul>
+  <li><strong>Aurora A</strong> — berperan dalam pematangan sentrosom dan pembentukan gelendong bipolar.</li>
+  <li><strong>Aurora B</strong> — merupakan komponen <em>chromosomal passenger complex</em> (CPC) bersama INCENP, survivin, dan borealin. Aurora B berada di sentromer bagian dalam selama awal mitosis dan di midzone pada anafase. Fungsinya: mendeteksi dan mengoreksi perlekatan mikrotubulus yang salah, serta berperan dalam checkpoint.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Variasi Mitosis di Berbagai Organisme</h2>
+ <p class="lesson-text">Meskipun prinsip dasarnya — memisahkan kromosom yang telah direplikasi ke dua sel anak — sama, mitosis memiliki variasi antarorganisme dan antartipe sel.</p>
+
+ <h3 class="lesson-subheading">A. Open vs Closed Mitosis</h3>
+ <ul>
+  <li><strong>Open mitosis</strong> — membran inti terurai sepenuhnya selama prometafase dan terbentuk kembali pada telofase. Terjadi pada sebagian besar eukariot, termasuk hewan, tumbuhan, dan beberapa fungi.</li>
+  <li><strong>Closed mitosis</strong> — membran inti tetap utuh sepanjang mitosis; gelendong terbentuk di dalam inti. Terjadi pada ragi <em>Saccharomyces cerevisiae</em> dan beberapa fungi lainnya, serta beberapa protista.</li>
+  <li><strong>Intermediate (semi-open)</strong> — membran inti tetap utuh sebagian, tetapi ada pemecahan lokal. Contoh: <em>Schizosaccharomyces pombe</em>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Sentrosomal vs Acentrosomal</h3>
+ <ul>
+  <li><strong>Sentrosomal</strong> — sel hewan, sebagian besar protista. MTOC utama adalah sentrosom.</li>
+  <li><strong>Acentrosomal</strong> — sel tumbuhan, beberapa protista. MTOC tersebar, gelendong terbentuk tanpa sentrosom sentral.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Pembelahan Simetris vs Asimetris</h3>
+ <p class="lesson-text">Pada sebagian besar pembelahan sel somatik, sitokinesis bersifat <strong>simetris</strong>: kedua sel anak menerima komponen yang kira-kira sama. Namun ada juga pembelahan <strong>asimetris</strong>:</p>
+ <ul>
+  <li><strong>Sel punca</strong> — pembelahan asimetris menghasilkan satu sel punca baru dan satu sel yang berdiferensiasi.</li>
+  <li><strong>Perkembangan embrio</strong> — pembelahan asimetris menentukan nasib sel yang berbeda (misalnya pada pembentukan sumbu tubuh <em>C. elegans</em>).</li>
+  <li><strong>Oogenesis</strong> — pada manusia, oosit membelah secara asimetris untuk menghasilkan satu ovum besar dan badan polar yang kecil.</li>
+ </ul>
+ <p class="lesson-text">Penentuan simetri vs asimetri bergantung pada orientasi gelendong mitotik, yang pada gilirannya dipengaruhi oleh sinyal internal dan eksternal.</p>
+
+ <h3 class="lesson-subheading">D. Cleavage pada Embrio Awal</h3>
+ <p class="lesson-text">Pada tahap awal perkembangan embrio (misalnya pada <em>Xenopus</em>, ikan zebra, atau mamalia), sel-sel awal membelah dengan cepat melalui proses yang disebut <strong>cleavage</strong>. Cleavage memiliki ciri khusus:</p>
+ <ul>
+  <li>Siklus sel sangat cepat (puluhan menit per siklus).</li>
+  <li>Fase G1 dan G2 sangat pendek atau hampir tidak ada.</li>
+  <li>Sel tidak tumbuh di antara pembelahan — ukuran sel mengecil setiap kali membelah.</li>
+  <li>Tidak ada transkripsi embrio sampai tahap tertentu (transkripsi maternal dipakai lebih dulu).</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Kesalahan Mitosis dan Konsekuensinya</h2>
+ <p class="lesson-text">Meskipun mitosis adalah proses yang sangat akurat, kesalahan dapat terjadi — terutama jika SAC atau mekanisme koreksi gagal. Kesalahan mitosis dapat menyebabkan kromosom terdistribusi salah ke sel anak, suatu kondisi yang disebut <strong>aneuploidi</strong>.</p>
+
+ <h3 class="lesson-subheading">A. Jenis Perlekatan Mikrotubulus yang Salah</h3>
+ <ul>
+  <li><strong>Monotelic</strong> — hanya satu kinetokor dari sepasang kromatid yang terikat mikrotubulus. Kromosom tidak berada di bawah tegangan yang seimbang.</li>
+  <li><strong>Syntelic</strong> — kedua kinetokor terikat ke mikrotubulus dari kutub yang <em>sama</em>. Jika tidak dikoreksi, kedua kromatid akan ditarik ke kutub yang sama, menghasilkan satu sel anak dengan dua salinan dan satu sel tanpa salinan.</li>
+  <li><strong>Merotelic</strong> — satu kinetokor terikat ke mikrotubulus dari <em>kedua</em> kutub. Perlekatan ini sulit dideteksi oleh SAC (karena tampaknya ada tegangan), dan sering menyebabkan kromosom tertinggal di anafase (lagging chromosome).</li>
+  <li><strong>Perlekatan amphitelic</strong> — perlekatan yang <em>benar</em>: setiap kinetokor terikat ke mikrotubulus dari kutub yang berlawanan.</li>
+ </ul>
+ <p class="lesson-text">Aurora B kinase berperan penting dalam mendeteksi dan mengoreksi perlekatan yang salah: ia memfosforilasi komponen kinetokor yang tidak berada di bawah tegangan yang tepat, memicu pelepasan mikrotubulus dan memberi kesempatan untuk perlekatan yang benar.</p>
+
+ <h3 class="lesson-subheading">B. Nondisjunction</h3>
+ <p class="lesson-text"><strong>Nondisjunction</strong> adalah kegagalan kromosom atau kromatid untuk terpisah dengan benar. Ada dua jenis:</p>
+ <ul>
+  <li><strong>Nondisjunction mitosis</strong> — terjadi saat anafase pada mitosis. Kromatid saudara gagal terpisah, sehingga satu sel anak menerima kedua salinan dan yang lain tidak menerima sama sekali. Hasilnya adalah <em>mosaikisme</em>: dua populasi sel dengan jumlah kromosom berbeda dalam satu individu.</li>
+  <li><strong>Nondisjunction meiosis</strong> — terjadi saat anafase I atau II pada meiosis. Kesalahan ini menghasilkan gamet dengan jumlah kromosom abnormal, dan setelah fertilisasi, dapat menghasilkan zigot dengan aneuploidi (misalnya trisomi 21 pada sindrom Down).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Aneuploidi dan Penyakit Terkait</h3>
+ <p class="lesson-text"><strong>Aneuploidi</strong> adalah kondisi memiliki jumlah kromosom yang bukan kelipatan dari set haploid. Pada manusia, aneuploidi yang paling dikenal adalah:</p>
+ <ul>
+  <li><strong>Sindrom Down</strong> — trisomi 21 (tiga salinan kromosom 21). Disebabkan oleh nondisjunction meiosis.</li>
+  <li><strong>Sindrom Edwards</strong> — trisomi 18.</li>
+  <li><strong>Sindrom Patau</strong> — trisomi 13.</li>
+  <li><strong>Sindrom Turner</strong> — monosomi X (45, X0).</li>
+  <li><strong>Sindrom Klinefelter</strong> — 47, XXY.</li>
+ </ul>
+ <p class="lesson-text">Aneuploidi autosomal biasanya sangat berbahaya — sebagian besar menyebabkan kematian dini atau keguguran. Aneuploidi kromosom seks lebih dapat ditoleransi karena inaktivasi kromosom X dan jumlah gen yang lebih sedikit pada kromosom Y.</p>
+
+ <h3 class="lesson-subheading">D. Kromosom Lagging dan Micronucleus</h3>
+ <p class="lesson-text">Kromosom yang tertinggal di anafase (<em>lagging chromosome</em>) dapat tertinggal di midbody dan akhirnya terkurung dalam <strong>micronucleus</strong> — struktur kecil di luar inti utama. Micronucleus seringkali menjadi tanda ketidakstabilan genom, dan dapat menjadi predisposisi kanker (karena DNA-nya dapat rusak secara ekstensif dan terintegrasi kembali ke genom dengan cara yang salah).</p>
+
+ <h3 class="lesson-subheading">E. Poliploidisasi dan Endoreduplikasi</h3>
+ <p class="lesson-text">Kadang-kadang, sel menggandakan DNA tanpa diikuti pembelahan sel. Proses ini disebut <strong>endoreduplikasi</strong>, dan menghasilkan sel poliploid (memiliki lebih dari dua set kromosom).</p>
+ <p class="lesson-text">Contoh endoreduplikasi yang normal:</p>
+ <ul>
+  <li><strong>Sel hati manusia</strong> — banyak hepatosit adalah tetraploid atau bahkan oktoploid, dan ini tampaknya berperan dalam fungsi hati.</li>
+  <li><strong>Sel trofoblas plasenta</strong> — beberapa sel menjadi poliploid untuk mendukung fungsi plasenta.</li>
+  <li><strong>Sel raksasa megakariosit</strong> — prekursor trombosit, menjadi poliploid sebelum menghasilkan trombosit.</li>
+  <li><strong>Sel makanan pada ovarium lalat buah</strong> — sel nurse dan sel folikel mengalami endoreduplikasi berulang, menghasilkan sel raksasa yang kaya protein untuk embrio.</li>
+ </ul>
+ <p class="lesson-text">Namun, endoreduplikasi yang tidak terkendali juga dapat berkontribusi pada perkembangan kanker.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Kaitan dengan kanker:</strong> Aneuploidi dan ketidakstabilan kromosom adalah ciri khas banyak sel kanker. Hampir semua kanker padat memiliki sel dengan jumlah kromosom abnormal, dan ini dapat mendorong evolusi tumor melalui perubahan dosis gen, aktivasi onkogen, atau hilangnya tumor suppressor. Karena itu, banyak obat kemoterapi (taxanes, vinca alkaloids, inhibitor Aurora kinase, inhibitor Eg5) bekerja dengan mengganggu mitosis, memicu <em>mitotic catastrophe</em> — kematian sel akibat kesalahan mitosis yang parah.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IX. Mitosis vs Meiosis</h2>
+ <p class="lesson-text">Mitosis sering dibandingkan dengan meiosis, dan penting untuk memahami perbedaannya karena keduanya memiliki peran yang sangat berbeda.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Mitosis</th>
+     <th>Meiosis</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Tujuan</td>
+     <td>Pertumbuhan, perbaikan, pembaruan</td>
+     <td>Produksi gamet (sel reproduksi)</td>
+    </tr>
+    <tr>
+     <td>Lokasi</td>
+     <td>Semua sel somatik</td>
+     <td>Sel germline (testis, ovarium, antera, ovul)</td>
+    </tr>
+    <tr>
+     <td>Jumlah pembelahan</td>
+     <td>Satu</td>
+     <td>Dua (meiosis I dan II)</td>
+    </tr>
+    <tr>
+     <td>Hasil</td>
+     <td>2 sel anak</td>
+     <td>4 sel anak (pada hewan)</td>
+    </tr>
+    <tr>
+     <td>Jumlah kromosom</td>
+     <td>Sama dengan induk ($2n \to 2n$)</td>
+     <td>Setengah dari induk ($2n \to n$)</td>
+    </tr>
+    <tr>
+     <td>Rekombinasi (crossing over)</td>
+     <td>Tidak ada (biasanya)</td>
+     <td>Ada, pada profase I</td>
+    </tr>
+    <tr>
+     <td>Pasangan homolog</td>
+     <td>Tidak berpasangan</td>
+     <td>Berpasangan (sinapsis) pada profase I</td>
+    </tr>
+    <tr>
+     <td>Identitas genetik anak</td>
+     <td>Identik dengan induk</td>
+     <td>Berbeda dari induk dan antar sel anak</td>
+    </tr>
+    <tr>
+     <td>Peran dalam variasi</td>
+     <td>Tidak menghasilkan variasi genetik</td>
+     <td>Sumber utama variasi genetik</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira mitosis menghasilkan dua sel yang berbeda.</strong> Mitosis adalah pembelahan <em>ekuasi</em> yang menghasilkan dua sel anak yang identik secara genetik (kecuali mutasi somatik). Perbedaan genetik antar sel anak baru muncul pada meiosis, bukan mitosis.</li>
+  <li><strong>Mengira mitosis dan sitokinesis adalah hal yang sama.</strong> Mitosis adalah pembelahan <em>inti</em> (kariokinesis), sedangkan sitokinesis adalah pembelahan <em>sitoplasma</em>. Pada beberapa kasus (misalnya pada beberapa sel serangga atau pada pembentukan sel raksasa), mitosis dapat terjadi tanpa sitokinesis, menghasilkan sel dengan dua inti (syncytium).</li>
+  <li><strong>Mengira "mitosis" hanya terjadi pada hewan.</strong> Mitosis terjadi pada semua eukariot (hewan, tumbuhan, fungi, protista). Prokariot tidak melakukan mitosis — mereka membelah melalui pembelahan biner (binary fission), yang mekanismenya berbeda.</li>
+  <li><strong>Menukar istilah "sentromer" dan "kinetokor".</strong> Sentromer adalah <em>region DNA</em>; kinetokor adalah <em>kompleks protein</em> yang terbentuk di atasnya. Kinetokor adalah tempat mikrotubulus menempel.</li>
+  <li><strong>Mengira kohesin dipotong seluruhnya pada awal mitosis.</strong> Kohesin di sepanjang lengan kromosom dilepas pada <em>profase</em> (melalui fosforilasi), tetapi kohesin di sentromer diproteksi oleh shugoshin dan baru dipotong oleh separase pada <em>anafase</em>.</li>
+  <li><strong>Mengira pada awal anafase jumlah kromosom sel tetap sama.</strong> Pada awal anafase, kromatid saudara terpisah dan masing-masing menjadi kromosom tersendiri. Jadi, sel untuk sementara memiliki dua kali jumlah kromosom (pada manusia, dari $46$ menjadi $92$), sebelum sitokinesis membagi menjadi dua sel dengan $46$ kromosom masing-masing.</li>
+  <li><strong>Mengira membran inti terurai seluruhnya pada profase.</strong> Membran inti masih utuh pada profase; ia baru terurai pada <em>prometafase</em>, dan terbentuk kembali pada <em>telofase</em>.</li>
+  <li><strong>Mengira semua perlekatan mikrotubulus–kinetokor adalah benar.</strong> Ada perlekatan monotelic, syntelic, dan merotelic yang salah. Aurora B kinase bertugas mendeteksi dan mengoreksi perlekatan yang salah ini, dan SAC mencegah anafase dimulai selama masih ada perlekatan yang salah.</li>
+  <li><strong>Mengira sel tumbuhan juga memiliki sentrosom.</strong> Sel tumbuhan <em>tidak</em> memiliki sentrosom, tetapi tetap membentuk gelendong mitotik. MTOC-nya tersebar di permukaan membran inti dan sitoplasma.</li>
+  <li><strong>Mengira sitokinesis selalu simetris.</strong> Pada sel punca dan pada beberapa tahap perkembangan, sitokinesis dapat <em>asimetris</em>, menghasilkan dua sel dengan nasib berbeda. Ini penting dalam diferensiasi dan perkembangan.</li>
+  <li><strong>Mengira anafase hanya satu proses.</strong> Anafase memiliki dua sub-tahap: anafase A (kromosom bergerak ke kutub) dan anafase B (kutub gelendong menjauh). Keduanya melibatkan mekanisme molekuler yang berbeda.</li>
+  <li><strong>Mengira aneuploidi selalu mematikan.</strong> Beberapa aneuploidi (misalnya trisomi 21, sindrom Turner, sindrom Klinefelter) dapat bertahan hidup hingga dewasa, meskipun dengan kelainan perkembangan. Namun sebagian besar aneuploidi autosomal lengkap menyebabkan kematian dini.</li>
+  <li><strong>Mengira mitotic index tinggi selalu berarti kanker.</strong> Jaringan normal dengan pembelahan cepat (misalnya epitel usus, sumsum tulang) juga memiliki mitotic index tinggi. Yang membedakan kanker adalah ketiadaan kendali dan akumulasi mutasi, bukan hanya banyaknya mitosis.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Mitosis</strong> adalah pembelahan inti (kariokinesis) yang menghasilkan dua inti anak dengan jumlah kromosom yang sama dengan sel induk (ekuasi).</li>
+  <li>Mitosis penting untuk <strong>pertumbuhan, perbaikan jaringan, pembaruan sel,</strong> dan <strong>reproduksi aseksual</strong>. Mitosis bukan sama dengan pembelahan biner (prokariot) atau meiosis (sel germline).</li>
+  <li>Struktur kunci: <strong>kromatid</strong> (salinan kromosom), <strong>sentromer</strong> (DNA), <strong>kinetokor</strong> (protein), <strong>kohesin</strong> (lem kromatid), <strong>kondensin</strong> (kondensasi).</li>
+  <li>Aparatus mitotik: <strong>sentrosom</strong> (MTOC), <strong>gelendong mitotik</strong> (dengan mikrotubulus astral, kinetokor, dan interpolar), serta <strong>protein motor</strong> (kinesin, dynein).</li>
+  <li>Mitosis terdiri dari lima tahap: <strong>profase</strong> (kondensasi, sentrosom berpisah), <strong>prometafase</strong> (membran inti pecah, kinetokor menempel), <strong>metafase</strong> (kromosom sejajar, SAC memeriksa), <strong>anafase</strong> (kromatid terpisah, kromosom ke kutub), <strong>telofase</strong> (dekondensasi, membran inti terbentuk kembali).</li>
+  <li><strong>Sitokinesis</strong> berbeda antara hewan (cleavage furrow, cincin aktin–miosin) dan tumbuhan (cell plate, phragmoplast).</li>
+  <li>Kontrol molekuler: <strong>MPF</strong> (siklin B–CDK1) memicu masuk mitosis; <strong>APC/C</strong> dan <strong>separase</strong> memicu keluar dari mitosis; <strong>SAC</strong> memastikan semua kinetokor terikat dengan benar; <strong>Aurora B</strong> mengoreksi perlekatan yang salah.</li>
+  <li>Variasi mitosis: <em>open</em> vs <em>closed</em>, sentrosomal vs acentrosomal (tumbuhan), simetris vs asimetris (sel punca), dan cleavage pada embrio awal.</li>
+  <li>Kesalahan mitosis: <strong>nondisjunction</strong> (kegagalan pemisahan) menyebabkan <strong>aneuploidi</strong>, yang dapat menyebabkan sindrom Down (trisomi 21), Turner, Klinefelter, dan lain-lain. Kromosom lagging dapat membentuk <em>micronucleus</em>.</li>
+  <li>Mitosis vs meiosis: mitosis satu pembelahan, dua sel anak $2n$ identik; meiosis dua pembelahan, empat sel anak $n$ berbeda (pada hewan).</li>
+  <li>Banyak obat kemoterapi menargetkan mitosis (taxanes, vinca alkaloids, inhibitor Aurora kinase), memicu <em>mitotic catastrophe</em> pada sel kanker.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

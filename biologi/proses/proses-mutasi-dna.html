@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutasi DNA (substitusi, insersi, delesi, dampak mutasi)</title>
+<meta name="description" content="Mutasi DNA secara menyeluruh: definisi dan klasifikasi (substitusi, transisi/transversi, insersi, delesi, frameshift, mutasi besar), penyebab spontan dan induksi, mekanisme perbaikan DNA, dampak fungsional (silent, missense, nonsense), mutasi germline vs somatik, serta contoh penyakit terkait.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Mutasi DNA (substitusi, insersi, delesi, dampak mutasi)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li><a class="link-prasyarat" href="proses-replikasi-dna">Mekanisme Replikasi DNA</a> — memahami bagaimana DNA disalin dan mengapa kesalahan bisa terjadi.</li>
+   <li><a class="link-prasyarat" href="proses-transkripsi">Transkripsi DNA ke RNA</a> — memahami bagaimana urutan DNA menentukan urutan mRNA.</li>
+   <li><a class="link-prasyarat" href="proses-translasi">Translasi mRNA ke Protein</a> — memahami kode genetik, kodon, dan kerangka baca.</li>
+   <li><a class="link-prasyarat" href="../simbol-dan-istilah/basa-nitrogen">Basa Nitrogen DNA/RNA</a> — memahami struktur basa dan aturan pasangan komplementer.</li>
+   <li><a class="link-prasyarat" href="../tabel/kodon-dan-asam-amino">Kodon &amp; Asam Amino</a> — tabel referensi untuk membaca efek substitusi.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Replikasi DNA sangat akurat, tetapi tidak sempurna. Sesekali, basa yang salah terpasang; kadang basa hilang atau bertambah; kadang untai DNA putus. Faktor luar seperti radiasi ultraviolet dan bahan kimia juga dapat merusak DNA. Ketika perubahan urutan DNA ini lolos dari sistem perbaikan sel dan diwariskan ke generasi sel berikutnya, ia menjadi <strong>mutasi</strong>.</p>
+ <p class="lesson-text">Mutasi bukan sekadar kesalahan. Ia adalah sumber utama keragaman genetik — bahan mentah bagi evolusi. Tanpa mutasi, tidak akan ada variasi antarindividu, dan seleksi alam tidak akan memiliki apa pun untuk “dipilih”. Namun mutasi juga dapat menyebabkan penyakit serius, bahkan kanker. Mutasi adalah pedang bermata dua: di satu sisi, sumber inovasi biologis; di sisi lain, potensi kerusakan.</p>
+ <p class="lesson-text">Halaman ini membahas mutasi DNA secara menyeluruh: apa yang dimaksud dengan mutasi, bagaimana ia diklasifikasikan, apa penyebabnya, bagaimana sel memperbaiki DNA yang rusak, apa dampak fungsionalnya, dan mengapa konteksnya (sel germline vs somatik) sangat penting.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Definisi dan Konsep Dasar</h2>
+ <p class="lesson-text">Secara sederhana, <strong>mutasi</strong> adalah <em>perubahan urutan nukleotida DNA yang dapat diwariskan</em>. Definisi ini mengandung dua hal penting: “perubahan urutan” (bukan sekadar kerusakan sementara) dan “dapat diwariskan” (bukan kerusakan yang langsung diperbaiki).</p>
+
+ <h3 class="lesson-subheading">A. Mutasi vs Kerusakan DNA</h3>
+ <p class="lesson-text">Penting untuk membedakan dua konsep yang sering tertukar:</p>
+ <ul>
+  <li><strong>Kerusakan DNA</strong> (<em>DNA damage</em>) — perubahan kimia sementara pada DNA, misalnya basa yang termodifikasi, ikatan silang, atau untai yang putus. Kerusakan biasanya dikenali dan diperbaiki oleh sistem perbaikan sel.</li>
+  <li><strong>Mutasi</strong> — perubahan <em>urutan</em> DNA yang sudah <em>menetap</em> (tidak diperbaiki) dan akan diwariskan pada replikasi berikutnya.</li>
+ </ul>
+ <p class="lesson-text">Kerusakan DNA bisa <em>menjadi</em> mutasi jika tidak diperbaiki sebelum replikasi. Namun tidak semua kerusakan berujung pada mutasi, dan tidak semua mutasi berasal dari kerusakan — sebagian berasal dari kesalahan replikasi itu sendiri.</p>
+
+ <h3 class="lesson-subheading">B. Skala Mutasi</h3>
+ <p class="lesson-text">Mutasi dapat terjadi pada berbagai skala:</p>
+ <ul>
+  <li><strong>Substitusi basa</strong> — satu basa digantikan basa lain.</li>
+  <li><strong>Insersi atau delesi kecil</strong> — penambahan atau kehilangan beberapa basa.</li>
+  <li><strong>Mutasi struktural</strong> — perubahan besar pada kromosom (translokasi, inversi, duplikasi).</li>
+  <li><strong>Perubahan jumlah kromosom</strong> — aneuploidi atau poliploidi.</li>
+ </ul>
+ <p class="lesson-text">Halaman ini berfokus pada mutasi tingkat urutan DNA (substitusi, insersi, delesi), tetapi akan menyinggung mutasi besar secara singkat.</p>
+
+ <h3 class="lesson-subheading">C. Laju Mutasi</h3>
+ <p class="lesson-text">Laju mutasi bervariasi antarorganisme, antargen, dan antarregion genom:</p>
+ <ul>
+  <li><strong>Manusia</strong> — sekitar $1{,}2 \times 10^{-8}$ mutasi per basa per generasi (kira-kira $70$ mutasi baru per generasi per individu).</li>
+  <li><strong>Bakteri</strong> — sekitar $10^{-3}$ mutasi per genom per replikasi setelah perbaikan (meskipun angka ini juga bervariasi).</li>
+  <li><strong>Region dengan laju mutasi tinggi</strong> — misalnya <em>microsatellite</em> (tandem repeat pendek), situs CpG (karena deaminasi sitosin termetilasi), dan gen-gen tertentu dengan ukuran besar (misalnya <em>DMD</em>, <em>TTN</em>).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Mutasi vs Polimorfisme</h3>
+ <p class="lesson-text">Secara konvensional, perbedaan urutan DNA dengan frekuensi lebih dari $1\%$ dalam populasi disebut <strong>polimorfisme</strong> (atau <em>single nucleotide polymorphism</em>, SNP), sedangkan yang frekuensinya di bawah $1\%$ disebut <strong>mutasi</strong>. Batas ini agak arbitrer — yang “normal” atau “abnormal” bergantung pada konteks populasi dan fungsinya. Yang penting, tidak semua mutasi berbahaya, dan tidak semua polimorfisme netral.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Klasifikasi Berdasarkan Perubahan Urutan</h2>
+ <p class="lesson-text">Mutasi dapat diklasifikasikan berdasarkan <em>jenis perubahan</em> yang terjadi pada urutan DNA. Klasifikasi ini penting karena tiap jenis memiliki asal, frekuensi, dan dampak yang berbeda.</p>
+
+ <h3 class="lesson-subheading">A. Substitusi Basa</h3>
+ <p class="lesson-text"><strong>Substitusi</strong> adalah penggantian satu basa dengan basa lain. Ini adalah mutasi paling sederhana dan paling umum. Berdasarkan jenis basa yang terlibat, substitusi dibagi menjadi dua:</p>
+ <ul>
+  <li><strong>Transisi</strong> — penggantian basa purin dengan purin lain ($A \leftrightarrow G$), atau pirimidin dengan pirimidin lain ($C \leftrightarrow T$).</li>
+  <li><strong>Transversi</strong> — penggantian purin dengan pirimidin atau sebaliknya ($A \leftrightarrow C$, $A \leftrightarrow T$, $G \leftrightarrow C$, $G \leftrightarrow T$).</li>
+ </ul>
+ <p class="lesson-text">Transisi lebih umum daripada transversi — sekitar dua kali lipat — karena transisi mempertahankan struktur cincin basa, sehingga lebih mudah terjadi secara kimiawi (misalnya melalui deaminasi sitosin menjadi urasil, yang kemudian menjadi timin).</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis</th>
+     <th>Contoh</th>
+     <th>Keterangan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Transisi</td>
+     <td>$A \to G$, $G \to A$, $C \to T$, $T \to C$</td>
+     <td>Purin → purin atau pirimidin → pirimidin</td>
+    </tr>
+    <tr>
+     <td>Transversi</td>
+     <td>$A \to C$, $A \to T$, $G \to C$, $G \to T$, dst.</td>
+     <td>Purin ↔ pirimidin</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Insersi dan Delesi</h3>
+ <p class="lesson-text"><strong>Insersi</strong> adalah penambahan satu atau lebih basa ke dalam urutan DNA. <strong>Delesi</strong> adalah kehilangan satu atau lebih basa. Keduanya sering disebut <em>indel</em> (insertion–deletion).</p>
+ <p class="lesson-text">Efek indel sangat bergantung pada jumlah basa yang terlibat:</p>
+ <ul>
+  <li><strong>Kelipatan 3</strong> — jika basa yang ditambah/dihapus berjumlah kelipatan tiga, kerangka baca <em>tidak</em> bergeser. Hasilnya: penambahan atau kehilangan satu atau beberapa asam amino, tetapi asam amino setelahnya tetap terbaca dengan benar (disebut <em>in-frame</em>).</li>
+  <li><strong>Bukan kelipatan 3</strong> — jika jumlahnya bukan kelipatan tiga, <em>seluruh</em> kerangka baca setelah titik mutasi akan bergeser. Inilah <strong>mutasi frameshift</strong> — dan dampaknya biasanya sangat parah.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Mutasi Frameshift</h3>
+ <p class="lesson-text"><strong>Frameshift mutation</strong> terjadi ketika insersi atau delesi menggeser kerangka baca. Karena ribosom membaca mRNA dalam triplet yang berurutan, pergeseran satu atau dua basa mengubah <em>semua</em> kodon setelah titik mutasi. Hasilnya biasanya adalah rantai polipeptida yang sama sekali berbeda dari yang seharusnya, dan sering kali berakhir dengan kodon stop prematur.</p>
+ <p class="lesson-text">Contoh konkret:</p>
+ <p class="lesson-text">Asli: AUG | GCU | UAC | GGA | … (Met–Ala–Tyr–Gly–…)</p>
+ <p class="lesson-text">Delesi satu basa (A) di awal: UGG | CUU | ACG | GA… (Trp–Leu–Thr–…)</p>
+ <p class="lesson-text">Perhatikan bahwa setiap kodon setelah titik delesi berubah total. Inilah sebabnya frameshift seringkali lebih merusak daripada substitusi — satu perubahan kecil bisa mengubah seluruh protein.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Mengapa frameshift sangat berbahaya?</strong> Karena protein yang dihasilkan sangat berbeda dari aslinya — bukan hanya satu asam amino yang berubah, tetapi seluruh struktur setelah titik mutasi. Protein seperti ini hampir selalu tidak fungsional, dan dapat memicu respons stres seluler. Selain itu, kodon stop prematur yang dihasilkan dapat memicu <em>nonsense-mediated decay</em> — mRNA-nya sendiri didegradasi.</p>
+ </div>
+
+ <h3 class="lesson-subheading">D. Mutasi Besar dan Struktural</h3>
+ <p class="lesson-text">Selain mutasi titik, ada juga mutasi pada skala yang lebih besar:</p>
+ <ul>
+  <li><strong>Duplikasi</strong> — penggandaan segmen DNA, bisa dari beberapa basa hingga seluruh gen atau region kromosom. Duplikasi gen adalah mekanisme penting dalam evolusi (gen duplikat dapat mengambil fungsi baru).</li>
+  <li><strong>Delesi besar</strong> — kehilangan segmen DNA yang mencakup satu atau beberapa gen.</li>
+  <li><strong>Inversi</strong> — pembalikan urutan segmen DNA. Jika titik putusnya berada di dalam gen, gen tersebut dapat rusak.</li>
+  <li><strong>Translokasi</strong> — pemindahan segmen DNA ke kromosom lain atau ke posisi lain pada kromosom yang sama. Translokasi dapat menyatukan dua gen dan menghasilkan gen fusi (misalnya <em>BCR–ABL</em> pada leukemia mieloid kronis).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">E. Ekspansi Repeat Trinukleotida</h3>
+ <p class="lesson-text">Satu kelas khusus mutasi adalah <strong>ekspansi repeat trinukleotida</strong> (<em>trinucleotide repeat expansion</em>): pengulangan triplet tertentu (misalnya CAG, CTG, CGG) bertambah jumlahnya dari generasi ke generasi. Jika jumlah pengulangan melewati ambang tertentu, protein yang dihasilkan menjadi toksik atau tidak berfungsi.</p>
+ <p class="lesson-text">Contoh klasik:</p>
+ <ul>
+  <li><strong>Penyakit Huntington</strong> — pengulangan CAG pada gen <em>HTT</em>. Normal: &lt;26 pengulangan; penyakit: ≥36.</li>
+  <li><strong>Sindrom X rapuh</strong> (<em>fragile X</em>) — pengulangan CGG pada gen <em>FMR1</em>.</li>
+  <li><strong>Ataksia spinoserebelar</strong> — beberapa tipe disebabkan pengulangan CAG pada gen yang berbeda.</li>
+ </ul>
+ <p class="lesson-text">Fenomena bertambahnya pengulangan dari generasi ke generasi disebut <strong>antisipasi genetik</strong> (<em>genetic anticipation</em>): penyakit cenderung muncul lebih awal dan lebih parah pada generasi berikutnya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Klasifikasi Berdasarkan Efek pada Protein</h2>
+ <p class="lesson-text">Mutasi dapat diklasifikasikan berdasarkan dampaknya terhadap protein yang dihasilkan. Klasifikasi ini sangat berguna untuk memahami mengapa beberapa mutasi berbahaya dan yang lain tidak.</p>
+
+ <h3 class="lesson-subheading">A. Silent Mutation</h3>
+ <p class="lesson-text"><strong>Silent mutation</strong> adalah substitusi yang <em>tidak</em> mengubah asam amino yang dihasilkan. Ini dimungkinkan karena degenerasi kode genetik: banyak asam amino dikode oleh lebih dari satu kodon.</p>
+ <p class="lesson-text">Contoh: kodon CUU, CUC, CUA, dan CUG semuanya mengkode leusin. Substitusi CUA → CUC tidak mengubah asam amino, sehingga disebut silent.</p>
+ <p class="lesson-text">Meskipun disebut “silent”, mutasi ini bukan berarti benar-benar tanpa efek. Substitusi pada posisi ketiga kodon dapat mempengaruhi:</p>
+ <ul>
+  <li><strong>Kecepatan translasi</strong> — kodon sinonim tidak selalu diterjemahkan dengan efisiensi yang sama.</li>
+  <li><strong>Pelipatan protein</strong> — kecepatan translasi dapat mempengaruhi pelipatan ko-translasi.</li>
+  <li><strong>Splicing</strong> — jika mutasi berada di dekat batas ekson–intron, dapat mempengaruhi splicing.</li>
+ </ul>
+ <p class="lesson-text">Selain itu, mutasi pada region non-coding (intron, UTR) juga sering disebut “silent” dalam arti tidak mengubah protein, tetapi dapat mempengaruhi regulasi ekspresi gen.</p>
+
+ <h3 class="lesson-subheading">B. Missense Mutation</h3>
+ <p class="lesson-text"><strong>Missense mutation</strong> adalah substitusi yang mengubah satu asam amino menjadi asam amino lain. Efeknya sangat bervariasi:</p>
+ <ul>
+  <li><strong>Konservatif</strong> — asam amino pengganti memiliki sifat kimia serupa (misalnya hidrofobik → hidrofobik). Seringkali protein masih berfungsi, meskipun mungkin kurang efisien.</li>
+  <li><strong>Non-konservatif</strong> — asam amino pengganti memiliki sifat berbeda (misalnya hidrofobik → bermuatan). Seringkali merusak fungsi protein, terutama jika perubahan terjadi di situs aktif atau region penting.</li>
+ </ul>
+ <p class="lesson-text">Contoh klasik: <strong>anemia sel sabit</strong> (sickle cell anemia). Substitusi $A \to T$ pada kodon keenam gen $\beta$-globin mengubah GAG (asam glutamat) menjadi GTG (valin). Perubahan Glu → Val ini mengubah sifat protein hemoglobin, menyebabkan sel darah merah berbentuk sabit saat deoksigenasi.</p>
+
+ <h3 class="lesson-subheading">C. Nonsense Mutation</h3>
+ <p class="lesson-text"><strong>Nonsense mutation</strong> adalah substitusi yang mengubah kodon sense menjadi <em>kodon stop</em> (UAA, UAG, atau UGA). Akibatnya, translasi berhenti terlalu awal, dan protein yang dihasilkan terpotong (<em>truncated</em>).</p>
+ <p class="lesson-text">Contoh: mutasi pada gen <em>CFTR</em> yang mengubah kodon tirosin (UAC) menjadi kodon stop (UAA) menyebabkan protein CFTR terpotong dan tidak fungsional — salah satu penyebab cystic fibrosis.</p>
+ <p class="lesson-text">Selain kehilangan bagian protein, nonsense mutation juga sering memicu <strong>nonsense-mediated decay</strong> (NMD): mRNA dengan kodon stop prematur dikenali sebagai “cacat” dan didegradasi sebelum diterjemahkan sepenuhnya. Ini adalah lapisan kontrol kualitas tambahan.</p>
+
+ <h3 class="lesson-subheading">D. Mutasi Frameshift</h3>
+ <p class="lesson-text">Seperti dijelaskan sebelumnya, frameshift mutation mengubah seluruh kerangka baca setelah titik mutasi. Hasilnya biasanya adalah protein yang sama sekali berbeda, seringkali dengan kodon stop prematur. Mutasi ini umumnya paling merusak di antara semua jenis mutasi titik.</p>
+
+ <h3 class="lesson-subheading">E. Mutasi pada Situs Splice</h3>
+ <p class="lesson-text">Mutasi pada situs splice (situs donor 5' atau akseptor 3') dapat mengganggu splicing normal, menyebabkan:</p>
+ <ul>
+  <li><strong>Intron retention</strong> — intron yang seharusnya dipotong malah dipertahankan.</li>
+  <li><strong>Exon skipping</strong> — ekson yang seharusnya disertakan malah dilewati.</li>
+  <li><strong>Penggunaan situs splice alternatif</strong> — memotong di posisi yang salah.</li>
+ </ul>
+ <p class="lesson-text">Semua ini dapat menghasilkan mRNA yang berbeda dari aslinya, dan protein yang dihasilkan mungkin tidak fungsional. Diperkirakan sekitar 15–20% mutasi penyebab penyakit manusia mempengaruhi splicing.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis Mutasi</th>
+     <th>Perubahan DNA</th>
+     <th>Efek pada Protein</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Silent</td>
+     <td>Substitusi</td>
+     <td>Asam amino sama</td>
+     <td>CUA → CUC (leusin → leusin)</td>
+    </tr>
+    <tr>
+     <td>Missense</td>
+     <td>Substitusi</td>
+     <td>Asam amino berbeda</td>
+     <td>GAG → GTG (Glu → Val, anemia sel sabit)</td>
+    </tr>
+    <tr>
+     <td>Nonsense</td>
+     <td>Substitusi</td>
+     <td>Kodon stop prematur</td>
+     <td>UAC → UAA (Tyr → stop)</td>
+    </tr>
+    <tr>
+     <td>Frameshift</td>
+     <td>Insersi/delesi (bukan kelipatan 3)</td>
+     <td>Kerangka baca bergeser</td>
+     <td>Delesi 1 basa pada <em>BRCA1</em></td>
+    </tr>
+    <tr>
+     <td>In-frame indel</td>
+     <td>Insersi/delesi (kelipatan 3)</td>
+     <td>Asam amino hilang/bertambah</td>
+     <td>ΔF508 pada <em>CFTR</em></td>
+    </tr>
+    <tr>
+     <td>Splice site</td>
+     <td>Substitusi pada situs splice</td>
+     <td>Splicing abnormal</td>
+     <td>Mutasi IVS pada $\beta$-globin</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Penyebab Mutasi</h2>
+ <p class="lesson-text">Mutasi dapat berasal dari dalam sel (spontan) maupun dari luar (induksi). Memahami sumber-sumber ini penting untuk memahami mengapa mutasi terjadi dan bagaimana kita dapat meminimalkan risikonya.</p>
+
+ <h3 class="lesson-subheading">A. Mutasi Spontan</h3>
+ <p class="lesson-text">Mutasi spontan terjadi tanpa pengaruh eksternal, akibat ketidakstabilan kimia alami DNA atau kesalahan pada proses seluler.</p>
+
+ <p class="lesson-text"><strong>1. Kesalahan replikasi.</strong> DNA polimerase memang memiliki proofreading, tetapi tidak sempurna. Sekitar $10^{-5}$ hingga $10^{-6}$ kesalahan per basa tetap terjadi meskipun setelah proofreading, dan setelah mismatch repair turun menjadi sekitar $10^{-9}$. Kesalahan-kesalahan ini menjadi sumber utama mutasi titik.</p>
+
+ <p class="lesson-text"><strong>2. Tautomerisasi basa.</strong> Basa nitrogen dapat berada dalam bentuk tautomer yang berbeda (misalnya bentuk <em>imino</em> atau <em>enol</em>) dengan peluang kecil. Bentuk tautomer ini memiliki aturan pasangan basa yang berbeda: misalnya, adenin dalam bentuk imino dapat berpasangan dengan sitosin, bukan timin. Jika replikasi terjadi saat basa dalam bentuk tautomer, basa yang salah akan terpasang dan menjadi mutasi tetap.</p>
+
+ <p class="lesson-text"><strong>3. Depurinasi.</strong> Ikatan glikosidik antara basa purin (A atau G) dan gula deoksiribosa dapat terhidrolisis secara spontan, melepaskan basa dan meninggalkan situs <em>apurinic</em> (AP site). Dalam sel mamalia, diperkirakan sekitar $10{,}000$ depurinasi terjadi per sel per hari. Jika tidak diperbaiki sebelum replikasi, DNA polimerase dapat memasang basa acak di situs AP — seringkali adenin — yang menjadi mutasi.</p>
+
+ <p class="lesson-text"><strong>4. Deaminasi sitosin.</strong> Sitosin dapat kehilangan gugus amino secara spontan, berubah menjadi urasil. Urasil tidak normal dalam DNA (hanya ada di RNA), sehingga sistem perbaikan sel mengenalinya dan menggantinya. Namun jika deaminasi terjadi pada <strong>5-metilsitosin</strong> (sitosin termetilasi, umum di CpG island), hasilnya adalah <strong>timin</strong> — basa yang normal dalam DNA. Sistem perbaikan tidak mudah membedakan timin hasil deaminasi dari timin normal, sehingga mutasi $C \to T$ (transisi) pada situs CpG menjadi sangat umum. Diperkirakan sekitar $100$–$500$ deaminasi sitosin terjadi per sel per hari.</p>
+
+ <p class="lesson-text"><strong>5. Kerusakan oksidatif.</strong> Spesies oksigen reaktif (ROS) yang dihasilkan dari metabolisme normal dapat mengoksidasi basa DNA, terutama guanin menjadi <strong>8-oksoguanin</strong> (8-oxoG). 8-oxoG dapat berpasangan dengan adenin (bukan sitosin), sehingga menghasilkan transversi $G \to T$ setelah replikasi. Mutasi ini umum pada sel yang mengalami stres oksidatif.</p>
+
+ <p class="lesson-text"><strong>6. Kesalahan pada rekombinasi dan perbaikan.</strong> Kesalahan pada proses rekombinasi homolog (misalnya <em>unequal crossing over</em>) dapat menyebabkan duplikasi atau delesi. Kesalahan pada sistem perbaikan DNA juga dapat menyebabkan mutasi — meskipun sistem perbaikan itu sendiri bertugas mencegah mutasi.</p>
+
+ <h3 class="lesson-subheading">B. Mutasi Induksi</h3>
+ <p class="lesson-text">Mutasi induksi disebabkan oleh agen eksternal yang disebut <strong>mutagen</strong>. Mutagen dapat berupa fisik, kimia, atau biologis.</p>
+
+ <p class="lesson-text"><strong>1. Radiasi ultraviolet (UV).</strong> Radiasi UV (terutama UV-B dan UV-C) menyebabkan basa timin yang berdekatan membentuk ikatan kovalen, membentuk <strong>dimer timin</strong> (cyclobutane pyrimidine dimer, CPD). Dimer ini mengganggu replikasi dan transkripsi, dan jika tidak diperbaiki, dapat menyebabkan mutasi transversi $C \to T$ atau $CC \to TT$. Paparan UV berlebih berkaitan dengan kanker kulit (misalnya melanoma, karsinoma sel basal).</p>
+
+ <p class="lesson-text"><strong>2. Radiasi pengion.</strong> Sinar-X dan sinar gamma memiliki energi tinggi yang dapat menyebabkan <strong>putusnya untai DNA</strong> (<em>double-strand breaks</em>) dan kerusakan oksidatif. Perbaikan DSB yang tidak sempurna dapat menyebabkan translokasi, delesi besar, atau mutasi titik.</p>
+
+ <p class="lesson-text"><strong>3. Agen alkilasi.</strong> Senyawa seperti <em>ethyl methanesulfonate</em> (EMS), <em>N-methyl-N-nitrosourea</em> (MNU), dan agen kemoterapi (misalnya temozolomid) menambahkan gugus alkil ke basa DNA. Basa yang teralkilasi dapat berpasangan salah, menyebabkan transisi $G \to A$ atau $A \to G$.</p>
+
+ <p class="lesson-text"><strong>4. Analog basa.</strong> Senyawa yang menyerupai basa normal (misalnya 5-bromourasil, 2-aminopurin) dapat dimasukkan ke DNA saat replikasi, tetapi memiliki aturan pasangan basa yang berbeda, menyebabkan mutasi pada replikasi berikutnya.</p>
+
+ <p class="lesson-text"><strong>5. Agen interkalasi.</strong> Senyawa seperti etidium bromida, akridin, dan beberapa agen kemoterapi (misalnya doxorubisin) menyisip di antara basa DNA, mengganggu replikasi dan dapat menyebabkan insersi atau delesi.</p>
+
+ <p class="lesson-text"><strong>6. Agen yang menghasilkan ROS.</strong> Senyawa seperti bleomisin, paraquat, dan beberapa logam berat meningkatkan produksi ROS, menyebabkan kerusakan oksidatif pada DNA.</p>
+
+ <p class="lesson-text"><strong>7. Virus dan transposon.</strong> Beberapa virus (misalnya HPV, hepatitis B) dapat mengintegrasikan DNA-nya ke genom inang, mengganggu gen atau elemen regulatorik. Transposon (elemen genetik yang dapat berpindah) juga dapat menyebabkan insersi, delesi, atau pengaturan ulang genom.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Agen</th>
+     <th>Jenis</th>
+     <th>Kerusakan Utama</th>
+     <th>Mutasi Khas</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>UV-B, UV-C</td>
+     <td>Fisik (radiasi)</td>
+     <td>Dimer timin (CPD)</td>
+     <td>$C \to T$, $CC \to TT$</td>
+    </tr>
+    <tr>
+     <td>Sinar-X, sinar gamma</td>
+     <td>Fisik (radiasi)</td>
+     <td>DSB, kerusakan oksidatif</td>
+     <td>Translokasi, delesi besar</td>
+    </tr>
+    <tr>
+     <td>EMS, MNU</td>
+     <td>Kimia (alkilasi)</td>
+     <td>Basa teralkilasi</td>
+     <td>Transisi $G \to A$, $A \to G$</td>
+    </tr>
+    <tr>
+     <td>5-bromourasil</td>
+     <td>Kimia (analog basa)</td>
+     <td>Pasangan basa salah</td>
+     <td>Transisi</td>
+    </tr>
+    <tr>
+     <td>Etidium bromida</td>
+     <td>Kimia (interkalasi)</td>
+     <td>Insersi/delesi</td>
+     <td>Frameshift</td>
+    </tr>
+    <tr>
+     <td>ROS (8-oxoG)</td>
+     <td>Kimia (oksidatif)</td>
+     <td>Guanin teroksidasi</td>
+     <td>Transversi $G \to T$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Uji Ames.</strong> Untuk menguji apakah suatu senyawa bersifat mutagenik, Bruce Ames mengembangkan <em>Ames test</em> pada 1970-an. Uji ini menggunakan strain <em>Salmonella typhimurium</em> yang memerlukan histidin (auxotroph), lalu diberi senyawa uji. Jika senyawa tersebut mutagenik, beberapa bakteri akan mengalami mutasi balik menjadi prototroph (dapat mensintesis histidin sendiri) dan tumbuh pada medium tanpa histidin. Semakin banyak koloni yang tumbuh, semakin mutagenik senyawa tersebut. Uji ini masih digunakan hingga kini sebagai skrining awal untuk karsinogen potensial.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Mekanisme Perbaikan DNA</h2>
+ <p class="lesson-text">Sel tidak tinggal diam menghadapi kerusakan DNA. Ada beberapa sistem perbaikan yang bekerja sepanjang siklus sel, masing-masing mengkhususkan diri pada jenis kerusakan tertentu.</p>
+
+ <h3 class="lesson-subheading">A. Direct Reversal</h3>
+ <p class="lesson-text">Beberapa jenis kerusakan dapat diperbaiki secara langsung tanpa memotong DNA:</p>
+ <ul>
+  <li><strong>Fotoliase</strong> — enzim yang menggunakan energi cahaya tampak untuk memecah dimer timin. Ditemukan pada bakteri, tumbuhan, dan beberapa hewan, tetapi <em>tidak</em> pada mamalia (termasuk manusia). Karena itu, manusia bergantung pada NER untuk memperbaiki dimer timin.</li>
+  <li><strong>MGMT</strong> ($O^6$-methylguanine-DNA methyltransferase) — enzim yang memindahkan gugus metil dari $O^6$-metilguanin ke dirinya sendiri, memulihkan guanin normal. Enzim ini “mengorbankan diri” (tidak dapat dipakai ulang).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Base Excision Repair (BER)</h3>
+ <p class="lesson-text"><strong>BER</strong> memperbaiki basa yang rusak secara kimia (misalnya 8-oxoG, urasil hasil deaminasi, basa teralkilasi). Mekanismenya:</p>
+ <ol>
+  <li>DNA glikosilase mengenali basa yang rusak dan memotong ikatan glikosidik, meninggalkan situs AP.</li>
+  <li>AP endonuklease memotong tulang punggung DNA di situs AP.</li>
+  <li>DNA polimerase mengisi celah dengan basa yang benar.</li>
+  <li>DNA ligase menyambung kembali.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">C. Nucleotide Excision Repair (NER)</h3>
+ <p class="lesson-text"><strong>NER</strong> memperbaiki lesi yang mengganggu struktur heliks DNA — terutama dimer timin dan adisi kimia besar. Mekanismenya:</p>
+ <ol>
+  <li>Protein pengenal kerusakan (misalnya XPC pada manusia) mengenali distorsi heliks.</li>
+  <li>Kompleks TFIIH (yang juga berperan dalam transkripsi) membuka DNA di sekitar lesi.</li>
+  <li>Endonuklease (XPG dan XPF) memotong untai yang rusak di kedua sisi lesi.</li>
+  <li>Segmen DNA yang mengandung lesi dilepas (sekitar 25–30 nukleotida).</li>
+  <li>DNA polimerase mengisi celah, dan ligase menyambung.</li>
+ </ol>
+ <p class="lesson-text">Defisiensi NER menyebabkan penyakit serius:</p>
+ <ul>
+  <li><strong>Xeroderma pigmentosum (XP)</strong> — sensitivitas ekstrem terhadap UV, risiko tinggi kanker kulit.</li>
+  <li><strong>Cockayne syndrome</strong> — gangguan pertumbuhan, neurodegenerasi.</li>
+  <li><strong>Trichothiodystrophy</strong> — kelainan rambut, kulit, dan kuku.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Mismatch Repair (MMR)</h3>
+ <p class="lesson-text"><strong>MMR</strong> memperbaiki kesalahan pasangan basa yang lolos dari proofreading DNA polimerase. Mekanismenya:</p>
+ <ol>
+  <li>Protein MMR (MSH2, MSH6, MSH3) mengenali pasangan basa yang tidak cocok.</li>
+  <li>Protein MLH1 dan PMS2 memotong untai baru yang mengandung basa salah.</li>
+  <li>Eksonuklease menghilangkan segmen yang mengandung kesalahan.</li>
+  <li>DNA polimerase mengisi celah, dan ligase menyambung.</li>
+ </ol>
+ <p class="lesson-text">Defisiensi MMR menyebabkan <strong>sindrom Lynch</strong> (kanker kolorektal herediter non-poliposis), dengan risiko tinggi kanker kolon, endometrium, dan ovarium.</p>
+
+ <h3 class="lesson-subheading">E. Perbaikan Double-Strand Break (DSB)</h3>
+ <p class="lesson-text">DSB adalah kerusakan paling berbahaya — jika tidak diperbaiki, dapat menyebabkan kematian sel atau translokasi kromosom. Ada dua jalur utama:</p>
+ <ul>
+  <li><strong>Non-homologous end joining (NHEJ)</strong> — ujung-ujung DNA yang putus disambung kembali tanpa cetakan. Jalur ini cepat tetapi <em>rawan kesalahan</em>: sering terjadi penambahan atau kehilangan beberapa nukleotida di titik sambungan. NHEJ aktif sepanjang siklus sel, dan merupakan jalur utama pada sel mamalia.</li>
+  <li><strong>Homologous recombination (HR)</strong> — menggunakan salinan DNA yang homolog (kromatid saudara) sebagai cetakan untuk memperbaiki DSB secara akurat. HR hanya aktif pada fase S/G2 (setelah DNA direplikasi). Jalur ini melibatkan protein seperti BRCA1 dan BRCA2 — mutasi pada gen-gen ini meningkatkan risiko kanker payudara dan ovarium.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Sistem Perbaikan</th>
+     <th>Jenis Kerusakan</th>
+     <th>Akurasi</th>
+     <th>Penyakit Terkait</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Direct reversal</td>
+     <td>Dimer timin (pada organisme non-mamalia), $O^6$-metilguanin</td>
+     <td>Sempurna</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>BER</td>
+     <td>Basa rusak (8-oxoG, urasil, basa teralkilasi)</td>
+     <td>Tinggi</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>NER</td>
+     <td>Dimer timin, adisi kimia besar</td>
+     <td>Tinggi</td>
+     <td>Xeroderma pigmentosum, Cockayne syndrome</td>
+    </tr>
+    <tr>
+     <td>MMR</td>
+     <td>Pasangan basa salah</td>
+     <td>Tinggi</td>
+     <td>Sindrom Lynch</td>
+    </tr>
+    <tr>
+     <td>NHEJ</td>
+     <td>DSB</td>
+     <td>Rendah (rawan kesalahan)</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>HR</td>
+     <td>DSB</td>
+     <td>Tinggi</td>
+     <td>Kanker payudara/ovarium (BRCA1/2)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Mengapa laju mutasi tetap ada meskipun ada perbaikan?</strong> Sistem perbaikan tidak sempurna, dan beberapa kerusakan lolos karena: (1) kerusakan terjadi di region yang sulit diakses (heterokromatin), (2) kerusakan terjadi saat sistem perbaikan sedang “sibuk” atau tidak aktif, (3) replikasi terjadi sebelum perbaikan selesai, atau (4) kerusakan tertentu tidak dikenali oleh sistem perbaikan. Selain itu, evolusi “memilih” laju mutasi yang tidak terlalu rendah — karena mutasi adalah bahan mentah evolusi. Laju mutasi nol akan membuat populasi tidak dapat beradaptasi terhadap perubahan lingkungan.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Mutasi Germline vs Somatik</h2>
+ <p class="lesson-text">Salah satu perbedaan paling penting dalam memahami mutasi adalah <em>di mana</em> mutasi terjadi. Mutasi pada sel germline dan mutasi pada sel somatik memiliki konsekuensi yang sangat berbeda.</p>
+
+ <h3 class="lesson-subheading">A. Mutasi Germline</h3>
+ <p class="lesson-text">Mutasi <strong>germline</strong> terjadi pada sel-sel yang akan menjadi gamet (sperma atau ovum). Mutasi ini <em>diwariskan</em> ke generasi berikutnya, dan akan ada di <em>setiap sel</em> keturunan tersebut. Sebagian besar penyakit genetik herediter disebabkan oleh mutasi germline.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Cystic fibrosis</strong> — mutasi pada gen <em>CFTR</em> diwariskan sebagai sifat autosomal resesif.</li>
+  <li><strong>Anemia sel sabit</strong> — mutasi pada gen $\beta$-globin diwariskan autosomal resesif.</li>
+  <li><strong>Huntington</strong> — ekspansi CAG pada gen <em>HTT</em>, diwariskan autosomal dominan.</li>
+  <li><strong>Hemofilia</strong> — mutasi pada gen faktor VIII atau IX, diwariskan terkait-X.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Mutasi Somatik</h3>
+ <p class="lesson-text">Mutasi <strong>somatik</strong> terjadi pada sel tubuh biasa (bukan sel germline). Mutasi ini <em>tidak</em> diwariskan ke keturunan, tetapi dapat mempengaruhi individu itu sendiri — terutama jika terjadi pada gen yang mengatur pertumbuhan sel.</p>
+ <p class="lesson-text">Mutasi somatik adalah <strong>penyebab utama kanker</strong>. Kanker berkembang melalui akumulasi mutasi somatik pada:</p>
+ <ul>
+  <li><strong>Onkogen</strong> — gen yang mendorong pertumbuhan sel (misalnya <em>KRAS</em>, <em>MYC</em>, <em>EGFR</em>). Mutasi yang mengaktifkan onkogen (gain-of-function) mendorong proliferasi abnormal.</li>
+  <li><strong>Tumor suppressor</strong> — gen yang menghentikan pertumbuhan sel atau memicu apoptosis (misalnya <em>TP53</em>, <em>RB1</em>, <em>APC</em>, <em>BRCA1/2</em>). Mutasi yang menonaktifkan tumor suppressor (loss-of-function) menghilangkan rem pertumbuhan.</li>
+ </ul>
+ <p class="lesson-text">Selain kanker, mutasi somatik juga berperan dalam penuaan dan penyakit degeneratif. Akumulasi mutasi somatik seiring waktu adalah salah satu mekanisme yang diusulkan untuk menjelaskan penuaan seluler.</p>
+
+ <h3 class="lesson-subheading">C. Mutasi Mosaik</h3>
+ <p class="lesson-text"><strong>Mosaikisme</strong> terjadi ketika mutasi muncul <em>setelah</em> fertilisasi, pada tahap perkembangan tertentu. Individu yang mengalami mosaikisme memiliki dua atau lebih populasi sel dengan genotipe berbeda.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Mosaikisme somatic</strong> — mutasi pada sel kulit, menyebabkan bercak-bercak dengan warna berbeda.</li>
+  <li><strong>Mosaikisme gonadal</strong> — mutasi pada sebagian sel germline, sehingga individu dapat memiliki anak yang terkena penyakit genetik meskipun dirinya sendiri tidak terpengaruh.</li>
+  <li><strong>Neurofibromatosis tipe 1</strong> — sering muncul dalam bentuk mosaik, di mana hanya sebagian tubuh terkena.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Mutasi Germline</th>
+     <th>Mutasi Somatik</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Lokasi</td>
+     <td>Sel germline (gamet)</td>
+     <td>Sel tubuh biasa</td>
+    </tr>
+    <tr>
+     <td>Diwariskan?</td>
+     <td>Ya</td>
+     <td>Tidak</td>
+    </tr>
+    <tr>
+     <td>Jumlah sel terpengaruh</td>
+     <td>Semua sel keturunan</td>
+     <td>Hanya keturunan satu sel</td>
+    </tr>
+    <tr>
+     <td>Konteks penyakit</td>
+     <td>Penyakit genetik herediter</td>
+     <td>Kanker, penuaan, penyakit degeneratif</td>
+    </tr>
+    <tr>
+     <td>Contoh</td>
+     <td>Cystic fibrosis, anemia sel sabit</td>
+     <td>Kanker kolon, melanoma</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Dampak dan Konsekuensi</h2>
+ <p class="lesson-text">Mutasi dapat memiliki dampak yang sangat beragam, dari yang sama sekali tidak terasa hingga yang mematikan. Dampaknya bergantung pada beberapa faktor.</p>
+
+ <h3 class="lesson-subheading">A. Berdasarkan Efek Fungsional</h3>
+ <ul>
+  <li><strong>Neutral</strong> — tidak mempengaruhi kebugaran organisme. Sebagian besar mutasi pada region non-coding atau silent mutation termasuk kategori ini. Mutasi netral dapat terakumulasi seiring waktu dan menjadi sumber keragaman genetik.</li>
+  <li><strong>Deleterious</strong> — menurunkan kebugaran. Sebagian besar mutasi pada region coding termasuk kategori ini, karena sebagian besar perubahan acak cenderung merusak fungsi protein.</li>
+  <li><strong>Beneficial</strong> — meningkatkan kebugaran. Sangat jarang, tetapi inilah bahan mentah seleksi alam. Contoh: mutasi yang memberikan resistensi terhadap penyakit (misalnya mutasi CCR5-Δ32 yang memberikan resistensi terhadap HIV).</li>
+  <li><strong>Lethal</strong> — menyebabkan kematian. Mutasi pada gen esensial (misalnya gen yang mengatur perkembangan embrio) dapat menyebabkan kematian sebelum lahir.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Berdasarkan Konteks</h3>
+ <p class="lesson-text">Efek mutasi sangat bergantung pada konteks:</p>
+ <ul>
+  <li><strong>Posisi dalam gen</strong> — mutasi di situs aktif enzim biasanya lebih merusak daripada mutasi di region yang kurang penting.</li>
+  <li><strong>Jenis asam amino</strong> — substitusi konservatif (asam amino serupa) biasanya kurang merusak daripada substitusi non-konservatif.</li>
+  <li><strong>Dominansi</strong> — mutasi dominan langsung mempengaruhi fenotip, sedangkan mutasi resesif hanya muncul jika kedua alel termutasi (pada individu homozigot).</li>
+  <li><strong>Lingkungan</strong> — mutasi yang netral di satu lingkungan dapat merugikan di lingkungan lain, dan sebaliknya.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Mutasi dan Evolusi</h3>
+ <p class="lesson-text">Pada skala evolusi, mutasi adalah sumber utama variasi genetik. Tanpa mutasi:</p>
+ <ul>
+  <li>Tidak ada perbedaan genetik antarindividu.</li>
+  <li>Seleksi alam tidak memiliki bahan untuk “memilih”.</li>
+  <li>Populasi tidak dapat beradaptasi terhadap perubahan lingkungan.</li>
+  <li>Spesiasi tidak akan terjadi.</li>
+ </ul>
+ <p class="lesson-text">Mutasi menyediakan “percobaan acak” yang kemudian disaring oleh seleksi alam. Sebagian besar percobaan gagal (mutasi merugikan), tetapi sebagian kecil memberikan keunggulan, dan inilah yang mendorong evolusi adaptif.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Mutasi bukan “kesalahan” dalam arti moral.</strong> Dalam biologi, mutasi adalah fenomena alami yang netral secara nilai — ia bisa merugikan, netral, atau menguntungkan, tergantung konteksnya. Yang kita sebut “penyakit genetik” adalah mutasi yang kebetulan merugikan dalam konteks fisiologi manusia. Mutasi yang sama mungkin netral atau bahkan menguntungkan pada organisme lain atau dalam konteks lingkungan yang berbeda.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Contoh-Contoh Mutasi Terkenal</h2>
+ <p class="lesson-text">Beberapa mutasi terkenal karena dampaknya yang signifikan pada kesehatan manusia atau karena perannya dalam memahami biologi dasar.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Penyakit</th>
+     <th>Gen</th>
+     <th>Jenis Mutasi</th>
+     <th>Efek</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Anemia sel sabit</td>
+     <td><em>HBB</em> ($\beta$-globin)</td>
+     <td>Missense ($A \to T$, Glu → Val)</td>
+     <td>Hemoglobin abnormal, sel darah merah berbentuk sabit</td>
+    </tr>
+    <tr>
+     <td>Cystic fibrosis</td>
+     <td><em>CFTR</em></td>
+     <td>In-frame delesi (ΔF508)</td>
+     <td>Protein CFTR salah lipat, didegradasi</td>
+    </tr>
+    <tr>
+     <td>Huntington</td>
+     <td><em>HTT</em></td>
+     <td>Ekspansi CAG</td>
+     <td>Protein huntingtin toksik, neurodegenerasi</td>
+    </tr>
+    <tr>
+     <td>Duchenne muscular dystrophy</td>
+     <td><em>DMD</em></td>
+     <td>Frameshift (delesi/insersi besar)</td>
+     <td>Distrofin tidak berfungsi, degenerasi otot</td>
+    </tr>
+    <tr>
+     <td>Hemofilia A</td>
+     <td><em>F8</em></td>
+     <td>Berbagai (frameshift, nonsense, missense)</td>
+     <td>Faktor VIII tidak aktif, gangguan pembekuan darah</td>
+    </tr>
+    <tr>
+     <td>Kanker kolorektal herediter</td>
+     <td><em>APC</em></td>
+     <td>Nonsense/frameshift</td>
+     <td>Tumor suppressor tidak berfungsi</td>
+    </tr>
+    <tr>
+     <td>Kanker payudara herediter</td>
+     <td><em>BRCA1</em>, <em>BRCA2</em></td>
+     <td>Frameshift, nonsense</td>
+     <td>Perbaikan DSB terganggu, risiko kanker meningkat</td>
+    </tr>
+    <tr>
+     <td>Xeroderma pigmentosum</td>
+     <td><em>XPA</em>–<em>XPG</em></td>
+     <td>Berbagai</td>
+     <td>NER tidak berfungsi, sensitivitas UV ekstrem</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">A. Anemia Sel Sabit: Contoh Klasik Mutasi Titik</h3>
+ <p class="lesson-text">Anemia sel sabit disebabkan substitusi $A \to T$ pada kodon keenam gen $\beta$-globin. Kodon GAG (asam glutamat) berubah menjadi GTG (valin). Perubahan Glu → Val ini mengubah sifat kimia protein hemoglobin:</p>
+ <ul>
+  <li>Asam glutamat bermuatan negatif dan polar; valin hidrofobik dan nonpolar.</li>
+  <li>Perubahan ini membuat hemoglobin (HbS) dapat beragregasi saat deoksigenasi, membentuk serat yang mengubah bentuk sel darah merah menjadi sabit.</li>
+  <li>Sel sabit menyumbat pembuluh darah kecil, menyebabkan nyeri, kerusakan organ, dan anemia hemolitik.</li>
+ </ul>
+ <p class="lesson-text">Menariknya, alel HbS memberikan resistensi parsial terhadap malaria jika dalam keadaan heterozigot (satu alel HbS, satu alel normal). Inilah sebabnya alel HbS tetap umum di daerah endemik malaria — contoh seleksi alam yang mempertahankan mutasi “merugikan” karena keuntungannya dalam konteks heterozigot.</p>
+
+ <h3 class="lesson-subheading">B. Cystic Fibrosis: Contoh In-frame Deletion</h3>
+ <p class="lesson-text">Mutasi paling umum penyebab cystic fibrosis adalah <strong>ΔF508</strong> — delesi tiga nukleotida yang menghilangkan fenilalanin pada posisi 508 protein CFTR. Karena delesi tiga nukleotida (kelipatan 3), kerangka baca <em>tidak</em> bergeser. Protein yang dihasilkan kehilangan satu asam amino, tetapi asam amino lain tetap terbaca dengan benar.</p>
+ <p class="lesson-text">Namun, kehilangan satu asam amino ini memiliki efek besar: protein CFTR tidak dapat melipat dengan benar, dan didegradasi sebelum mencapai membran. Akibatnya, kanal klorida di membran sel epitel tidak ada, menyebabkan mukus yang tebal di paru-paru dan saluran pencernaan.</p>
+
+ <h3 class="lesson-subheading">C. Xeroderma Pigmentosum: Contoh Defisiensi Perbaikan</h3>
+ <p class="lesson-text">Xeroderma pigmentosum bukan disebabkan oleh mutasi pada gen yang “langsung” menyebabkan penyakit, melainkan oleh mutasi pada gen-gen yang terlibat dalam <em>perbaikan</em> DNA (terutama NER). Tanpa NER yang berfungsi, kerusakan akibat UV tidak diperbaiki, dan mutasi terakumulasi dengan cepat.</p>
+ <p class="lesson-text">Pasien XP sangat sensitif terhadap sinar matahari dan memiliki risiko kanker kulit hingga 1000 kali lipat dibanding populasi umum. Ini menunjukkan bahwa <em>laju mutasi</em> sendiri dapat menjadi faktor risiko penyakit.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IX. Deteksi dan Signifikansi Klinis</h2>
+ <p class="lesson-text">Mutasi dapat dideteksi dengan berbagai teknik, dan deteksinya memiliki signifikansi klinis yang besar untuk diagnosis, prognosis, dan pengobatan.</p>
+
+ <h3 class="lesson-subheading">A. Teknik Deteksi</h3>
+ <ul>
+  <li><strong>Sanger sequencing</strong> — sekuensing DNA klasik, akurat tetapi lambat dan mahal untuk skala besar.</li>
+  <li><strong>Next-generation sequencing (NGS)</strong> — sekuensing masif paralel, memungkinkan deteksi mutasi pada banyak gen sekaligus. Digunakan dalam panel gen kanker, whole exome sequencing (WES), dan whole genome sequencing (WGS).</li>
+  <li><strong>PCR dan restriksi enzim</strong> — untuk mutasi yang mengubah situs restriksi (misalnya deteksi HbS dengan MstII).</li>
+  <li><strong>Allele-specific PCR</strong> — untuk deteksi mutasi titik spesifik.</li>
+  <li><strong>Array CGH</strong> — untuk deteksi delesi/duplikasi besar (CNV).</li>
+  <li><strong>Liquid biopsy</strong> — deteksi DNA tumor (ctDNA) dalam darah, digunakan untuk pemantauan kanker.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Signifikansi Klinis</h3>
+ <ul>
+  <li><strong>Diagnosis penyakit genetik</strong> — identifikasi mutasi pada gen tertentu (misalnya <em>CFTR</em> untuk cystic fibrosis, <em>DMD</em> untuk Duchenne).</li>
+  <li><strong>Skrining karier</strong> — identifikasi pasangan yang berisiko menurunkan penyakit genetik resesif.</li>
+  <li><strong>Diagnosis prenatal</strong> — melalui amniosentesis atau CVS, dapat mendeteksi mutasi pada janin.</li>
+  <li><strong>Konseling genetik</strong> — membantu keluarga memahami risiko dan pilihan.</li>
+  <li><strong>Kedokteran presisi</strong> — identifikasi mutasi somatik pada tumor memandu pemilihan terapi target (misalnya EGFR inhibitor untuk kanker paru dengan mutasi EGFR).</li>
+  <li><strong>Farmakogenomik</strong> — variasi genetik memengaruhi respons terhadap obat. Contoh: varian <em>CYP2C19</em> memengaruhi efektivitas clopidogrel.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira semua mutasi berbahaya.</strong> Sebagian besar mutasi bersifat netral — terutama pada region non-coding. Bahkan pada region coding, silent mutation tidak mengubah asam amino, dan banyak missense mutation bersifat konservatif (tidak banyak mengubah fungsi).</li>
+  <li><strong>Mengira mutasi selalu menyebabkan penyakit.</strong> Mutasi adalah fenomena alami; penyakit genetik hanyalah sebagian kecil dari semua mutasi yang ada. Sebagian besar variasi genetik antarindividu adalah hasil mutasi netral yang terakumulasi selama evolusi.</li>
+  <li><strong>Mengira mutasi selalu berasal dari luar.</strong> Sebagian besar mutasi berasal dari kesalahan replikasi internal (mutasi spontan), bukan dari paparan mutagen eksternal.</li>
+  <li><strong>Mengira frameshift hanya terjadi karena insersi/delesi besar.</strong> Frameshift terjadi ketika jumlah basa yang ditambah/dihapus <em>bukan kelipatan 3</em>, bahkan jika hanya satu basa.</li>
+  <li><strong>Mengira silent mutation benar-benar tanpa efek.</strong> Meskipun tidak mengubah asam amino, silent mutation dapat mempengaruhi kecepatan translasi, pelipatan protein, dan splicing.</li>
+  <li><strong>Mengira mutasi germline dan somatik sama.</strong> Mutasi germline diwariskan ke keturunan dan ada di setiap sel; mutasi somatik tidak diwariskan dan hanya mempengaruhi keturunan satu sel (misalnya pada kanker).</li>
+  <li><strong>Mengira fotoliase ada pada manusia.</strong> Fotoliase — enzim yang memperbaiki dimer timin menggunakan cahaya — tidak ada pada mamalia. Manusia bergantung pada NER.</li>
+  <li><strong>Mengira mutasi selalu mengubah protein.</strong> Mutasi pada intron, UTR, atau region intergenik seringkali tidak mengubah protein — meskipun bisa mempengaruhi regulasi (misalnya melalui miRNA atau splice site).</li>
+  <li><strong>Mengira “mutasi” dan “polimorfisme” adalah kategori yang jelas terpisah.</strong> Perbedaannya terutama pada frekuensi populasi (&lt;1% vs &gt;1%), bukan pada sifat biologisnya. Banyak polimorfisme berfungsi normal, dan banyak mutasi tidak berbahaya.</li>
+  <li><strong>Mengira kanker disebabkan oleh satu mutasi.</strong> Kanker biasanya membutuhkan akumulasi beberapa mutasi (biasanya 5–10 mutasi pada gen kunci) selama bertahun-tahun. Satu mutasi saja umumnya tidak cukup untuk menyebabkan kanker.</li>
+  <li><strong>Mengira semua kerusakan DNA menjadi mutasi.</strong> Banyak kerusakan DNA diperbaiki sebelum replikasi, sehingga tidak menjadi mutasi. Hanya kerusakan yang lolos dari perbaikan yang menjadi mutasi tetap.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Mutasi</strong> adalah perubahan urutan nukleotida DNA yang dapat diwariskan. Ia berbeda dari kerusakan DNA sementara yang biasanya diperbaiki.</li>
+  <li>Berdasarkan perubahan urutan: <strong>substitusi</strong> (transisi atau transversi), <strong>insersi/delesi</strong> (termasuk frameshift), <strong>mutasi struktural</strong>, dan <strong>ekspansi repeat</strong>.</li>
+  <li>Berdasarkan efek pada protein: <strong>silent</strong> (asam amino sama), <strong>missense</strong> (asam amino berbeda), <strong>nonsense</strong> (kodon stop prematur), dan <strong>frameshift</strong> (kerangka baca bergeser).</li>
+  <li>Penyebab <strong>spontan</strong>: kesalahan replikasi, tautomerisasi, depurinasi, deaminasi sitosin (terutama CpG), dan kerusakan oksidatif.</li>
+  <li>Penyebab <strong>induksi</strong>: radiasi UV (dimer timin), radiasi pengion (DSB), agen alkilasi, analog basa, agen interkalasi, dan ROS.</li>
+  <li>Sistem perbaikan DNA: <strong>BER</strong>, <strong>NER</strong>, <strong>MMR</strong>, <strong>NHEJ</strong>, dan <strong>HR</strong>, serta beberapa mekanisme direct reversal (tidak ada pada mamalia untuk dimer timin).</li>
+  <li>Defisiensi sistem perbaikan menyebabkan penyakit: xeroderma pigmentosum (NER), sindrom Lynch (MMR), dan kanker payudara herediter (HR, BRCA1/2).</li>
+  <li><strong>Mutasi germline</strong> diwariskan dan mempengaruhi semua sel keturunan. <strong>Mutasi somatik</strong> tidak diwariskan tetapi dapat menyebabkan kanker melalui akumulasi mutasi pada onkogen dan tumor suppressor.</li>
+  <li>Dampak mutasi bisa <strong>netral</strong>, <strong>merugikan</strong>, <strong>menguntungkan</strong>, atau <strong>lethal</strong>, tergantung pada posisi dan konteksnya.</li>
+  <li>Mutasi adalah sumber utama variasi genetik dan bahan mentah evolusi. Tanpa mutasi, tidak ada keragaman, tidak ada adaptasi, dan tidak ada evolusi.</li>
+  <li>Deteksi mutasi menggunakan Sanger sequencing, NGS, PCR, array CGH, dan liquid biopsy. Deteksi ini penting untuk diagnosis penyakit genetik, skrining karier, dan kedokteran presisi.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

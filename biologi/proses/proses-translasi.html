@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translasi mRNA ke Protein (ribosom, tRNA, kodon, pembentukan polipeptida)</title>
+<meta name="description" content="Mekanisme translasi mRNA menjadi protein secara rinci: kode genetik dan kodon, struktur dan aktivasi tRNA, ribosom dan situs A/P/E, tahap inisiasi, elongasi, terminasi, perbedaan prokariot–eukariot, serta modifikasi pasca-translasi.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Translasi mRNA ke Protein (ribosom, tRNA, kodon, pembentukan polipeptida)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li><a class="link-prasyarat" href="proses-transkripsi">Transkripsi DNA ke RNA</a> — memahami bagaimana mRNA dibentuk dari untai cetakan DNA.</li>
+   <li><a class="link-prasyarat" href="../simbol-dan-istilah/basa-nitrogen">Basa Nitrogen DNA/RNA</a> — memahami pasangan basa dan perbedaan DNA–RNA.</li>
+   <li><a class="link-prasyarat" href="../kajian/asam-amino">Asam Amino</a> — memahami 20 asam amino penyusun protein dan gugus fungsionalnya.</li>
+   <li><a class="link-prasyarat" href="../kajian/ikatan-peptida">Ikatan Peptida</a> — memahami ikatan yang menghubungkan asam amino dalam rantai polipeptida.</li>
+   <li><a class="link-prasyarat" href="../tabel/kodon-dan-asam-amino">Kodon &amp; Asam Amino</a> — tabel referensi 64 kodon dan asam amino yang dikodekannya.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Setelah mRNA selesai dibuat dan diproses, ia membawa salinan instruksi dari DNA. Tetapi mRNA hanyalah <em>kode</em> — sebuah urutan huruf tanpa makna sampai ada yang menerjemahkannya menjadi sesuatu yang bisa bekerja. Sesuatu itu adalah <strong>protein</strong>: rantai asam amino yang melipat menjadi enzim, struktur, transporter, reseptor, dan hampir semua molekul yang membuat sel hidup.</p>
+ <p class="lesson-text">Proses penerjemahan urutan nukleotida mRNA menjadi urutan asam amino protein disebut <strong>translasi</strong>. Ia berlangsung di <strong>ribosom</strong> — sebuah "pabrik" molekuler yang membaca mRNA tiga nukleotida sekali, lalu memasangkan setiap triplet dengan asam amino yang sesuai.</p>
+ <p class="lesson-text">Translasi adalah titik pertemuan dua bahasa molekuler: bahasa <em>nukleotida</em> ($A$, $U$, $G$, $C$) dan bahasa <em>asam amino</em> (20 jenis). Jembatannya adalah <strong>kode genetik</strong> dan molekul adaptor bernama <strong>tRNA</strong>. Di halaman ini kita akan membahas semua komponennya — kode genetik, tRNA, ribosom — lalu mekanisme tiga tahapnya (inisiasi, elongasi, terminasi), dan terakhir bagaimana protein yang dihasilkan diproses lebih lanjut.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Kode Genetik</h2>
+ <p class="lesson-text">Bagaimana mungkin urutan 4 huruf ($A$, $U$, $G$, $C$) bisa mengkode 20 jenis asam amino? Jawabannya ada pada kombinatorika sederhana: jika setiap asam amino dikode oleh <em>satu</em> nukleotida, hanya ada 4 kemungkinan — tidak cukup. Jika <em>dua</em> nukleotida, ada $4^2 = 16$ kemungkinan — masih kurang. Jika <em>tiga</em> nukleotida, ada $4^3 = 64$ kemungkinan — lebih dari cukup. Alam memilih tiga.</p>
+
+ <h3 class="lesson-subheading">A. Kodon: Tiga Nukleotida per Asam Amino</h3>
+ <p class="lesson-text">Setiap triplet nukleotida pada mRNA disebut <strong>kodon</strong>. Ribosom membaca mRNA kodon demi kodon, dari ujung $5'$ ke ujung $3'$, dan memasangkan setiap kodon dengan asam amino yang sesuai.</p>
+ <p class="lesson-text">Dari 64 kodon yang mungkin:</p>
+ <ul>
+  <li><strong>61 kodon</strong> mengkode asam amino (kodon <em>sense</em>).</li>
+  <li><strong>3 kodon</strong> adalah sinyal berhenti (kodon <em>stop</em>): <strong>UAA</strong>, <strong>UAG</strong>, dan <strong>UGA</strong>. Ketiganya tidak mengkode asam amino apa pun, tetapi menandakan akhir translasi.</li>
+  <li><strong>AUG</strong> memiliki peran ganda: ia mengkode <em>metionin</em> (jika berada di dalam rantai), dan berfungsi sebagai <em>kodon start</em> (jika berada di awal).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Degenerasi Kode Genetik</h3>
+ <p class="lesson-text">Karena ada 61 kodon sense untuk hanya 20 asam amino, hampir setiap asam amino dikode oleh lebih dari satu kodon. Sifat ini disebut <strong>degenerasi kode genetik</strong>. Contoh:</p>
+ <ul>
+  <li>Leusin dikode oleh 6 kodon (UUA, UUG, CUU, CUC, CUA, CUG).</li>
+  <li>Serin dikode oleh 6 kodon (UCU, UCC, UCA, UCG, AGU, AGC).</li>
+  <li>Metionin dan triptofan hanya dikode oleh 1 kodon (AUG dan UGG).</li>
+ </ul>
+ <p class="lesson-text">Degenerasi ini umumnya berlaku pada posisi ketiga kodon — misalnya CUU, CUC, CUA, dan CUG semuanya mengkode leusin. Inilah yang disebut <strong>hipotesis wobble</strong>: pasangan basa pada posisi ketiga kodon–antikodon lebih longgar, sehingga satu tRNA dapat mengenali beberapa kodon sinonim. Ini menghemat jumlah tRNA yang dibutuhkan dan memberi perlindungan terhadap mutasi titik pada posisi ketiga, yang seringkali tidak mengubah asam amino yang dihasilkan (<em>silent mutation</em>).</p>
+
+ <h3 class="lesson-subheading">C. Reading Frame</h3>
+ <p class="lesson-text">Kodon dibaca sebagai triplet yang berurutan tanpa pemisah. Titik awal pembacaan menentukan "kerangka baca" (<em>reading frame</em>). Misalkan urutan mRNA:</p>
+ <p class="lesson-text">$5'$ — AUGGCUUAC — $3'$</p>
+ <p class="lesson-text">Jika dibaca mulai dari A pertama, kodonnya: AUG | GCU | UAC — menghasilkan Met–Ala–Tyr. Jika framenya bergeser satu basa, bacaannya menjadi: UGG | CUU | AC… — menghasilkan Trp–Leu–… yang sangat berbeda.</p>
+ <p class="lesson-text">Karena itu, penentuan titik start sangat krusial. Kesalahan pada kerangka baca (<em>frameshift mutation</em>) — misalnya karena insersi atau delesi satu basa — akan mengubah <em>seluruh</em> asam amino setelahnya, biasanya menghasilkan protein yang tidak fungsional.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kodon</th>
+     <th>Jenis</th>
+     <th>Fungsi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>AUG</td>
+     <td>Start (dan sense)</td>
+     <td>Memulai translasi; mengkode metionin</td>
+    </tr>
+    <tr>
+     <td>UAA, UAG, UGA</td>
+     <td>Stop</td>
+     <td>Mengakhiri translasi</td>
+    </tr>
+    <tr>
+     <td>Lainnya (58 kodon)</td>
+     <td>Sense</td>
+     <td>Mengkode asam amino</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Kode genetik hampir universal.</strong> Dengan beberapa pengecualian kecil (mitokondria mamalia, beberapa protozoa, dan beberapa arkea), kodon yang sama mengkode asam amino yang sama pada semua organisme — dari bakteri hingga manusia. Kesamaan ini menjadi salah satu bukti kuat bahwa semua kehidupan berbagi nenek moyang yang sama. Universalitas ini juga yang memungkinkan <em>bioteknologi</em>: gen manusia yang disisipkan ke bakteri dapat diterjemahkan dengan benar oleh ribosom bakteri.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. tRNA: Adaptor Molekul</h2>
+ <p class="lesson-text">Ribosom tidak bisa membaca kodon secara langsung dan memasangkan asam amino. Ia membutuhkan molekul perantara yang dapat <em>mengenali kodon</em> di satu ujung dan <em>membawa asam amino</em> di ujung lain. Molekul itu adalah <strong>tRNA</strong> (<em>transfer RNA</em>).</p>
+
+ <h3 class="lesson-subheading">A. Struktur tRNA</h3>
+ <p class="lesson-text">tRNA adalah rantai RNA pendek (sekitar 76–90 nukleotida) yang melipat menjadi struktur tiga dimensi berbentuk huruf L. Strukturnya ditandai oleh beberapa ruas penting:</p>
+ <ul>
+  <li><strong>Antikodon</strong> — tiga nukleotida pada salah satu loop yang komplementer dengan kodon mRNA. Inilah "kunci" yang cocok dengan "lubang" kodon.</li>
+  <li><strong>Ujung akseptor</strong> (ujung $3'$) — tempat asam amino terikat. Ujung ini selalu berakhiran sekuens <strong>CCA</strong>, dengan asam amino terikat pada adenin terakhirnya.</li>
+  <li><strong>Loop T$\psi$C dan loop D</strong> — mengandung basa-basa termodifikasi (pseudouridin, dihidrouridin) yang berperan dalam interaksi dengan ribosom.</li>
+  <li><strong>Lengan variabel</strong> — panjangnya bervariasi, membantu identitas tRNA.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Aminoacyl-tRNA Synthetase: Aktivasi tRNA</h3>
+ <p class="lesson-text">Sebuah tRNA yang belum membawa asam amino disebut <em>tRNA kosong</em>. Sebelum bisa dipakai, ia harus "diisi" oleh enzim <strong>aminoacyl-tRNA synthetase</strong>. Enzim ini melakukan dua hal:</p>
+ <ol>
+  <li>Mengikat asam amino spesifik dan ATP, lalu mengaktifkan asam amino menjadi <em>aminoacyl-AMP</em> (reaksi membutuhkan ATP, melepaskan pirofosfat).</li>
+  <li>Memindahkan asam amino yang aktif ke tRNA yang sesuai, membentuk <strong>aminoacyl-tRNA</strong> (asam amino terikat pada adenin ujung $3'$ melalui ikatan ester).</li>
+ </ol>
+ <p class="lesson-text">Kunci akurasi tahap ini ada pada pengenalan dua sisi oleh enzim synthetase: ia mengenali <em>asam amino</em> yang benar (agar tidak salah memasangkan) dan <em>tRNA</em> yang benar (agar antikodon sesuai). Setiap asam amino memiliki setidaknya satu synthetase khusus — total ada sekitar 20 synthetase pada prokariot, dan sekitar 20 pada eukariot (meskipun ada beberapa variasi). Kesalahan pada tahap ini jauh lebih berbahaya daripada kesalahan pada tahap ribosom, karena asam amino yang salah sudah "tertempel" dan tidak bisa dikoreksi oleh ribosom.</p>
+
+ <h3 class="lesson-subheading">C. Wobble dan Kecocokan Kodon–Antikodon</h3>
+ <p class="lesson-text">Interaksi antarakodon dan antikodon mengikuti aturan pasangan basa, tetapi dengan sedikit kelonggaran pada posisi ketiga kodon (ujung $3'$). Inilah <strong>hipotesis wobble</strong> yang diajukan Francis Crick: pasangan basa pada posisi ini ("posisi goyang") lebih longgar aturannya, sehingga satu tRNA dapat mengenali lebih dari satu kodon sinonim.</p>
+ <p class="lesson-text">Contoh: tRNA dengan antikodon yang mengandung <em>inosin</em> (basa termodifikasi yang berasal dari adenin) pada posisi goyang bisa mengenali kodon yang berakhiran $U$, $C$, atau $A$. Karena itu, sel manusia hanya perlu sekitar 48 jenis tRNA untuk mengenali semua 61 kodon sense — bukan 61.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan:</strong> tRNA adalah salah satu jenis RNA yang paling banyak dimodifikasi secara kimia. Selain inosin, terdapat pseudouridin ($\psi$), dihidrouridin (D), metilinosin, dan puluhan basa modifikasi lain. Modifikasi ini penting untuk pelipatan yang benar, pengenalan oleh ribosom, dan terutama untuk fungsi <em>wobble</em>.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Ribosom: Mesin Sintesis Protein</h2>
+ <p class="lesson-text">Ribosom adalah kompleks ribonukleoprotein besar yang terdiri dari RNA ribosom (rRNA) dan protein. Ia bertugas mengoordinasikan pembacaan mRNA dan pembentukan ikatan peptida. Pada sel yang aktif mensintesis protein, ribosom bisa mencapai jutaan kopi.</p>
+
+ <h3 class="lesson-subheading">A. Struktur: Dua Subunit</h3>
+ <p class="lesson-text">Ribosom terdiri dari dua subunit:</p>
+ <ul>
+  <li><strong>Subunit kecil</strong> — bertugas mengikat mRNA dan memastikan pasangan kodon–antikodon tepat.</li>
+  <li><strong>Subunit besar</strong> — bertugas membentuk ikatan peptida (katalisis) dan menyediakan jalur keluar untuk rantai polipeptida.</li>
+ </ul>
+ <p class="lesson-text">Ukuran ribosom dinyatakan dalam satuan <em>S</em> (Svedberg), yang mengukur laju sedimentasi saat disentrifugasi. Semakin besar dan padat partikelnya, semakin besar nilai S-nya. Perhatikan bahwa nilai S tidak bersifat aditif: subunit kecil $30\mathrm{S}$ dan subunit besar $50\mathrm{S}$ bergabung menjadi ribosom $70\mathrm{S}$, bukan $80\mathrm{S}$, karena bentuk gabungan lebih padat.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Organisme</th>
+     <th>Subunit Kecil</th>
+     <th>Subunit Besar</th>
+     <th>Ribosom Utuh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Prokariot (<em>E. coli</em>)</td>
+     <td>$30\mathrm{S}$ ($16\mathrm{S}$ rRNA)</td>
+     <td>$50\mathrm{S}$ ($23\mathrm{S}$ dan $5\mathrm{S}$ rRNA)</td>
+     <td>$70\mathrm{S}$</td>
+    </tr>
+    <tr>
+     <td>Eukariot (sitoplasma)</td>
+     <td>$40\mathrm{S}$ ($18\mathrm{S}$ rRNA)</td>
+     <td>$60\mathrm{S}$ ($28\mathrm{S}$, $5{,}8\mathrm{S}$, $5\mathrm{S}$ rRNA)</td>
+     <td>$80\mathrm{S}$</td>
+    </tr>
+    <tr>
+     <td>Eukariot (mitokondria)</td>
+     <td>sekitar $30\mathrm{S}$ (mirip prokariot)</td>
+     <td>sekitar $50\mathrm{S}$ (mirip prokariot)</td>
+     <td>sekitar $70\mathrm{S}$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Kesamaan ribosom mitokondria dengan ribosom prokariot adalah salah satu bukti <strong>teori endosimbiosis</strong>: mitokondria diduga berasal dari bakteri yang masuk ke sel eukariot purba dan hidup bersimbiosis.</p>
+
+ <h3 class="lesson-subheading">B. Situs A, P, dan E</h3>
+ <p class="lesson-text">Subunit besar ribosom memiliki tiga situs utama tempat tRNA berinteraksi:</p>
+ <ul>
+  <li><strong>Situs A</strong> (<em>aminoacyl</em>) — tempat masuknya aminoacyl-tRNA yang membawa asam amino baru sesuai kodon.</li>
+  <li><strong>Situs P</strong> (<em>peptidyl</em>) — tempat tRNA yang membawa rantai polipeptida yang sedang tumbuh.</li>
+  <li><strong>Situs E</strong> (<em>exit</em>) — tempat tRNA kosong keluar dari ribosom setelah memberikan asam aminonya.</li>
+ </ul>
+ <p class="lesson-text">Ribosom bergerak sepanjang mRNA dari $5'$ ke $3'$, dan tRNA berturut-turut mengisi situs A → P → E. Dengan kata lain, setiap tRNA selalu menempuh jalur: masuk di A → pindah ke P → keluar dari E.</p>
+
+ <h3 class="lesson-subheading">C. Ribosom adalah Ribozim</h3>
+ <p class="lesson-text">Salah satu penemuan paling penting abad ke-20 dalam biologi molekuler adalah bahwa <strong>katalisis pembentukan ikatan peptida dilakukan oleh rRNA, bukan oleh protein</strong>. Daerah katalitik pada subunit besar ribosom disebut <strong>peptidyl transferase center</strong>, dan semuanya tersusun dari rRNA — tidak ada protein yang berada cukup dekat untuk berperan langsung dalam katalisis.</p>
+ <p class="lesson-text">Ini menjadikan ribosom sebagai <strong>ribozim</strong> — enzim berbasis RNA. Penemuan ini (oleh Thomas Cech dan Sidney Altman pada 1980-an) mengubah pandangan lama bahwa semua enzim adalah protein, dan memberi dukungan kuat pada hipotesis "RNA world" — gagasan bahwa kehidupan purba mungkin didasarkan pada RNA, sebelum DNA dan protein muncul.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Inisiasi: Memulai Translasi</h2>
+ <p class="lesson-text">Inisiasi adalah tahap penentuan titik start — di mana ribosom harus mulai membaca, dan kerangka baca mana yang dipakai. Kesalahan di sini akan menghasilkan protein yang sama sekali salah. Mekanismenya berbeda antara prokariot dan eukariot.</p>
+
+ <h3 class="lesson-subheading">A. Inisiasi pada Prokariot</h3>
+ <p class="lesson-text">Prokariot menggunakan mekanisme pengenalan langsung:</p>
+ <ol>
+  <li><strong>Subunit kecil (30S)</strong> mengikat mRNA pada sekuens khusus yang disebut <strong>Shine–Dalgarno</strong> (sekuens consensus AGGAGG), sekitar 8–10 nukleotida di hulu kodon start AUG. Pengikatan ini dipandu oleh pasangan basa komplementer dengan ujung $3'$ rRNA 16S.</li>
+  <li>Subunit besar (50S) bergabung, membentuk kompleks inisiasi 70S.</li>
+  <li><strong>tRNA inisiator khusus</strong> membawa asam amino pertama, yaitu <strong>N-formilmetionin (fMet)</strong>, dan menempati situs P. (Prokariot menggunakan fMet, bukan metionin biasa, khusus untuk inisiasi.)</li>
+  <li>Tiga <strong>faktor inisiasi</strong> (IF1, IF2, IF3) membantu proses. IF2 adalah protein pengikat GTP yang memandu tRNA inisiator ke situs P; IF3 mencegah subunit besar bergabung sebelum waktunya; IF1 membantu IF2 dan IF3.</li>
+  <li>Setelah subunit besar bergabung dan faktor-faktor inisiasi terlepas (dengan hidrolisis GTP), ribosom siap memasuki elongasi.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">B. Inisiasi pada Eukariot</h3>
+ <p class="lesson-text">Eukariot menggunakan mekanisme <em>scanning</em> yang lebih rumit:</p>
+ <ol>
+  <li><strong>Subunit kecil (40S)</strong>, bersama dengan <strong>tRNA inisiator</strong> (Met-tRNA, bukan fMet), dan beberapa faktor inisiasi (eIF), membentuk kompleks <strong>43S preinitiation complex</strong>.</li>
+  <li>Kompleks ini mengenali <strong>5' cap</strong> pada mRNA (melalui protein eIF4E) dan mulai memindai ke arah hilir ($5' \to 3'$) mencari kodon start AUG.</li>
+  <li>Kodon start dikenali dari konteksnya yang disebut <strong>Kozak sequence</strong> — consensus GCC(A/G)CCAUGG pada mamalia. AUG di dalam konteks Kozak yang kuat akan lebih sering dipakai sebagai titik start.</li>
+  <li>Setelah menemukan AUG yang tepat, subunit besar (60S) bergabung, membentuk kompleks 80S. Faktor-faktor inisiasi terlepas (dengan hidrolisis GTP), dan translasi siap dimulai.</li>
+ </ol>
+
+ <p class="lesson-text">Perbedaan utama dengan prokariot: eukariot tidak menggunakan Shine–Dalgarno, melainkan mengandalkan struktur <em>cap</em> di ujung $5'$ dan proses pemindaian. Hal ini masuk akal karena mRNA eukariot umumnya monosistronik — satu mRNA satu protein — sehingga "start" perlu dikenali dari ujung, bukan dari sekuens internal.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan:</strong> Pada prokariot, karena mRNA polisistronik, ada beberapa kodon start di sepanjang mRNA — masing-masing didahului sekuens Shine–Dalgarno sendiri. Ribosom bisa mulai translasi di beberapa titik secara bersamaan pada satu mRNA, menghasilkan beberapa protein berbeda. Pada eukariot, hanya ada satu titik start (biasanya), sehingga hanya satu protein yang dihasilkan per mRNA.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Elongasi: Memanjangkan Rantai Polipeptida</h2>
+ <p class="lesson-text">Setelah inisiasi, ribosom memasuki siklus elongasi yang berulang untuk setiap asam amino. Satu siklus elongasi terdiri dari tiga langkah: pengenalan kodon, pembentukan ikatan peptida, dan translokasi.</p>
+
+ <h3 class="lesson-subheading">A. Langkah 1: Pengikatan Aminoacyl-tRNA (Decoding)</h3>
+ <p class="lesson-text">Kodon pada mRNA di situs A dibaca oleh aminoacyl-tRNA yang sesuai. Kompleks ini datang bersama <strong>EF-Tu</strong> (elongation factor thermo unstable) pada prokariot, atau <strong>eEF1A</strong> pada eukariot, yang membawa GTP.</p>
+ <p class="lesson-text">Pasangan kodon–antikodon diuji oleh ribosom. Jika cocok, terjadi perubahan konformasi yang memicu hidrolisis GTP; EF-Tu melepaskan tRNA, dan tRNA masuk sepenuhnya ke situs A. Jika tidak cocok, tRNA ditolak dan proses pengujian berlanjut dengan tRNA berikutnya.</p>
+ <p class="lesson-text">Akurasi tahap ini diperkuat oleh <em>kinetic proofreading</em>: ribosom memberi "waktu jeda" sebelum hidrolisis GTP, sehingga tRNA yang salah punya peluang lebih besar untuk lepas sebelum diikat secara permanen. Selain itu, rRNA 16S berperan aktif dalam pengenalan (melalui interaksi dengan antikodon).</p>
+
+ <h3 class="lesson-subheading">B. Langkah 2: Pembentukan Ikatan Peptida</h3>
+ <p class="lesson-text">Setelah aminoacyl-tRNA di situs A, terjadi reaksi <strong>peptidyl transferase</strong>:</p>
+ <ul>
+  <li>Rantai polipeptida yang terikat pada tRNA di situs P dipindahkan ke asam amino yang baru datang di situs A.</li>
+  <li>Ikatan peptida terbentuk antara gugus karboksil asam amino di situs P dan gugus amino asam amino di situs A.</li>
+  <li>Katalisis dilakukan oleh <strong>rRNA</strong> dari subunit besar (bukan protein), di peptidyl transferase center.</li>
+  <li>Setelah reaksi, tRNA di situs P menjadi kosong (tanpa asam amino), sementara tRNA di situs A kini membawa rantai polipeptida yang lebih panjang satu asam amino.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Langkah 3: Translokasi</h3>
+ <p class="lesson-text">Setelah pembentukan ikatan peptida, ribosom harus bergeser satu kodon ke arah hilir ($3'$). Langkah ini disebut <strong>translokasi</strong> dan melibatkan <strong>EF-G</strong> (prokariot) atau <strong>eEF2</strong> (eukariot), dengan hidrolisis GTP:</p>
+ <ul>
+  <li>tRNA kosong di situs P pindah ke situs E, lalu keluar dari ribosom.</li>
+  <li>tRNA yang membawa rantai polipeptida di situs A pindah ke situs P.</li>
+  <li>Situs A menjadi kosong, siap menerima aminoacyl-tRNA berikutnya.</li>
+  <li>mRNA bergeser satu kodon relatif terhadap ribosom (atau, dengan kata lain, ribosom bergeser satu kodon ke arah $3'$ pada mRNA).</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Langkah</th>
+     <th>Peristiwa</th>
+     <th>Faktor (Prokariot / Eukariot)</th>
+     <th>Energi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>1. Decoding</td>
+     <td>Aminoacyl-tRNA masuk situs A</td>
+     <td>EF-Tu / eEF1A</td>
+     <td>1 GTP</td>
+    </tr>
+    <tr>
+     <td>2. Peptidyl transfer</td>
+     <td>Pembentukan ikatan peptida</td>
+     <td>rRNA (peptidyl transferase)</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>3. Translokasi</td>
+     <td>Ribosom bergeser satu kodon</td>
+     <td>EF-G / eEF2</td>
+     <td>1 GTP</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Total energi per ikatan peptida yang terbentuk: sekitar <strong>4 ikatan fosfat berenergi tinggi</strong> — 2 dari aktivasi asam amino (aminoacyl-tRNA synthetase: ATP → AMP + PP$_i$, setara 2 ATP) dan 2 GTP dari siklus elongasi. Ini menjadikan sintesis protein salah satu proses paling boros energi dalam sel.</p>
+
+ <h3 class="lesson-subheading">D. Polisom (Poliribosom)</h3>
+ <p class="lesson-text">Satu mRNA biasanya tidak hanya diterjemahkan oleh satu ribosom. Setelah ribosom bergerak cukup jauh dari titik start, ribosom lain dapat datang dan memulai translasi pada mRNA yang sama. Hasilnya adalah struktur yang disebut <strong>polisom</strong> atau <strong>poliribosom</strong> — beberapa ribosom yang bergerak berurutan pada satu mRNA, masing-masing mensintesis rantai polipeptida sendiri.</p>
+ <p class="lesson-text">Polisom meningkatkan efisiensi translasi secara dramatis: satu mRNA dapat menghasilkan puluhan hingga ratusan molekul protein dalam waktu singkat.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Terminasi: Mengakhiri Translasi</h2>
+ <p class="lesson-text">Siklus elongasi berlangsung terus sampai ribosom mencapai salah satu dari tiga kodon stop: <strong>UAA</strong>, <strong>UAG</strong>, atau <strong>UGA</strong>. Kodon-kodon ini tidak memiliki tRNA yang sesuai — tidak ada tRNA dengan antikodon komplementer terhadap kodon stop. Sebagai gantinya, protein khusus yang disebut <strong>release factor</strong> (RF) mengenali kodon stop dan mengakhiri translasi.</p>
+
+ <h3 class="lesson-subheading">A. Mekanisme Terminasi</h3>
+ <ol>
+  <li>Kodon stop masuk ke situs A.</li>
+  <li><strong>Release factor</strong> (RF1 atau RF2 pada prokariot; eRF1 pada eukariot) mengenali kodon stop dan masuk ke situs A.</li>
+  <li>Release factor memicu <em>hidrolisis</em> ikatan ester antara rantai polipeptida dan tRNA di situs P. Polipeptida terlepas dari tRNA.</li>
+  <li>Kompleks ribosom–mRNA–tRNA–RF berdisosiasi dengan bantuan <strong>RF3</strong> (GTPase, prokariot) atau <strong>eRF3</strong> (eukariot), serta faktor pemanfaatan ulang ribosom (RRF) pada prokariot.</li>
+  <li>Subunit besar dan subunit kecil terpisah, siap untuk siklus translasi berikutnya.</li>
+  <li>mRNA dapat didegradasi oleh eksonuklease, dan rantai polipeptida yang baru disintesis memasuki jalur pelipatan protein.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">B. Nonstop dan No-Go Decay</h3>
+ <p class="lesson-text">Terkadang translasi gagal berhenti dengan benar — misalnya karena mRNA tidak memiliki kodon stop (terpotong) atau ribosom macet. Sel memiliki sistem pengawasan (surveillance) yang mendeteksi kondisi ini dan mendegradasi mRNA yang rusak serta melepaskan ribosom yang macet. Sistem ini memastikan bahwa translasi yang gagal tidak menghasilkan protein cacat dalam jumlah besar.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Perbedaan Prokariot vs Eukariot</h2>
+ <p class="lesson-text">Selain perbedaan pada tahap inisiasi (Shine–Dalgarno vs scanning), ada beberapa perbedaan lain yang penting dipahami:</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Prokariot</th>
+     <th>Eukariot</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Lokasi</td>
+     <td>Sitoplasma</td>
+     <td>Sitoplasma (kecuali protein mitokondria/kloroplas)</td>
+    </tr>
+    <tr>
+     <td>Ukuran ribosom</td>
+     <td>$70\mathrm{S}$</td>
+     <td>$80\mathrm{S}$</td>
+    </tr>
+    <tr>
+     <td>Pengenalan start</td>
+     <td>Shine–Dalgarno</td>
+     <td>Cap 5' + scanning + Kozak</td>
+    </tr>
+    <tr>
+     <td>Asam amino inisiator</td>
+     <td>N-formilmetionin (fMet)</td>
+     <td>Metionin (Met)</td>
+    </tr>
+    <tr>
+     <td>Keterkaitan dengan transkripsi</td>
+     <td>Terkoordinasi (dapat bersamaan)</td>
+     <td>Terpisah (translasi di sitoplasma, transkripsi di nukleus)</td>
+    </tr>
+    <tr>
+     <td>Jumlah gen per mRNA</td>
+     <td>Bisa polisistronik (beberapa protein)</td>
+     <td>Monosistronik (satu protein)</td>
+    </tr>
+    <tr>
+     <td>Jumlah mRNA per protein</td>
+     <td>Satu mRNA → beberapa protein</td>
+     <td>Satu mRNA → satu protein (melalui satu titik start)</td>
+    </tr>
+    <tr>
+     <td>Polisom</td>
+     <td>Umum</td>
+     <td>Umum</td>
+    </tr>
+    <tr>
+     <td>Antibiotik yang menargetkan</td>
+     <td>Streptomisin, tetrasiklin, kloramfenikol, eritromisin, dll.</td>
+     <td>Diphtheria toxin (eEF2), sikloneksimida (80S)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan:</strong> Banyak antibiotik bekerja dengan menargetkan ribosom prokariot — karena perbedaannya dari ribosom eukariot cukup signifikan sehingga obat dapat membunuh bakteri tanpa (terlalu) merusak sel manusia. Contohnya, streptomisin mengganggu decoding, tetrasiklin menghambat pengikatan aminoacyl-tRNA di situs A, kloramfenikol menghambat peptidyl transferase, dan eritromisin menghambat translokasi. Karena ribosom mitokondria mirip dengan ribosom prokariot (endosimbiosis), beberapa antibiotik ini juga bisa menimbulkan efek samping pada mitokondria.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Modifikasi Pasca-Translasi</h2>
+ <p class="lesson-text">Setelah rantai polipeptida dilepaskan dari ribosom, pekerjaan belum selesai. Rantai ini masih berupa urutan asam amino linier dan harus melalui beberapa tahap untuk menjadi protein fungsional.</p>
+
+ <h3 class="lesson-subheading">A. Pelipatan Protein (Protein Folding)</h3>
+ <p class="lesson-text">Protein harus melipat menjadi struktur tiga dimensi tertentu agar berfungsi. Informasi untuk pelipatan "tertulis" dalam urutan asam amino itu sendiri (hipotesis Anfinsen), tetapi dalam sel, pelipatan seringkali dibantu oleh <strong>chaperone</strong> — protein yang membantu protein lain melipat dengan benar dan mencegah agregasi yang salah. Contoh chaperone: Hsp70, Hsp60 (chaperonin), dan sistem GroEL/GroES pada prokariot.</p>
+
+ <h3 class="lesson-subheading">B. Pemotongan Sinyal Peptida</h3>
+ <p class="lesson-text">Banyak protein memiliki <em>signal peptide</em> di ujung N-terminal yang mengarahkan protein ke lokasi tertentu (retikulum endoplasma, mitokondria, kloroplas, sekresi ke luar sel). Signal peptide biasanya dipotong setelah protein mencapai tujuannya. Tanpa pemotongan ini, protein tidak akan berfungsi dengan benar.</p>
+
+ <h3 class="lesson-subheading">C. Modifikasi Kovalen</h3>
+ <p class="lesson-text">Protein dapat dimodifikasi secara kimia setelah sintesisnya. Beberapa modifikasi yang umum:</p>
+ <ul>
+  <li><strong>Fosforilasi</strong> — penambahan gugus fosfat pada serin, treonin, atau tirosin. Berperan sentral dalam regulasi sinyal sel.</li>
+  <li><strong>Glikosilasi</strong> — penambahan gula. Umum pada protein permukaan sel dan protein sekresi.</li>
+  <li><strong>Metilasi, asetilasi</strong> — penambahan gugus metil atau asetil pada lisin, biasanya terkait regulasi (khususnya histon).</li>
+  <li><strong>Ubiquitinasi</strong> — penambahan ubiquitin, biasanya menandai protein untuk didegradasi oleh proteasom.</li>
+  <li><strong>Lipidasi</strong> — penambahan gugus lipid, sering membantu protein menempel ke membran.</li>
+  <li><strong>Proteolisis terbatas</strong> — pemotongan protein menjadi fragmen aktif, misalnya insulin yang awalnya disintesis sebagai proinsulin yang harus dipotong.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan:</strong> Keragaman modifikasi pasca-translasi inilah yang membuat <em>proteom</em> (total protein yang diekspresikan dalam sel) jauh lebih kompleks daripada <em>genom</em> atau <em>transkriptom</em>. Satu gen dapat menghasilkan protein yang sama, tetapi dengan puluhan modifikasi berbeda yang memberi fungsi berbeda. Karena itu, mempelajari genom saja tidak cukup untuk memahami fungsi sel — perlu proteomik yang mendeteksi modifikasi ini.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira 1 kodon = 1 asam amino, dan 1 asam amino = 1 kodon.</strong> Sebaliknya: hampir setiap asam amino dikode oleh lebih dari satu kodon (degenerasi), sedangkan satu kodon hanya mengkode satu asam amino tertentu.</li>
+  <li><strong>Mengira kodon stop mengkode asam amino khusus.</strong> Kodon stop <em>tidak</em> mengkode asam amino apa pun. Mereka hanya dikenali oleh release factor, yang mengakhiri translasi tanpa menambahkan asam amino.</li>
+  <li><strong>Mengira tRNA membawa asam amino di ujung 5'.</strong> Asam amino terikat pada ujung $3'$ tRNA, tepatnya pada adenin terakhir dari sekuens CCA di ujung $3'$.</li>
+  <li><strong>Mengira ribosom adalah protein.</strong> Ribosom adalah kompleks RNA–protein, dan aktivitas katalitik utamanya (peptidyl transferase) dilakukan oleh <em>rRNA</em>, bukan protein. Ribosom adalah ribozim.</li>
+  <li><strong>Mengira translasi dimulai dengan metionin biasa pada prokariot.</strong> Prokariot memakai <em>N-formilmetionin</em> (fMet), yang berbeda dari metionin biasa. Eukariot memakai metionin biasa.</li>
+  <li><strong>Mengira arah translasi adalah $3' \to 5'$.</strong> Ribosom membaca mRNA dalam arah <strong>$5' \to 3'$</strong> — sama seperti RNA disintesis.</li>
+  <li><strong>Mengira tRNA terikat pada situs P dulu, lalu A, lalu E.</strong> Urutannya: masuk di situs A (aminoacyl), lalu pindah ke P (peptidyl), lalu ke E (exit) sebelum keluar dari ribosom.</li>
+  <li><strong>Mengira 1 mRNA hanya diterjemahkan sekali.</strong> Sebaliknya, beberapa ribosom dapat menerjemahkan satu mRNA secara bersamaan (polisom), dan mRNA dapat digunakan berulang kali (dengan beberapa pengecualian regulasi).</li>
+  <li><strong>Mengira kesalahan antikodon selalu bisa dikoreksi.</strong> Kesalahan pada tahap aminoacyl-tRNA synthetase (memasangkan asam amino salah ke tRNA) jauh lebih berbahaya daripada kesalahan pada ribosom, karena tidak bisa dikoreksi setelah asam amino terikat.</li>
+  <li><strong>Mengira protein selesai setelah translasi.</strong> Rantai polipeptida masih harus dilipat dan seringkali dimodifikasi (fosforilasi, glikosilasi, proteolisis) agar fungsional.</li>
+  <li><strong>Mengira antibiotik yang menghambat ribosom prokariot selalu aman untuk manusia.</strong> Ribosom mitokondria mirip dengan ribosom prokariot, sehingga beberapa antibiotik (misalnya kloramfenikol) dapat menimbulkan efek samping mitokondrial pada dosis tinggi atau penggunaan jangka panjang.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Translasi</strong> adalah penerjemahan kodon mRNA menjadi urutan asam amino protein, berlangsung di ribosom.</li>
+  <li><strong>Kode genetik</strong> bersifat triplet: 3 nukleotida = 1 kodon; 64 kodon total; 61 mengkode asam amino, 3 adalah stop (UAA, UAG, UGA); AUG adalah start sekaligus metionin.</li>
+  <li>Kode genetik <strong>degenerat</strong> — banyak asam amino dikode oleh lebih dari satu kodon — dan hampir <strong>universal</strong> di seluruh kehidupan.</li>
+  <li><strong>tRNA</strong> adalah molekul adaptor: ujung $3'$-nya membawa asam amino, antikodonnya membaca kodon pada mRNA. Aktivasi tRNA dilakukan oleh <strong>aminoacyl-tRNA synthetase</strong>.</li>
+  <li><strong>Ribosom</strong> terdiri dari subunit besar dan kecil, memiliki tiga situs (A, P, E), dan merupakan <strong>ribozim</strong> — katalisis peptidyl transferase dilakukan oleh rRNA.</li>
+  <li>Tiga tahap translasi: <strong>inisiasi</strong> (pengenalan start), <strong>elongasi</strong> (decoding → peptidyl transfer → translokasi), dan <strong>terminasi</strong> (pelepasan polipeptida).</li>
+  <li>Inisiasi prokariot: pengenalan <strong>Shine–Dalgarno</strong>, tRNA inisiator membawa <strong>fMet</strong>. Inisiasi eukariot: pengenalan <strong>cap 5' + scanning + Kozak</strong>, tRNA inisiator membawa <strong>Met</strong>.</li>
+  <li>Setiap siklus elongasi membutuhkan sekitar 2 GTP di samping 2 ATP untuk aktivasi asam amino, sehingga total sekitar <strong>4 ikatan berenergi tinggi per ikatan peptida</strong>.</li>
+  <li>Terminasi dikenali oleh <strong>release factor</strong> yang mengikat kodon stop dan memicu hidrolisis ikatan ester antara polipeptida dan tRNA.</li>
+  <li><strong>Polisom</strong> (banyak ribosom pada satu mRNA) meningkatkan efisiensi translasi secara signifikan.</li>
+  <li>Setelah translasi, protein menjalani <strong>pelipatan</strong> (dibantu chaperone) dan seringkali <strong>modifikasi pasca-translasi</strong> (fosforilasi, glikosilasi, proteolisis, ubiquitinasi, dll.) sebelum fungsional.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Difusi dan Osmosis (transport pasif zat dan pergerakan air)</title>
+<meta name="description" content="Difusi dan osmosis: mekanisme, hukum Fick, faktor yang mempengaruhi laju, difusi terfasilitasi, potensial air, tekanan osmotik, tonisitas, serta aplikasi biologi dan praktis.">
+<script src="/assets/core/head.js"></script>
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Difusi dan Osmosis (transport pasif zat dan pergerakan air)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li>Struktur membran plasma: model mosaik fluida, fosfolipid bilayer, protein membran, dan kolesterol.</li>
+   <li>Konsep konsentrasi dan larutan: molaritas, osmolaritas, dan sifat zat terlarut.</li>
+   <li>Energi kinetik molekul dan gerak acak (gerak Brown).</li>
+   <li>Konsep gradien (kimia dan elektrokimia) sebagai pendorong transport.</li>
+   <li>Perbedaan dasar transport pasif dan transport aktif.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan setetes tinta yang diteteskan ke segelas air. Tanpa diaduk, tetesan itu perlahan menyebar ke seluruh gelas sampai warna airnya merata. Tidak ada yang menggerakkan tinta itu — ia bergerak karena gerak acak molekul air yang terus menabrak molekul tinta. Fenomena sederhana ini adalah salah satu proses paling fundamental dalam biologi: <strong>difusi</strong>.</p>
+ <p class="lesson-text">Sel hidup tidak dapat mempertahankan kehidupannya tanpa difusi. Oksigen masuk ke sel melalui difusi, karbon dioksida keluar melalui difusi, dan air bergerak masuk-keluar melalui proses khusus difusi yang disebut <strong>osmosis</strong>. Kedua proses ini adalah bentuk <strong>transport pasif</strong> — perpindahan zat yang tidak memerlukan energi metabolik (ATP), karena didorong murni oleh perbedaan konsentrasi dan gerak termal molekul.</p>
+ <p class="lesson-text">Halaman ini membahas difusi dan osmosis secara menyeluruh: mekanisme molekuler keduanya, hukum Fick, faktor-faktor yang memengaruhi laju difusi, peran protein membran pada difusi terfasilitasi, konsep potensial air dan tekanan osmotik, tonisitas larutan, contoh-contoh dalam biologi, aplikasi praktis, serta perbedaan keduanya dengan transport aktif.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Difusi: Definisi dan Mekanisme</h2>
+
+ <h3 class="lesson-subheading">A. Definisi</h3>
+ <p class="lesson-text"><strong>Difusi</strong> adalah perpindahan neto partikel (molekul, ion, atau atom) dari daerah dengan konsentrasi tinggi ke daerah dengan konsentrasi rendah, akibat gerak termal acak partikel. Difusi berlangsung secara <em>spontan</em> dan <em>pasif</em> — tidak memerlukan energi eksternal, karena ia mengikuti kecenderungan alami sistem untuk mencapai kesetimbangan (memaksimalkan entropi).</p>
+ <p class="lesson-text">Kata "neto" penting: pada tingkat molekuler, partikel terus bergerak ke segala arah, termasuk dari konsentrasi rendah ke tinggi. Namun karena ada lebih banyak partikel di daerah konsentrasi tinggi, lebih banyak partikel yang bergerak keluar daripada masuk, sehingga ada perpindahan <em>neto</em> ke arah konsentrasi rendah.</p>
+
+ <h3 class="lesson-subheading">B. Kesetimbangan Dinamis</h3>
+ <p class="lesson-text">Difusi berhenti ketika konsentrasi zat sudah merata di seluruh ruang. Namun "berhenti" di sini bersifat <em>makroskopis</em>: pada tingkat molekuler, partikel masih bergerak acak ke segala arah — hanya saja jumlah partikel yang bergerak ke satu arah sama dengan jumlah yang bergerak ke arah sebaliknya. Keadaan ini disebut <strong>kesetimbangan dinamis</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Difusi Sederhana vs Difusi Terfasilitasi</h3>
+ <p class="lesson-text">Pada tingkat sel, difusi dibagi menjadi dua kategori:</p>
+ <ul>
+  <li><strong>Difusi sederhana</strong> — zat melewati lapisan ganda fosfolipid membran plasma secara langsung, tanpa bantuan protein. Hanya molekul kecil dan nonpolar yang dapat melakukannya: oksigen ($\mathrm{O_2}$), karbon dioksida ($\mathrm{CO_2}$), nitrogen ($\mathrm{N_2}$), etanol, urea, dan hormon steroid.</li>
+  <li><strong>Difusi terfasilitasi</strong> — zat melewati membran dengan bantuan <em>protein transpor</em> (kanal atau pembawa). Diperlukan untuk zat yang tidak dapat melewati lapisan fosfolipid secara langsung: ion ($\mathrm{Na^+}$, $\mathrm{K^+}$, $\mathrm{Cl^-}$, $\mathrm{Ca^{2+}}$), glukosa, dan asam amino. Meskipun menggunakan protein, difusi terfasilitasi tetap <em>pasif</em> (mengikuti gradien konsentrasi, tanpa ATP).</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Difusi Sederhana</th>
+     <th>Difusi Terfasilitasi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Protein transpor</td>
+     <td>Tidak diperlukan</td>
+     <td>Diperlukan</td>
+    </tr>
+    <tr>
+     <td>Jenis zat</td>
+     <td>Molekul kecil nonpolar, gas</td>
+     <td>Ion, gula, asam amino, molekul polar</td>
+    </tr>
+    <tr>
+     <td>Kecepatan</td>
+     <td>Sebanding dengan gradien</td>
+     <td>Dapat jenuh (saturasi)</td>
+    </tr>
+    <tr>
+     <td>Arah</td>
+     <td>Mengikuti gradien</td>
+     <td>Mengikuti gradien</td>
+    </tr>
+    <tr>
+     <td>Energi</td>
+     <td>Tidak perlu</td>
+     <td>Tidak perlu</td>
+    </tr>
+    <tr>
+     <td>Contoh</td>
+     <td>$\mathrm{O_2}$, $\mathrm{CO_2}$, urea</td>
+     <td>Glukosa (GLUT), ion ($\mathrm{K^+}$ channel)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Perhatikan:</strong> difusi terfasilitasi tetap dikategorikan sebagai <em>transport pasif</em>, meskipun menggunakan protein. Yang membedakan transport aktif dari transport pasif bukanlah ada-tidaknya protein, melainkan <em>arah terhadap gradien</em> dan <em>kebutuhan ATP</em>. Difusi terfasilitasi bergerak mengikuti gradien dan tidak membutuhkan ATP.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Hukum Fick: Mengukur Laju Difusi</h2>
+ <p class="lesson-text">Laju difusi tidak serta-merta sama untuk semua zat dan semua kondisi. Pada abad ke-19, Adolf Fick merumuskan hubungan matematis yang menggambarkan laju difusi, yang kini dikenal sebagai <strong>Hukum Fick Pertama</strong>.</p>
+
+ <h3 class="lesson-subheading">A. Rumus</h3>
+ <p class="lesson-text">Untuk difusi melalui suatu lapisan (misalnya membran), hukum Fick dapat dinyatakan sebagai:</p>
+ <p class="lesson-text">$J = -D \cdot A \cdot \dfrac{\Delta C}{\Delta x}$</p>
+ <p class="lesson-text">dengan:</p>
+ <ul>
+  <li>$J$ = fluks (jumlah zat yang melewati satuan luas per satuan waktu), biasanya dalam $\mathrm{mol \cdot m^{-2} \cdot s^{-1}}$.</li>
+  <li>$D$ = koefisien difusi zat (bergantung pada ukuran molekul, suhu, dan medium).</li>
+  <li>$A$ = luas permukaan membran.</li>
+  <li>$\Delta C$ = perbedaan konsentrasi antara kedua sisi.</li>
+  <li>$\Delta x$ = ketebalan membran (jarak yang harus ditempuh).</li>
+  <li>Tanda negatif menunjukkan bahwa fluks terjadi dari konsentrasi tinggi ke rendah (berlawanan dengan arah gradien).</li>
+ </ul>
+ <p class="lesson-text">Untuk membran biologis, bentuk yang lebih sering digunakan adalah:</p>
+ <p class="lesson-text">$J = P \cdot A \cdot \Delta C$</p>
+ <p class="lesson-text">dengan $P$ adalah <em>permeabilitas</em> membran untuk zat tersebut. Nilai $P$ sudah mencakup koefisien difusi zat dan ketebalan membran, sehingga lebih sesuai untuk sistem biologis.</p>
+
+ <h3 class="lesson-subheading">B. Implikasi Biologis</h3>
+ <p class="lesson-text">Hukum Fick menjelaskan beberapa adaptasi struktural dalam biologi:</p>
+ <ul>
+  <li><strong>Alveolus paru-paru</strong> sangat tipis ($\approx 0{,}5\ \mu\mathrm{m}$) dan memiliki luas permukaan sangat besar ($\approx 70\ \mathrm{m^2}$) untuk memaksimalkan difusi gas.</li>
+  <li><strong>Vili usus</strong> memperluas permukaan usus halus menjadi sekitar $200\ \mathrm{m^2}$ untuk meningkatkan penyerapan nutrisi.</li>
+  <li><strong>Insang ikan</strong> memiliki struktur berlapis tipis dengan aliran darah berlawanan arah (<em>countercurrent</em>) untuk memaksimalkan pertukaran gas.</li>
+  <li><strong>Ginjal</strong> memiliki tubulus yang panjang dan tipis untuk memaksimalkan reabsorpsi selektif.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Faktor yang Memengaruhi Laju Difusi</h2>
+ <p class="lesson-text">Dari Hukum Fick, kita dapat mengidentifikasi beberapa faktor yang menentukan seberapa cepat suatu zat berdifusi. Memahami faktor-faktor ini penting untuk memahami mengapa beberapa proses biologis berjalan cepat sementara yang lain lambat.</p>
+
+ <h3 class="lesson-subheading">A. Gradien Konsentrasi ($\Delta C$)</h3>
+ <p class="lesson-text">Semakin besar perbedaan konsentrasi antara dua daerah, semakin cepat laju difusi. Gradien yang curam (konsentrasi sangat berbeda) menghasilkan fluks yang lebih besar daripada gradien yang landai.</p>
+ <p class="lesson-text">Dalam biologi, gradien konsentrasi sering dijaga oleh sel melalui transport aktif, sehingga difusi dapat terus berlangsung. Contoh: gradien $\mathrm{Na^+}$ yang curam di membran sel saraf dijaga oleh pompa Na$^+$/K$^+$ yang menggunakan ATP. Ketika kanal $\mathrm{Na^+}$ terbuka, $\mathrm{Na^+}$ berdifusi masuk dengan cepat — inilah dasar potensial aksi.</p>
+
+ <h3 class="lesson-subheading">B. Suhu</h3>
+ <p class="lesson-text">Semakin tinggi suhu, semakin besar energi kinetik molekul, sehingga laju difusi meningkat. Secara kuantitatif, koefisien difusi untuk zat dalam cairan kira-kira sebanding dengan suhu absolut (dalam Kelvin) dibagi viskositas medium.</p>
+ <p class="lesson-text">Pada organisme berdarah panas (homeoterm), suhu tubuh yang stabil mempertahankan laju difusi yang konsisten. Pada organisme berdarah dingin (poikiloterm), laju difusi dapat berubah seiring suhu lingkungan — inilah salah satu alasan mengapa hewan berdarah dingin lebih aktif pada suhu hangat.</p>
+
+ <h3 class="lesson-subheading">C. Luas Permukaan ($A$)</h3>
+ <p class="lesson-text">Laju difusi sebanding dengan luas permukaan. Inilah alasan mengapa sel-sel yang berperan dalam pertukaran zat (misalnya sel epitel usus atau sel alveolus) memiliki permukaan yang diperluas dengan mikrovili atau struktur tipis.</p>
+ <p class="lesson-text">Sebaliknya, ini juga menjelaskan mengapa sel tidak dapat tumbuh terlalu besar. Ketika sel membesar, volume bertambah sebanding dengan kubus jari-jari ($r^3$), sedangkan luas permukaan hanya bertambah sebanding dengan kuadrat ($r^2$). Rasio luas/volume menurun, sehingga difusi menjadi tidak efisien untuk memenuhi kebutuhan metabolik seluruh isi sel. Inilah salah satu alasan sel membelah ketika mencapai ukuran tertentu.</p>
+
+ <h3 class="lesson-subheading">D. Jarak atau Ketebalan ($\Delta x$)</h3>
+ <p class="lesson-text">Laju difusi berbanding terbalik dengan jarak. Semakin tebal lapisan yang harus dilalui, semakin lambat difusi. Untuk difusi jarak jauh, difusi saja tidak cukup — diperlukan sistem transport aktif (seperti sistem peredaran darah) atau aliran (seperti aliran sitoplasma pada sel tumbuhan besar).</p>
+ <p class="lesson-text">Inilah sebabnya organisme besar tidak bisa mengandalkan difusi untuk mengangkut oksigen ke seluruh tubuhnya. Dari paru-paru ke sel-sel di ujung jari, jaraknya bisa puluhan sentimeter — jauh terlalu besar untuk difusi yang efisien. Sistem peredaran darah dengan hemoglobin mengatasi ini dengan mengangkut oksigen secara aktif.</p>
+
+ <h3 class="lesson-subheading">E. Ukuran dan Sifat Molekul</h3>
+ <p class="lesson-text">Molekul yang lebih kecil berdifusi lebih cepat. Untuk molekul dalam cairan, koefisien difusi kira-kira berbanding terbalik dengan akar kuadrat ukuran molekul (hubungan Stokes–Einstein).</p>
+ <p class="lesson-text">Selain ukuran, sifat kimia juga penting:</p>
+ <ul>
+  <li><strong>Nonpolar</strong> (hidrofobik): mudah melewati membran lipid (misalnya $\mathrm{O_2}$, $\mathrm{CO_2}$, steroid).</li>
+  <li><strong>Polar kecil</strong> (misalnya urea, etanol): dapat melewati membran, tetapi lebih lambat.</li>
+  <li><strong>Polar besar dan bermuatan</strong> (misalnya glukosa, ion): hampir tidak dapat melewati membran tanpa bantuan protein.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">F. Viskositas Medium</h3>
+ <p class="lesson-text">Semakin kental medium (misalnya sitoplasma yang kaya protein vs air murni), semakin lambat difusi. Viskositas sitoplasma bisa beberapa kali lipat viskositas air, sehingga difusi di dalam sel lebih lambat dari yang mungkin diperkirakan.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Faktor</th>
+     <th>Pengaruh terhadap Laju Difusi</th>
+     <th>Contoh Biologis</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Gradien konsentrasi</td>
+     <td>Naik sebanding</td>
+     <td>Potensial aksi ($\mathrm{Na^+}$ masuk cepat karena gradien curam)</td>
+    </tr>
+    <tr>
+     <td>Suhu</td>
+     <td>Naik sebanding (dalam K)</td>
+     <td>Hewan poikiloterm lebih aktif saat hangat</td>
+    </tr>
+    <tr>
+     <td>Luas permukaan</td>
+     <td>Naik sebanding</td>
+     <td>Alveolus, vili usus, mikrovili</td>
+    </tr>
+    <tr>
+     <td>Jarak/ketebalan</td>
+     <td>Turun berbanding terbalik</td>
+     <td>Dinding alveolus sangat tipis ($\approx 0{,}5\ \mu\mathrm{m}$)</td>
+    </tr>
+    <tr>
+     <td>Ukuran molekul</td>
+     <td>Turun dengan ukuran</td>
+     <td>$\mathrm{O_2}$ lebih cepat dari glukosa</td>
+    </tr>
+    <tr>
+     <td>Kelarutan lipid</td>
+     <td>Naik dengan kelarutan lipid</td>
+     <td>Steroid mudah melewati membran</td>
+    </tr>
+    <tr>
+     <td>Viskositas medium</td>
+     <td>Turun dengan viskositas</td>
+     <td>Sitoplasma lebih kental dari air</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Difusi Terfasilitasi: Peran Protein Transpor</h2>
+ <p class="lesson-text">Banyak molekul penting bagi sel — glukosa, asam amino, ion — terlalu besar atau terlalu polar untuk melewati lapisan ganda fosfolipid secara langsung. Untuk zat-zat ini, membran memiliki <strong>protein transpor</strong> yang memfasilitasi perpindahan mereka.</p>
+
+ <h3 class="lesson-subheading">A. Dua Kelas Protein Transpor</h3>
+ <ul>
+  <li><strong>Kanal (channels)</strong> — membentuk pori selektif yang memungkinkan ion atau air melewati membran ketika kanal terbuka. Contoh: kanal ion (misalnya kanal $\mathrm{K^+}$, kanal $\mathrm{Na^+}$), aquaporin (kanal air). Kanal biasanya spesifik untuk ion atau molekul tertentu, dan gerbangnya dapat diatur (gated).</li>
+  <li><strong>Pembawa (carriers)</strong> — berikatan dengan zat yang diangkut, mengalami perubahan konformasi, lalu melepaskannya di sisi lain membran. Contoh: GLUT (pembawa glukosa), pembawa asam amino, transporter laktat.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Ciri Khas Difusi Terfasilitasi</h3>
+ <ul>
+  <li><strong>Spesifik</strong> — protein transpor hanya mengenali zat tertentu. Misalnya, GLUT1 mengangkut glukosa dan beberapa heksosa terkait, tetapi tidak mengangkut asam amino.</li>
+  <li><strong>Dapat jenuh (saturasi)</strong> — ketika konsentrasi zat sudah tinggi sehingga semua protein transpor terpakai, laju transport mencapai maksimum ($V_{\max}$) dan tidak dapat meningkat lagi. Ini berbeda dari difusi sederhana, yang terus meningkat sebanding dengan gradien.</li>
+  <li><strong>Dapat dihambat</strong> — zat yang menyerupai substrat (analog) dapat berkompetisi untuk situs pengikatan protein transpor, menghambat transport substrat asli.</li>
+  <li><strong>Mengikuti gradien</strong> — transport pasif, tidak memerlukan ATP.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Contoh Klinis</h3>
+ <p class="lesson-text">Contoh yang sangat penting secara medis adalah <strong>GLUT1</strong> (glukosa transporter tipe 1) pada eritrosit dan sel endotel sawar darah–otak, serta <strong>GLUT4</strong> pada sel otot dan adiposa. GLUT4 dipicu oleh insulin: ketika insulin berikatan dengan reseptornya, GLUT4 disisipkan ke membran plasma, meningkatkan penyerapan glukosa dari darah. Disfungsi GLUT4 berkaitan dengan resistensi insulin pada diabetes tipe 2.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Saturation:</strong> Kurva difusi sederhana adalah garis lurus (laju sebanding dengan gradien). Kurva difusi terfasilitasi adalah kurva hiperbolik yang mencapai asimtot — karena jumlah protein terbatas. Jika sebuah zat yang diangkut melalui difusi terfasilitasi menunjukkan saturasi, itu adalah bukti bahwa protein terlibat. Ini juga merupakan prinsip dasar banyak uji farmakologi.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Osmosis: Difusi Air Melalui Membran</h2>
+ <p class="lesson-text"><strong>Osmosis</strong> adalah kasus khusus difusi: perpindahan <em>air</em> melalui <em>membran semipermeabel</em> dari daerah dengan konsentrasi air tinggi (konsentrasi zat terlarut rendah) ke daerah dengan konsentrasi air rendah (konsentrasi zat terlarut tinggi).</p>
+
+ <h3 class="lesson-subheading">A. Mengapa Osmosis Istimewa?</h3>
+ <p class="lesson-text">Pada difusi biasa, semua partikel bergerak bebas. Pada osmosis, ada <em>membran semipermeabel</em> — membran yang mengizinkan air lewat tetapi menghalangi sebagian besar zat terlarut lewat. Contoh membran semipermeabel di alam:</p>
+ <ul>
+  <li><strong>Membran plasma sel</strong> — lipid bilayer yang permeabel terhadap air dan molekul kecil nonpolar, tetapi tidak permeabel terhadap ion, glukosa, dan protein besar.</li>
+  <li><strong>Membran dialisis</strong> — membran buatan yang permeabel terhadap molekul kecil tetapi tidak terhadap molekul besar.</li>
+  <li><strong>Dinding sel tumbuhan</strong> — meskipun berpori dan permeabel terhadap air, kombinasinya dengan membran plasma (yang selektif) menjadikan keseluruhan sistem sebagai membran semipermeabel.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Arah Osmosis</h3>
+ <p class="lesson-text">Air selalu bergerak dari daerah dengan <strong>potensial air lebih tinggi</strong> ke daerah dengan <strong>potensial air lebih rendah</strong>. Potensial air ($\Psi$) adalah ukuran energi bebas air per satuan volume, dan dinyatakan dalam satuan tekanan (MPa atau bar).</p>
+ <ul>
+  <li><strong>Air murni</strong> memiliki $\Psi = 0$ (pada tekanan atmosfer dan suhu standar).</li>
+  <li><strong>Larutan</strong> memiliki $\Psi < 0$ karena zat terlarut menurunkan energi bebas air.</li>
+  <li><strong>Semakin banyak zat terlarut</strong>, semakin negatif nilai $\Psi$.</li>
+ </ul>
+ <p class="lesson-text">Potensial air terdiri dari beberapa komponen:</p>
+ <p class="lesson-text">$\Psi = \Psi_s + \Psi_p + \Psi_g + \Psi_m$</p>
+ <p class="lesson-text">dengan:</p>
+ <ul>
+  <li>$\Psi_s$ = potensial zat terlarut (<em>solute potential</em> atau <em>osmotic potential</em>), selalu negatif atau nol.</li>
+  <li>$\Psi_p$ = potensial tekanan (<em>pressure potential</em>), bisa positif (misalnya tekanan turgor pada sel tumbuhan) atau nol.</li>
+  <li>$\Psi_g$ = potensial gravitasi (biasanya diabaikan untuk sel).</li>
+  <li>$\Psi_m$ = potensial matriks (biasanya diabaikan untuk larutan sederhana; penting untuk zat terlarut yang berikatan dengan matriks).</li>
+ </ul>
+ <p class="lesson-text">Untuk sebagian besar proses seluler, persamaan ini disederhanakan menjadi:</p>
+ <p class="lesson-text">$\Psi = \Psi_s + \Psi_p$</p>
+ <p class="lesson-text">Sebagai contoh, pada sel tumbuhan yang turgid, $\Psi_p$ positif (tekanan turgor dari dinding sel) sebagian mengimbangi $\Psi_s$ yang negatif. Jika sel berada dalam larutan dengan $\Psi$ lebih rendah, air akan keluar — sel kehilangan tekanan turgor dan menjadi lembek (<em>flaccid</em>).</p>
+
+ <h3 class="lesson-subheading">C. Aquaporin: Kanal Air</h3>
+ <p class="lesson-text">Meskipun air dapat melewati lapisan fosfolipid secara perlahan (karena molekulnya kecil dan polar), laju ini tidak cukup untuk banyak proses biologis. Sel menggunakan <strong>aquaporin</strong> — protein kanal khusus untuk air — untuk mempercepat osmosis secara dramatis.</p>
+ <p class="lesson-text">Aquaporin pertama kali ditemukan oleh Peter Agre pada 1992 (Hadiah Nobel Kimia 2003, bersama Roderick MacKinnon). Setiap aquaporin dapat melewatkan sekitar $3 \times 10^9$ molekul air per detik — jauh lebih cepat dari difusi langsung melalui lipid. Sel darah merah manusia memiliki sekitar $200.000$ aquaporin-1 (AQP1) per sel, sedangkan sel tubulus ginjal memiliki aquaporin yang diatur oleh hormon ADH untuk mengatur reabsorpsi air.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Aquaporin dan penyakit:</strong> Disfungsi aquaporin dapat menyebabkan penyakit. Misalnya, mutasi pada aquaporin-2 menyebabkan <em>diabetes insipidus nefrogenik</em> (ginjal tidak dapat mereabsorpsi air, menyebabkan urin encer dalam jumlah besar). Autoantibodi terhadap aquaporin-4 berperan dalam <em>neuromyelitis optica</em> (NMO), penyakit autoimun yang menyerang saraf optik dan sumsum tulang belakang.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Tekanan Osmotik</h2>
+ <p class="lesson-text"><strong>Tekanan osmotik</strong> ($\pi$) adalah tekanan yang diperlukan untuk menghentikan osmosis — yaitu tekanan minimum yang harus diberikan pada sisi dengan konsentrasi zat terlarut lebih tinggi agar tidak ada air yang masuk dari sisi dengan konsentrasi lebih rendah.</p>
+
+ <h3 class="lesson-subheading">A. Persamaan van 't Hoff</h3>
+ <p class="lesson-text">Untuk larutan encer, tekanan osmotik dapat dihitung dengan persamaan van 't Hoff:</p>
+ <p class="lesson-text">$\pi = i \cdot M \cdot R \cdot T$</p>
+ <p class="lesson-text">dengan:</p>
+ <ul>
+  <li>$\pi$ = tekanan osmotik (Pa atau atm).</li>
+  <li>$i$ = faktor van 't Hoff (jumlah partikel yang dihasilkan per formula unit saat zat terlarut larut). Untuk glukosa, $i = 1$; untuk $\mathrm{NaCl}$, $i = 2$ (jika terdisosiasi penuh); untuk $\mathrm{CaCl_2}$, $i = 3$.</li>
+  <li>$M$ = molaritas larutan (mol/L).</li>
+  <li>$R$ = konstanta gas ideal ($0{,}0821\ \mathrm{L \cdot atm \cdot mol^{-1} \cdot K^{-1}}$ atau $8{,}314\ \mathrm{J \cdot mol^{-1} \cdot K^{-1}}$).</li>
+  <li>$T$ = suhu absolut (K).</li>
+ </ul>
+ <p class="lesson-text">Jika menggunakan <strong>osmolaritas</strong> (jumlah partikel osmotik per liter, sudah termasuk faktor $i$), persamaan dapat ditulis:</p>
+ <p class="lesson-text">$\pi = \text{osmolaritas} \cdot R \cdot T$</p>
+
+ <h3 class="lesson-subheading">B. Osmolaritas vs Osmolalitas</h3>
+ <ul>
+  <li><strong>Osmolaritas</strong> — jumlah partikel osmotik per liter larutan ($\mathrm{Osm/L}$). Tergantung pada suhu (karena volume berubah dengan suhu).</li>
+  <li><strong>Osmolalitas</strong> — jumlah partikel osmotik per kilogram pelarut ($\mathrm{Osm/kg}$). Tidak tergantung pada suhu, lebih banyak digunakan dalam kedokteran klinis.</li>
+ </ul>
+ <p class="lesson-text">Pada larutan encer (seperti cairan tubuh), perbedaan antara keduanya sangat kecil dan sering diabaikan. Osmolaritas plasma manusia normal sekitar $275$–$295\ \mathrm{mOsm/L}$.</p>
+
+ <h3 class="lesson-subheading">C. Signifikansi Biologis</h3>
+ <p class="lesson-text">Tekanan osmotik penting dalam banyak konteks biologis:</p>
+ <ul>
+  <li><strong>Sel darah merah</strong> — osmolalitas plasma yang stabil (sekitar $290\ \mathrm{mOsm/kg}$) mencegah sel darah merah membengkak atau mengerut.</li>
+  <li><strong>Ginjal</strong> — menghasilkan urin dengan konsentrasi yang bervariasi (dari encer hingga pekat) untuk mengatur keseimbangan air dan osmolalitas tubuh.</li>
+  <li><strong>Tumbuhan</strong> — akar menyerap air dari tanah karena potensial air tanah lebih tinggi daripada potensial air di dalam sel akar.</li>
+  <li><strong>Larutan infus</strong> — cairan infus (misalnya NaCl 0,9% atau glukosa 5%) dirancang dengan osmolaritas mendekati plasma agar tidak merusak sel darah.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Tonisitas: Hipertonik, Hipotonik, Isotonik</h2>
+ <p class="lesson-text"><strong>Tonisitas</strong> adalah kemampuan suatu larutan ekstraseluler untuk menyebabkan air bergerak masuk atau keluar dari sel. Tonisitas bergantung pada konsentrasi relatif zat terlarut <em>non-penetrasi</em> (zat yang tidak dapat melewati membran) di dalam dan di luar sel.</p>
+
+ <h3 class="lesson-subheading">A. Definisi Tiga Kondisi</h3>
+ <ul>
+  <li><strong>Isotonik</strong> — konsentrasi zat terlarut non-penetrasi di luar sel sama dengan di dalam sel. Tidak ada pergerakan air neto. Sel mempertahankan bentuk dan ukuran normalnya.</li>
+  <li><strong>Hipertonik</strong> — konsentrasi zat terlarut di luar sel <em>lebih tinggi</em> daripada di dalam sel. Air bergerak <em>keluar</em> dari sel. Sel menyusut.</li>
+  <li><strong>Hipotonik</strong> — konsentrasi zat terlarut di luar sel <em>lebih rendah</em> daripada di dalam sel. Air bergerak <em>masuk</em> ke sel. Sel membengkak.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Efek pada Sel Hewan</h3>
+ <p class="lesson-text">Sel hewan tidak memiliki dinding sel, sehingga sangat rentan terhadap perubahan tonisitas:</p>
+ <ul>
+  <li><strong>Isotonik</strong> — sel darah merah mempertahankan bentuk cakram bikonkaf normalnya. Larutan NaCl 0,9% (normal saline) dan glukosa 5% adalah isotonik terhadap sel darah merah.</li>
+  <li><strong>Hipertonik</strong> — air keluar dari sel, sel mengerut. Pada sel darah merah, fenomena ini disebut <strong>krenasi</strong> (<em>crenation</em>) — sel tampak berduri dan berkerut.</li>
+  <li><strong>Hipotonik</strong> — air masuk ke sel, sel membengkak. Pada sel darah merah, fenomena ini disebut <strong>hemolisis</strong> (<em>hemolysis</em>) — sel membengkak dan akhirnya pecah, melepaskan hemoglobin.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Efek pada Sel Tumbuhan</h3>
+ <p class="lesson-text">Sel tumbuhan memiliki dinding sel yang kaku, sehingga efeknya berbeda:</p>
+ <ul>
+  <li><strong>Isotonik</strong> — sel tumbuhan kehilangan tekanan turgor dan menjadi <strong>lembek</strong> (<em>flaccid</em>). Tumbuhan akan tampak layu.</li>
+  <li><strong>Hipertonik</strong> — air keluar dari sel, membran plasma terlepas dari dinding sel. Fenomena ini disebut <strong>plasmolisis</strong>. Jika plasmolisis berlanjut, tumbuhan akan mati.</li>
+  <li><strong>Hipotonik</strong> — air masuk ke sel, sel membengkak dan menekan dinding sel. Tekanan ini disebut <strong>tekanan turgor</strong>, dan sel dikatakan <strong>turgid</strong>. Dinding sel mencegah sel pecah. Tekanan turgor inilah yang menjaga tumbuhan tetap tegak.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kondisi</th>
+     <th>Sel Hewan (Eritrosit)</th>
+     <th>Sel Tumbuhan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Isotonik</td>
+     <td>Normal (bikonkaf)</td>
+     <td>Lembeck (<em>flaccid</em>)</td>
+    </tr>
+    <tr>
+     <td>Hipertonik</td>
+     <td>Mengerut (krenasi)</td>
+     <td>Plasmolisis</td>
+    </tr>
+    <tr>
+     <td>Hipotonik</td>
+     <td>Membengkak, hemolisis</td>
+     <td>Turgid (kaku, tidak pecah)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">D. Tonisitas vs Osmolaritas</h3>
+ <p class="lesson-text">Tonisitas dan osmolaritas sering tertukar, tetapi berbeda secara konseptual:</p>
+ <ul>
+  <li><strong>Osmolaritas</strong> menghitung <em>semua</em> partikel zat terlarut, termasuk yang penetrasi (dapat melewati membran) seperti urea.</li>
+  <li><strong>Tonisitas</strong> hanya menghitung zat terlarut yang <em>tidak</em> penetrasi, karena hanya zat inilah yang dapat menyebabkan pergerakan air yang bertahan.</li>
+ </ul>
+ <p class="lesson-text">Contoh: larutan urea 0,3 M memiliki osmolaritas $300\ \mathrm{mOsm/L}$ (isosmolar terhadap plasma), tetapi karena urea dapat melewati membran sel, ia <em>tidak</em> menyebabkan pergerakan air yang bertahan — sehingga larutan ini <strong>hipotonik</strong>, bukan isotonik. Sel yang dimasukkan ke dalam larutan urea 0,3 M akan membengkak dan mungkin hemolisis karena urea masuk ke sel bersama air.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Penerapan klinis:</strong> Dalam pemberian cairan intravena, tonisitas adalah pertimbangan utama. Memberikan cairan hipotonik (misalnya air murni) dapat menyebabkan hemolisis. Memberikan cairan hipertonik (misalnya NaCl 3%) dapat menyebabkan krenasi dan dehidrasi sel. Karena itu, cairan infus standar (NaCl 0,9% atau glukosa 5%) dirancang isotonik terhadap plasma.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Contoh dalam Biologi</h2>
+
+ <h3 class="lesson-subheading">A. Penyerapan Air oleh Akar Tumbuhan</h3>
+ <p class="lesson-text">Akar tumbuhan menyerap air dari tanah melalui osmosis. Air tanah memiliki potensial air yang lebih tinggi (mendekati 0, karena sedikit zat terlarut) daripada sel-sel akar (yang kaya zat terlarut dan memiliki $\Psi < 0$). Akibatnya, air bergerak masuk ke akar secara osmosis, melewati aquaporin dan membran sel.</p>
+ <p class="lesson-text">Mekanisme ini dapat terganggu oleh <strong>pemupukan berlebihan</strong>. Pupuk meningkatkan konsentrasi zat terlarut di tanah, menurunkan potensial air tanah. Jika potensial air tanah menjadi lebih rendah daripada potensial air di dalam sel akar, air justru akan keluar dari akar — tumbuhan akan mengalami plasmolisis dan mati. Fenomena ini disebut <em>pembakaran pupuk</em> (<em>fertilizer burn</em>).</p>
+
+ <h3 class="lesson-subheading">B. Sel Darah Merah di Berbagai Larutan</h3>
+ <p class="lesson-text">Sel darah merah adalah salah satu sistem yang paling banyak dipelajari untuk osmosis. Ketika ditempatkan di:</p>
+ <ul>
+  <li><strong>Air murni</strong> (sangat hipotonik) — sel membengkak dan hemolisis, mewarnai larutan merah karena hemoglobin bebas.</li>
+  <li><strong>NaCl 0,9%</strong> (isotonik) — sel normal.</li>
+  <li><strong>NaCl 3%</strong> (hipertonik) — sel mengerut (krenasi).</li>
+ </ul>
+ <p class="lesson-text">Pemahaman ini mendasari pembuatan cairan infus: cairan harus isotonik agar tidak merusak sel darah.</p>
+
+ <h3 class="lesson-subheading">C. Ginjal dan Konsentrasi Urin</h3>
+ <p class="lesson-text">Ginjal mengatur keseimbangan air dan osmolalitas tubuh melalui osmosis. Di lengkung Henle, gradien osmotik dibangun untuk memungkinkan reabsorpsi air dari urin. Hormon ADH (<em>antidiuretic hormone</em>) mengatur jumlah aquaporin-2 di membran sel tubulus kolektivus — semakin banyak aquaporin, semakin banyak air yang direabsorpsi, dan semakin pekat urin yang dihasilkan.</p>
+ <p class="lesson-text">Ketika seseorang dehidrasi, osmolalitas plasma meningkat, ADH dilepaskan, aquaporin bertambah, dan urin menjadi pekat untuk menghemat air. Sebaliknya, ketika seseorang minum banyak air, ADH menurun, aquaporin berkurang, dan urin menjadi encer.</p>
+
+ <h3 class="lesson-subheading">D. Sel Tumbuhan dan Tekanan Turgor</h3>
+ <p class="lesson-text">Tekanan turgor yang dihasilkan oleh osmosis adalah penopang utama tumbuhan non-berkayu. Ketika sel tumbuhan ditempatkan dalam larutan hipotonik (misalnya air hujan), air masuk, sel membengkak, dan tekanan turgor meningkat. Tekanan ini menekan dinding sel dan menjaga kekakuan jaringan.</p>
+ <p class="lesson-text">Ketika tumbuhan kekurangan air, sel kehilangan tekanan turgor dan menjadi lembek (<em>flaccid</em>). Tumbuhan akan tampak layu. Jika plasmolisis terjadi, membran sel terlepas dari dinding sel — kondisi yang reversibel jika air segera tersedia (deplasmolisis), tetapi dapat mematikan jika berlanjut terlalu lama.</p>
+
+ <h3 class="lesson-subheading">E. Saluran Cerna dan Penyerapan Nutrisi</h3>
+ <p class="lesson-text">Penyerapan air dan nutrisi di usus melibatkan osmosis dan difusi terfasilitasi. Glukosa dan asam amino diserap melalui transporter di membran apikal sel epitel usus, sedangkan air mengikuti secara osmosis. Di usus besar, sebagian besar air direabsorpsi untuk membentuk feses yang padat. Jika reabsorpsi air terganggu (misalnya pada diare), hasilnya adalah feses cair dan dehidrasi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IX. Aplikasi Praktis</h2>
+
+ <h3 class="lesson-subheading">A. Dialisis</h3>
+ <p class="lesson-text">Dialisis adalah proses pemisahan molekul kecil dari molekul besar melalui membran semipermeabel. Dalam <strong>hemodialisis</strong>, darah pasien dengan gagal ginjal dialirkan melalui tabung yang berisi membran dialisis, dikelilingi oleh cairan dialisat. Molekul kecil seperti urea dan kreatinin berdifusi keluar dari darah ke dialisat, sedangkan molekul besar (protein, sel darah) tetap di dalam darah. Air juga dapat dihilangkan melalui osmosis (dengan membuat dialisat sedikit hipertonik).</p>
+
+ <h3 class="lesson-subheading">B. Reverse Osmosis (Desalinasi)</h3>
+ <p class="lesson-text"><strong>Reverse osmosis</strong> adalah kebalikan dari osmosis alami: tekanan eksternal yang lebih besar daripada tekanan osmotik diterapkan pada sisi dengan konsentrasi zat terlarut tinggi, memaksa air melewati membran semipermeabel ke sisi dengan konsentrasi rendah. Teknologi ini digunakan secara luas untuk desalinasi air laut menjadi air tawar di negara-negara seperti Arab Saudi, Israel, dan Uni Emirat Arab.</p>
+
+ <h3 class="lesson-subheading">C. Pengawetan Makanan</h3>
+ <p class="lesson-text">Pengawetan makanan dengan garam atau gula memanfaatkan osmosis. Ketika ikan atau daging diasinkan (konsentrasi garam tinggi), air keluar dari sel-sel mikroba melalui osmosis, menyebabkan mikroba mengalami plasmolisis atau dehidrasi dan mati. Prinsip yang sama berlaku untuk pengawetan buah dengan gula (selai, manisan).</p>
+
+ <h3 class="lesson-subheading">D. Cairan Infus</h3>
+ <p class="lesson-text">Cairan infus dirancang dengan tonisitas yang sesuai untuk menghindari kerusakan sel darah:</p>
+ <ul>
+  <li><strong>NaCl 0,9%</strong> (normal saline) — isotonik terhadap plasma; digunakan untuk rehidrasi.</li>
+  <li><strong>Glukosa 5%</strong> — isotonik; digunakan sebagai sumber energi dan pelarut obat.</li>
+  <li><strong>Ringer laktat</strong> — isotonik; mengandung elektrolit seimbang mirip plasma.</li>
+  <li><strong>NaCl 3%</strong> — hipertonik; digunakan pada kasus hiponatremia berat (dengan pemantauan ketat).</li>
+  <li><strong>Dekstrosa 10%, 20%, 40%</strong> — hipertonik; digunakan untuk suplai kalori pada pasien yang tidak dapat makan.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">E. Dehidrasi dan Overhidrasi</h3>
+ <p class="lesson-text">Dehidrasi terjadi ketika kehilangan air melebihi asupan, menyebabkan osmolalitas plasma meningkat (hipertonik). Sel-sel tubuh, termasuk sel otak, dapat mengerut — menyebabkan kebingungan, kejang, bahkan koma pada kasus berat. Sebaliknya, overhidrasi (misalnya minum terlalu banyak air tanpa elektrolit) menyebabkan plasma menjadi hipotonik, sel membengkak. Sel otak, yang terkurung dalam tengkorak, dapat membengkak dan menyebabkan peningkatan tekanan intrakranial — kondisi yang berpotensi fatal (intoksikasi air).</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">X. Difusi, Osmosis, dan Transport Aktif</h2>
+ <p class="lesson-text">Untuk memahami posisi difusi dan osmosis dalam biologi sel, penting untuk membandingkannya dengan transport aktif — bentuk transport yang memerlukan energi.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Difusi Sederhana</th>
+     <th>Difusi Terfasilitasi</th>
+     <th>Osmosis</th>
+     <th>Transport Aktif</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Zat yang diangkut</td>
+     <td>Molekul kecil nonpolar</td>
+     <td>Ion, gula, asam amino</td>
+     <td>Air</td>
+     <td>Ion, molekul besar</td>
+    </tr>
+    <tr>
+     <td>Protein</td>
+     <td>Tidak</td>
+     <td>Ya</td>
+     <td>Ya (aquaporin)</td>
+     <td>Ya (pompa, transporter)</td>
+    </tr>
+    <tr>
+     <td>Energi (ATP)</td>
+     <td>Tidak</td>
+     <td>Tidak</td>
+     <td>Tidak</td>
+     <td>Ya</td>
+    </tr>
+    <tr>
+     <td>Arah</td>
+     <td>Mengikuti gradien</td>
+     <td>Mengikuti gradien</td>
+     <td>Mengikuti potensial air</td>
+     <td>Melawan gradien</td>
+    </tr>
+    <tr>
+     <td>Dapat jenuh</td>
+     <td>Tidak</td>
+     <td>Ya</td>
+     <td>Ya (pada aquaporin)</td>
+     <td>Ya</td>
+    </tr>
+    <tr>
+     <td>Contoh</td>
+     <td>$\mathrm{O_2}$, $\mathrm{CO_2}$</td>
+     <td>GLUT, kanal ion</td>
+     <td>Aquaporin</td>
+     <td>Pompa Na$^+$/K$^+$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Transport aktif, seperti pompa Na$^+$/K$^+$ ATPase, menggunakan ATP untuk memindahkan ion melawan gradien. Pompa ini memindahkan 3 $\mathrm{Na^+}$ keluar dan 2 $\mathrm{K^+}$ masuk per ATP yang dihidrolisis, menjaga gradien ion yang menjadi dasar potensial membran dan osmoregulasi sel.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Kaitan difusi dan transport aktif:</strong> Dalam banyak sistem biologis, transport aktif "membangun" gradien yang kemudian dimanfaatkan oleh difusi. Contoh: pompa Na$^+$/K$^+$ menciptakan gradien $\mathrm{Na^+}$ yang curam, yang kemudian digunakan oleh kanal $\mathrm{Na^+}$ untuk memicu potensial aksi (difusi). Pompa proton di lisosom membangun gradien pH, yang kemudian digunakan untuk transport sekunder. Difusi dan transport aktif bekerja sama, bukan saling bertentangan.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira difusi memerlukan energi.</strong> Difusi adalah proses pasif yang digerakkan oleh gerak termal molekul. Tidak membutuhkan ATP.</li>
+  <li><strong>Mengira difusi terfasilitasi adalah transport aktif.</strong> Difusi terfasilitasi menggunakan protein, tetapi tetap bergerak <em>mengikuti</em> gradien dan tidak membutuhkan ATP. Transport aktif bergerak <em>melawan</em> gradien dan membutuhkan ATP.</li>
+  <li><strong>Mengira osmosis adalah difusi air dari konsentrasi air tinggi ke rendah.</strong> Ini benar secara konsep, tetapi lebih tepat dikatakan: air bergerak dari potensial air tinggi ke potensial air rendah. Potensial air dipengaruhi oleh zat terlarut <em>dan</em> tekanan, bukan hanya konsentrasi air.</li>
+  <li><strong>Mengira osmosis hanya terjadi melalui membran buatan.</strong> Osmosis terjadi di semua membran semipermeabel, termasuk membran plasma sel hidup.</li>
+  <li><strong>Mengira aquaporin memompa air.</strong> Aquaporin adalah kanal, bukan pompa. Air bergerak mengikuti gradien potensial air, bukan dipompa secara aktif.</li>
+  <li><strong>Mengira semua sel dalam larutan hipotonik akan pecah.</strong> Sel tumbuhan tidak pecah karena memiliki dinding sel. Dinding sel mencegah lisis meskipun tekanan turgor meningkat.</li>
+  <li><strong>Mengira sel dalam larutan isotonik "seimbang sempurna".</strong> Isotonik berarti tidak ada pergerakan air <em>neto</em>, tetapi air tetap bergerak masuk dan keluar dengan laju yang sama (kesetimbangan dinamis).</li>
+  <li><strong>Mengira plasmolisis dan krenasi adalah hal yang sama.</strong> Plasmolisis adalah membran sel tumbuhan terlepas dari dinding sel (karena sel menyusut). Krenasi adalah sel hewan yang mengerut dan tampak berduri. Keduanya akibat hipertonisitas, tetapi konteks selnya berbeda.</li>
+  <li><strong>Mengira tonisitas sama dengan osmolaritas.</strong> Tonisitas hanya mempertimbangkan zat terlarut non-penetrasi, sedangkan osmolaritas mencakup semua zat terlarut. Larutan bisa isosmolar tetapi hipotonik (misalnya urea 0,3 M).</li>
+  <li><strong>Mengira difusi selalu berlangsung cepat.</strong> Difusi efisien hanya untuk jarak pendek (mikrometer hingga beberapa milimeter). Untuk jarak jauh, difusi terlalu lambat untuk memenuhi kebutuhan biologis — sistem transport aktif atau konveksi diperlukan.</li>
+  <li><strong>Mengira air selalu bergerak dari konsentrasi zat terlarut rendah ke tinggi.</strong> Ini benar untuk osmosis (air bergerak dari zat terlarut rendah ke tinggi), tetapi pernyataan lebih tepat: air bergerak dari potensial air tinggi ke rendah. Jika ada tekanan hidrostatik (misalnya tekanan turgor), arah dapat berbeda.</li>
+  <li><strong>Mengira difusi dan osmosis hanya terjadi pada sel hidup.</strong> Difusi dan osmosis adalah fenomena fisik yang terjadi pada sistem apa pun dengan membran semipermeabel — termasuk sistem buatan seperti dialisis dan reverse osmosis.</li>
+  <li><strong>Mengira tekanan osmotik hanya bergantung pada konsentrasi.</strong> Tekanan osmotik juga bergantung pada suhu dan jumlah partikel per molekul zat terlarut (faktor van 't Hoff).</li>
+  <li><strong>Mengira sel tidak memiliki mekanisme untuk mengatur volume.</strong> Sel memiliki mekanisme osmoregulasi: pompa ion, aquaporin yang diatur, dan sintesis/katabolisme osmolit organik (misalnya sorbitol, taurin) untuk menyesuaikan osmolalitas internal.</li>
+  <li><strong>Mengira reverse osmosis membalikkan osmosis.</strong> Reverse osmosis tidak "membalikkan" mekanisme osmosis, tetapi menerapkan tekanan eksternal yang cukup besar untuk memaksa air bergerak melawan gradien osmotik.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Difusi</strong> adalah perpindahan neto partikel dari konsentrasi tinggi ke rendah akibat gerak termal acak. Bersifat pasif (tidak butuh ATP), berlangsung hingga kesetimbangan dinamis tercapai.</li>
+  <li><strong>Difusi sederhana</strong> — melalui lapisan ganda fosfolipid langsung; hanya untuk molekul kecil nonpolar (gas, steroid). <strong>Difusi terfasilitasi</strong> — melalui protein transpor (kanal atau pembawa); untuk ion, gula, dan asam amino. Keduanya pasif.</li>
+  <li><strong>Hukum Fick</strong>: $J = -D \cdot A \cdot \Delta C / \Delta x$. Laju difusi dipengaruhi oleh gradien konsentrasi, suhu, luas permukaan, ketebalan, ukuran molekul, dan viskositas medium.</li>
+  <li><strong>Osmosis</strong> adalah difusi air melalui membran semipermeabel, dari potensial air tinggi (zat terlarut rendah) ke potensial air rendah (zat terlarut tinggi).</li>
+  <li><strong>Potensial air</strong> $\Psi = \Psi_s + \Psi_p$. Air murni memiliki $\Psi = 0$; larutan memiliki $\Psi < 0$. Air bergerak menuju potensial air yang lebih rendah.</li>
+  <li><strong>Aquaporin</strong> adalah kanal air yang mempercepat osmosis secara dramatis (hingga $3 \times 10^9$ molekul/detik per kanal).</li>
+  <li><strong>Tekanan osmotik</strong> $\pi = iMRT$ adalah tekanan yang diperlukan untuk menghentikan osmosis.</li>
+  <li><strong>Tonisitas</strong> dibedakan menjadi isotonik (seimbang), hipertonik (air keluar), dan hipotonik (air masuk). Tonisitas hanya mempertimbangkan zat terlarut non-penetrasi.</li>
+  <li><strong>Efek pada sel hewan</strong>: hipertonik → krenasi; hipotonik → hemolisis. <strong>Efek pada sel tumbuhan</strong>: hipertonik → plasmolisis; hipotonik → turgid (tidak pecah karena dinding sel).</li>
+  <li>Contoh biologis: penyerapan air oleh akar, keseimbangan cairan sel darah merah, konsentrasi urin oleh ginjal, tekanan turgor pada tumbuhan, penyerapan nutrisi di usus.</li>
+  <li>Aplikasi praktis: dialisis, reverse osmosis (desalinasi), pengawetan makanan, cairan infus, penanganan dehidrasi.</li>
+  <li><strong>Difusi dan osmosis adalah transport pasif</strong>; transport aktif memerlukan ATP dan bergerak melawan gradien. Keduanya bekerja sama dalam sistem biologis: transport aktif membangun gradien, dan difusi memanfaatkannya.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
