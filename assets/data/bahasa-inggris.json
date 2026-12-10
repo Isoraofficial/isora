@@ -31,22 +31,13 @@
    { "title": "Conditional", "desc": "If-clause tipe 0, 1, 2, 3 & mixed", "tag": ["Conditional"], "url": "conditional" }
   ]},
   { "title": "Vocabulary", "url": "vocabulary", "icon": "vocabulary", "desc": "Kosakata & arti", "children": [
-   { "title": "Word Formation", "desc": "Prefixes, suffixes, root words", "tag": ["Formation"], "url": "word-formation" },
-   { "title": "Collocation", "desc": "Pasangan kata yang lazim", "tag": ["Formation"], "url": "collocation" },
-   { "title": "Idioms", "desc": "Ungkapan bermakna kias", "tag": ["Idioms & Phrases"], "url": "idioms" },
-   { "title": "Phrasal Verbs", "desc": "Verb + particle bermakna khusus", "tag": ["Idioms & Phrases"], "url": "phrasal-verbs" },
-   { "title": "Synonyms & Antonyms", "desc": "Persamaan & lawan kata", "tag": ["Word Relationships"], "url": "synonyms-antonyms" },
-   { "title": "Homonyms", "desc": "Homophones & homographs", "tag": ["Word Relationships"], "url": "homonyms" },
-   { "title": "Confusing Words", "desc": "Kata yang sering tertukar", "tag": ["Word Relationships"], "url": "confusing-words" },
-   { "title": "Academic Word List", "desc": "Kosakata akademik esensial", "tag": ["Academic"], "url": "academic-word-list" },
-   { "title": "Common Misspellings", "desc": "Kata yang sering salah tulis", "tag": ["Academic"], "url": "common-misspellings" }
-  ]},
-  { "title": "Keterampilan", "url": "keterampilan", "icon": "keterampilan", "desc": "Listening, speaking, reading, writing", "children": [
-   { "title": "Listening", "desc": "Menyimak: strategi & latihan", "tag": ["Skill"], "url": "listening" },
-   { "title": "Speaking", "desc": "Berbicara: fluency & pronunciation", "tag": ["Skill"], "url": "speaking" },
-   { "title": "Reading", "desc": "Membaca: skimming, scanning, inference", "tag": ["Skill"], "url": "reading" },
-   { "title": "Writing", "desc": "Menulis: paragraph, essay, email", "tag": ["Skill"], "url": "writing" }
-  ]},
+   { "title": "Word Formation", "desc": "Prefix, suffix, root & asal-usul kata", "tag": ["Word Structure"], "url": "word-formation" },
+   { "title": "Compounds & Abbreviations", "desc": "Kata majemuk, akronim & singkatan", "tag": ["Word Structure"], "url": "compounds-abbreviations" },
+   { "title": "Loanwords", "desc": "Kata serapan dari bahasa asing", "tag": ["Word Structure"], "url": "loanwords" },
+   { "title": "Collocation", "desc": "Pasangan kata yang lazim digunakan", "tag": ["Phrases & Expressions"], "url": "collocation" },
+   { "title": "Phrasal Verbs", "desc": "Kata kerja + partikel bermakna khusus", "tag": ["Phrases & Expressions"], "url": "phrasal-verbs" },
+   { "title": "Register & Slang", "desc": "Bahasa formal vs informal/slang", "tag": ["Context & Style"], "url": "register-slang" }
+]},
   { "title": "Tabel", "url": "tabel", "icon": "tabel", "desc": "Referensi tata bahasa", "children": [
    { "title": "16 Tenses — Rumus & Fungsi", "url": "16-tenses-rumus-fungsi", "icon": "placeholder" },
    { "title": "Parts of Speech", "url": "parts-of-speech", "icon": "placeholder" },
