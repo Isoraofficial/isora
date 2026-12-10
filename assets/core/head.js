@@ -1,34 +1,18 @@
-// ------------------------------------------------------------------------
-// 1. ASSET INJECTION
-// ------------------------------------------------------------------------
-const headHTML = `
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/core/global.css">
-  <link rel="stylesheet" href="/assets/core/component.css">
-  <link rel="stylesheet" href="/assets/core/lesson.css">
-  <link rel="preload" href="/assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/atkinson-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/audiowide.woff2" as="font" type="font/woff2" crossorigin>
-`;
-document.head.insertAdjacentHTML('beforeend', headHTML);
-
-// ------------------------------------------------------------------------
-// 2. STATE — THEME & FONT SCALE (manual, no OS detection)
-// ------------------------------------------------------------------------
 (function() {
  const ROOT = document.documentElement;
  
  const THEME_KEY = 'isora:theme';
  const FONT_KEY = 'isora:font-scale';
- const THEME_DEFAULT = 'dark'; // <-- default paksa gelap
+ const THEME_DEFAULT = 'dark';
  const FONT_DEFAULT = 1;
  const FONT_STEPS = [0.875, 0.9375, 1, 1.0625, 1.125];
  
  const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
  const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
  
- // --- INIT (sebelum paint pertama) ---
+ // -----------------------------------------------------------------
+ // 1. INIT THEME + FONT SCALE
+ // -----------------------------------------------------------------
  const savedTheme = get(THEME_KEY);
  ROOT.dataset.theme =
   (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : THEME_DEFAULT;
@@ -39,7 +23,29 @@ document.head.insertAdjacentHTML('beforeend', headHTML);
  }
  ROOT.style.setProperty('--font-scale', String(scale));
  
- // --- PUBLIC API ---
+ // -----------------------------------------------------------------
+ // 2. CSS & FONT 
+ // -----------------------------------------------------------------
+ const HEAD_HTML = `
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/assets/core/global.css">
+    <link rel="stylesheet" href="/assets/core/component.css">
+    <link rel="stylesheet" href="/assets/core/lesson.css">
+    <link rel="preload" href="/assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/atkinson-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/audiowide.woff2" as="font" type="font/woff2" crossorigin>
+  `;
+ 
+ if (document.readyState === 'loading') {
+  document.write(HEAD_HTML);
+ } else {
+  document.head.insertAdjacentHTML('beforeend', HEAD_HTML);
+ }
+ 
+ // -----------------------------------------------------------------
+ // 3. PUBLIC API
+ // -----------------------------------------------------------------
  const api = {
   getTheme: () => ROOT.dataset.theme,
   
@@ -79,7 +85,9 @@ document.head.insertAdjacentHTML('beforeend', headHTML);
  
  window.Isora = api;
  
- // --- CROSS-TAB SYNC ---
+ // -----------------------------------------------------------------
+ // 4. CROSS-TAB SYNC
+ // -----------------------------------------------------------------
  window.addEventListener('storage', (e) => {
   if (e.key === THEME_KEY) {
    ROOT.dataset.theme =
