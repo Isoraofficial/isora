@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel Kebenaran Operator Logika — Filsafat</title>
+<meta name="description" content="Tabel kebenaran operator logika proposisional: negasi, konjungsi, disjungsi, XOR, NAND, NOR, implikasi, dan bikondisional—beserta tabel gabungan, prioritas operator, dan hukum De Morgan.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+<script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main>
+<h1 class="title-page-mid">Tabel Kebenaran Operator Logika</h1>
+
+<p class="lesson-text" style="text-align:center; margin-bottom:1rem;">
+  <strong>Tabel kebenaran</strong> (<em>truth table</em>) adalah tabel yang menunjukkan nilai kebenaran suatu pernyataan majemuk untuk setiap kemungkinan kombinasi nilai kebenaran pernyataan penyusunnya.<br>
+  Nilai kebenaran hanya ada dua: <strong>B</strong> (Benar / <em>True</em> / $T$) dan <strong>S</strong> (Salah / <em>False</em> / $F$).<br>
+  Dengan $n$ variabel proposisional, tabel kebenaran memiliki $2^{n}$ baris—untuk $2$ variabel ada $4$ baris, untuk $3$ variabel ada $8$ baris.<br>
+  Tabel ini memuat <strong>operator dasar, operator turunan, tabel gabungan, dan hukum-hukum logika</strong> yang sering dipakai dalam pembuktian.
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">A. Notasi &amp; Simbol Operator</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Nama</th>
+<th>Simbol Umum</th>
+<th>Notasi Alternatif</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Negasi</strong></td><td>NOT</td><td>$\neg p$</td><td>$\sim p$, $\bar{p}$, $!p$</td><td>"tidak $p$"</td></tr>
+<tr><td><strong>Konjungsi</strong></td><td>AND</td><td>$p \land q$</td><td>$p \cdot q$, $p \mathbin{\&} q$</td><td>"$p$ dan $q$"</td></tr>
+<tr><td><strong>Disjungsi</strong></td><td>OR (inklusif)</td><td>$p \lor q$</td><td>$p + q$, $p \mid q$</td><td>"$p$ atau $q$ (atau keduanya)"</td></tr>
+<tr><td><strong>Disjungsi Eksklusif</strong></td><td>XOR</td><td>$p \oplus q$</td><td>$p \veebar q$</td><td>"$p$ atau $q$, tetapi tidak keduanya"</td></tr>
+<tr><td><strong>Implikasi</strong></td><td>IF–THEN</td><td>$p \to q$</td><td>$p \Rightarrow q$, $p \supset q$</td><td>"jika $p$ maka $q$"</td></tr>
+<tr><td><strong>Bikondisional</strong></td><td>IFF</td><td>$p \leftrightarrow q$</td><td>$p \Leftrightarrow q$, $p \equiv q$</td><td>"$p$ jika dan hanya jika $q$"</td></tr>
+<tr><td><strong>NAND</strong></td><td>NOT AND</td><td>$p \uparrow q$</td><td>$\neg(p \land q)$</td><td>"tidak ($p$ dan $q$)"</td></tr>
+<tr><td><strong>NOR</strong></td><td>NOT OR</td><td>$p \downarrow q$</td><td>$\neg(p \lor q)$</td><td>"tidak ($p$ atau $q$)"</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">B. Tabel Kebenaran Operator Tunggal (Unary)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>$p$</th>
+<th>$\neg p$</th>
+<th>$\neg\neg p$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>B</td><td>S</td><td>B</td></tr>
+<tr><td>S</td><td>B</td><td>S</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:0.75rem;">
+  <em>Hukum negasi ganda: $\neg\neg p \equiv p$.</em>
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">C. Tabel Kebenaran Operator Biner (2 Variabel)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>$p$</th>
+<th>$q$</th>
+<th>$p \land q$</th>
+<th>$p \lor q$</th>
+<th>$p \oplus q$</th>
+<th>$p \uparrow q$</th>
+<th>$p \downarrow q$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>B</td><td>B</td><td><strong>B</strong></td><td><strong>B</strong></td><td>S</td><td>S</td><td>S</td></tr>
+<tr><td>B</td><td>S</td><td>S</td><td><strong>B</strong></td><td><strong>B</strong></td><td><strong>B</strong></td><td>S</td></tr>
+<tr><td>S</td><td>B</td><td>S</td><td><strong>B</strong></td><td><strong>B</strong></td><td><strong>B</strong></td><td>S</td></tr>
+<tr><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td><strong>B</strong></td><td><strong>B</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">D. Tabel Kebenaran Implikasi &amp; Bikondisional</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>$p$</th>
+<th>$q$</th>
+<th>$\neg p$</th>
+<th>$p \to q$</th>
+<th>$q \to p$</th>
+<th>$\neg q \to \neg p$<br><em>(kontraposisi)</em></th>
+<th>$p \leftrightarrow q$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>B</td><td>B</td><td>S</td><td><strong>B</strong></td><td><strong>B</strong></td><td><strong>B</strong></td><td><strong>B</strong></td></tr>
+<tr><td>B</td><td>S</td><td>S</td><td><strong>S</strong></td><td><strong>B</strong></td><td><strong>S</strong></td><td>S</td></tr>
+<tr><td>S</td><td>B</td><td>B</td><td><strong>B</strong></td><td><strong>S</strong></td><td><strong>B</strong></td><td>S</td></tr>
+<tr><td>S</td><td>S</td><td>B</td><td><strong>B</strong></td><td><strong>B</strong></td><td><strong>B</strong></td><td><strong>B</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:0.75rem;">
+  <em>Perhatikan: $p \to q$ hanya <strong>salah</strong> ketika anteseden benar dan konsekuen salah (baris 2). Ini satu-satunya baris yang membuat implikasi bernilai S.</em>
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">E. Relasi Ekuivalensi Penting</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Ekuivalensi</th>
+<th>Bentuk Logis</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Implikasi = disjungsi</strong></td><td>$p \to q \equiv \neg p \lor q$</td><td>Implikasi bisa diubah menjadi disjungsi dengan menegasikan anteseden.</td></tr>
+<tr><td><strong>Kontraposisi</strong></td><td>$p \to q \equiv \neg q \to \neg p$</td><td>Ekuivalen; sering dipakai dalam pembuktian tidak langsung.</td></tr>
+<tr><td><strong>Konvers (bukan ekuivalen)</strong></td><td>$p \to q \not\equiv q \to p$</td><td>Konvers <em>bukan</em> implikasi asli; kesalahan umum dalam penalaran.</td></tr>
+<tr><td><strong>Invers (bukan ekuivalen)</strong></td><td>$p \to q \not\equiv \neg p \to \neg q$</td><td>Invers <em>bukan</em> implikasi asli.</td></tr>
+<tr><td><strong>Bikondisional</strong></td><td>$p \leftrightarrow q \equiv (p \to q) \land (q \to p)$</td><td>Bikondisional = dua implikasi yang saling menguatkan.</td></tr>
+<tr><td><strong>Hukum De Morgan I</strong></td><td>$\neg(p \land q) \equiv \neg p \lor \neg q$</td><td>Negasi konjungsi = disjungsi negasi.</td></tr>
+<tr><td><strong>Hukum De Morgan II</strong></td><td>$\neg(p \lor q) \equiv \neg p \land \neg q$</td><td>Negasi disjungsi = konjungsi negasi.</td></tr>
+<tr><td><strong>NAND sebagai negasi AND</strong></td><td>$p \uparrow q \equiv \neg(p \land q)$</td><td>Dasar gerbang NAND dalam elektronika digital.</td></tr>
+<tr><td><strong>NOR sebagai negasi OR</strong></td><td>$p \downarrow q \equiv \neg(p \lor q)$</td><td>Dasar gerbang NOR dalam elektronika digital.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">F. Prioritas Operator (Urutan Pengerjaan)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Urutan</th>
+<th>Operator</th>
+<th>Simbol</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>1</strong> (tertinggi)</td><td>Negasi</td><td>$\neg$</td><td>Dikerjakan paling awal.</td></tr>
+<tr><td><strong>2</strong></td><td>Konjungsi</td><td>$\land$</td><td>Setelah negasi.</td></tr>
+<tr><td><strong>3</strong></td><td>Disjungsi</td><td>$\lor$</td><td>Setelah konjungsi.</td></tr>
+<tr><td><strong>4</strong></td><td>Implikasi</td><td>$\to$</td><td>Setelah disjungsi.</td></tr>
+<tr><td><strong>5</strong> (terendah)</td><td>Bikondisional</td><td>$\leftrightarrow$</td><td>Dikerjakan paling akhir.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:0.75rem;">
+  <em>Tanda kurung $( \ldots )$ selalu diutamakan di atas semua operator di atas. Tanpa tanda kurung, ekspresi seperti $p \land q \lor r$ dibaca $(p \land q) \lor r$, bukan $p \land (q \lor r)$.</em>
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">G. Klasifikasi Formula Berdasarkan Tabel Kebenaran</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Jenis Formula</th>
+<th>Definisi</th>
+<th>Contoh</th>
+<th>Nilai pada Semua Baris</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Tautologi</strong></td><td>Selalu benar, apa pun nilai variabelnya.</td><td>$p \lor \neg p$ (hukum excluded middle)</td><td>B di semua baris</td></tr>
+<tr><td><strong>Kontradiksi</strong></td><td>Selalu salah, apa pun nilai variabelnya.</td><td>$p \land \neg p$</td><td>S di semua baris</td></tr>
+<tr><td><strong>Kontingensi</strong></td><td>Bisa benar, bisa salah, tergantung nilai variabelnya.</td><td>$p \land q$</td><td>Campuran B dan S</td></tr>
+<tr><td><strong>Ekuivalen logis</strong></td><td>Dua formula memiliki tabel kebenaran yang sama.</td><td>$p \to q$ dan $\neg p \lor q$</td><td>Nilai identik di setiap baris</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">H. Tabel Kebenaran 3 Variabel (Contoh)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>$p$</th>
+<th>$q$</th>
+<th>$r$</th>
+<th>$p \land q$</th>
+<th>$(p \land q) \to r$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>B</td><td>B</td><td>B</td><td>B</td><td><strong>B</strong></td></tr>
+<tr><td>B</td><td>B</td><td>S</td><td>B</td><td><strong>S</strong></td></tr>
+<tr><td>B</td><td>S</td><td>B</td><td>S</td><td><strong>B</strong></td></tr>
+<tr><td>B</td><td>S</td><td>S</td><td>S</td><td><strong>B</strong></td></tr>
+<tr><td>S</td><td>B</td><td>B</td><td>S</td><td><strong>B</strong></td></tr>
+<tr><td>S</td><td>B</td><td>S</td><td>S</td><td><strong>B</strong></td></tr>
+<tr><td>S</td><td>S</td><td>B</td><td>S</td><td><strong>B</strong></td></tr>
+<tr><td>S</td><td>S</td><td>S</td><td>S</td><td><strong>B</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:1rem;">
+  <strong>Catatan validitas &amp; anti-ambiguitas:</strong>
+</p>
+<ul>
+  <li><strong>Disjungsi dalam logika bersifat inklusif.</strong> $p \lor q$ bernilai B jika <em>salah satu atau keduanya</em> benar. Dalam bahasa sehari-hari, kata "atau" kadang bermakna eksklusif (mis. "kopi atau teh")—untuk makna itu dipakai XOR ($\oplus$).</li>
+  <li><strong>Implikasi bukan hubungan sebab-akibat.</strong> $p \to q$ hanya menyatakan bahwa <em>jika</em> $p$ benar, maka $q$ tidak boleh salah. Tidak ada klaim bahwa $p$ menyebabkan $q$. Karena itu, "jika 1+1=2 maka Jakarta ibu kota Indonesia" tetap bernilai B secara logis—meskipun tidak ada hubungan kausal.</li>
+  <li><strong>Implikasi dengan anteseden salah selalu bernilai B.</strong> Ini disebut <em>vacuous truth</em>. Contoh: "Jika bulan terbuat dari keju, maka saya raja Inggris" bernilai B—karena antesedennya salah. Ini sering membingungkan pemula, tetapi merupakan konsekuensi dari definisi material implication.</li>
+  <li><strong>Konvers dan invers bukan ekuivalen implikasi.</strong> $q \to p$ (konvers) dan $\neg p \to \neg q$ (invers) <em>tidak</em> ekuivalen dengan $p \to q$. Hanya kontraposisi ($\neg q \to \neg p$) yang ekuivalen. Kesalahan menyamakan konvers dengan implikasi asli adalah bentuk falasi yang umum.</li>
+  <li><strong>Simbol $\supset$ dan $\Rightarrow$ bukan hal yang sama dengan $\to$ dalam beberapa konteks.</strong> Dalam logika formal modern, $\to$ dipakai untuk implikasi material. Simbol $\Rightarrow$ kadang dipakai untuk implikasi logis (meta-implikasi, "berimplikasi secara logis")—bukan operator dalam bahasa objek.</li>
+  <li><strong>NAND dan NOR bersifat fungsional lengkap.</strong> Artinya, semua operator logika lain bisa dibangun hanya dengan NAND, atau hanya dengan NOR. Fakta ini menjadi dasar desain sirkuit digital modern—prosesor bisa dibangun seluruhnya dari gerbang NAND.</li>
+  <li><strong>Tabel dengan 4 baris hanya berlaku untuk 2 variabel.</strong> Untuk 3 variabel dibutuhkan 8 baris, untuk 4 variabel 16 baris, dan seterusnya ($2^{n}$ baris). Tabel yang salah jumlah barisnya adalah tanda kesalahan sistematis dalam penyusunan.</li>
+  <li><strong>Nilai kebenaran bukan probabilitas.</strong> B dan S adalah nilai diskret (benar/salah), bukan derajat kemungkinan. Logika probabilistik adalah cabang terpisah—bukan bagian dari logika proposisional klasik.</li>
+  <li><strong>Logika proposisional ≠ logika predikat.</strong> Logika proposisional hanya menangani pernyataan utuh ($p, q, r$); logika predikat (first-order logic) menambahkan kuantor ($\forall$, $\exists$), predikat, dan variabel. Tabel kebenaran hanya berlaku pada logika proposisional.</li>
+  <li><strong>Tabel kebenaran bisa dipakai untuk menguji validitas argumen.</strong> Argumen valid jika tidak ada baris di mana semua premis benar tetapi kesimpulan salah. Jika ada satu baris seperti itu, argumen tidak valid—dan baris tersebut menjadi <em>counterexample</em>.</li>
+  <li><strong>Tabel ini memuat operator yang paling umum, bukan semua operator.</strong> Masih ada operator lain dalam logika lanjutan—mis. operator <em>Sheffer stroke</em> (NAND), <em>Peirce arrow</em> (NOR), dan operator modal ($\Box$, $\Diamond$) dalam logika modal—yang tidak dimuat karena cakupannya di luar logika proposisional klasik.</li>
+</ul>
+
+</main>
+
+</body>
+</html>
