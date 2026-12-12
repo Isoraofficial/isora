@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mekanisme Replikasi DNA (pembukaan heliks, pemasangan basa, penyambungan untai)</title>
+<meta name="description" content="Penjelasan rinci mekanisme replikasi DNA: sifat semikonservatif, eksperimen Meselson–Stahl, struktur replikasi fork, peran helikase, primase, DNA polimerase, sliding clamp, ligase, serta perbedaan sintesis untai leading dan lagging, proofreading, dan telomerase.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Mekanisme Replikasi DNA (pembukaan heliks, pemasangan basa, penyambungan untai)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li><a class="link-prasyarat" href="../struktur-dan-fungsi/struktur-dna">Struktur DNA</a> — memahami model heliks ganda, ikatan hidrogen antarbasa, dan sifat antiparalel kedua untai.</li>
+   <li><a class="link-prasyarat" href="../simbol-dan-istilah/basa-nitrogen">Basa Nitrogen DNA/RNA</a> — memahami pasangan basa komplementer $A$–$T$ dan $G$–$C$.</li>
+   <li><a class="link-prasyarat" href="../kajian/nukleotida">Nukleotida</a> — memahami struktur nukleotida: fosfat, gula deoksiribosa, dan basa nitrogen, serta arah ujung $5'$ dan $3'$.</li>
+   <li><a class="link-prasyarat" href="../kajian/siklus-sel">Siklus Sel</a> — memahami posisi fase S (sintesis DNA) dalam siklus sel.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Sebelum sebuah sel membelah, ia harus menyalin seluruh DNA-nya sehingga setiap sel anak menerima salinan lengkap dan identik. Pada manusia, satu sel mengandung sekitar $6 \times 10^9$ pasang basa DNA — jika dibentangkan ujung ke ujung, panjangnya mencapai sekitar dua meter, tetapi harus dimuat dalam inti sel yang diameternya hanya sekitar $6\ \mu\mathrm{m}$. Penyalinan seluruh molekul raksasa ini berlangsung dalam fase S siklus sel, kira-kira delapan jam, dengan tingkat kesalahan akhir hanya sekitar satu per miliar basa.</p>
+ <p class="lesson-text">Proses inilah yang disebut <strong>replikasi DNA</strong>. Yang membuatnya menarik bukan hanya skalanya, tetapi juga <em>bagaimana</em> ia bisa berjalan sangat akurat dan cepat di tengah kendala struktural yang tampaknya mustahil: kedua untai DNA berlawanan arah, tetapi enzim sintesis hanya bisa bekerja dalam satu arah. Bagian awal halaman ini akan membangun pemahaman mengapa replikasi menjadi masalah, sebelum masuk ke mekanismenya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Mengapa Replikasi Menjadi Masalah?</h2>
+ <p class="lesson-text">Untuk memahami mekanisme replikasi, kita harus dulu memahami dua sifat struktural DNA yang menciptakan tantangan utamanya.</p>
+
+ <h3 class="lesson-subheading">A. Basa Komplementer sebagai Kunci Penyalinan</h3>
+ <p class="lesson-text">DNA terdiri dari dua untai yang saling melilit. Pada setiap untai, basa nitrogen tersusun dalam urutan tertentu — inilah informasi genetiknya. Kedua untai dihubungkan oleh ikatan hidrogen antara basa yang selalu berpasangan: adenin ($A$) dengan timin ($T$), dan guanin ($G$) dengan sitosin ($C$).</p>
+ <p class="lesson-text">Sifat komplementer ini adalah kunci replikasi. Jika kita memisahkan kedua untai, masing-masing untai tunggal dapat berfungsi sebagai <strong>cetakan</strong> untuk membangun untai baru: di posisi mana pun ada $A$, kita pasang $T$; di posisi ada $G$, kita pasang $C$; dan seterusnya. Hasilnya adalah dua molekul DNA yang identik dengan aslinya. Dengan kata lain, informasi untuk membuat untai baru sudah "tertulis" di untai lama — tugas enzim hanyalah membaca dan memasangkan.</p>
+
+ <h3 class="lesson-subheading">B. Sifat Antiparalel dan Konsekuensinya</h3>
+ <p class="lesson-text">Namun ada satu komplikasi struktural: kedua untai DNA berjalan <strong>antiparalel</strong> (berlawanan arah). Untuk memahaminya, kita perlu memperhatikan struktur gula deoksiribosa pada tulang punggung DNA.</p>
+ <p class="lesson-text">Setiap nukleotida memiliki gula dengan atom karbon bernomor $1'$ sampai $5'$. Basa nitrogen terikat pada karbon $1'$, sedangkan karbon $5'$ membawa gugus fosfat dan karbon $3'$ membawa gugus hidroksil ($-\mathrm{OH}$). Ikatan fosfodiester yang menyambung nukleotida terbentuk antara gugus $3'$-OH satu nukleotida dan gugus $5'$-fosfat nukleotida berikutnya. Karena itu, setiap untai DNA punya <strong>ujung $5'$</strong> (fosfat bebas) dan <strong>ujung $3'$</strong> (hidroksil bebas).</p>
+ <p class="lesson-text">Pada heliks ganda, jika satu untai berjalan $5' \to 3'$ dari kiri ke kanan, untai pasangannya berjalan $3' \to 5'$ dari kiri ke kanan — atau, dengan kata lain, $5' \to 3'$ dari kanan ke kiri. Inilah yang disebut <em>antiparalel</em>.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Untai</th>
+     <th>Arah dari kiri ke kanan</th>
+     <th>Ujung kiri</th>
+     <th>Ujung kanan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Untai 1</td>
+     <td>$5' \to 3'$</td>
+     <td>$5'$</td>
+     <td>$3'$</td>
+    </tr>
+    <tr>
+     <td>Untai 2</td>
+     <td>$3' \to 5'$</td>
+     <td>$3'$</td>
+     <td>$5'$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Ini masalahnya: <strong>DNA polimerase</strong>, enzim yang mensintesis untai baru, hanya bisa bekerja dalam satu arah — yaitu menambahkan nukleotida pada ujung $3'$-OH dari untai yang sedang dibangun. Artinya, sintesis selalu berlangsung <strong>$5' \to 3'$ pada untai baru</strong>. Karena kedua untai cetakan berjalan berlawanan arah, enzim yang sama harus mensintesis kedua untai baru dengan dua cara yang berbeda. Di sinilah akar kerumitan replikasi DNA.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan:</strong> Ingat selalu bahwa arah $5' \to 3'$ berlaku untuk <em>untai baru</em>. Karena untai baru dibangun <em>komplementer</em> terhadap cetakannya, arah gerak enzim sepanjang cetakan justru $3' \to 5'$. Kedua deskripsi ini ekuivalen, tetapi sering membingungkan jika tidak dibedakan dengan tegas.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Sifat Semikonservatif Replikasi</h2>
+ <p class="lesson-text">Sebelum masuk ke mekanisme, kita perlu menetapkan satu fakta dasar: bagaimana hasil replikasi didistribusikan ke kedua molekul anak?</p>
+
+ <h3 class="lesson-subheading">A. Tiga Model yang Mungkin</h3>
+ <p class="lesson-text">Ketika Watson dan Crick mengusulkan struktur heliks ganda pada 1953, mereka juga mengajukan kemungkinan mekanisme replikasi. Saat itu ada tiga model yang dipertimbangkan:</p>
+ <ul>
+  <li><strong>Konservatif</strong> — molekul DNA lama tetap utuh, dan molekul baru dibentuk sepenuhnya dari nukleotida baru. Hasilnya: satu molekul "lama" utuh dan satu molekul "baru" utuh.</li>
+  <li><strong>Semikonservatif</strong> — kedua untai memisah, dan masing-masing berfungsi sebagai cetakan. Setiap molekul anak terdiri dari satu untai lama dan satu untai baru.</li>
+  <li><strong>Dispersif</strong> — molekul DNA terpotong-potong, disintesis ulang dalam segmen-segmen, lalu digabung. Setiap untai anak adalah campuran acak untai lama dan baru.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Eksperimen Meselson–Stahl</h3>
+ <p class="lesson-text">Pada 1958, Matthew Meselson dan Franklin Stahl merancang eksperimen yang secara elegan membedakan ketiga model ini. Idenya memanfaatkan isotop nitrogen: $^{15}\mathrm{N}$ (berat) dan $^{14}\mathrm{N}$ (normal/ringan). DNA yang mengandung $^{15}\mathrm{N}$ memiliki densitas lebih tinggi daripada DNA berlabel $^{14}\mathrm{N}$, dan perbedaan densitas ini bisa dideteksi dengan <strong>sentrifugasi gradien densitas</strong> menggunakan larutan sesium klorida ($\mathrm{CsCl}$).</p>
+ <p class="lesson-text">Prosedurnya:</p>
+ <ol>
+  <li>Bakteri <em>Escherichia coli</em> ditumbuhkan selama beberapa generasi dalam medium ber-$^{15}\mathrm{N}$, sehingga seluruh DNA-nya berlabel berat.</li>
+  <li>Bakteri dipindahkan ke medium ber-$^{14}\mathrm{N}$, lalu dibiarkan bereplikasi.</li>
+  <li>Pada setiap generasi, sampel DNA diambil dan disentrifugasi untuk mengukur densitasnya.</li>
+ </ol>
+ <p class="lesson-text">Hasil pengamatan:</p>
+ <ul>
+  <li><strong>Generasi 0</strong> (sebelum dipindah): satu pita DNA berat.</li>
+  <li><strong>Generasi 1</strong>: satu pita dengan densitas <em>intermediet</em> — bukan berat, bukan ringan.</li>
+  <li><strong>Generasi 2</strong>: dua pita terpisah — setengah intermediet, setengah ringan.</li>
+  <li><strong>Generasi 3</strong>: dua pita — seperempat intermediet, tiga perempat ringan.</li>
+ </ul>
+ <p class="lesson-text">Pola ini <em>hanya</em> konsisten dengan model semikonservatif. Model konservatif akan menghasilkan dua pita terpisah penuh sejak generasi pertama (berat dan ringan). Model dispersif akan menghasilkan satu pita yang densitasnya bergeser perlahan ke arah ringan setiap generasi, bukan dua pita terpisah. Karena hasil pengamatan cocok dengan prediksi semikonservatif, model inilah yang diterima.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan:</strong> Prinsip di balik sentrifugasi gradien densitas: dalam larutan $\mathrm{CsCl}$ yang diputar dengan kecepatan sangat tinggi (puluhan ribu rpm), garam ini membentuk gradien densitas di sepanjang tabung — lebih padat di bawah, lebih ringan di atas. Molekul DNA akan berhenti (membentuk pita) pada posisi yang densitasnya sama dengan densitasnya sendiri. DNA ber-$^{15}\mathrm{N}$ lebih padat sehingga bermigrasi lebih jauh ke bawah daripada DNA ber-$^{14}\mathrm{N}$.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Gambaran Umum: Garpu Replikasi dan Replisom</h2>
+ <p class="lesson-text">Replikasi DNA berlangsung pada struktur berbentuk huruf Y yang disebut <strong>garpu replikasi</strong> (<em>replication fork</em>). Bayangkan sebuah heliks ganda yang sedang dibuka di satu titik: di sebelah kiri dan kanan titik itu, dua untai tunggal terekspos, dan enzim-enzim bekerja di sepanjang keduanya. Titik pertemuan antara untai ganda dan untai tunggal inilah garpu replikasi.</p>
+
+ <h3 class="lesson-subheading">A. Titik Awal Replikasi</h3>
+ <p class="lesson-text">Replikasi dimulai dari lokasi spesifik yang disebut <strong>origin of replication</strong> (titik awal replikasi). Pada prokariot seperti <em>E. coli</em>, hanya ada satu titik awal (disebut <em>oriC</em>), sehingga replikasi berlangsung dua arah dari satu titik: satu garpu bergerak ke kiri, satu garpu bergerak ke kanan, sampai keduanya bertemu di seberang. Pada eukariot, ada <em>banyak</em> titik awal di sepanjang kromosom, sehingga replikasi berlangsung paralel dan jauh lebih cepat.</p>
+
+ <h3 class="lesson-subheading">B. Replisom: Mesin Replikasi</h3>
+ <p class="lesson-text">Enzim-enzim replikasi tidak bekerja sendiri-sendiri, melainkan terorganisasi dalam sebuah kompleks yang disebut <strong>replisom</strong> — sebuah "mesin" yang bergerak bersama di sepanjang DNA. Di dalam replisom, enzim-enzim bekerja secara terkoordinasi: helikase membuka jalan, polimerase menyusul memasang nukleotida, dan berbagai protein pendukung menjaga agar mesin tetap berjalan stabil dan efisien.</p>
+
+ <h3 class="lesson-subheading">C. Tiga Tahap</h3>
+ <p class="lesson-text">Secara konseptual, replikasi dibagi menjadi tiga tahap:</p>
+ <ol>
+  <li><strong>Inisiasi</strong> — membuka heliks, menstabilkan untai tunggal, meredakan tegangan, memasang primer.</li>
+  <li><strong>Elongasi</strong> — DNA polimerase menambahkan nukleotida baru sepanjang untai cetakan.</li>
+  <li><strong>Terminasi</strong> — primer dihapus, celah diisi, fragmen disambung, dan kedua molekul anak terpisah.</li>
+ </ol>
+ <p class="lesson-text">Tiga bagian berikut akan membahasnya satu per satu.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Inisiasi: Membuka Heliks dan Memasang Primer</h2>
+ <p class="lesson-text">Inisiasi adalah tahap "mempersiapkan panggung": sebelum DNA polimerase bisa bekerja, heliks ganda harus dibuka, untai tunggal harus distabilkan, tegangan harus diredakan, dan sebuah <em>primer</em> harus dipasang supaya polimerase punya titik tolak.</p>
+
+ <h3 class="lesson-subheading">A. Helikase: Membuka Ikatan Hidrogen</h3>
+ <p class="lesson-text"><strong>Helikase</strong> adalah enzim yang memutus ikatan hidrogen antara pasangan basa dan memisahkan kedua untai. Ia bergerak di sepanjang DNA, membentuk gelembung yang terus membesar — seperti ritsleting yang dibuka. Pada <em>E. coli</em>, helikase utamanya adalah <strong>DnaB</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Protein Pengikat Untai Tunggal (SSB)</h3>
+ <p class="lesson-text">Setelah kedua untai terpisah, untai tunggal cenderung berikatan kembali atau membentuk struktur sekunder (misalnya <em>hairpin</em>) karena adanya pasangan basa internal. <strong>Protein SSB</strong> (<em>single-strand binding protein</em>) menempel pada untai tunggal dan menjaganya tetap terekspos dan lurus. Tanpa SSB, untai tunggal akan segera "menutup" kembali atau melipat.</p>
+
+ <h3 class="lesson-subheading">C. Topoisomerase: Meredakan Supercoiling</h3>
+ <p class="lesson-text">Ketika heliks ganda dibuka, untai DNA di depan garpu replikasi menjadi terpilin lebih erat — mirip tali yang diputar dari satu ujung sementara ujung lain dipegang. Tegangan ini disebut <em>supercoiling</em> positif, dan jika tidak dilepaskan, dapat menghentikan helikase. <strong>Topoisomerase</strong> mengatasinya dengan memotong sementara satu atau kedua untai DNA, membiarkan untai berputar bebas, lalu menyambungnya kembali.</p>
+ <p class="lesson-text">Pada bakteri, enzim utama yang memainkan peran ini adalah <strong>DNA gyrase</strong> (topoisomerase tipe II). Enzim ini juga menjadi target beberapa antibiotik, misalnya kuinolon dan novobiosin.</p>
+
+ <h3 class="lesson-subheading">D. Primase: Memasang Primer RNA</h3>
+ <p class="lesson-text">DNA polimerase <strong>tidak bisa memulai sintesis dari nol</strong> — ia hanya bisa menambahkan nukleotida baru pada ujung $3'$-OH yang sudah ada. Karena itu, dibutuhkan <em>primer</em>: sebuah untai pendek RNA yang komplementer dengan cetakan DNA dan menyediakan ujung $3'$-OH bebas.</p>
+ <p class="lesson-text"><strong>Primase</strong> (DnaG pada <em>E. coli</em>) adalah enzim yang mensintesis primer ini. Panjang primer pada prokariot sekitar $10$ nukleotida, sedangkan pada eukariot sekitar $10$ sampai $30$ nukleotida.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Mengapa primer-nya RNA, bukan DNA?</strong> Primase dapat memulai sintesis tanpa membutuhkan ujung $3'$-OH yang sudah ada — sesuatu yang tidak bisa dilakukan DNA polimerase. RNA juga mudah "ditandai" untuk dihapus dan diganti nanti di tahap terminasi, karena strukturnya berbeda dari DNA (gula ribosa vs deoksiribosa, serta urasil vs timin).</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Elongasi: Memasang Nukleotida Baru</h2>
+ <p class="lesson-text">Setelah primer terpasang, <strong>DNA polimerase</strong> mengambil alih. Ia bergerak sepanjang untai cetakan dan memasangkan nukleotida baru satu per satu sesuai aturan pasangan basa. Di sinilah mekanisme inti replikasi berlangsung — dan di sini pula letak tantangan antiparalel yang sudah kita bahas.</p>
+
+ <h3 class="lesson-subheading">A. Cara Kerja DNA Polimerase</h3>
+ <p class="lesson-text">DNA polimerase menambahkan nukleotida baru pada ujung $3'$-OH dari untai yang sedang dibangun. Prosesnya berulang:</p>
+ <ol>
+  <li>Untai cetakan dibaca, basa pada posisi berikutnya dikenali.</li>
+  <li>Nukleotida yang komplementer dengan basa itu diikat, kemudian dipasang membentuk ikatan fosfodiester.</li>
+  <li>Enzim bergeser satu posisi ke depan, dan siklus diulang.</li>
+ </ol>
+ <p class="lesson-text">Karena penambahan selalu terjadi pada ujung $3'$, <strong>arah sintesis selalu $5' \to 3'$ pada untai baru</strong>. Enzim tidak pernah menambahkan nukleotida pada ujung $5'$.</p>
+
+ <h3 class="lesson-subheading">B. Sliding Clamp dan Clamp Loader</h3>
+ <p class="lesson-text">DNA polimerase saja tidak cukup efisien: ia mudah lepas dari untai cetakan setelah mensintesis beberapa nukleotida. Untuk menjaga agar tetap "menempel", ada protein berbentuk cincin yang disebut <strong>sliding clamp</strong> (β-clamp pada <em>E. coli</em>, PCNA pada eukariot). Clamp ini melingkari DNA dan menahan polimerase agar tidak mudah jatuh, sehingga enzim bisa mensintesis ribuan nukleotida tanpa lepas (<em>processivity</em> tinggi).</p>
+ <p class="lesson-text">Agar bisa dipasang melingkari DNA, dibutuhkan <strong>clamp loader</strong> — sebuah kompleks protein yang membuka clamp, memasangnya di DNA, lalu menutupnya kembali di sekeliling DNA.</p>
+
+ <h3 class="lesson-subheading">C. Satu Garpu, Dua Arah Sintesis yang Berbeda</h3>
+ <p class="lesson-text">Sekarang kita sampai pada inti perbedaan arah sintesis. Mari kita gunakan analogi berikut.</p>
+ <p class="lesson-text">Bayangkan garpu replikasi bergerak dari kiri ke kanan. Di sebelah kiri garpu, heliks ganda masih utuh; di sebelah kanan, dua untai tunggal sudah terekspos. Di depan garpu (di sisi kanan), kedua untai cetakan berjalan berlawanan arah:</p>
+ <ul>
+  <li><strong>Untai cetakan A</strong> berjalan $3' \to 5'$ dari kiri ke kanan.</li>
+  <li><strong>Untai cetakan B</strong> berjalan $5' \to 3'$ dari kiri ke kanan.</li>
+ </ul>
+ <p class="lesson-text">DNA polimerase harus mensintesis untai baru dengan arah $5' \to 3'$. Mari kita periksa kedua untai cetakan:</p>
+ <ul>
+  <li>Pada <strong>cetakan A</strong>, enzim membaca dari kiri ke kanan (arah $3' \to 5'$), sehingga untai baru yang dibentuk berjalan $5' \to 3'$ dari kiri ke kanan — <em>searah</em> dengan pembukaan garpu. Enzim bisa bergerak terus-menerus tanpa harus memulai ulang.</li>
+  <li>Pada <strong>cetakan B</strong>, enzim juga harus membaca $3' \to 5'$, tetapi arah $3' \to 5'$ pada cetakan ini justru dari kanan ke kiri. Artinya, enzim harus bergerak <em>menjauhi</em> garpu, berlawanan arah dengan pembukaan heliks. Padahal setiap kali garpu terbuka, segmen baru tersedia di <em>kanan</em>, bukan di kiri.</li>
+ </ul>
+ <p class="lesson-text">Inilah asal-mula istilah <strong>untai leading</strong> dan <strong>untai lagging</strong>.</p>
+
+ <h3 class="lesson-subheading">D. Untai Leading: Sintesis Terus-Menerus</h3>
+ <p class="lesson-text">Untai yang disintesis dari <strong>cetakan A</strong> disebut <strong>untai leading</strong>. Setelah satu primer dipasang di titik awal, DNA polimerase dapat bergerak maju <em>terus-menerus</em> mengikuti arah pembukaan garpu. Untai baru terbentuk dalam satu segmen panjang tanpa terputus.</p>
+
+ <h3 class="lesson-subheading">E. Untai Lagging: Sintesis Terputus-putus</h3>
+ <p class="lesson-text">Untai yang disintesis dari <strong>cetakan B</strong> disebut <strong>untai lagging</strong>. Karena enzim harus bergerak berlawanan arah dengan garpu, untai ini disintesis dalam <strong>potongan-potongan pendek</strong> yang disebut <strong>fragmen Okazaki</strong> (diambil dari nama Reiji Okazaki, yang pertama kali mengamatinya).</p>
+ <p class="lesson-text">Mekanismenya sebagai berikut:</p>
+ <ol>
+  <li>Garpu replikasi terbuka sedikit, mengekspos sepotong cetakan B.</li>
+  <li>Primase memasang primer RNA pada sepotong cetakan itu.</li>
+  <li>DNA polimerase mensintesis fragmen DNA dari primer itu, bergerak <em>menjauhi</em> garpu.</li>
+  <li>Garpu terbuka lagi, mengekspos sepotong cetakan baru di posisi yang lebih dekat ke arah garpu.</li>
+  <li>Primase memasang primer baru di posisi itu, dan DNA polimerase mensintesis fragmen lain.</li>
+  <li>Proses diulang hingga seluruh untai selesai.</li>
+ </ol>
+ <p class="lesson-text">Karena setiap fragmen dimulai dari primer baru, untai lagging memiliki banyak primer — berbeda dari untai leading yang hanya memiliki satu. Panjang fragmen Okazaki bervariasi antraorganisme: pada <em>E. coli</em> sekitar $1000$ sampai $2000$ nukleotida, sedangkan pada eukariot lebih pendek, sekitar $100$ sampai $200$ nukleotida (kira-kira sepanjang satu unit nukleosom).</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Untai Leading</th>
+     <th>Untai Lagging</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Arah sintesis terhadap garpu</td>
+     <td>Searah</td>
+     <td>Berlawanan arah</td>
+    </tr>
+    <tr>
+     <td>Kesinambungan</td>
+     <td>Terus-menerus</td>
+     <td>Terputus-putus (fragmen Okazaki)</td>
+    </tr>
+    <tr>
+     <td>Jumlah primer</td>
+     <td>Satu di awal</td>
+     <td>Banyak, satu per fragmen</td>
+    </tr>
+    <tr>
+     <td>Panjang fragmen</td>
+     <td>Satu segmen panjang</td>
+     <td>Pendek (≈1000–2000 nt pada <em>E. coli</em>; ≈100–200 nt pada eukariot)</td>
+    </tr>
+    <tr>
+     <td>Kebutuhan ligase</td>
+     <td>Minimal</td>
+     <td>Sangat banyak</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan penting:</strong> Istilah "leading" dan "lagging" bersifat <em>relatif terhadap satu garpu replikasi</em>. Karena replikasi prokariot berlangsung dua arah dari satu titik awal, satu untai cetakan bisa berperan leading pada satu garpu dan lagging pada garpu lainnya. Ini sesuai dengan fakta bahwa kedua untai DNA bersifat antiparalel: sepanjang kromosom sirkular, satu untai akan berperan sebagai leading di sebagian wilayah, dan lagging di wilayah lain.</p>
+ </div>
+
+ <h3 class="lesson-subheading">F. "Model Trombon"</h3>
+ <p class="lesson-text">Bagaimana mungkin kedua untai disintesis secara bersamaan oleh mesin yang sama, padahal arah sintesisnya berlawanan? Jawabannya terletak pada organisasi replisom.</p>
+ <p class="lesson-text">Pada replisom, dua DNA polimerase bekerja bersama — satu untuk untai leading, satu untuk untai lagging — dan keduanya terikat pada kompleks protein yang sama. Ketika untai lagging disintesis, cetakan B "ditarik" keluar dalam bentuk lengkung (<em>loop</em>) yang menyerupai laras trombon. Loop ini terbentuk dan terlepas berulang kali setiap kali fragmen Okazaki selesai. Dengan cara ini, kedua polimerase dapat bergerak searah meski arah sintesisnya berlawanan secara kimiawi. Mekanisme ini dikenal sebagai <strong>model trombon</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Terminasi: Menyelesaikan Replikasi</h2>
+ <p class="lesson-text">Setelah elongasi selesai, masih ada beberapa pekerjaan yang harus dilakukan: primer RNA harus dihapus, celah harus diisi, fragmen harus disambung, dan pada eukariot, ujung kromosom harus ditangani.</p>
+
+ <h3 class="lesson-subheading">A. Menghapus Primer RNA</h3>
+ <p class="lesson-text">Primer RNA pada untai lagging (dan pada awal untai leading) harus diganti dengan DNA. Pada <em>E. coli</em>, ini dikerjakan oleh <strong>DNA polimerase I</strong>, yang memiliki aktivitas <em>eksonuklease $5' \to 3'$</em> — kemampuan untuk "menggerogoti" nukleotida RNA dari ujung $5'$ sambil menggantinya dengan DNA. Hasilnya: primer hilang, dan celah antar fragmen menjadi lebih kecil.</p>
+
+ <h3 class="lesson-subheading">B. Menyambung Fragmen dengan DNA Ligase</h3>
+ <p class="lesson-text">Setelah primer digantikan DNA, masih tersisa <em>nick</em> — celah kecil dalam ikatan fosfodiester antara ujung $3'$-OH satu fragmen dengan ujung $5'$-fosfat fragmen berikutnya. <strong>DNA ligase</strong> menutup celah ini dengan membentuk ikatan fosfodiester, sehingga fragmen-fragmen itu menjadi satu untai utuh. Pada untai lagging, proses ini terjadi <em>berkali-kali</em> — satu kali per fragmen Okazaki.</p>
+
+ <h3 class="lesson-subheading">C. Menyelesaikan Untai pada Prokariot</h3>
+ <p class="lesson-text">Pada prokariot, kedua garpu replikasi bertemu di seberang kromosom sirkular. Karena tidak ada ujung bebas, primer di sepanjang untai lagging dapat dihapus dan digantikan oleh DNA polimerase I, lalu disambung oleh ligase, sehingga DNA sirkular utuh. Tidak ada masalah ujung.</p>
+
+ <h3 class="lesson-subheading">D. Telomer dan Telomerase pada Eukariot</h3>
+ <p class="lesson-text">Pada eukariot, kromosom berbentuk linier, dan di sinilah muncul <strong>masalah ujung</strong>. Ingat bahwa DNA polimerase membutuhkan primer untuk memulai. Pada untai lagging, primer terakhir berada sangat dekat dengan ujung kromosom; setelah primer itu dihapus, tidak ada ujung $3'$-OH di depannya, sehingga DNA polimerase tidak bisa mengisi celah yang ditinggalkan. Akibatnya, ujung kromosom akan <strong>memendek</strong> pada setiap siklus replikasi.</p>
+ <p class="lesson-text">Untuk mengatasinya, eukariot memiliki <strong>telomerase</strong> — sebuah enzim yang membawa cetakan RNA sendiri. Telomerase memperpanjang ujung $3'$ dari untai DNA pada telomer dengan menambahkan urutan berulang (pada manusia: TTAGGG). Setelah perpanjangan ini, primase dan DNA polimerase dapat menyelesaikan untai komplementer di ujung tersebut.</p>
+ <p class="lesson-text">Telomerase adalah <em>reverse transcriptase</em> — enzim yang mensintesis DNA dari cetakan RNA. Aktivitasnya tinggi pada sel germinal, sel batang, dan banyak sel kanker, tetapi rendah pada kebanyakan sel somatik dewasa. Karena itu, sel somatik cenderung menua setelah sejumlah pembelahan (dikenal sebagai <em>batas Hayflick</em>).</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan:</strong> Telomerase bukan solusi sempurna. Bahkan dengan telomerase, telomer tetap sedikit memendek pada beberapa tipe sel. Selain itu, aktivasi telomerase yang tidak terkendali adalah salah satu ciri umum sel kanker, karena memungkinkan sel kanker terus membelah tanpa batas.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Enzim dan Protein Kunci</h2>
+ <p class="lesson-text">Berikut ringkasan peran utama masing-masing komponen replisom:</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Komponen</th>
+     <th>Peran</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Helikase (DnaB)</td>
+     <td>Memutus ikatan hidrogen, membuka heliks ganda</td>
+    </tr>
+    <tr>
+     <td>Protein SSB</td>
+     <td>Menstabilkan untai tunggal yang terekspos</td>
+    </tr>
+    <tr>
+     <td>Topoisomerase / DNA gyrase</td>
+     <td>Meredakan supercoiling di depan garpu</td>
+    </tr>
+    <tr>
+     <td>Primase (DnaG)</td>
+     <td>Mensintesis primer RNA pendek</td>
+    </tr>
+    <tr>
+     <td>DNA polimerase III</td>
+     <td>Polimerase utama: mensintesis untai baru ($5' \to 3'$), juga memiliki proofreading $3' \to 5'$</td>
+    </tr>
+    <tr>
+     <td>Sliding clamp (β-clamp)</td>
+     <td>Menahan polimerase pada DNA agar tetap prosesif</td>
+    </tr>
+    <tr>
+     <td>Clamp loader</td>
+     <td>Memasang sliding clamp di DNA</td>
+    </tr>
+    <tr>
+     <td>DNA polimerase I</td>
+     <td>Menghapus primer RNA dan menggantinya dengan DNA</td>
+    </tr>
+    <tr>
+     <td>DNA ligase</td>
+     <td>Menyambung ikatan fosfodiester antar fragmen</td>
+    </tr>
+    <tr>
+     <td>Telomerase</td>
+     <td>Memperpanjang telomer (eukariot)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Catatan:</strong> Pada eukariot, pembagian tugas polimerase berbeda. Polimerase $\alpha$ memulai sintesis bersama primase; polimerase $\varepsilon$ terutama mensintesis untai leading; polimerase $\delta$ terutama mensintesis untai lagging. Penugasan ini masih diteliti, dan konsensusnya dapat berubah seiring bukti baru, tetapi pembagian di atas adalah yang paling banyak dirujuk dalam buku ajar modern.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Proofreading dan Perbaikan Kesalahan</h2>
+ <p class="lesson-text">Replikasi DNA sangat akurat — sekitar satu kesalahan per miliar basa. Akurasi ini bukan bawaan alami, melainkan hasil beberapa lapis pengamanan yang bekerja berurutan.</p>
+
+ <h3 class="lesson-subheading">A. Proofreading oleh DNA Polimerase</h3>
+ <p class="lesson-text">DNA polimerase memiliki aktivitas <em>eksonuklease $3' \to 5'$</em> — kemampuan untuk memundurkan arah dan memotong nukleotida yang baru saja dipasang jika ternyata tidak cocok dengan cetakan. Prosesnya berlangsung segera setelah nukleotida yang salah terpasang, sebelum enzim bergeser ke posisi berikutnya. Dengan proofreading, laju kesalahan turun dari sekitar $1$ per $10^5$ basa menjadi sekitar $1$ per $10^7$ basa.</p>
+
+ <h3 class="lesson-subheading">B. Mismatch Repair</h3>
+ <p class="lesson-text">Jika ada kesalahan yang lolos dari proofreading, sistem <strong>mismatch repair</strong> akan mendeteksinya <em>setelah</em> replikasi selesai. Enzim-enzim khusus mengenali pasangan basa yang tidak cocok, memotong bagian untai baru yang salah, dan menggantinya dengan basa yang benar. Sistem ini menurunkan laju kesalahan lebih jauh, hingga sekitar $1$ per $10^9$ basa.</p>
+
+ <h3 class="lesson-subheading">C. Perbaikan Kerusakan DNA Lainnya</h3>
+ <p class="lesson-text">Selain kesalahan saat replikasi, DNA juga bisa rusak akibat faktor eksternal (radiasi UV, bahan kimia) atau internal (spesies oksigen reaktif). Untuk itu, sel memiliki beberapa sistem perbaikan tambahan — misalnya <em>base excision repair</em>, <em>nucleotide excision repair</em>, dan <em>double-strand break repair</em>. Sistem-sistem ini bekerja sepanjang siklus sel, tidak hanya saat replikasi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IX. Perbedaan Prokariot dan Eukariot</h2>
+ <p class="lesson-text">Prinsip dasar replikasi DNA sama pada semua organisme, tetapi ada beberapa perbedaan penting antara prokariot dan eukariot:</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Prokariot</th>
+     <th>Eukariot</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Jumlah titik awal</td>
+     <td>Satu (oriC)</td>
+     <td>Banyak (ratusan hingga ribuan)</td>
+    </tr>
+    <tr>
+     <td>Arah dari satu titik</td>
+     <td>Dua arah</td>
+     <td>Dua arah per titik</td>
+    </tr>
+    <tr>
+     <td>Kecepatan sintesis</td>
+     <td>≈1000 nukleotida/detik</td>
+     <td>≈50 nukleotida/detik</td>
+    </tr>
+    <tr>
+     <td>Bentuk DNA</td>
+     <td>Sirkular</td>
+     <td>Linier (multiple kromosom)</td>
+    </tr>
+    <tr>
+     <td>Panjang fragmen Okazaki</td>
+     <td>≈1000–2000 nukleotida</td>
+     <td>≈100–200 nukleotida</td>
+    </tr>
+    <tr>
+     <td>Masalah ujung</td>
+     <td>Tidak ada</td>
+     <td>Ada, ditangani telomerase</td>
+    </tr>
+    <tr>
+     <td>Waktu total</td>
+     <td>Cepat (≈40 menit pada <em>E. coli</em>)</td>
+     <td>Lambat (≈8 jam pada manusia)</td>
+    </tr>
+    <tr>
+     <td>Nukleosom</td>
+     <td>Tidak ada</td>
+     <td>DNA harus dilepas dari histon, lalu dipasang kembali</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa meskipun eukariot mensintesis DNA jauh lebih lambat per garpu, mereka mengimbanginya dengan menggunakan <em>banyak</em> titik awal secara paralel. Karena genom eukariot jauh lebih besar (pada manusia sekitar $3 \times 10^9$ pasang basa per set haploid), strategi paralel ini esensial.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira replikasi bersifat konservatif.</strong> Percobaan Meselson–Stahl membuktikan replikasi bersifat <em>semikonservatif</em>: setiap molekul anak terdiri dari satu untai lama dan satu untai baru.</li>
+  <li><strong>Mengira DNA polimerase bisa memulai sintesis dari nol.</strong> Ia membutuhkan ujung $3'$-OH yang sudah ada, sehingga primer RNA (dibuat oleh primase) wajib ada.</li>
+  <li><strong>Menukar peran untai leading dan lagging.</strong> Leading = sintesis <em>terus-menerus</em>, searah garpu. Lagging = sintesis <em>fragmen Okazaki</em>, menjauhi garpu.</li>
+  <li><strong>Mengira arah sintesis pada kedua untai baru berbeda.</strong> Arah sintesis pada kedua untai baru selalu $5' \to 3'$; yang berbeda adalah <em>arah gerak enzim sepanjang cetakan</em>, karena cetakannya antiparalel.</li>
+  <li><strong>Lupa peran DNA ligase.</strong> Tanpa ligase, fragmen Okazaki tidak akan pernah tersambung menjadi untai utuh — untai lagging akan tetap terpotong-potong.</li>
+  <li><strong>Mengira topoisomerase sama dengan helikase.</strong> Helikase memutus <em>ikatan hidrogen antarbasa</em>; topoisomerase memutus sementara <em>tulang punggung fosfodiester</em> untuk meredakan tegangan.</li>
+  <li><strong>Mengira replikasi eukariot hanya punya satu titik awal.</strong> Eukariot punya <em>banyak</em> titik awal; itu yang memungkinkan replikasi genom besar selesai dalam waktu wajar.</li>
+  <li><strong>Menganggap ujung kromosom eukariot akan memendek tanpa batas.</strong> Telomerase dapat memperpanjang telomer, meskipun aktivitasnya rendah pada kebanyakan sel somatik.</li>
+  <li><strong>Mengira "leading" dan "lagging" bersifat tetap untuk satu untai.</strong> Status ini <em>relatif terhadap garpu replikasi</em>; pada kromosom sirkular, satu untai bisa berperan leading di sebagian wilayah dan lagging di wilayah lain.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Replikasi DNA</strong> adalah penyalinan DNA sebelum pembelahan sel, berlangsung secara <strong>semikonservatif</strong> — dibuktikan oleh eksperimen Meselson–Stahl.</li>
+  <li>Tiga tahap utama: <strong>inisiasi</strong> (membuka heliks, memasang primer), <strong>elongasi</strong> (memasang nukleotida), dan <strong>terminasi</strong> (menghapus primer, menyambung fragmen, menangani ujung kromosom).</li>
+  <li><strong>Helikase</strong> membuka heliks; <strong>protein SSB</strong> menstabilkan untai tunggal; <strong>topoisomerase</strong> meredakan supercoiling; <strong>primase</strong> memasang primer RNA.</li>
+  <li><strong>DNA polimerase</strong> mensintesis untai baru dalam arah $5' \to 3'$ pada untai baru, dan hanya bisa menambahkan nukleotida pada ujung $3'$-OH.</li>
+  <li>Karena DNA antiparalel, <strong>untai leading</strong> disintesis terus-menerus searah garpu, sedangkan <strong>untai lagging</strong> disintesis dalam <strong>fragmen Okazaki</strong> yang kemudian disambung oleh <strong>DNA ligase</strong>.</li>
+  <li><strong>Sliding clamp</strong> menjaga polimerase tetap menempel pada DNA; <strong>clamp loader</strong> memasang clamp tersebut.</li>
+  <li><strong>Proofreading</strong> oleh DNA polimerase dan <strong>mismatch repair</strong> menurunkan laju kesalahan hingga sekitar $1$ per $10^9$ basa.</li>
+  <li>Pada eukariot, <strong>telomerase</strong> memperpanjang telomer untuk mengatasi pemendekan ujung kromosom linier.</li>
+  <li>Replikasi prokariot: satu titik awal, DNA sirkular, cepat. Replikasi eukariot: banyak titik awal, DNA linier, lambat per garpu tetapi paralel.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

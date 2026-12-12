@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siklus Sel (interfase, fase M, checkpoint, siklin-CDK, regulasi)</title>
+<meta name="description" content="Siklus sel secara menyeluruh: fase G1, S, G2, dan M, fase G0 (kuisen), checkpoint G1/S, G2/M, dan SAC, kontrol molekuler oleh siklin dan CDK, peran onkogen dan tumor suppressor (p53, Rb), variasi durasi siklus sel, serta disregulasi siklus sel pada kanker.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Siklus Sel (interfase, fase M, checkpoint, siklin-CDK, regulasi)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li><a class="link-prasyarat" href="proses-replikasi-dna">Mekanisme Replikasi DNA</a> — memahami bagaimana DNA disalin pada fase S.</li>
+   <li><a class="link-prasyarat" href="proses-mitosis">Pembelahan Mitosis</a> — memahami tahapan pembelahan inti (profase, metafase, anafase, telofase).</li>
+   <li><a class="link-prasyarat" href="proses-meiosis">Pembelahan Meiosis</a> — memahami pembelahan reduksi pada sel germline.</li>
+   <li><a class="link-prasyarat" href="proses-mutasi-dna">Mutasi DNA</a> — memahami bagaimana kerusakan DNA dapat mempengaruhi siklus sel.</li>
+   <li><a class="link-prasyarat" href="../struktur-dan-fungsi/struktur-kromosom">Struktur Kromosom</a> — memahami kromatid, sentromer, dan kinetokor.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Setiap sel yang membelah harus melewati serangkaian tahapan yang sangat teratur. Ia harus tumbuh, menyalin DNA-nya, memastikan salinan itu benar, memisahkan kromosom dengan tepat, lalu membelah menjadi dua. Urutan ini tidak boleh dibalik, tidak boleh dipercepat tanpa kendali, dan tidak boleh dilewati begitu saja. Kesalahan pada satu tahap dapat menghasilkan sel anak dengan jumlah kromosom yang salah, DNA yang rusak, atau — jika kesalahan berulang — pertumbuhan yang tidak terkendali.</p>
+ <p class="lesson-text">Rangkaian kejadian ini disebut <strong>siklus sel</strong>. Ia adalah salah satu proses paling fundamental dalam biologi: tanpa siklus sel, tidak akan ada pertumbuhan, penyembuhan luka, pembaruan jaringan, atau reproduksi organisme uniseluler. Namun siklus sel juga harus dikendalikan dengan sangat ketat — karena ketika kendali ini hilang, hasilnya adalah kanker.</p>
+ <p class="lesson-text">Halaman ini membahas siklus sel secara menyeluruh: fase-fase utamanya (G1, S, G2, M) dan fase istirahat (G0), <em>checkpoint</em> sebagai sistem pengawasan, mesin molekuler yang menggerakkannya (siklin dan CDK), regulasi oleh onkogen dan tumor suppressor, variasi durasi pada berbagai tipe sel, perbedaan prokariot–eukariot, serta bagaimana disregulasi siklus sel berujung pada kanker. Mekanisme rinci mitosis dan meiosis dibahas di halaman terpisah.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Gambaran Umum Siklus Sel</h2>
+ <p class="lesson-text">Siklus sel adalah periode antara satu pembelahan sel dan pembelahan berikutnya. Pada sel eukariot, siklus ini dibagi menjadi dua fase besar: <strong>interfase</strong> (persiapan) dan <strong>fase M</strong> (pembelahan). Interfase menempati sekitar $90\%$ hingga $95\%$ dari durasi siklus — fase M hanya sekitar $5\%$ hingga $10\%$.</p>
+
+ <h3 class="lesson-subheading">A. Empat Fase Utama</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Fase</th>
+     <th>Nama</th>
+     <th>Aktivitas Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>G1</td>
+     <td><em>Gap 1</em> (gap pertama)</td>
+     <td>Sel tumbuh, mensintesis protein dan organel, mempersiapkan replikasi DNA</td>
+    </tr>
+    <tr>
+     <td>S</td>
+     <td><em>Synthesis</em></td>
+     <td>Replikasi DNA — setiap kromosom disalin menjadi dua kromatid saudara</td>
+    </tr>
+    <tr>
+     <td>G2</td>
+     <td><em>Gap 2</em> (gap kedua)</td>
+     <td>Sel tumbuh lebih lanjut, memeriksa kerusakan DNA, mempersiapkan mitosis</td>
+    </tr>
+    <tr>
+     <td>M</td>
+     <td><em>Mitosis</em></td>
+     <td>Pemisahan kromosom dan pembelahan sitoplasma (sitokinesis)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Interfase</h3>
+ <p class="lesson-text"><strong>Interfase</strong> terdiri dari fase G1, S, dan G2. Meskipun namanya terdengar seperti "fase istirahat", interfase justru merupakan periode paling aktif dalam hal metabolisme — sel tumbuh, mensintesis protein, menduplikasi organel, dan mereplikasi DNA.</p>
+ <ul>
+  <li><strong>Fase G1</strong> — periode pertumbuhan utama. Sel mensintesis RNA dan protein, menambah massa sitoplasma, dan menduplikasi organel (mitokondria, ribosom, retikulum endoplasma). Di akhir G1, sel mencapai titik <em>restriction point</em> (pada mamalia) atau <em>START</em> (pada ragi), yaitu titik keputusan untuk melanjutkan ke fase S atau keluar dari siklus sel ke fase G0.</li>
+  <li><strong>Fase S</strong> — DNA direplikasi. Setiap kromosom yang tadinya terdiri dari satu molekul DNA kini terdiri dari dua molekul DNA identik yang disebut <em>kromatid saudara</em> (sister chromatids), dihubungkan di sentromer oleh kohesin. Sel juga menduplikasi sentrosom (pusat pengorganisasi mikrotubulus).</li>
+  <li><strong>Fase G2</strong> — sel terus tumbuh, mensintesis protein-protein yang dibutuhkan untuk mitosis (misalnya tubulin untuk mikrotubulus, siklin B untuk memicu mitosis), dan memeriksa apakah replikasi DNA sudah lengkap dan bebas dari kerusakan.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Fase M</h3>
+ <p class="lesson-text"><strong>Fase M</strong> mencakup dua proses yang berlangsung berurutan: <strong>mitosis</strong> (pembelahan inti) dan <strong>sitokinesis</strong> (pembelahan sitoplasma). Mitosis sendiri terdiri dari beberapa tahap (profase, prometafase, metafase, anafase, telofase) yang dibahas secara rinci di halaman <a class="link-content" href="proses-mitosis">Pembelahan Mitosis</a>. Di sini kita hanya perlu memahami bahwa fase M adalah periode ketika kromosom yang sudah direplikasi dipisahkan secara merata ke dua kutub sel, lalu sitoplasma dibagi.</p>
+
+ <h3 class="lesson-subheading">D. Fase G0</h3>
+ <p class="lesson-text">Tidak semua sel terus-menerus membelah. Banyak sel keluar dari siklus sel setelah menyelesaikan diferensiasi, dan masuk ke fase istirahat yang disebut <strong>G0</strong>. Sel-sel di G0:</p>
+ <ul>
+  <li>Secara metabolik aktif (menjalankan fungsi normalnya).</li>
+  <li>Tidak mempersiapkan diri untuk membelah (tidak mereplikasi DNA).</li>
+  <li>Dapat bertahan di G0 selama berhari-hari, bertahun-tahun, atau bahkan seumur hidup organisme.</li>
+ </ul>
+ <p class="lesson-text">Contoh sel di G0:</p>
+ <ul>
+  <li><strong>Neuron dewasa</strong> — umumnya tidak membelah lagi setelah diferensiasi terminal.</li>
+  <li><strong>Sel otot jantung</strong> — sangat terbatas kemampuannya untuk membelah.</li>
+  <li><strong>Fibroblas dan sel hati</strong> — dapat kembali ke siklus sel jika ada rangsangan (misalnya cedera jaringan).</li>
+  <li><strong>Sel punca (stem cells)</strong> — dapat beralih antara G0 dan siklus aktif sesuai kebutuhan jaringan.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>G0 bukan "kematian sel".</strong> Sel di G0 tetap hidup dan fungsional. Mereka hanya tidak berada dalam siklus pembelahan. Banyak sel tubuh kita — terutama neuron dan sel otot — menghabiskan sebagian besar hidupnya di G0. Kemampuan kembali ke siklus sel dari G0 bervariasi: sel hati dapat kembali ke siklus dalam hitungan jam setelah cedera, sedangkan neuron umumnya tidak dapat kembali sama sekali.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Fase M secara Ringkas</h2>
+ <p class="lesson-text">Meskipun mitosis dibahas secara rinci di halaman terpisah, bagian ini merangkum tahapannya agar konteks siklus sel tetap utuh.</p>
+
+ <h3 class="lesson-subheading">A. Mitosis</h3>
+ <ul>
+  <li><strong>Profase</strong> — kromosom mulai memadat (kondensasi), nukleolus menghilang, sentrosom bergerak ke kutub yang berlawanan dan mulai membentuk gelendong mitotik (spindle).</li>
+  <li><strong>Prometafase</strong> — membran inti mulai terurai, mikrotubulus gelendong menempel pada kinetokor kromosom.</li>
+  <li><strong>Metafase</strong> — kromosom sejajar di ekuator sel (bidang metafase). Setiap kromosom terikat oleh mikrotubulus dari kedua kutub.</li>
+  <li><strong>Anafase</strong> — kromatid saudara terpisah dan bergerak ke kutub yang berlawanan. Enzim separase memotong kohesin yang tadinya menahan kedua kromatid.</li>
+  <li><strong>Telofase</strong> — kromosom tiba di kutub, membran inti baru terbentuk, kromosom mulai terurai kembali.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Sitokinesis</h3>
+ <p class="lesson-text"><strong>Sitokinesis</strong> adalah pembelahan sitoplasma, yang mekanismenya berbeda antara hewan dan tumbuhan:</p>
+ <ul>
+  <li><strong>Hewan</strong> — terbentuk <em>cleavage furrow</em> (lekukan) akibat cincin aktin–miosin yang berkontraksi, memisahkan sel menjadi dua.</li>
+  <li><strong>Tumbuhan</strong> — terbentuk <em>cell plate</em> (lempeng sel) di tengah sel dari vesikel-vesikel yang membawa material dinding sel baru.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Hasil Akhir</h3>
+ <p class="lesson-text">Setelah mitosis dan sitokinesis selesai, satu sel induk menghasilkan <strong>dua sel anak</strong>. Setiap sel anak memiliki jumlah kromosom yang sama dengan sel induk (pada manusia, $46$ kromosom), dan komposisi genetik yang identik (kecuali mutasi yang mungkin terjadi selama replikasi). Kedua sel anak memasuki fase G1 dan siklus sel dapat diulang.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Checkpoint Siklus Sel</h2>
+ <p class="lesson-text">Siklus sel tidak berjalan sebagai "ban berjalan" otomatis. Ada beberapa titik pemeriksaan — disebut <strong>checkpoint</strong> — di mana sel "berhenti sejenak" dan memastikan bahwa semua persyaratan sudah terpenuhi sebelum melanjutkan. Jika ada masalah, siklus dihentikan sementara untuk memberi waktu perbaikan; jika masalahnya tidak dapat diperbaiki, sel dapat memicu <em>apoptosis</em> (kematian sel terprogram).</p>
+
+ <h3 class="lesson-subheading">A. Checkpoint G1/S (Restriction Point)</h3>
+ <p class="lesson-text">Ini adalah checkpoint paling penting — titik keputusan utama apakah sel akan membelah atau tidak. Sel memeriksa:</p>
+ <ul>
+  <li><strong>Ukuran sel</strong> — apakah sel sudah cukup besar dan memiliki cukup nutrisi?</li>
+  <li><strong>Kondisi lingkungan</strong> — apakah ada sinyal pertumbuhan (growth factor) yang memadai?</li>
+  <li><strong>Integritas DNA</strong> — apakah DNA mengalami kerusakan (misalnya akibat radiasi atau bahan kimia)?</li>
+ </ul>
+ <p class="lesson-text">Jika kondisi tidak memadai, sel tidak melanjutkan ke fase S. Ia dapat memasuki fase G0 (berhenti membelah untuk sementara atau permanen), atau menunda siklus sampai kondisi membaik. Pada mamalia, titik ini disebut <em>restriction point</em> (R point) — setelah melewatinya, sel "berkomitmen" untuk membelah dan tidak lagi membutuhkan faktor pertumbuhan eksternal. Pada ragi, titik yang setara disebut <em>START</em>.</p>
+
+ <h3 class="lesson-subheading">B. Checkpoint G2/M</h3>
+ <p class="lesson-text">Sebelum memasuki mitosis, sel memeriksa:</p>
+ <ul>
+  <li><strong>Replikasi DNA sudah selesai</strong> — tidak boleh ada bagian DNA yang belum tersalin.</li>
+  <li><strong>Tidak ada kerusakan DNA</strong> — jika ada, siklus ditahan sampai perbaikan selesai.</li>
+  <li><strong>Ukuran sel mencukupi</strong> — sel harus cukup besar untuk dibagi menjadi dua sel anak yang layak.</li>
+ </ul>
+ <p class="lesson-text">Checkpoint G2/M juga berperan sebagai "kesempatan terakhir" sebelum sel membelah: jika kerusakan DNA ditemukan pada tahap ini, sel dapat memperbaikinya sebelum mitosis, karena setelah mitosis dimulai, perbaikan menjadi jauh lebih sulit.</p>
+
+ <h3 class="lesson-subheading">C. Spindle Assembly Checkpoint (SAC) — Checkpoint Metafase</h3>
+ <p class="lesson-text">Ini adalah checkpoint pada tahap metafase, sebelum anafase dimulai. SAC memastikan bahwa <strong>setiap kromosom sudah terikat oleh mikrotubulus dari kedua kutub</strong>, dan bahwa tegangan yang tepat sudah terbentuk di kinetokor. Tujuannya sederhana namun krusial: memastikan bahwa pada anafase, setiap kromatid saudara akan tertarik ke kutub yang benar.</p>
+ <p class="lesson-text">Jika ada kromosom yang belum terikat dengan benar, SAC menghasilkan sinyal penghambatan yang menahan anafase. Begitu semua kromosom terikat dengan benar, SAC dilepaskan, dan <strong>APC/C</strong> (<em>anaphase-promoting complex/cyclosome</em>) diaktifkan untuk memicu anafase.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Checkpoint</th>
+     <th>Posisi</th>
+     <th>Yang Diperiksa</th>
+     <th>Jika Gagal</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>G1/S (Restriction Point, START)</td>
+     <td>Akhir G1</td>
+     <td>Ukuran, nutrisi, growth factor, kerusakan DNA</td>
+     <td>Masuk G0 atau tahan siklus</td>
+    </tr>
+    <tr>
+     <td>G2/M</td>
+     <td>Akhir G2</td>
+     <td>Replikasi DNA lengkap, kerusakan DNA</td>
+     <td>Tahan siklus untuk perbaikan</td>
+    </tr>
+    <tr>
+     <td>SAC (Spindle Assembly)</td>
+     <td>Metafase</td>
+     <td>Semua kromosom terikat mikrotubulus dari kedua kutub</td>
+     <td>Tahan anafase</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Mengapa checkpoint begitu penting?</strong> Tanpa checkpoint, kesalahan kecil dapat terakumulasi menjadi bencana. Contoh: jika sel membelah dengan DNA yang rusak, sel anak akan membawa mutasi; jika sel membelah dengan kromosom yang tidak terikat dengan benar, sel anak dapat menerima jumlah kromosom yang salah (aneuploidi). Aneuploidi adalah ciri khas banyak kanker, dan dapat menyebabkan kelainan genetik seperti sindrom Down (trisomi 21).</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Kontrol Molekuler: Siklin dan CDK</h2>
+ <p class="lesson-text">Bagaimana sel mengoordinasikan semua pergerakan siklus sel? Jawabannya terletak pada pasangan protein yang disebut <strong>siklin</strong> (<em>cyclin</em>) dan <strong>CDK</strong> (<em>cyclin-dependent kinase</em>). Pasangan ini adalah "mesin" yang menggerakkan siklus sel dari satu fase ke fase berikutnya.</p>
+
+ <h3 class="lesson-subheading">A. Prinsip Dasar</h3>
+ <p class="lesson-text">Ide intinya sangat sederhana:</p>
+ <ul>
+  <li><strong>CDK</strong> adalah enzim kinase yang mengfosforilasi protein target. Ketika CDK aktif, ia memfosforilasi protein-protein yang diperlukan untuk melanjutkan siklus sel.</li>
+  <li><strong>Siklin</strong> adalah protein regulator yang mengikat CDK dan mengaktifkannya. Tanpa siklin, CDK tidak aktif.</li>
+  <li><strong>Kadar siklin berfluktuasi</strong> sepanjang siklus sel — disintesis pada waktu tertentu, lalu didegradasi. Fluktuasi inilah yang membuat CDK aktif hanya pada fase yang tepat.</li>
+  <li><strong>Kadar CDK relatif konstan</strong> — yang berubah adalah aktivitasnya, bukan jumlahnya.</li>
+ </ul>
+ <p class="lesson-text">Kombinasi siklin–CDK yang berbeda aktif pada fase yang berbeda, sehingga setiap fase memiliki "mesin" sendiri yang menggerakkannya.</p>
+
+ <h3 class="lesson-subheading">B. Pasangan Siklin–CDK Utama pada Mamalia</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kompleks</th>
+     <th>Fase Aktif</th>
+     <th>Fungsi Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Siklin D – CDK4/6</td>
+     <td>G1 awal</td>
+     <td>Fosforilasi Rb, memicu transkripsi gen-gen yang diperlukan untuk fase S</td>
+    </tr>
+    <tr>
+     <td>Siklin E – CDK2</td>
+     <td>G1 akhir / G1–S</td>
+     <td>Transisi G1 ke S, mempersiapkan replikasi DNA</td>
+    </tr>
+    <tr>
+     <td>Siklin A – CDK2</td>
+     <td>Fase S</td>
+     <td>Melanjutkan replikasi DNA, mencegah replikasi ulang</td>
+    </tr>
+    <tr>
+     <td>Siklin A/B – CDK1</td>
+     <td>G2/M</td>
+     <td>Memasuki mitosis (CDK1 dengan siklin B = MPF)</td>
+    </tr>
+    <tr>
+     <td>Siklin B – CDK1 (MPF)</td>
+     <td>Mitosis</td>
+     <td>Memicu kondensasi kromosom, pembentukan gelendong, pemecahan membran inti</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">C. MPF: Maturation Promoting Factor</h3>
+ <p class="lesson-text"><strong>MPF</strong> (<em>Maturation Promoting Factor</em> atau <em>M-phase Promoting Factor</em>) adalah kompleks siklin B–CDK1 yang menjadi "saklar" masuknya sel ke mitosis. MPF ditemukan melalui eksperimen klasik pada oosit katak <em>Xenopus</em>: ketika ekstrak dari oosit yang sedang membelah disuntikkan ke oosit yang belum membelah, oosit tersebut langsung memasuki mitosis. Faktor yang bertanggung jawab atas fenomena ini kemudian diidentifikasi sebagai siklin B–CDK1.</p>
+ <p class="lesson-text">MPF memfosforilasi banyak protein target, termasuk:</p>
+ <ul>
+  <li><strong>Kondensin</strong> — memadatkan kromosom.</li>
+  <li><strong>Protein membran inti</strong> — memicu pemecahan membran inti.</li>
+  <li><strong>Protein motor mikrotubulus</strong> — memicu pembentukan gelendong mitotik.</li>
+  <li><strong>APC/C</strong> — kompleks yang nantinya memicu anafase.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Degradasi Siklin: Menutup Siklus</h3>
+ <p class="lesson-text">Siklus sel tidak bisa berjalan tanpa "rem". Untuk setiap fase yang dimulai, harus ada mekanisme untuk mengakhirinya. Kuncinya adalah <strong>degradasi siklin</strong>:</p>
+ <ul>
+  <li><strong>Siklin D</strong> didegradasi melalui jalur ubiquitin–proteasom setelah sel melewati titik restriction.</li>
+  <li><strong>Siklin E</strong> didegradasi setelah sel memasuki fase S.</li>
+  <li><strong>Siklin A</strong> didegradasi pada akhir fase S / awal G2.</li>
+  <li><strong>Siklin B</strong> didegradasi pada anafase oleh <strong>APC/C</strong> (setelah SAC dilepas).</li>
+ </ul>
+ <p class="lesson-text">Dengan menurunkan kadar siklin, CDK-nya menjadi tidak aktif, dan fase yang sedang berlangsung berakhir. Pada saat yang sama, siklin fase berikutnya mulai disintesis — sehingga siklus berlanjut.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Analogi:</strong> Bayangkan siklus sel sebagai perjalanan kereta. CDK adalah lokomotifnya; siklin adalah bahan bakarnya. Setiap kali bahan bakar habis (siklin didegradasi), kereta berhenti di stasiun. Siklin fase berikutnya kemudian diisi, dan kereta kembali berjalan. Tanpa degradasi siklin, "bahan bakar" akan terus ada, kereta tidak pernah berhenti di stasiun — dan siklus kehilangan kendali.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Regulasi oleh Onkogen dan Tumor Suppressor</h2>
+ <p class="lesson-text">Selain siklin dan CDK, siklus sel juga dikendalikan oleh dua kelompok gen yang berperan sebagai "gas" (onkogen) dan "rem" (tumor suppressor). Keseimbangan antara keduanya menentukan apakah sel membelah, berhenti, atau mati.</p>
+
+ <h3 class="lesson-subheading">A. Onkogen: Gas Siklus Sel</h3>
+ <p class="lesson-text"><strong>Onkogen</strong> adalah gen yang, ketika mengalami mutasi <em>gain-of-function</em> (aktivasi berlebihan), mendorong pertumbuhan sel secara abnormal. Proto-onkogen (bentuk normalnya) berperan dalam jalur sinyal yang merangsang pembelahan sel; mutasi mengubahnya menjadi onkogen yang "terus menyala".</p>
+ <p class="lesson-text">Contoh onkogen:</p>
+ <ul>
+  <li><strong>RAS</strong> — berperan dalam jalur sinyal MAPK. Mutasi RAS terjadi pada sekitar $30\%$ kanker manusia dan mengunci protein dalam keadaan aktif terus-menerus.</li>
+  <li><strong>MYC</strong> — faktor transkripsi yang mendorong ekspresi gen-gen pertumbuhan. Amplifikasi atau translokasi MYC ditemukan pada banyak kanker (misalnya limfoma Burkitt).</li>
+  <li><strong>EGFR</strong> — reseptor faktor pertumbuhan epidermal. Mutasi atau amplifikasi EGFR ditemukan pada kanker paru, payudara, dan kolorektal.</li>
+  <li><strong>CCND1</strong> (siklin D1) — amplifikasi siklin D1 mendorong progresi G1 yang berlebihan (misalnya pada limfoma mantel).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Tumor Suppressor: Rem Siklus Sel</h3>
+ <p class="lesson-text"><strong>Tumor suppressor</strong> adalah gen yang, ketika mengalami mutasi <em>loss-of-function</em> (inaktivasi), menghilangkan rem pertumbuhan sel. Biasanya kedua alel harus termutasi (resesif) agar efeknya muncul — sesuai dengan <em>hipotesis dua pukulan</em> (<em>two-hit hypothesis</em>) yang dirumuskan oleh Alfred Knudson.</p>
+ <p class="lesson-text">Contoh utama:</p>
+ <ul>
+  <li><strong>p53</strong> — "penjaga genom". Ketika DNA rusak, p53 mengaktifkan p21 (inhibitor CDK) untuk menahan siklus sel, atau memicu apoptosis jika kerusakan terlalu parah. p53 termutasi pada lebih dari $50\%$ kanker manusia. Karena perannya yang sentral, p53 juga disebut "guardian of the genome".</li>
+  <li><strong>Rb</strong> (<em>retinoblastoma protein</em>) — mengikat dan menahan E2F (faktor transkripsi gen-gen fase S) selama G1. Ketika Rb difosforilasi oleh siklin D–CDK4/6, Rb melepaskan E2F, dan transkripsi gen fase S dimulai. Mutasi Rb ditemukan pada retinoblastoma dan banyak kanker lain.</li>
+  <li><strong>APC</strong> (<em>adenomatous polyposis coli</em>) — berperan dalam jalur sinyal Wnt. Mutasi APC adalah penyebab utama kanker kolorektal herediter.</li>
+  <li><strong>BRCA1</strong> dan <strong>BRCA2</strong> — berperan dalam perbaikan double-strand break melalui homologous recombination. Mutasi BRCA1/2 meningkatkan risiko kanker payudara dan ovarium.</li>
+  <li><strong>PTEN</strong> — fosfatase yang menahan jalur PI3K–AKT. Mutasi PTEN menghilangkan rem pertumbuhan pada banyak kanker.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. p53: Contoh Mekanisme Checkpoint G1</h3>
+ <p class="lesson-text">Mekanisme kerja p53 adalah contoh klasik bagaimana checkpoint bekerja:</p>
+ <ol>
+  <li>Kerusakan DNA dideteksi oleh kinase seperti ATM dan ATR.</li>
+  <li>ATM/ATR memfosforilasi p53 dan MDM2 (regulator negatif p53).</li>
+  <li>Fosforilasi ini menstabilkan p53 — ia tidak didegradasi oleh MDM2 seperti biasa.</li>
+  <li>p53 yang stabil bertindak sebagai faktor transkripsi, mengaktifkan ekspresi <strong>p21</strong>.</li>
+  <li>p21 menghambat kompleks siklin–CDK (terutama CDK2), sehingga sel tidak dapat melanjutkan ke fase S.</li>
+  <li>Siklus sel tertahan di G1, memberi waktu untuk perbaikan DNA.</li>
+  <li>Jika kerusakan tidak dapat diperbaiki, p53 juga mengaktifkan gen-gen pro-apoptotik (misalnya BAX, PUMA), memicu apoptosis.</li>
+ </ol>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kategori</th>
+     <th>Fungsi Normal</th>
+     <th>Efek Mutasi</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Proto-onkogen</td>
+     <td>Merangsang pertumbuhan sel</td>
+     <td>Gain-of-function → pertumbuhan berlebihan</td>
+     <td>RAS, MYC, EGFR, CCND1</td>
+    </tr>
+    <tr>
+     <td>Tumor suppressor</td>
+     <td>Menahan pertumbuhan sel</td>
+     <td>Loss-of-function → kehilangan rem</td>
+     <td>p53, Rb, APC, BRCA1/2, PTEN</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Variasi Durasi Siklus Sel</h2>
+ <p class="lesson-text">Durasi siklus sel sangat bervariasi antarorganisme, antartipe sel, dan antar tahap perkembangan. Perbedaan ini mencerminkan adaptasi terhadap kebutuhan biologis masing-masing.</p>
+
+ <h3 class="lesson-subheading">A. Durasi pada Berbagai Organisme dan Sel</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Organisme / Tipe Sel</th>
+     <th>Durasi Siklus</th>
+     <th>Catatan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Ragi <em>S. cerevisiae</em></td>
+     <td>≈90 menit</td>
+     <td>Jika nutrisi cukup</td>
+    </tr>
+    <tr>
+     <td><em>E. coli</em></td>
+     <td>≈20–40 menit</td>
+     <td>Pada kondisi optimal</td>
+    </tr>
+    <tr>
+     <td>Sel embrio awal (misalnya <em>Xenopus</em>)</td>
+     <td>≈30 menit</td>
+     <td>Tanpa fase G1 dan G2 yang panjang; pembelahan cepat untuk membentuk blastula</td>
+    </tr>
+    <tr>
+     <td>Sel epitel usus manusia</td>
+     <td>≈12 jam</td>
+     <td>Pembelahan cepat untuk memperbarui lapisan usus</td>
+    </tr>
+    <tr>
+     <td>Fibroblas manusia (kultur)</td>
+     <td>≈24 jam</td>
+     <td>G1: ~11 jam, S: ~8 jam, G2: ~4 jam, M: ~1 jam</td>
+    </tr>
+    <tr>
+     <td>Sel hati manusia (saat regenerasi)</td>
+     <td>Bervariasi, bisa dimulai dalam beberapa jam</td>
+     <td>Umumnya di G0, tetapi dapat kembali ke siklus setelah cedera</td>
+    </tr>
+    <tr>
+     <td>Neuron dewasa</td>
+     <td>Tidak membelah</td>
+     <td>Berada permanen di G0</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Faktor yang Memengaruhi Durasi</h3>
+ <ul>
+  <li><strong>Ketersediaan nutrisi dan growth factor</strong> — kekurangan nutrisi memperpanjang G1 atau menahan sel di G0.</li>
+  <li><strong>Tingkat diferensiasi</strong> — sel yang lebih terdiferensiasi cenderung membelah lebih jarang atau tidak sama sekali.</li>
+  <li><strong>Jenis jaringan</strong> — jaringan yang cepat diperbarui (kulit, usus, sumsum tulang) memiliki siklus sel yang lebih pendek.</li>
+  <li><strong>Stres dan kerusakan DNA</strong> — mengaktifkan checkpoint dan memperpanjang fase G1 atau G2.</li>
+  <li><strong>Suhu</strong> — suhu yang lebih rendah memperlambat metabolisme dan memperpanjang siklus sel.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Perbandingan Prokariot dan Eukariot</h2>
+ <p class="lesson-text">Prokariot dan eukariot sama-sama memiliki siklus sel, tetapi organisasinya berbeda secara mendasar — terutama karena perbedaan kompleksitas genom dan struktur sel.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Prokariot</th>
+     <th>Eukariot</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Fase</td>
+     <td>Terutama fase pertumbuhan (B, C, D pada <em>E. coli</em>) dan pembelahan (binary fission)</td>
+     <td>G1, S, G2, M (ditambah G0)</td>
+    </tr>
+    <tr>
+     <td>Replikasi DNA</td>
+     <td>Berlangsung terus-menerus, dapat dimulai sebelum replikasi sebelumnya selesai</td>
+     <td>Terbatas pada fase S, sekali per siklus</td>
+    </tr>
+    <tr>
+     <td>Pemisahan kromosom</td>
+     <td>Tidak ada gelendong mitotik; kromosom ditarik oleh protein seperti ParA/ParB</td>
+     <td>Gelendong mitotik yang rumit dengan mikrotubulus, kinetokor, dan SAC</td>
+    </tr>
+    <tr>
+     <td>Pembelahan sitoplasma</td>
+     <td>Binary fission: pembentukan septum di tengah sel</td>
+     <td>Sitokinesis: cleavage furrow (hewan) atau cell plate (tumbuhan)</td>
+    </tr>
+    <tr>
+     <td>Checkpoint</td>
+     <td>Terutama pada inisiasi replikasi dan septum formation</td>
+     <td>G1/S, G2/M, SAC (dan beberapa checkpoint lain)</td>
+    </tr>
+    <tr>
+     <td>Kontrol molekuler</td>
+     <td>DnaA, DnaC, SeqA, dan sistem dua komponen</td>
+     <td>Siklin, CDK, APC/C, p53, Rb</td>
+    </tr>
+    <tr>
+     <td>Kecepatan</td>
+     <td>Cepat (20–40 menit pada <em>E. coli</em>)</td>
+     <td>Lambat (12–24 jam pada sel manusia)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Disregulasi Siklus Sel dan Kanker</h2>
+ <p class="lesson-text">Kanker adalah penyakit yang paling erat terkait dengan disregulasi siklus sel. Pada dasarnya, sel kanker adalah sel yang kehilangan kendali atas siklus selnya: ia terus membelah tanpa henti, tidak merespons sinyal berhenti, dan mengabaikan checkpoint.</p>
+
+ <h3 class="lesson-subheading">A. Ciri-Ciri Sel Kanker Terkait Siklus Sel</h3>
+ <ul>
+  <li><strong>Pertumbuhan tanpa growth factor</strong> — sel kanker dapat memproduksi growth factor sendiri (autokrin) atau memiliki mutasi pada jalur sinyal yang membuatnya "menyala" terus-menerus.</li>
+  <li><strong>Ketidakpekaan terhadap sinyal anti-pertumbuhan</strong> — mutasi pada tumor suppressor (misalnya Rb) membuat sel tidak merespons sinyal berhenti.</li>
+  <li><strong>Menghindari apoptosis</strong> — mutasi pada p53 atau protein apoptosis lainnya membuat sel tidak mati meskipun rusak.</li>
+  <li><strong>Replikasi tanpa batas</strong> — aktivasi telomerase memungkinkan sel kanker mengatasi batas Hayflick (batas jumlah pembelahan sel normal).</li>
+  <li><strong>Aneuploidi dan ketidakstabilan genom</strong> — checkpoint yang lemah memungkinkan sel kanker membelah dengan kromosom yang salah, mempercepat akumulasi mutasi.</li>
+  <li><strong>Angiogenesis</strong> — sel kanker merangsang pembentukan pembuluh darah baru untuk memasok nutrisi bagi pertumbuhannya.</li>
+  <li><strong>Invasi dan metastasis</strong> — sel kanker dapat menembus jaringan dan menyebar ke organ lain.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Contoh Jalur yang Sering Terganggu</h3>
+ <ul>
+  <li><strong>Jalur p53</strong> — termutasi pada lebih dari $50\%$ kanker. Hilangnya p53 menghilangkan checkpoint G1 dan kemampuan apoptosis.</li>
+  <li><strong>Jalur Rb–E2F</strong> — Rb yang tidak berfungsi (atau siklin D yang berlebihan) menyebabkan E2F aktif terus-menerus, mendorong transkripsi gen fase S tanpa henti.</li>
+  <li><strong>Jalur PI3K–AKT–mTOR</strong> — jalur pertumbuhan utama; mutasi pada PTEN atau PI3KCA mengaktifkan jalur ini secara berlebihan.</li>
+  <li><strong>Jalur RAS–MAPK</strong> — mutasi RAS atau BRAF mengaktifkan jalur sinyal proliferatif secara konstan.</li>
+  <li><strong>Jalur Wnt</strong> — mutasi APC menyebabkan akumulasi $\beta$-catenin yang mengaktifkan transkripsi gen pertumbuhan (misalnya MYC, siklin D1).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Target Terapi yang Menargetkan Siklus Sel</h3>
+ <p class="lesson-text">Karena siklus sel adalah inti dari kanker, banyak obat kemoterapi dan terapi target bekerja dengan mengganggu siklus sel:</p>
+ <ul>
+  <li><strong>Inhibitor CDK4/6</strong> (misalnya palbosiklib, ribosiklib) — menahan sel kanker di G1, digunakan pada kanker payudara HR-positif.</li>
+  <li><strong>Inhibitor mitosis</strong> (misalnya paclitaxel, vinkristin) — mengganggu dinamika mikrotubulus, menahan sel di metafase.</li>
+  <li><strong>Inhibitor topoisomerase</strong> (misalnya etoposid, doxorubisin) — menyebabkan kerusakan DNA, memicu apoptosis.</li>
+  <li><strong>Inhibitor PARP</strong> — memanfaatkan defisiensi HR (misalnya pada kanker dengan mutasi BRCA) dengan menghambat jalur perbaikan alternatif, menyebabkan "synthetic lethality".</li>
+  <li><strong>Inhibitor checkpoint kinase</strong> (misalnya inhibitor CHK1, WEE1) — mengganggu checkpoint, memaksa sel kanker membelah meskipun DNA rusak, sehingga mati.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Batasan Hayflick:</strong> Sel manusia normal di kultur hanya dapat membelah sekitar $40$ hingga $60$ kali sebelum memasuki <em>senescence</em> (penuaan seluler) — berhenti membelah secara permanen. Batas ini disebut batas Hayflick, dan penyebab utamanya adalah pemendekan telomer pada setiap pembelahan. Sel kanker biasanya mengaktifkan telomerase, memungkinkan mereka melewati batas ini dan membelah tanpa henti.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira interfase adalah "fase istirahat".</strong> Interfase adalah fase paling aktif secara metabolik — sel tumbuh, mensintesis protein, mereplikasi organel, dan mereplikasi DNA. Istilah "istirahat" menyesatkan.</li>
+  <li><strong>Mengira siklus sel hanya G1, S, G2, M.</strong> Ada juga fase G0 (kuisen) di mana sel keluar dari siklus aktif tetapi tetap hidup dan fungsional. Banyak sel tubuh kita berada di G0.</li>
+  <li><strong>Mengira checkpoint hanya ada satu.</strong> Ada tiga checkpoint utama (G1/S, G2/M, SAC), masing-masing memeriksa hal yang berbeda. Kesalahan pada salah satu dapat menyebabkan masalah serius.</li>
+  <li><strong>Mengira siklin dan CDK jumlahnya tetap sepanjang siklus.</strong> Kadar CDK relatif konstan, tetapi kadar <em>siklin</em> berfluktuasi — disintesis dan didegradasi pada fase tertentu. Inilah yang mengatur aktivitas CDK.</li>
+  <li><strong>Mengira p53 adalah onkogen.</strong> p53 adalah <em>tumor suppressor</em> — ia menahan pertumbuhan dan mencegah kanker. Mutasi p53 yang menghilangkan fungsinya justru <em>meningkatkan</em> risiko kanker.</li>
+  <li><strong>Mengira mutasi pada satu alel tumor suppressor sudah cukup untuk menyebabkan kanker.</strong> Untuk sebagian besar tumor suppressor (seperti Rb dan p53), kedua alel harus termutasi (hipotesis dua pukulan) agar fungsi benar-benar hilang.</li>
+  <li><strong>Mengira semua sel membelah dengan kecepatan yang sama.</strong> Durasi siklus sel bervariasi drastis: dari puluhan menit (embrio awal, bakteri) hingga tidak membelah sama sekali (neuron dewasa).</li>
+  <li><strong>Mengira checkpoint selalu berhasil.</strong> Checkpoint dapat "gagal" — terutama jika gen yang mengatur checkpoint termutasi (misalnya p53). Kegagalan checkpoint adalah ciri khas sel kanker.</li>
+  <li><strong>Mengira APC/C hanya berperan dalam anafase.</strong> APC/C juga berperan dalam keluar dari mitosis (dengan mendegradasi siklin B) dan dalam fase G1 (dengan mendegradasi siklin A dan B pada tahap tertentu).</li>
+  <li><strong>Mengira kanker disebabkan oleh satu mutasi saja.</strong> Kanker biasanya membutuhkan akumulasi beberapa mutasi pada onkogen dan tumor suppressor (biasanya 5–10 mutasi pada gen kunci) selama bertahun-tahun.</li>
+  <li><strong>Mengira sel kanker selalu membelah lebih cepat dari sel normal.</strong> Beberapa sel kanker justru membelah lebih lambat daripada sel normal jaringan asalnya. Yang abnormal adalah <em>ketiadaan kendali</em>, bukan kecepatan semata.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Siklus sel</strong> adalah rangkaian kejadian antara satu pembelahan dan pembelahan berikutnya, terdiri dari <strong>interfase</strong> (G1, S, G2) dan <strong>fase M</strong> (mitosis + sitokinesis).</li>
+  <li><strong>Fase G1</strong> adalah periode pertumbuhan dan persiapan replikasi. <strong>Fase S</strong> adalah replikasi DNA. <strong>Fase G2</strong> adalah persiapan mitosis dan pemeriksaan akhir. <strong>Fase M</strong> adalah pembelahan inti dan sitoplasma.</li>
+  <li><strong>Fase G0</strong> adalah fase istirahat di luar siklus aktif. Banyak sel tubuh kita (neuron, sel otot) berada di G0 secara permanen atau sementara.</li>
+  <li><strong>Checkpoint</strong> utama: <strong>G1/S</strong> (restriction point, START), <strong>G2/M</strong>, dan <strong>SAC</strong> (spindle assembly checkpoint). Masing-masing memeriksa persyaratan berbeda sebelum fase berikutnya dimulai.</li>
+  <li>Kontrol molekuler siklus sel digerakkan oleh <strong>siklin–CDK</strong>. Kadar siklin berfluktuasi, sedangkan kadar CDK relatif konstan. Kombinasi siklin–CDK yang berbeda aktif pada fase yang berbeda.</li>
+  <li><strong>MPF</strong> (siklin B–CDK1) adalah "saklar" masuknya sel ke mitosis. Degradasi siklin oleh APC/C mengakhiri fase dan menutup siklus.</li>
+  <li><strong>Onkogen</strong> (misalnya RAS, MYC, EGFR) mendorong pertumbuhan sel; <strong>tumor suppressor</strong> (misalnya p53, Rb, APC, BRCA1/2, PTEN) menahan pertumbuhan sel. Kanker muncul ketika onkogen "terlalu aktif" dan tumor suppressor "tidak aktif".</li>
+  <li><strong>p53</strong> adalah "guardian of the genome": mendeteksi kerusakan DNA, menahan siklus sel melalui p21, atau memicu apoptosis jika kerusakan terlalu parah. p53 termutasi pada lebih dari $50\%$ kanker manusia.</li>
+  <li>Durasi siklus sel sangat bervariasi: dari puluhan menit (embrio awal, bakteri) hingga tidak membelah sama sekali (neuron dewasa). Sel manusia tipikal memiliki siklus sekitar $24$ jam.</li>
+  <li>Disregulasi siklus sel adalah ciri khas kanker: pertumbuhan tanpa growth factor, ketidakpekaan terhadap sinyal anti-pertumbuhan, penghindaran apoptosis, replikasi tanpa batas, dan aneuploidi.</li>
+  <li>Banyak terapi kanker modern menargetkan komponen siklus sel: inhibitor CDK4/6, inhibitor mitosis, inhibitor topoisomerase, inhibitor PARP, dan inhibitor checkpoint kinase.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

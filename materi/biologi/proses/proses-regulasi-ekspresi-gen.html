@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulasi Ekspresi Gen (operon, epigenetik, enhancer, faktor transkripsi, regulasi pasca-transkripsi)</title>
+<meta name="description" content="Regulasi ekspresi gen secara menyeluruh: prinsip operon pada prokariot (lac, trp, arabinose), regulasi epigenetik (metilasi DNA, modifikasi histon, remodeling kromatin), regulasi transkripsi eukariot (enhancer, silencer, insulator, faktor transkripsi), serta regulasi pasca-transkripsi, translasi, dan pasca-translasi.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Regulasi Ekspresi Gen (operon, epigenetik, enhancer, faktor transkripsi, regulasi pasca-transkripsi)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li><a class="link-prasyarat" href="proses-transkripsi">Transkripsi DNA ke RNA</a> — memahami promoter, RNA polimerase, dan tahap inisiasi transkripsi.</li>
+   <li><a class="link-prasyarat" href="proses-translasi">Translasi mRNA ke Protein</a> — memahami ribosom, tRNA, dan mekanisme sintesis polipeptida.</li>
+   <li><a class="link-prasyarat" href="proses-sintesis-protein">Sintesis Protein</a> — memahami alur menyeluruh dari gen ke protein fungsional.</li>
+   <li><a class="link-prasyarat" href="../struktur-dan-fungsi/struktur-kromatin">Struktur Kromatin</a> — memahami nukleosom, histon, dan kemasan DNA dalam inti.</li>
+   <li><a class="link-prasyarat" href="../kajian/diferensiasi-sel">Diferensiasi Sel</a> — memahami bagaimana sel dengan DNA sama dapat memiliki fungsi berbeda.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Tubuh manusia mengandung ratusan jenis sel — sel otot, neuron, sel hati, sel imun, sel kulit — semuanya membawa salinan DNA yang <em>sama persis</em>. Namun masing-masing menjalankan fungsi yang sangat berbeda. Sel otot memproduksi aktin dan miosin dalam jumlah besar; sel pankreas memproduksi insulin; neuron memproduksi neurotransmiter. Perbedaan ini bukan karena isi DNA-nya berbeda, melainkan karena <strong>gen yang diekspresikan berbeda</strong>.</p>
+ <p class="lesson-text">Regulasi ekspresi gen adalah seperangkat mekanisme yang menentukan <em>gen mana</em> yang diaktifkan, <em>kapan</em> diaktifkan, <em>di jaringan mana</em>, dan <em>seberapa banyak</em> produknya dibuat. Tanpa regulasi, setiap sel akan mengekspresikan semua gennya secara bersamaan — pemborosan energi yang luar biasa, dan tidak mungkin menghasilkan fungsi khusus jaringan.</p>
+ <p class="lesson-text">Regulasi berlangsung di banyak tingkat, dari yang paling “hulu” (apakah DNA dapat diakses) hingga yang paling “hilir” (apakah protein yang sudah dibuat aktif atau didegradasi). Halaman ini membahas mekanisme-mekanisme tersebut secara berurutan: prinsip operon pada prokariot, regulasi epigenetik dan transkripsi pada eukariot, lalu regulasi pasca-transkripsi, translasi, dan pasca-translasi yang melengkapi gambaran.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Mengapa Regulasi Diperlukan?</h2>
+ <p class="lesson-text">Regulasi ekspresi gen bukan sekadar “menyalakan atau mematikan” gen. Ia adalah sistem pengambilan keputusan yang memungkinkan sel beradaptasi terhadap lingkungan, berdiferensiasi menjadi tipe khusus, dan mempertahankan identitasnya.</p>
+
+ <h3 class="lesson-subheading">A. Efisiensi Energi</h3>
+ <p class="lesson-text">Sintesis protein sangat mahal: sekitar $4$ ikatan fosfat berenergi tinggi per ikatan peptida, belum termasuk biaya transkripsi dan sintesis asam amino itu sendiri. Mengekspresikan semua gen secara terus-menerus akan menghabiskan energi yang seharusnya dipakai untuk fungsi lain. Regulasi memastikan bahwa protein hanya dibuat saat dibutuhkan.</p>
+
+ <h3 class="lesson-subheading">B. Diferensiasi dan Identitas Sel</h3>
+ <p class="lesson-text">Semua sel somatik dalam satu organisme memiliki genom yang sama, tetapi ekspresi gen yang berbeda menghasilkan proteom yang berbeda. Sel hati dan sel otot memiliki DNA yang identik, tetapi “pola ekspresi” yang berbeda — dan pola ini dipertahankan melalui pembelahan sel melalui mekanisme epigenetik. Regulasi ekspresi gen adalah dasar dari diferensiasi dan spesialisasi jaringan.</p>
+
+ <h3 class="lesson-subheading">C. Respons terhadap Lingkungan</h3>
+ <p class="lesson-text">Bakteri harus merespons ketersediaan nutrisi (misalnya laktosa atau triptofan). Sel eukariot harus merespons hormon, faktor pertumbuhan, stres, dan sinyal dari sel tetangga. Regulasi ekspresi gen memungkinkan respons cepat dan spesifik terhadap perubahan lingkungan.</p>
+
+ <h3 class="lesson-subheading">D. Pengendalian Siklus Sel dan Kanker</h3>
+ <p class="lesson-text">Gen-gen yang mengatur pembelahan sel (onkogen dan tumor suppressor) harus diekspresikan pada waktu dan jumlah yang tepat. Kegagalan regulasi — misalnya overexpression onkogen atau hilangnya tumor suppressor — adalah ciri khas sel kanker. Memahami regulasi ekspresi gen adalah kunci untuk memahami kanker.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Perbedaan mendasar:</strong> Prokariot terutama meregulasi ekspresi gen pada <em>tingkat transkripsi</em> — melalui operon. Eukariot meregulasi pada <em>banyak tingkat</em>: epigenetik (aksesibilitas kromatin), transkripsi (faktor transkripsi, enhancer), pasca-transkripsi (splicing, stabilitas mRNA, miRNA), translasi (faktor inisiasi), dan pasca-translasi (modifikasi, degradasi)[reference:0].</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Regulasi pada Prokariot: Prinsip Operon</h2>
+ <p class="lesson-text">Prokariot mengorganisasi gen-gen yang terlibat dalam jalur metabolik yang sama ke dalam satu unit transkripsi yang disebut <strong>operon</strong>. Operon memungkinkan koordinasi: semua gen dalam satu operon dinyalakan atau dimatikan bersama-sama, menghasilkan satu mRNA polisistronik yang membawa instruksi untuk beberapa protein sekaligus.</p>
+
+ <h3 class="lesson-subheading">A. Komponen Operon</h3>
+ <p class="lesson-text">Sebuah operon terdiri dari beberapa komponen fungsional:</p>
+ <ul>
+  <li><strong>Promoter</strong> — tempat RNA polimerase mengikat dan memulai transkripsi.</li>
+  <li><strong>Operator</strong> — ruas DNA di dekat promoter tempat protein represor dapat mengikat. Jika represor terikat, RNA polimerase terhalang dan transkripsi terhenti.</li>
+  <li><strong>Gen struktural</strong> — gen-gen yang mengkode enzim atau protein fungsional. Pada operon, biasanya ada beberapa gen struktural yang ditranskripsi bersama.</li>
+  <li><strong>Gen regulator</strong> — gen yang mengkode protein regulator (represor atau aktivator). Gen ini biasanya terletak di luar operon dan memiliki promoter sendiri.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Regulasi Negatif dan Positif</h3>
+ <p class="lesson-text">Ada dua logika dasar regulasi:</p>
+ <ul>
+  <li><strong>Regulasi negatif</strong> — protein regulator (represor) <em>menghambat</em> transkripsi. Untuk menyalakan gen, represor harus dilepaskan atau dinonaktifkan.</li>
+  <li><strong>Regulasi positif</strong> — protein regulator (aktivator) <em>meningkatkan</em> transkripsi. Untuk menyalakan gen, aktivator harus hadir dan mengikat DNA.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Operon Inducible dan Repressible</h3>
+ <p class="lesson-text">Berdasarkan perilakunya, operon dapat dibagi menjadi dua tipe utama:</p>
+ <ul>
+  <li><strong>Operon inducible</strong> — biasanya <em>mati</em> dan dinyalakan saat substrat tersedia. Contoh: operon <em>lac</em> (dinyalakan oleh laktosa).</li>
+  <li><strong>Operon repressible</strong> — biasanya <em>menyala</em> dan dimatikan saat produk akhir berlimpah. Contoh: operon <em>trp</em> (dimatikan oleh triptofan).</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tipe</th>
+     <th>Kondisi Default</th>
+     <th>Sinyal Pengubah</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Inducible (negatif)</td>
+     <td>Mati (represor terikat)</td>
+     <td>Inducer melepaskan represor → menyala</td>
+     <td><em>lac</em> operon (laktosa)</td>
+    </tr>
+    <tr>
+     <td>Repressible (negatif)</td>
+     <td>Menyala (represor tidak aktif)</td>
+     <td>Corepressor mengaktifkan represor → mati</td>
+     <td><em>trp</em> operon (triptofan)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Operon lac: Paradigma Regulasi Inducible</h2>
+ <p class="lesson-text">Operon <em>lac</em> pada <em>Escherichia coli</em> adalah contoh klasik regulasi gen yang pertama kali dijelaskan oleh François Jacob dan Jacques Monod pada 1961 (Hadiah Nobel 1965). Operon ini mengkode enzim-enzim untuk memetabolisme laktosa.</p>
+
+ <h3 class="lesson-subheading">A. Gen dan Produk</h3>
+ <p class="lesson-text">Operon <em>lac</em> terdiri dari:</p>
+ <ul>
+  <li><strong>lacZ</strong> — mengkode $\beta$-galaktosidase, enzim yang memecah laktosa menjadi glukosa dan galaktosa.</li>
+  <li><strong>lacY</strong> — mengkode laktosa permease, protein membran yang memungkinkan laktosa masuk ke sel.</li>
+  <li><strong>lacA</strong> — mengkode transasetilase, yang memodifikasi laktosa (fungsinya kurang jelas, tetapi terkait detoksifikasi).</li>
+  <li><strong>lacI</strong> — gen regulator yang terletak di hulu operon, mengkode protein represor LacI.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Regulasi Negatif oleh Represor LacI</h3>
+ <p class="lesson-text">Dalam kondisi <em>tanpa laktosa</em>:</p>
+ <ol>
+  <li>Represor LacI (bentuk aktif) mengikat operator.</li>
+  <li>RNA polimerase terhalang dan tidak dapat memulai transkripsi.</li>
+  <li>Operon <em>lac</em> dalam keadaan <strong>mati</strong>.</li>
+ </ol>
+ <p class="lesson-text">Ketika <em>laktosa hadir</em>:</p>
+ <ol>
+  <li>Laktosa (sebenarnya, allolaktosa — isomer laktosa) mengikat represor LacI.</li>
+  <li>Pengikatan ini mengubah konformasi represor, sehingga tidak lagi dapat mengikat operator.</li>
+  <li>Represor lepas dari operator, RNA polimerase dapat mengakses promoter.</li>
+  <li>Transkripsi operon <em>lac</em> dimulai.</li>
+ </ol>
+ <p class="lesson-text">Laktosa berperan sebagai <strong>inducer</strong>: ia “menginduksi” ekspresi operon dengan menonaktifkan represor. Ini adalah regulasi negatif — represor menghambat, dan inducer melepaskan hambatan.</p>
+
+ <h3 class="lesson-subheading">C. Regulasi Positif oleh CAP–cAMP (Represi Katabolit)</h3>
+ <p class="lesson-text">Namun, kehadiran laktosa saja tidak cukup untuk menyalakan operon <em>lac</em> secara maksimal. Ada lapisan regulasi kedua yang melibatkan <strong>glukosa</strong>.</p>
+ <p class="lesson-text">Prinsipnya: <em>E. coli</em> lebih menyukai glukosa daripada laktosa. Jika glukosa tersedia, bakteri tidak perlu memetabolisme laktosa — meskipun laktosa ada. Fenomena ini disebut <strong>represi katabolit</strong>.</p>
+ <p class="lesson-text">Mekanismenya:</p>
+ <ul>
+  <li>Ketika glukosa <em>rendah</em>, kadar cAMP meningkat. cAMP mengikat <strong>CAP</strong> (<em>catabolite activator protein</em>), membentuk kompleks CAP–cAMP.</li>
+  <li>Kompleks CAP–cAMP mengikat ruas DNA di promoter <em>lac</em>, menstabilkan pengikatan RNA polimerase, dan meningkatkan transkripsi secara signifikan[reference:2][reference:3].</li>
+  <li>Ketika glukosa <em>tinggi</em>, kadar cAMP rendah. CAP tidak aktif, RNA polimerase tidak stabil di promoter, dan transkripsi berjalan lambat meskipun represor tidak terikat.</li>
+ </ul>
+
+ <p class="lesson-text">Jadi, ekspresi maksimal operon <em>lac</em> membutuhkan <strong>dua kondisi sekaligus</strong>: laktosa hadir (represor dilepas) <em>dan</em> glukosa tidak tersedia (CAP–cAMP aktif). Ini adalah contoh integrasi sinyal — sel “menimbang” dua sumber nutrisi dan memutuskan apakah akan mengekspresikan operon atau tidak[reference:4].</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Glukosa</th>
+     <th>Laktosa</th>
+     <th>Represor LacI</th>
+     <th>CAP–cAMP</th>
+     <th>Transkripsi <em>lac</em></th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Tinggi</td>
+     <td>Tidak ada</td>
+     <td>Terikat (aktif)</td>
+     <td>Tidak ada</td>
+     <td>Sangat rendah</td>
+    </tr>
+    <tr>
+     <td>Tinggi</td>
+     <td>Ada</td>
+     <td>Lepas (inaktif)</td>
+     <td>Tidak ada</td>
+     <td>Rendah (basal)</td>
+    </tr>
+    <tr>
+     <td>Rendah</td>
+     <td>Tidak ada</td>
+     <td>Terikat (aktif)</td>
+     <td>Ada</td>
+     <td>Sangat rendah</td>
+    </tr>
+    <tr>
+     <td>Rendah</td>
+     <td>Ada</td>
+     <td>Lepas (inaktif)</td>
+     <td>Ada</td>
+     <td><strong>Tinggi (maksimal)</strong></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Operon trp: Paradigma Regulasi Repressible</h2>
+ <p class="lesson-text">Operon <em>trp</em> mengkode enzim-enzim untuk menyintesis asam amino <strong>triptofan</strong>. Berbeda dari operon <em>lac</em> yang “menyala saat makanan tersedia”, operon <em>trp</em> “mati saat produknya sudah cukup”.</p>
+
+ <h3 class="lesson-subheading">A. Represi oleh Trp Repressor</h3>
+ <p class="lesson-text">Mekanismenya:</p>
+ <ul>
+  <li>Gen regulator <em>trpR</em> menghasilkan protein represor TrpR dalam bentuk <strong>tidak aktif</strong> (aporepresor).</li>
+  <li>Ketika triptofan berlimpah, triptofan berperan sebagai <strong>corepressor</strong>: ia mengikat TrpR, mengubah konformasinya menjadi aktif.</li>
+  <li>Represor aktif mengikat operator operon <em>trp</em>, menghambat transkripsi.</li>
+  <li>Ketika triptofan langka, corepressor tidak ada, represor tetap tidak aktif, dan operon <em>trp</em> ditranskripsi.</li>
+ </ul>
+ <p class="lesson-text">Ini adalah regulasi negatif repressible: produk akhir (triptofan) mengaktifkan represor, yang kemudian mematikan gen-gen yang membuat produk tersebut. Ini adalah <em>feedback inhibition</em> pada tingkat transkripsi[reference:5].</p>
+
+ <h3 class="lesson-subheading">B. Atenuasi: Regulasi Halus Tambahan</h3>
+ <p class="lesson-text">Selain represi, operon <em>trp</em> memiliki mekanisme regulasi kedua yang lebih halus: <strong>atenuasi</strong>. Atenuasi memungkinkan sel “mengukur” kadar triptofan secara lebih presisi dan menghentikan transkripsi sebelum selesai jika triptofan sudah cukup.</p>
+ <p class="lesson-text">Mekanismenya bergantung pada <strong>region leader</strong> (<em>trpL</em>) di awal operon, yang mengandung:</p>
+ <ul>
+  <li>Sebuah <strong>peptida leader</strong> pendek yang kaya akan dua residu triptofan berurutan.</li>
+  <li>Sebuah <strong>attenuator</strong> — region yang dapat membentuk struktur <em>hairpin</em> (terminator) atau struktur alternatif (antiterminator).</li>
+ </ul>
+ <p class="lesson-text">Ketika triptofan <em>langka</em>: tRNA-Trp kekurangan, ribosom “macet” saat menerjemahkan kodon Trp pada peptida leader. Kemacetan ini memungkinkan region attenuator membentuk struktur antiterminator, sehingga RNA polimerase melanjutkan transkripsi.</p>
+ <p class="lesson-text">Ketika triptofan <em>berlimpah</em>: tRNA-Trp tersedia, ribosom menyelesaikan peptida leader tanpa hambatan. Struktur yang terbentuk adalah <em>hairpin</em> terminator, yang menyebabkan RNA polimerase berhenti sebelum mencapai gen-gen struktural[reference:6][reference:7].</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Mengapa dua mekanisme (represi dan atenuasi)?</strong> Represi memberikan kontrol “kasar” (on/off), sedangkan atenuasi memberikan kontrol “halus” (seberapa banyak transkripsi selesai). Kombinasi keduanya memungkinkan respons yang sangat presisi terhadap kadar triptofan — mulai dari ekspresi penuh saat kelaparan hingga ekspresi hampir nol saat berlimpah.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Regulasi Epigenetik pada Eukariot</h2>
+ <p class="lesson-text">Pada eukariot, DNA tidak telanjang — ia terkemas dalam <strong>kromatin</strong>: DNA yang melilit protein histon membentuk nukleosom, yang kemudian dilipat menjadi struktur yang lebih padat. Regulasi epigenetik adalah “lapisan pertama” kontrol: apakah region kromatin terbuka (dapat diakses) atau tertutup (tidak dapat diakses)[reference:8].</p>
+
+ <h3 class="lesson-subheading">A. Metilasi DNA</h3>
+ <p class="lesson-text">Metilasi DNA adalah penambahan gugus metil pada basa sitosin, biasanya pada dinukleotida CpG (sitosin diikuti guanin). Pada mamalia, metilasi terjadi pada posisi 5 dari sitosin, membentuk 5-metilsitosin[reference:9].</p>
+ <p class="lesson-text">Hubungan dengan ekspresi gen:</p>
+ <ul>
+  <li><strong>Promoter yang kaya CpG</strong> (CpG island) umumnya <em>tidak termetilasi</em> pada gen yang aktif.</li>
+  <li><strong>Metilasi CpG island</strong> pada promoter berkorelasi kuat dengan <em>penekanan transkripsi</em> (silencing)[reference:10].</li>
+  <li>Metilasi dipertahankan melalui pembelahan sel oleh <em>maintenance methyltransferase</em>, sehingga pola ekspresi gen dapat diwariskan ke sel anak — inilah dasar epigenetik[reference:11].</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Modifikasi Histon</h3>
+ <p class="lesson-text">Ekor N-terminal histon dapat dimodifikasi secara kimia, dan modifikasi ini memengaruhi seberapa padat kromatin terkemas:</p>
+ <ul>
+  <li><strong>Asetilasi lisin</strong> — umumnya <em>membuka</em> kromatin dan meningkatkan transkripsi. Enzim: HAT (<em>histone acetyltransferase</em>) menambahkan asetil; HDAC (<em>histone deacetylase</em>) menghapusnya.</li>
+  <li><strong>Metilasi lisin</strong> — efeknya bergantung pada posisi lisin. Misalnya, H3K4me (metilasi lisin 4 pada histon H3) umumnya terkait aktivasi, sedangkan H3K9me dan H3K27me terkait penekanan.</li>
+  <li><strong>Fosforilasi serin</strong> — terkait dengan kondensasi kromosom selama mitosis dan respons terhadap kerusakan DNA.</li>
+ </ul>
+ <p class="lesson-text">Kombinasi modifikasi ini disebut <strong>“histone code”</strong> — sebuah bahasa kimia yang dibaca oleh protein-protein khusus untuk menentukan status kromatin[reference:12].</p>
+
+ <h3 class="lesson-subheading">C. Remodeling Kromatin</h3>
+ <p class="lesson-text">Selain modifikasi kimia, posisi nukleosom juga dapat diubah oleh kompleks <strong>chromatin remodeling</strong> (misalnya SWI/SNF). Kompleks ini menggunakan energi ATP untuk menggeser, mengeluarkan, atau mengganti nukleosom, sehingga region DNA tertentu menjadi lebih atau kurang dapat diakses oleh faktor transkripsi.</p>
+
+ <h3 class="lesson-subheading">D. Inaktivasi Kromosom X dan Imprinting</h3>
+ <p class="lesson-text">Dua contoh epigenetik yang penting:</p>
+ <ul>
+  <li><strong>Inaktivasi kromosom X</strong> — pada mamalia betina (XX), satu kromosom X diinaktivasi secara acak untuk menyeimbangkan dosis gen dengan jantan (XY). Inaktivasi melibatkan metilasi DNA dan modifikasi histon yang ekstensif, membentuk <em>Barr body</em>[reference:13].</li>
+  <li><strong>Imprinting genomik</strong> — beberapa gen diekspresikan hanya dari alel ayah atau hanya dari alel ibu, tergantung pada asal parentalnya. Imprinting melibatkan metilasi DNA diferensial pada region <em>imprinting control</em>. Contoh: gen <em>IGF2</em> (hanya alel ayah diekspresikan) dan <em>H19</em> (hanya alel ibu). Gangguan imprinting menyebabkan sindrom Prader–Willi dan Angelman[reference:14].</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Regulasi Transkripsi pada Eukariot</h2>
+ <p class="lesson-text">Setelah kromatin terbuka, regulasi beralih ke tingkat transkripsi: bagaimana RNA polimerase II direkrut ke promoter yang tepat, pada waktu yang tepat, dan seberapa efisien ia memulai transkripsi. Di sinilah faktor transkripsi dan elemen <em>cis</em>-regulatorik berperan.</p>
+
+ <h3 class="lesson-subheading">A. Faktor Transkripsi Umum vs Spesifik</h3>
+ <p class="lesson-text">Ada dua kelas faktor transkripsi:</p>
+ <ul>
+  <li><strong>Faktor transkripsi umum (GTF)</strong> — diperlukan untuk <em>semua</em> promoter Pol II. Contoh: TFIID (melalui TBP yang mengikat TATA box), TFIIB, TFIIH. Mereka membentuk kompleks preinisiasi di promoter.</li>
+  <li><strong>Faktor transkripsi spesifik</strong> — mengenali elemen regulatorik tertentu (enhancer/silencer) dan mengatur gen <em>spesifik</em>. Contoh: MyoD (memicu gen otot), Pax6 (perkembangan mata), NF-$\kappa$B (respons imun), p53 (respons stres).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Enhancer dan Silencer</h3>
+ <p class="lesson-text"><strong>Enhancer</strong> adalah elemen DNA yang meningkatkan transkripsi gen target. Enhancer dapat berada jauh dari promoter — di hulu, di hilir, bahkan di intron gen lain — dan bekerja dengan melipat DNA sehingga faktor transkripsi yang terikat pada enhancer dapat berinteraksi dengan kompleks preinisiasi di promoter[reference:15][reference:16].</p>
+ <p class="lesson-text"><strong>Silencer</strong> adalah elemen yang menekan transkripsi. Ia bekerja dengan merekrut protein represor yang menghalangi aktivitas promoter atau memodifikasi kromatin menjadi lebih padat[reference:17].</p>
+ <p class="lesson-text">Ekspresi gen eukariot sering kali merupakan hasil keseimbangan antara sinyal aktivasi (enhancer) dan sinyal penekanan (silencer)[reference:18].</p>
+
+ <h3 class="lesson-subheading">C. Insulator</h3>
+ <p class="lesson-text"><strong>Insulator</strong> adalah elemen batas yang mencegah enhancer mengaktifkan gen yang <em>tidak seharusnya</em>, atau mencegah penyebaran heterokromatin ke region gen yang aktif. Insulator membantu mempertahankan domain kromatin yang terpisah dan mencegah “kebocoran” regulasi[reference:19].</p>
+
+ <h3 class="lesson-subheading">D. Mediator dan Koaktivator</h3>
+ <p class="lesson-text">Bagaimana enhancer yang jauh bisa berkomunikasi dengan promoter? Melalui kompleks <strong>Mediator</strong> — sebuah jembatan protein besar yang menghubungkan faktor transkripsi di enhancer dengan RNA polimerase II di promoter. Mediator juga mengintegrasikan sinyal dari berbagai jalur signaling untuk menentukan tingkat transkripsi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Regulasi Pasca-Transkripsi</h2>
+ <p class="lesson-text">Setelah pre-mRNA disintesis, masih ada banyak titik kontrol sebelum protein dihasilkan. Regulasi pasca-transkripsi memungkinkan sel “menyesuaikan” output gen tanpa harus mengubah laju transkripsi.</p>
+
+ <h3 class="lesson-subheading">A. Splicing Alternatif</h3>
+ <p class="lesson-text">Splicing alternatif memungkinkan satu gen menghasilkan beberapa isoform mRNA yang berbeda, tergantung pada ekson mana yang digabungkan. Ini meningkatkan keragaman proteom tanpa memperbesar genom. Diperkirakan lebih dari 95% gen manusia dengan intron mengalami splicing alternatif. Regulasi splicing melibatkan protein <em>splicing factor</em> yang mengenali <em>enhancer</em> atau <em>silencer</em> splicing.</p>
+
+ <h3 class="lesson-subheading">B. Stabilitas mRNA</h3>
+ <p class="lesson-text">Umur mRNA menentukan berapa banyak protein yang dapat dihasilkan. mRNA yang stabil dapat diterjemahkan berkali-kali; mRNA yang tidak stabil akan cepat didegradasi. Faktor yang memengaruhi stabilitas:</p>
+ <ul>
+  <li><strong>Panjang poly-A tail</strong> — ekor yang lebih panjang umumnya meningkatkan stabilitas.</li>
+  <li><strong>Elemen <em>cis</em> pada UTR</strong> — misalnya <em>AU-rich elements</em> (ARE) di 3' UTR menandai mRNA untuk degradasi cepat.</li>
+  <li><strong>miRNA dan siRNA</strong> — RNA kecil yang mengikat mRNA target dan memicu degradasi atau menekan translasi[reference:20].</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. miRNA dan siRNA</h3>
+ <p class="lesson-text"><strong>miRNA</strong> (microRNA) adalah RNA non-coding pendek (~22 nukleotida) yang mengikat region komplementer di 3' UTR mRNA target. Pengikatan ini dapat:</p>
+ <ul>
+  <li>Memicu degradasi mRNA (jika komplementaritasnya tinggi).</li>
+  <li>Menekan translasi tanpa mendegradasi mRNA (jika komplementaritasnya parsial).</li>
+ </ul>
+ <p class="lesson-text">Diperkirakan lebih dari 60% gen manusia diregulasi oleh miRNA. miRNA berperan penting dalam perkembangan, diferensiasi, dan kanker.</p>
+
+ <h3 class="lesson-subheading">D. Alternative Polyadenylation</h3>
+ <p class="lesson-text">Pemilihan situs poly-A yang berbeda menghasilkan isoform mRNA dengan panjang 3' UTR yang berbeda. 3' UTR yang lebih pendek dapat “menghindari” situs pengikatan miRNA, sehingga mRNA menjadi lebih stabil dan lebih efisien diterjemahkan[reference:21].</p>
+
+ <h3 class="lesson-subheading">E. RNA Editing</h3>
+ <p class="lesson-text">Perubahan basa setelah transkripsi (misalnya A-to-I editing oleh enzim ADAR) dapat mengubah arti kodon, situs splicing, atau situs pengikatan miRNA. Contoh klasik: apoB, di mana editing C-to-U mengubah kodon stop menjadi kodon glutamin, menghasilkan isoform protein yang berbeda di hati dan usus.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Regulasi Translasi dan Pasca-Translasi</h2>
+ <p class="lesson-text">Regulasi tidak berhenti pada mRNA. Sel juga mengatur seberapa efisien mRNA diterjemahkan, dan seberapa lama protein yang dihasilkan bertahan atau aktif.</p>
+
+ <h3 class="lesson-subheading">A. Regulasi Inisiasi Translasi</h3>
+ <p class="lesson-text">Inisiasi translasi adalah tahap pembatas laju pada sebagian besar mRNA. Regulasi utamanya melibatkan faktor inisiasi, terutama <strong>eIF2</strong>:</p>
+ <ul>
+  <li>eIF2–GTP mengikat Met-tRNA$_i$ dan membawanya ke ribosom untuk memulai translasi.</li>
+  <li>Fosforilasi subunit $\alpha$ eIF2 (pada Ser51) mencegah daur ulang eIF2–GDP menjadi eIF2–GTP, sehingga menghambat inisiasi translasi secara global.</li>
+  <li>Fosforilasi eIF2$\alpha$ dipicu oleh stres (misalnya kekurangan asam amino, stres ER, infeksi virus) melalui kinase seperti GCN2, PERK, PKR, dan HRI[reference:22].</li>
+ </ul>
+ <p class="lesson-text">Regulasi ini memungkinkan sel “menghemat” energi dengan memperlambat sintesis protein saat kondisi tidak menguntungkan.</p>
+
+ <h3 class="lesson-subheading">B. uORF dan Struktur mRNA</h3>
+ <p class="lesson-text"><strong>uORF</strong> (<em>upstream open reading frame</em>) adalah kodon start “palsu” di 5' UTR yang dapat menyerap ribosom dan mengurangi efisiensi translasi gen utama. Struktur sekunder mRNA (hairpin) di dekat kodon start juga dapat menghambat pengikatan ribosom.</p>
+
+ <h3 class="lesson-subheading">C. Modifikasi Pasca-Translasi</h3>
+ <p class="lesson-text">Setelah protein disintesis, aktivitasnya dapat diatur melalui modifikasi kovalen:</p>
+ <ul>
+  <li><strong>Fosforilasi</strong> — penambahan fosfat pada serin, treonin, atau tirosin. Mengubah aktivitas enzim, interaksi protein, dan lokalisasi. Contoh: fosforilasi protein Rb oleh CDK menginaktifkannya, memicu progresi siklus sel.</li>
+  <li><strong>Ubiquitinasi</strong> — penambahan ubiquitin menandai protein untuk didegradasi oleh proteasom. Regulasi ini penting untuk mengontrol umur protein dan mencegah akumulasi protein rusak.</li>
+  <li><strong>Asetilasi</strong> — penambahan gugus asetil pada lisin. Pada histon, asetilasi mengaktifkan transkripsi; pada protein non-histon (misalnya p53), asetilasi mengatur aktivitas dan stabilitasnya.</li>
+  <li><strong>Glikosilasi, metilasi, lipidasi, proteolisis terbatas</strong> — berbagai modifikasi lain yang memengaruhi fungsi, stabilitas, dan lokalisasi protein[reference:23].</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tingkat Regulasi</th>
+     <th>Mekanisme Utama</th>
+     <th>Kecepatan Respons</th>
+     <th>Reversibel?</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Epigenetik</td>
+     <td>Metilasi DNA, modifikasi histon, remodeling kromatin</td>
+     <td>Lambat (jam–hari)</td>
+     <td>Ya, tetapi relatif stabil</td>
+    </tr>
+    <tr>
+     <td>Transkripsi</td>
+     <td>Faktor transkripsi, enhancer, silencer, mediator</td>
+     <td>Menit</td>
+     <td>Ya</td>
+    </tr>
+    <tr>
+     <td>Pasca-transkripsi</td>
+     <td>Splicing alternatif, stabilitas mRNA, miRNA</td>
+     <td>Menit</td>
+     <td>Ya</td>
+    </tr>
+    <tr>
+     <td>Translasi</td>
+     <td>Faktor inisiasi (eIF2$\alpha$), uORF, protein pengikat RNA</td>
+     <td>Detik–menit</td>
+     <td>Ya</td>
+    </tr>
+    <tr>
+     <td>Pasca-translasi</td>
+     <td>Fosforilasi, ubiquitinasi, asetilasi, degradasi</td>
+     <td>Detik–menit</td>
+     <td>Ya</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IX. Perbandingan Prokariot dan Eukariot</h2>
+ <p class="lesson-text">Regulasi ekspresi gen pada prokariot dan eukariot berbeda secara mendasar, mencerminkan perbedaan organisasi genom dan kompleksitas sel.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Prokariot</th>
+     <th>Eukariot</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Organisasi gen</td>
+     <td>Operon (gen terkait berkelompok)</td>
+     <td>Gen individu, jarang operon</td>
+    </tr>
+    <tr>
+     <td>Tingkat regulasi utama</td>
+     <td>Transkripsi</td>
+     <td>Epigenetik, transkripsi, pasca-transkripsi, translasi, pasca-translasi</td>
+    </tr>
+    <tr>
+     <td>Protein regulator</td>
+     <td>Represor dan aktivator</td>
+     <td>Faktor transkripsi (banyak, spesifik jaringan)</td>
+    </tr>
+    <tr>
+     <td>Elemen <em>cis</em></td>
+     <td>Promoter, operator</td>
+     <td>Promoter, enhancer, silencer, insulator</td>
+    </tr>
+    <tr>
+     <td>Kromatin</td>
+     <td>Umumnya tidak ada (DNA telanjang)</td>
+     <td>Nukleosom, histon, level epigenetik</td>
+    </tr>
+    <tr>
+     <td>Splicing</td>
+     <td>Minimal</td>
+     <td>Ekstensif, termasuk splicing alternatif</td>
+    </tr>
+    <tr>
+     <td>miRNA/siRNA</td>
+     <td>Jarang</td>
+     <td>Umum, banyak gen diregulasi</td>
+    </tr>
+    <tr>
+     <td>Contoh khas</td>
+     <td>Operon <em>lac</em>, <em>trp</em>, <em>ara</em></td>
+     <td>Regulasi hormon, diferensiasi, imprinting</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira semua gen diekspresikan di semua sel.</strong> Sebaliknya: prokariot mengekspresikan sebagian besar gennya sebagian besar waktu, tetapi eukariot hanya mengekspresikan subset gen yang dibutuhkan di setiap tipe sel[reference:24].</li>
+  <li><strong>Mengira regulasi hanya terjadi di tingkat transkripsi.</strong> Pada eukariot, regulasi terjadi di banyak tingkat: epigenetik, transkripsi, pasca-transkripsi, translasi, dan pasca-translasi[reference:25].</li>
+  <li><strong>Mengira operon <em>lac</em> hanya dikendalikan oleh laktosa.</strong> Ekspresi maksimal juga membutuhkan <em>tidak adanya glukosa</em> (agar CAP–cAMP aktif). Kedua sinyal harus terintegrasi[reference:26].</li>
+  <li><strong>Mengira atenuasi sama dengan represi.</strong> Represi adalah on/off oleh represor; atenuasi adalah penghentian transkripsi yang sedang berjalan, diatur oleh kecepatan translasi peptida leader. Keduanya bekerja pada tingkat yang berbeda.</li>
+  <li><strong>Mengira metilasi DNA selalu menekan ekspresi.</strong> Metilasi CpG island pada promoter umumnya menekan, tetapi metilasi di region gen body dapat memiliki efek yang berbeda. Konteks genomik penting.</li>
+  <li><strong>Mengira enhancer harus berada dekat promoter.</strong> Enhancer dapat berada jauh (ribuan pasang basa) dan bekerja melalui pelipatan DNA dan kompleks Mediator[reference:27].</li>
+  <li><strong>Mengira splicing alternatif hanya “membuang” ekson.</strong> Splicing alternatif juga dapat menyertakan ekson yang berbeda, mengubah kerangka baca, atau menghasilkan isoform dengan domain fungsional berbeda.</li>
+  <li><strong>Mengira miRNA selalu mendegradasi mRNA.</strong> miRNA dapat menekan translasi <em>tanpa</em> mendegradasi mRNA, tergantung pada tingkat komplementaritas dan faktor seluler.</li>
+  <li><strong>Mengira fosforilasi eIF2$\alpha$ selalu “mematikan” translasi total.</strong> Ia menghambat inisiasi translasi <em>global</em>, tetapi beberapa mRNA (misalnya yang mengandung uORF atau IRES) justru dapat diterjemahkan lebih efisien dalam kondisi stres.</li>
+  <li><strong>Mengira modifikasi pasca-translasi hanya “menambah” gugus.</strong> Modifikasi juga dapat <em>menghapus</em> gugus (misalnya fosfatase menghapus fosfat, HDAC menghapus asetil), dan seringkali bersifat reversibel.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Regulasi ekspresi gen</strong> memungkinkan sel mengekspresikan gen yang tepat, pada waktu yang tepat, di jaringan yang tepat, dan dalam jumlah yang tepat.</li>
+  <li>Pada <strong>prokariot</strong>, regulasi terutama terjadi di tingkat transkripsi melalui <strong>operon</strong> — sekelompok gen yang ditranskripsi bersama dan dikendalikan oleh promoter, operator, dan protein regulator.</li>
+  <li><strong>Operon <em>lac</em></strong> adalah contoh inducible: laktosa melepaskan represor, dan CAP–cAMP (aktif saat glukosa rendah) meningkatkan transkripsi. Ekspresi maksimal membutuhkan kedua sinyal.</li>
+  <li><strong>Operon <em>trp</em></strong> adalah contoh repressible: triptofan mengaktifkan represor, dan atenuasi memberikan kontrol halus tambahan berdasarkan ketersediaan tRNA-Trp.</li>
+  <li>Pada <strong>eukariot</strong>, regulasi epigenetik (metilasi DNA, modifikasi histon, remodeling kromatin) mengontrol aksesibilitas DNA sebelum transkripsi dimulai[reference:28].</li>
+  <li>Regulasi transkripsi eukariot melibatkan <strong>faktor transkripsi umum</strong> (TFIID, TFIIB, TFIIH) dan <strong>faktor transkripsi spesifik</strong> yang mengikat <strong>enhancer</strong> atau <strong>silencer</strong>, serta kompleks <strong>Mediator</strong> yang menjembatani enhancer–promoter.</li>
+  <li>Regulasi <strong>pasca-transkripsi</strong> mencakup splicing alternatif, stabilitas mRNA, miRNA/siRNA, alternative polyadenylation, dan RNA editing.</li>
+  <li>Regulasi <strong>translasi</strong> terutama melalui fosforilasi eIF2$\alpha$ (menghambat inisiasi global saat stres) dan elemen <em>cis</em> pada mRNA (uORF, struktur sekunder).</li>
+  <li>Regulasi <strong>pasca-translasi</strong> melalui fosforilasi, ubiquitinasi, asetilasi, dan modifikasi lain mengontrol aktivitas, stabilitas, dan lokalisasi protein.</li>
+  <li>Regulasi bertingkat memungkinkan respons yang cepat (detik–menit) sekaligus mempertahankan identitas sel jangka panjang (jam–hari) melalui mekanisme epigenetik.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

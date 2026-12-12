@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endositosis dan Eksositosis (vesikel, SNARE, clathrin, sekresi)</title>
+<meta name="description" content="Endositosis dan eksositosis: fagositosis, pinositosis, endositosis diperantarai reseptor, caveolae, mekanisme SNARE, serta peran dalam fisiologi dan penyakit.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Endositosis dan Eksositosis (vesikel, SNARE, clathrin, sekresi)</h1>
+
+<aside class="box-prasyarat">
+ <p class="btn-prasyarat">Prasyarat</p>
+ <div class="content-prasyarat">
+  <ul>
+   <li>Struktur membran plasma: fosfolipid bilayer, protein integral, kolesterol, dan glikokaliks.</li>
+   <li>Transport pasif dan transport aktif sebagai mekanisme perpindahan zat melintasi membran.</li>
+   <li>Struktur dan fungsi organel: retikulum endoplasma, aparatus Golgi, endosom, lisosom, dan mitokondria.</li>
+   <li>Dasar sitoskeleton: aktin, mikrotubulus, dan protein motor (kinesin, dinein, miosin).</li>
+   <li>Konsep umum sinyal kalsium dan protein G dalam transduksi sinyal seluler.</li>
+  </ul>
+ </div>
+</aside>
+
+<section class="lesson-section">
+ <p class="lesson-text">Sel hidup adalah sistem yang dinamis dan terbuka: ia terus-menerus menukar materi dengan lingkungannya. Namun pertukaran ini tidak hanya melalui difusi dan pompa ion. Untuk molekul besar, partikel, dan kompleks protein, sel menggunakan mekanisme yang jauh lebih rumit dan elegan: <strong>transport vesikel</strong>.</p>
+ <p class="lesson-text">Bayangkan membran sel bukan sebagai dinding kaku, melainkan sebagai lapisan fluida yang dapat melengkung, melekuk, dan membentuk kantung. Kantung-kantung kecil ini — disebut <strong>vesikel</strong> — adalah "kurir" yang membawa muatan masuk ke dalam sel (<strong>endositosis</strong>) atau keluar dari sel (<strong>eksositosis</strong>). Dengan cara ini, sel dapat mengambil nutrisi dari luar, membuang limbah, menyekresi hormon, menempatkan reseptor di permukaan, atau melepaskan neurotransmiter dalam hitungan milidetik.</p>
+ <p class="lesson-text">Halaman ini membahas kedua proses secara menyeluruh: prinsip dasar transport vesikel, jenis-jenis endositosis (fagositosis, pinositosis, endositosis diperantarai reseptor, caveolae, macropinocytosis), mekanisme molekuler endositosis (clathrin, dynamin, adaptor), jalur nasib endosom, mekanisme eksositosis (kompleks SNARE, kalsium, Rab GTPase), perbedaan eksositosis konstitutif dan terstimulasi, serta aplikasi klinis — dari penyakit familial hypercholesterolemia hingga mekanisme toksin botulinum.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Gambaran Umum Transport Vesikel</h2>
+
+ <h3 class="lesson-subheading">A. Prinsip Dasar</h3>
+ <p class="lesson-text">Transport vesikel bergantung pada tiga kemampuan dasar membran dan sitoplasma:</p>
+ <ul>
+  <li><strong>Deformasi membran</strong> — membran plasma dapat melengkung membentuk invaginasi (lekukan ke dalam) atau tonjolan (lekukan ke luar), karena fluiditas lapisan ganda fosfolipid.</li>
+  <li><strong>Pembentukan dan fusi vesikel</strong> — vesikel dapat "dipinjam" dari satu membran dan "digabungkan" ke membran lain, membawa muatan di dalamnya.</li>
+  <li><strong>Pengenalan dan pengarahan</strong> — vesikel harus tahu ke mana harus pergi dan kapan harus berfusi. Ini melibatkan protein-protein khusus yang memastikan vesikel mencapai target yang tepat.</li>
+ </ul>
+ <p class="lesson-text">Hasil keseluruhan dari transport vesikel adalah <em>pertukaran membran</em>: setiap kali vesikel berfusi dengan membran plasma (eksositosis), membran plasma bertambah luas; setiap kali vesikel terbentuk dari membran plasma (endositosis), membran plasma berkurang. Karena itu, kedua proses ini harus seimbang — dan dalam sel yang sehat, keseimbangan ini dipertahankan dengan cermat.</p>
+
+ <h3 class="lesson-subheading">B. Mengapa Transport Vesikel Penting?</h3>
+ <ul>
+  <li><strong>Mengangkut molekul besar</strong> — protein, polisakarida, dan partikel besar tidak dapat melewati membran melalui difusi atau pompa. Vesikel memungkinkan transport tanpa melintasi lapisan ganda fosfolipid.</li>
+  <li><strong>Menjaga integritas membran plasma</strong> — pertukaran vesikel memungkinkan pembaruan komponen membran tanpa merusak sawar.</li>
+  <li><strong>Mengarahkan muatan ke lokasi spesifik</strong> — protein membran dapat dikirim ke domain tertentu (apikal atau basolateral pada sel epitel), atau ke organel tertentu.</li>
+  <li><strong>Menghasilkan sekresi cepat</strong> — pada neuron, eksositosis vesikel sinaptik terjadi dalam waktu kurang dari 1 milidetik, memungkinkan komunikasi saraf yang cepat.</li>
+  <li><strong>Menjaga homeostasis lipid dan protein</strong> — komposisi membran plasma dan organel dipertahankan melalui aliran vesikel yang konstan.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Skala Waktu dan Ukuran</h3>
+ <p class="lesson-text">Vesikel memiliki ukuran yang bervariasi:</p>
+ <ul>
+  <li><strong>Vesikel sinaptik</strong> — sekitar $40$–$50\ \mathrm{nm}$, sangat kecil, untuk pelepasan neurotransmiter yang cepat.</li>
+  <li><strong>Vesikel transpor Golgi</strong> — sekitar $50$–$100\ \mathrm{nm}$.</li>
+  <li><strong>Endosom awal</strong> — sekitar $100$–$500\ \mathrm{nm}$.</li>
+  <li><strong>Lisosom</strong> — sekitar $100$–$1200\ \mathrm{nm}$.</li>
+  <li><strong>Fagosom</strong> — dapat mencapai $1$–$10\ \mu\mathrm{m}$, cukup besar untuk memuat bakteri.</li>
+ </ul>
+ <p class="lesson-text">Waktu pembentukan vesikel dan fusi bervariasi: pembentukan vesikel clathrin memerlukan sekitar $30$–$60$ detik, sedangkan fusi vesikel sinaptik dapat berlangsung dalam waktu kurang dari $1$ milidetik setelah kalsium masuk.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Endositosis: Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">A. Definisi</h3>
+ <p class="lesson-text"><strong>Endositosis</strong> adalah proses sel mengambil materi dari lingkungan ekstraseluler dengan cara membentuk invaginasi (lekukan) membran plasma, yang kemudian "terpotong" membentuk vesikel di dalam sitoplasma. Materi yang dimasukkan dapat berupa cairan, molekul terlarut, partikel, atau bahkan sel lain.</p>
+
+ <h3 class="lesson-subheading">B. Fungsi Endositosis</h3>
+ <ul>
+  <li><strong>Nutrisi</strong> — mengambil molekul besar yang tidak dapat melewati membran secara langsung. Contoh: LDL (kolesterol), transferrin (besi), vitamin B12.</li>
+  <li><strong>Downregulation reseptor</strong> — menurunkan jumlah reseptor di permukaan sel setelah teraktivasi, mencegah respons berlebihan. Contoh: reseptor EGFR setelah stimulasi EGF.</li>
+  <li><strong>Pertahanan imun</strong> — fagositosis patogen oleh makrofag dan neutrofil, dan presentasi antigen oleh sel dendritik.</li>
+  <li><strong>Daur ulang membran</strong> — mengambil kembali membran plasma dan protein permukaan yang telah berfungsi, untuk didaur ulang atau didagradasi.</li>
+  <li><strong>Transduksi sinyal</strong> — beberapa jalur sinyal (misalnya Notch) membutuhkan endositosis untuk aktivasi.</li>
+  <li><strong>Pembersihan</strong> — membersihkan kompleks imun dan molekul asing dari sirkulasi.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Klasifikasi</h3>
+ <p class="lesson-text">Endositosis diklasifikasikan berdasarkan ukuran materi yang diambil dan mekanisme molekulernya:</p>
+ <ul>
+  <li><strong>Fagositosis</strong> — partikel besar ($>0{,}5\ \mu\mathrm{m}$), melibatkan aktin dan pembentukan pseudopodia.</li>
+  <li><strong>Pinositosis</strong> — cairan dan molekul terlarut, non-selektif.</li>
+  <li><strong>Endositosis diperantarai reseptor (RME)</strong> — molekul spesifik melalui reseptor, umumnya menggunakan clathrin.</li>
+  <li><strong>Endositosis caveolae</strong> — melalui struktur caveolae, melibatkan caveolin dan lipid rafts.</li>
+  <li><strong>Macropinocytosis</strong> — cairan dalam jumlah besar melalui tonjolan membran (<em>ruffling</em>).</li>
+  <li><strong>Jalur CLIC/GEEC</strong> — jalur endositosis yang tidak bergantung pada clathrin atau caveolin.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis</th>
+     <th>Ukuran Muatan</th>
+     <th>Selektivitas</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Fagositosis</td>
+     <td>$&gt; 0{,}5\ \mu\mathrm{m}$</td>
+     <td>Selektif (reseptor opsonin)</td>
+     <td>Bakteri, sel mati, debris</td>
+    </tr>
+    <tr>
+     <td>Pinositosis</td>
+     <td>Cairan</td>
+     <td>Non-selektif</td>
+     <td>Fase cair, molekul terlarut</td>
+    </tr>
+    <tr>
+     <td>RME (clathrin)</td>
+     <td>$100$–$200\ \mathrm{nm}$</td>
+     <td>Selektif (reseptor)</td>
+     <td>LDL, transferrin, insulin</td>
+    </tr>
+    <tr>
+     <td>Caveolae</td>
+     <td>$50$–$80\ \mathrm{nm}$</td>
+     <td>Selektif</td>
+     <td>Albumin, folat, virus tertentu</td>
+    </tr>
+    <tr>
+     <td>Macropinocytosis</td>
+     <td>$0{,}2$–$5\ \mu\mathrm{m}$</td>
+     <td>Non-selektif</td>
+     <td>Antigen, cairan ekstraseluler</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Fagositosis</h2>
+ <p class="lesson-text"><strong>Fagositosis</strong> (dari bahasa Yunani <em>phagein</em> = makan dan <em>kytos</em> = sel) adalah proses sel menelan partikel besar, biasanya berdiameter lebih dari $0{,}5\ \mu\mathrm{m}$. Ini adalah mekanisme utama pertahanan imun melawan bakteri dan jamur, dan juga berperan dalam pembersihan sel mati dan debris jaringan.</p>
+
+ <h3 class="lesson-subheading">A. Sel Fagositik Profesional</h3>
+ <p class="lesson-text">Beberapa jenis sel khusus melakukan fagositosis secara efisien:</p>
+ <ul>
+  <li><strong>Makrofag</strong> — ditemukan di jaringan (sel Kupffer di hati, mikroglia di otak, makrofag alveolar di paru-paru). Berperan dalam pertahanan jangka panjang dan pembersihan debris.</li>
+  <li><strong>Neutrofil</strong> — fagosit pertama yang datang ke lokasi infeksi, berumur pendek tetapi sangat aktif.</li>
+  <li><strong>Sel dendritik</strong> — menangkap antigen dan mempresentasikannya ke sel T, menghubungkan imunitas bawaan dengan adaptif.</li>
+  <li><strong>Monosit</strong> — prekursor makrofag dalam darah.</li>
+  <li><strong>Eosinofil</strong> dan <strong>sel mast</strong> — dapat melakukan fagositosis dalam kondisi tertentu.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Mekanisme Fagositosis</h3>
+ <ol>
+  <li><strong>Pengenalan</strong> — partikel target dikenali oleh reseptor di permukaan fagosit. Reseptor dapat mengenali pola molekuler patogen (PAMPs) secara langsung, atau mengenali opsonin (misalnya IgG, komplemen C3b) yang menempel pada target.</li>
+  <li><strong>Opsonisasi</strong> — proses penempelan opsonin (IgG, C3b, mannose-binding lectin) pada target, yang meningkatkan efisiensi fagositosis hingga ribuan kali.</li>
+  <li><strong>Perluasan pseudopodia</strong> — aktin polimerisasi di bawah membran, membentuk tonjolan (pseudopodia) yang secara bertahap "memeluk" partikel.</li>
+  <li><strong>Penutupan</strong> — pseudopodia bertemu di ujung atas partikel, membentuk <strong>fagosom</strong> — vesikel besar yang membungkus partikel.</li>
+  <li><strong>Pematangan</strong> — fagosom berfusi dengan lisosom untuk membentuk <strong>fagolisosom</strong>, di mana enzim hidrolitik dan spesies oksigen reaktif mencerna partikel.</li>
+  <li><strong>Presentasi antigen</strong> — peptida hasil degradasi dapat dimuat ke MHC dan dipresentasikan ke sel T (pada makrofag dan sel dendritik).</li>
+  <li><strong>Eksositosis sisa</strong> — material yang tidak tercerna dikeluarkan melalui eksositosis.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">C. Signaling dan Regulasi</h3>
+ <p class="lesson-text">Fagositosis diatur oleh Rho GTPase:</p>
+ <ul>
+  <li><strong>Rac1</strong> dan <strong>Cdc42</strong> — memicu polimerisasi aktin untuk pembentukan pseudopodia. Rac1 terutama terlibat dalam pembentukan "ruffle" yang luas, sedangkan Cdc42 dalam pembentukan pseudopodia yang lebih terarah.</li>
+  <li><strong>RhoA</strong> — berperan dalam kontraksi aktomiosin yang menutup fagosom.</li>
+ </ul>
+ <p class="lesson-text">Kalsium intraseluler juga memainkan peran penting, baik dalam pengaturan aktin maupun dalam fusi fagosom-lisosom.</p>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Mengapa fagositosis penting secara klinis?</strong> Defisiensi fagositosis dapat menyebabkan infeksi berulang yang parah. Contoh: <em>chronic granulomatous disease</em> (CGD) adalah defisiensi genetik pada NADPH oksidase, yang menyebabkan fagosit tidak dapat menghasilkan ROS untuk membunuh bakteri — meskipun fagositosis itu sendiri normal. Pasien dengan CGD rentan terhadap infeksi oleh bakteri katalase-positif (Staphylococcus, Aspergillus).</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Pinositosis</h2>
+ <p class="lesson-text"><strong>Pinositosis</strong> (dari bahasa Yunani <em>pinein</em> = minum) adalah pengambilan cairan dan molekul terlarut oleh sel melalui pembentukan vesikel kecil yang non-selektif. Berbeda dari fagositosis, pinositosis tidak melibatkan reseptor spesifik untuk kargo utama — cairan ekstraseluler "tertelan" bersama semua yang ada di dalamnya.</p>
+
+ <h3 class="lesson-subheading">A. Ciri Khas</h3>
+ <ul>
+  <li><strong>Non-selektif</strong> — semua molekul dalam cairan yang terperangkap dalam vesikel ikut masuk.</li>
+  <li><strong>Vesikel kecil</strong> — biasanya berukuran $50$–$100\ \mathrm{nm}$.</li>
+  <li><strong>Konsumsi membran tinggi</strong> — sel dapat meminum hingga $1$–$2$ kali volume membran plasma per jam dalam kondisi tertentu, meskipun sebagian besar vesikel didaur ulang kembali.</li>
+  <li><strong>Berlangsung terus-menerus</strong> — pinositosis terjadi secara konstan, meskipun lajunya dapat diatur.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Mekanisme</h3>
+ <p class="lesson-text">Pinositosis dapat berlangsung melalui beberapa mekanisme:</p>
+ <ul>
+  <li><strong>Pinositosis clathrin-independen</strong> — melibatkan pembentukan vesikel yang kaya akan protein seperti GPI-anchored proteins, melalui jalur CLIC/GEEC. Membentuk vesikel yang lebih besar dari clathrin-coated pits.</li>
+  <li><strong>Macropinocytosis</strong> — bentuk khusus pinositosis di mana membran membentuk tonjolan yang luas (<em>ruffling</em>) yang kemudian menutup, mengambil volume cairan yang lebih besar (hingga $5\ \mu\mathrm{m}$).</li>
+  <li><strong>Pinositosis yang diinduksi reseptor</strong> — beberapa reseptor dapat memicu pinositosis non-selektif setelah aktivasi, meskipun kargo tetap non-selektif.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Fungsi</h3>
+ <ul>
+  <li><strong>Pengambilan nutrisi cairan</strong> — mengambil molekul kecil yang terlarut dalam cairan ekstraseluler.</li>
+  <li><strong>Sampling lingkungan</strong> — sel dendritik dapat "mencicipi" lingkungan sekitarnya melalui pinositosis untuk mencari antigen.</li>
+  <li><strong>Daur ulang membran</strong> — mempertahankan luas permukaan membran plasma.</li>
+  <li><strong>Pengambilan obat</strong> — beberapa obat dimasukkan ke sel melalui pinositosis non-selektif.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Pinositosis vs fagositosis:</strong> Keduanya adalah bentuk endositosis, tetapi berbeda dalam hal ukuran, selektivitas, dan mekanisme. Fagositosis menelan partikel besar dan biasanya selektif (melalui reseptor opsonin), sedangkan pinositosis mengambil cairan dan bersifat non-selektif. Fagositosis membutuhkan aktin, sedangkan pinositosis clathrin-independen tidak selalu membutuhkan aktin.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Endositosis Diperantarai Reseptor (Clathrin-Mediated)</h2>
+ <p class="lesson-text"><strong>Endositosis diperantarai reseptor</strong> (<em>receptor-mediated endocytosis</em>, RME) adalah bentuk endositosis selektif yang paling banyak dipelajari. Ia memungkinkan sel mengambil molekul spesifik dengan efisiensi tinggi, bahkan ketika konsentrasinya di lingkungan sangat rendah.</p>
+
+ <h3 class="lesson-subheading">A. Prinsip Dasar</h3>
+ <p class="lesson-text">Mekanismenya bergantung pada tiga komponen:</p>
+ <ul>
+  <li><strong>Reseptor spesifik</strong> — protein transmembran yang mengenali dan mengikat ligan tertentu di permukaan luar sel.</li>
+  <li><strong>Clathrin</strong> — protein yang membentuk lapisan (coat) di sisi sitosolik membran, membantu melengkungkan membran dan membentuk vesikel.</li>
+  <li><strong>Adaptor (AP2)</strong> — protein yang menghubungkan reseptor dengan clathrin.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Mekanisme RME</h3>
+ <ol>
+  <li><strong>Pengikatan ligan</strong> — ligan (misalnya LDL, transferrin, insulin) berikatan dengan reseptor spesifik di permukaan sel.</li>
+  <li><strong>Pengelompokan reseptor</strong> — reseptor yang teraktivasi bergerombol di daerah membran yang kaya akan adaptor AP2.</li>
+  <li><strong>Pembentukan coated pit</strong> — clathrin mulai berpolimerisasi di sisi sitosolik, membentuk struktur seperti "keranjang" yang melengkungkan membran.</li>
+  <li><strong>Invaginasi dan pelepasan</strong> — lekukan membentuk "leher" yang sempit, dan protein <strong>dynamin</strong> (GTPase) memotong leher vesikel dari membran plasma, melepaskan <strong>vesikel berlapis clathrin</strong> ke dalam sitoplasma.</li>
+  <li><strong>Uncoating</strong> — setelah vesikel terbentuk, lapisan clathrin dilepas (dengan bantuan chaperone Hsc70 dan auxilin), meninggalkan <strong>vesikel endositik</strong> telanjang.</li>
+  <li><strong>Fusi dengan endosom awal</strong> — vesikel berfusi dengan endosom awal, di mana lingkungan asam (pH sekitar $6{,}0$–$6{,}5$) memicu pelepasan ligan dari reseptor.</li>
+  <li><strong>Sortir</strong> — ligan dan reseptor dipisahkan: reseptor dapat didaur ulang ke membran plasma, sedangkan ligan diarahkan ke lisosom untuk degradasi (atau digunakan, misalnya besi dari transferrin dilepaskan ke sitoplasma).</li>
+ </ol>
+
+ <h3 class="lesson-subheading">C. Contoh Klasik: LDL dan Kolesterol</h3>
+ <p class="lesson-text">Contoh paling terkenal dari RME adalah pengambilan <strong>LDL (low-density lipoprotein)</strong> oleh sel. LDL membawa kolesterol dalam darah dan diambil oleh sel melalui reseptor LDL (LDLR). Setelah endositosis, kolesterol dilepaskan dari LDL di lisosom dan digunakan oleh sel untuk sintesis membran atau regulasi.</p>
+ <p class="lesson-text">Jika RME LDL gagal — misalnya karena mutasi pada LDLR — kolesterol menumpuk di darah dan dapat menyebabkan <strong>familial hypercholesterolemia (FH)</strong>, penyakit genetik yang ditandai oleh kadar kolesterol darah yang sangat tinggi dan risiko penyakit jantung koroner dini. Ini adalah salah satu contoh paling jelas bagaimana pemahaman RME berdampak pada kedokteran (lihat bagian XI).</p>
+
+ <h3 class="lesson-subheading">D. Contoh Lain</h3>
+ <ul>
+  <li><strong>Transferrin</strong> — mengangkut besi ke dalam sel. Setelah endositosis, besi dilepaskan di endosom asam, dan transferrin (apo-transferrin) didaur ulang ke permukaan.</li>
+  <li><strong>Insulin</strong> — berikatan dengan reseptor insulin, memicu signaling, lalu diinternalisasi untuk didagradasi di lisosom — sebuah mekanisme downregulation.</li>
+  <li><strong>EGF (epidermal growth factor)</strong> — berikatan dengan EGFR, memicu signaling, dan diinternalisasi untuk didagradasi atau didaur ulang.</li>
+  <li><strong>Vitamin B12-intrinsic factor complex</strong> — diambil di ileum melalui RME.</li>
+  <li><strong>Antibodi dan kompleks imun</strong> — beberapa diambil oleh makrofag untuk didagradasi.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Ligan</th>
+     <th>Reseptor</th>
+     <th>Nasib Ligan</th>
+     <th>Nasib Reseptor</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>LDL</td>
+     <td>LDLR</td>
+     <td>Degradasi (lisosom)</td>
+     <td>Daur ulang</td>
+    </tr>
+    <tr>
+     <td>Transferrin</td>
+     <td>TfR</td>
+     <td>Daur ulang</td>
+     <td>Daur ulang</td>
+    </tr>
+    <tr>
+     <td>Insulin</td>
+     <td>IR</td>
+     <td>Degradasi</td>
+     <td>Degradasi (sebagian)</td>
+    </tr>
+    <tr>
+     <td>EGF</td>
+     <td>EGFR</td>
+     <td>Degradasi</td>
+     <td>Degradasi atau daur ulang</td>
+    </tr>
+    <tr>
+     <td>M6P-tagged enzymes</td>
+     <td>M6PR</td>
+     <td>Dikirim ke lisosom</td>
+     <td>Daur ulang</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Jalur Endositosis Lainnya</h2>
+ <p class="lesson-text">Selain RME yang bergantung clathrin, ada beberapa jalur endositosis lain yang penting secara biologis.</p>
+
+ <h3 class="lesson-subheading">A. Caveolae-Mediated Endocytosis</h3>
+ <p class="lesson-text"><strong>Caveolae</strong> ("gua kecil") adalah invaginasi membran berbentuk flask, kaya akan <strong>caveolin</strong> (caveolin-1, -2, -3) dan kolesterol, serta berada di <strong>lipid rafts</strong> — domain membran yang kaya kolesterol dan sphingolipid.</p>
+ <p class="lesson-text">Fungsi caveolae:</p>
+ <ul>
+  <li><strong>Endositosis selektif</strong> — mengambil molekul tertentu, termasuk albumin, folat, dan beberapa virus (misalnya SV40).</li>
+  <li><strong>Transduksi sinyal</strong> — banyak reseptor signaling terkonsentrasi di caveolae (misalnya EGFR, reseptor insulin, eNOS).</li>
+  <li><strong>Mekanotransduksi</strong> — caveolae berperan dalam sensasi regangan mekanis pada sel endotel dan sel otot.</li>
+  <li><strong>Regulasi lipid</strong> — caveolae berperan dalam homeostasis kolesterol.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Macropinocytosis</h3>
+ <p class="lesson-text"><strong>Macropinocytosis</strong> adalah bentuk endositosis non-selektif yang mengambil cairan dalam jumlah besar. Membran plasma membentuk tonjolan luas (<em>ruffling</em>), yang kemudian "menutup" membentuk <strong>makropinosom</strong> besar (diameter $0{,}2$–$5\ \mu\mathrm{m}$).</p>
+ <p class="lesson-text">Macropinocytosis diinduksi oleh faktor pertumbuhan (misalnya EGF) atau oleh virus tertentu untuk masuk ke sel. Berperan dalam:</p>
+ <ul>
+  <li>Presentasi antigen oleh sel dendritik.</li>
+  <li>Pengambilan nutrisi pada sel yang kekurangan nutrisi (misalnya sel kanker).</li>
+  <li>Pembersihan cairan ekstraseluler.</li>
+  <li>Masuknya virus (misalnya adenovirus, virus vaccinia).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Jalur CLIC/GEEC</h3>
+ <p class="lesson-text"><strong>CLIC/GEEC</strong> (<em>clathrin-independent carrier / GPI-AP enriched early endosomal compartment</em>) adalah jalur endositosis yang tidak bergantung pada clathrin dan tidak bergantung pada caveolin. Jalur ini mengambil protein yang berlabuh GPI, protein transmembran tertentu, dan cairan. Berperan dalam daur ulang membran dan pengambilan nutrisi pada beberapa tipe sel.</p>
+
+ <h3 class="lesson-subheading">D. Endositosis yang Diinduksi oleh Ubiquitin</h3>
+ <p class="lesson-text">Beberapa reseptor, setelah diubiquitinasi, diinternalisasi melalui endositosis yang diperantarai clathrin atau jalur lain. Ini adalah mekanisme umum untuk downregulation reseptor dan degradasi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Nasib Materi yang Diendositosis</h2>
+ <p class="lesson-text">Setelah vesikel endositik terbentuk, ia berfusi dengan <strong>endosom awal</strong> (early endosome), yang merupakan stasiun sortir utama. Dari sini, materi dapat diarahkan ke beberapa jalur yang berbeda.</p>
+
+ <h3 class="lesson-subheading">A. Daur Ulang (Recycling)</h3>
+ <p class="lesson-text">Sebagian besar reseptor dan sebagian ligan didaur ulang kembali ke membran plasma. Daur ulang dapat terjadi melalui:</p>
+ <ul>
+  <li><strong>Daur ulang cepat</strong> — langsung dari endosom awal ke membran plasma, dengan waktu paruh sekitar $1$–$2$ menit.</li>
+  <li><strong>Daur ulang lambat</strong> — melalui endosom daur ulang (recycling endosome), dengan waktu paruh sekitar $10$–$30$ menit.</li>
+ </ul>
+ <p class="lesson-text">Contoh: reseptor transferrin didaur ulang secara efisien (lebih dari $100$ kali sebelum degradasi), memungkinkannya mengambil lebih banyak besi dari sirkulasi.</p>
+
+ <h3 class="lesson-subheading">B. Degradasi (Lysosomal Targeting)</h3>
+ <p class="lesson-text">Ligan yang harus didagradasi dikirim ke <strong>endosom lambat</strong> (late endosome), yang kemudian berfusi dengan lisosom membentuk <strong>lisosom</strong>. Di dalam lisosom, lingkungan asam (pH sekitar $4{,}5$–$5{,}0$) dan enzim hidrolitik (protease, lipase, nuklease, glikosidase) mencerna materi.</p>
+ <p class="lesson-text">Contoh: LDL didagradasi di lisosom untuk melepaskan kolesterol bebas; EGF dan reseptornya didagradasi setelah endositosis.</p>
+
+ <h3 class="lesson-subheading">C. Transcytosis</h3>
+ <p class="lesson-text">Pada <strong>transcytosis</strong>, materi diambil di satu sisi sel, diangkut melalui sel, dan dilepaskan di sisi yang berlawanan. Ini penting pada sel epitel dan endotel:</p>
+ <ul>
+  <li><strong>Imunoglobulin A (IgA)</strong> — ditranspor dari sisi basolateral ke sisi apikal sel epitel usus, dilepaskan ke lumen sebagai IgA sekretori.</li>
+  <li><strong>Transferin</strong> — ditranspor melintasi sawar darah–otak untuk membawa besi ke otak.</li>
+  <li><strong>Antibodi maternal</strong> — ditranspor melintasi plasenta ke janin.</li>
+  <li><strong>Insulin</strong> — ditranspor melintasi endotel untuk mencapai jaringan target.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jalur</th>
+     <th>Tujuan</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Daur ulang cepat</td>
+     <td>Kembali ke membran plasma</td>
+     <td>Reseptor transferrin</td>
+    </tr>
+    <tr>
+     <td>Daur ulang lambat</td>
+     <td>Melalui endosom daur ulang</td>
+     <td>Reseptor LDL (sebagian)</td>
+    </tr>
+    <tr>
+     <td>Degradasi</td>
+     <td>Lisosom</td>
+     <td>LDL, EGF, insulin</td>
+    </tr>
+    <tr>
+     <td>Transcytosis</td>
+     <td>Sisi berlawanan sel</td>
+     <td>IgA, transferrin (BBB)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Eksositosis: Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">A. Definisi</h3>
+ <p class="lesson-text"><strong>Eksositosis</strong> adalah proses vesikel intraseluler berfusi dengan membran plasma, melepaskan isinya ke ruang ekstraseluler. Ini adalah kebalikan dari endositosis: sementara endositosis mengambil materi dari luar, eksositosis mengeluarkan materi dari dalam.</p>
+
+ <h3 class="lesson-subheading">B. Fungsi Eksositosis</h3>
+ <ul>
+  <li><strong>Sekresi protein</strong> — hormon (insulin, glukagon, hormon pertumbuhan), enzim (pepsin, tripsin), antibodi, dan protein serum.</li>
+  <li><strong>Neurotransmisi</strong> — pelepasan neurotransmiter dari terminal saraf, dasar komunikasi saraf.</li>
+  <li><strong>Sekresi mukus</strong> — dari sel goblet dan sel mukus.</li>
+  <li><strong>Presentasi antigen</strong> — pelepasan peptida antigen yang dimuat pada MHC kelas II.</li>
+  <li><strong>Pelepasan sitokin</strong> — dari sel imun setelah aktivasi.</li>
+  <li><strong>Pembaruan membran</strong> — menyisipkan protein dan lipid baru ke membran plasma.</li>
+  <li><strong>Pembentukan sinaptik</strong> — pelepasan faktor pertumbuhan untuk sinaptogenesis.</li>
+  <li><strong>Regulasi hormon dan signaling</strong> — pelepasan hormon dan faktor pertumbuhan sesuai kebutuhan.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Jalur Sekretori</h3>
+ <p class="lesson-text">Protein yang akan dieksositosis melewati jalur sekretori:</p>
+ <ol>
+  <li><strong>Retikulum endoplasma (RE)</strong> — protein disintesis oleh ribosom yang terikat pada RE, dengan signal peptide mengarahkan ke lumen RE.</li>
+  <li><strong>Retikulum endoplasma → Golgi</strong> — protein diangkut dalam vesikel COPII dari RE ke Golgi.</li>
+  <li><strong>Aparatus Golgi</strong> — protein dimodifikasi (glikosilasi, fosforilasi) dan disortir. Beberapa protein memiliki sinyal M6P (mannose-6-phosphate) yang mengarahkan ke lisosom; yang lain dikirim ke membran plasma atau sekresi.</li>
+  <li><strong>Trans-Golgi Network (TGN)</strong> — stasiun sortir utama; protein dikemas ke vesikel sesuai tujuannya.</li>
+  <li><strong>Vesikel sekretori</strong> — menuju membran plasma, baik secara konstitutif maupun setelah sinyal (lihat bagian X).</li>
+  <li><strong>Fusi dengan membran plasma</strong> — isi vesikel dilepaskan ke ruang ekstraseluler, dan lipid/protein membran vesikel bergabung dengan membran plasma.</li>
+ </ol>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IX. Mekanisme Molekuler Eksositosis</h2>
+ <p class="lesson-text">Eksositosis bukan sekadar "vesikel menempel ke membran dan berfusi". Proses ini melibatkan mesin molekuler yang sangat terorganisasi, yang memastikan fusi terjadi di tempat dan waktu yang tepat. Mesin ini paling banyak dipelajari pada vesikel sinaptik, dan komponennya sebagian besar conserved dari ragi hingga manusia.</p>
+
+ <h3 class="lesson-subheading">A. SNARE Complex</h3>
+ <p class="lesson-text"><strong>SNARE</strong> (<em>Soluble NSF Attachment Protein Receptor</em>) adalah keluarga protein yang menjadi mesin utama fusi membran. SNARE bekerja seperti "ritsleting molekuler": dua SNARE yang komplementer saling melilit, menarik membran vesikel dan membran target hingga berdekatan dan akhirnya berfusi.</p>
+ <p class="lesson-text">Ada dua kelas SNARE:</p>
+ <ul>
+  <li><strong>v-SNARE</strong> (vesicle-SNARE) — terletak di membran vesikel. Contoh utama: <strong>VAMP/synaptobrevin</strong>.</li>
+  <li><strong>t-SNARE</strong> (target-SNARE) — terletak di membran target (plasma membrane). Contoh utama: <strong>syntaxin-1</strong> dan <strong>SNAP-25</strong>.</li>
+ </ul>
+ <p class="lesson-text">Ketika v-SNARE dan t-SNARE bertemu, mereka membentuk <strong>trans-SNARE complex</strong> (atau SNAREpin), di mana keempat heliks (satu dari VAMP, satu dari syntaxin, dua dari SNAP-25) melilit membentuk struktur coiled-coil. Pelilitan ini menarik kedua membran sangat dekat (jarak sekitar $1$–$2\ \mathrm{nm}$), memicu fusi lipid.</p>
+ <p class="lesson-text">Setelah fusi, kompleks SNARE berada dalam konformasi <em>cis</em> pada membran yang telah menyatu. Untuk digunakan lagi, kompleks ini harus dipisahkan oleh protein <strong>NSF</strong> (ATPase) dengan bantuan <strong>$\alpha$-SNAP</strong> — proses yang memerlukan ATP.</p>
+
+ <h3 class="lesson-subheading">B. Kalsium sebagai Pemicu</h3>
+ <p class="lesson-text">Pada eksositosis terstimulasi (misalnya pelepasan neurotransmiter), fusi vesikel dipicu oleh lonjakan kalsium intraseluler. Sensor kalsium utama adalah <strong>synaptotagmin</strong> — protein transmembran pada vesikel yang memiliki domain C2 yang mengikat Ca$^{2+}$.</p>
+ <p class="lesson-text">Ketika Ca$^{2+}$ masuk ke terminal saraf, ia berikatan dengan synaptotagmin, yang kemudian berinteraksi dengan SNARE complex dan membran plasma. Interaksi ini memicu perubahan konformasi yang menginduksi fusi lipid. Proses ini berlangsung sangat cepat — kurang dari $1$ milidetik setelah masuknya Ca$^{2+}$.</p>
+
+ <h3 class="lesson-subheading">C. Rab GTPase</h3>
+ <p class="lesson-text"><strong>Rab GTPase</strong> adalah keluarga besar protein (>60 pada manusia) yang berperan dalam "pengalamatan" vesikel. Setiap Rab spesifik untuk organel atau jalur tertentu, dan membantu vesikel mencapai target yang tepat dengan berinteraksi dengan protein <em>tethering</em> dan <em>fusion</em>.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Rab3A</strong> — vesikel sinaptik; mengatur docking dan priming.</li>
+  <li><strong>Rab27</strong> — vesikel sekretori pada sel mast dan melanosit.</li>
+  <li><strong>Rab11</strong> — endosom daur ulang.</li>
+  <li><strong>Rab5</strong> — endosom awal.</li>
+ </ul>
+ <p class="lesson-text">Rab bekerja dalam siklus GTP/GDP: bentuk aktif (GTP-bound) berikatan dengan membran dan merekrut efektor; bentuk inaktif (GDP-bound) berada di sitosol. Regulator GEF (GTPase exchange factor) mengaktifkan Rab, sedangkan GAP (GTPase activating protein) menonaktifkannya.</p>
+
+ <h3 class="lesson-subheading">D. Protein Aksesori</h3>
+ <ul>
+  <li><strong>Complexin</strong> — mengikat SNARE complex dan mencegah fusi prematur; dilepas oleh synaptotagmin saat Ca$^{2+}$ masuk.</li>
+  <li><strong>Synaptotagmin</strong> — sensor Ca$^{2+}$ pada vesikel sinaptik.</li>
+  <li><strong>Munc13</strong> — mempromosikan priming vesikel.</li>
+  <li><strong>Munc18</strong> — mengikat syntaxin dan berperan dalam pelipatan SNARE.</li>
+  <li><strong>NSF dan $\alpha$-SNAP</strong> — memisahkan SNARE complex setelah fusi, memungkinkan daur ulang.</li>
+ </ul>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Komponen</th>
+     <th>Peran</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>v-SNARE (VAMP/synaptobrevin)</td>
+     <td>Membentuk SNARE complex, menarik membran</td>
+    </tr>
+    <tr>
+     <td>t-SNARE (syntaxin, SNAP-25)</td>
+     <td>Membentuk SNARE complex di membran target</td>
+    </tr>
+    <tr>
+     <td>Synaptotagmin</td>
+     <td>Sensor kalsium untuk fusi terstimulasi</td>
+    </tr>
+    <tr>
+     <td>Rab GTPase</td>
+     <td>Pengalamatan dan pengenalan membran target</td>
+    </tr>
+    <tr>
+     <td>Munc18</td>
+     <td>Regulasi pelipatan SNARE</td>
+    </tr>
+    <tr>
+     <td>NSF + $\alpha$-SNAP</td>
+     <td>Memisahkan SNARE setelah fusi (recycling)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Tempo fusi sinaptik:</strong> Fusi vesikel sinaptik adalah salah satu proses biologis tercepat: kurang dari $0{,}5\ \mathrm{ms}$ setelah kalsium masuk, vesikel dapat berfusi. Kecepatan ini memungkinkan neuron berkomunikasi pada frekuensi hingga ratusan Hertz, dan penting untuk proses seperti pendengaran (di mana informasi harus ditransmisikan dengan presisi mikrodetik) dan refleks cepat.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">X. Eksositosis Konstitutif vs Terstimulasi</h2>
+ <p class="lesson-text">Eksositosis dapat dibagi menjadi dua jenis berdasarkan regulasinya:</p>
+
+ <h3 class="lesson-subheading">A. Eksositosis Konstitutif</h3>
+ <p class="lesson-text">Eksositosis konstitutif terjadi secara terus-menerus, tanpa memerlukan sinyal eksternal. Vesikel terbentuk di TGN dan langsung menuju membran plasma, berfusi, dan melepaskan isinya.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Protein serum</strong> — albumin, imunoglobulin, dan protein transpor diproduksi oleh hati dan disekresikan secara konstitutif.</li>
+  <li><strong>Kolagen</strong> — disekresikan oleh fibroblas untuk membentuk matriks ekstraseluler.</li>
+  <li><strong>Protein membran</strong> — protein yang menyusun membran plasma dikirim ke permukaan secara konstitutif.</li>
+  <li><strong>Enzim lisosomal</strong> — beberapa enzim lisosomal dapat disekresikan secara konstitutif untuk fungsi ekstraseluler.</li>
+ </ul>
+ <p class="lesson-text">Eksositosis konstitutif juga berperan dalam daur ulang membran: membran vesikel yang berfusi dengan membran plasma menggantikan membran yang hilang melalui endositosis. Ini menjaga luas permukaan sel tetap konstan.</p>
+
+ <h3 class="lesson-subheading">B. Eksositosis Terstimulasi (Regulasi)</h3>
+ <p class="lesson-text">Eksositosis terstimulasi terjadi hanya setelah sinyal eksternal (misalnya hormon, neurotransmitter, atau perubahan potensial membran). Vesikel terstimulasi disimpan dalam sel (biasanya di dekat membran plasma) dan menunggu sinyal untuk berfusi.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Neurotransmiter</strong> — dari vesikel sinaptik di terminal saraf, dilepaskan setelah masuknya Ca$^{2+}$.</li>
+  <li><strong>Insulin</strong> — dari sel $\beta$ pankreas, dilepaskan setelah glukosa meningkatkan ATP/ADP ratio dan Ca$^{2+}$ intraseluler.</li>
+  <li><strong>Histamin</strong> — dari sel mast, dilepaskan setelah IgE berikatan dengan antigen.</li>
+  <li><strong>Enzim pencernaan</strong> — dari sel asinar pankreas, dilepaskan setelah stimulasi hormon CCK atau asetilkolin.</li>
+  <li><strong>Katekolamin</strong> — dari sel kromafin medula adrenal, dilepaskan setelah stimulasi asetilkolin.</li>
+  <li><strong>Faktor von Willebrand</strong> — dari badan Weibel–Palade pada sel endotel, dilepaskan setelah stimulasi.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Perbandingan</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Eksositosis Konstitutif</th>
+     <th>Eksositosis Terstimulasi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Pemicu</td>
+     <td>Tidak perlu (terus-menerus)</td>
+     <td>Sinyal (Ca$^{2+}$, hormon, dll.)</td>
+    </tr>
+    <tr>
+     <td>Kecepatan</td>
+     <td>Lambat, kontinu</td>
+     <td>Cepat, responsif</td>
+    </tr>
+    <tr>
+     <td>Penyimpanan vesikel</td>
+     <td>Tidak ada</td>
+     <td>Vesikel disimpan menunggu sinyal</td>
+    </tr>
+    <tr>
+     <td>Contoh</td>
+     <td>Albumin, kolagen</td>
+     <td>Neurotransmiter, insulin</td>
+    </tr>
+    <tr>
+     <td>Kebutuhan Ca$^{2+}$</td>
+     <td>Tidak selalu</td>
+     <td>Umumnya ya</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">XI. Aplikasi Klinis dan Toksin</h2>
+
+ <h3 class="lesson-subheading">A. Familial Hypercholesterolemia (FH)</h3>
+ <p class="lesson-text">FH adalah penyakit genetik yang disebabkan oleh mutasi pada reseptor LDL (LDLR), yang mengganggu endositosis diperantarai reseptor dari LDL. Akibatnya, LDL tidak diambil dari darah, kadar kolesterol darah meningkat drastis (bisa melebihi $500\ \mathrm{mg/dL}$), dan terjadi aterosklerosis dini. FH adalah contoh klasik bagaimana pemahaman RME berdampak pada pengobatan: statin, ezetimibe, dan inhibitor PCSK9 adalah terapi yang dikembangkan berdasarkan pemahaman jalur ini.</p>
+
+ <h3 class="lesson-subheading">B. Toksin Botulinum dan Tetanus</h3>
+ <p class="lesson-text">Toksin botulinum (dari <em>Clostridium botulinum</em>) dan toksin tetanus (dari <em>Clostridium tetani</em>) adalah protease yang memotong komponen SNARE:</p>
+ <ul>
+  <li><strong>Toksin botulinum</strong> — memotong SNAP-25, syntaxin, atau VAMP, menghambat pelepasan asetilkolin di neuromuskular junction, menyebabkan paralisis flaksid (botulisme).</li>
+  <li><strong>Toksin tetanus</strong> — memotong VAMP/synaptobrevin pada neuron inhibitorik di sumsum tulang belakang, menghambat pelepasan GABA dan glisin, menyebabkan paralisis spastik (tetanus).</li>
+ </ul>
+ <p class="lesson-text">Meskipun toksik, toksin botulinum tipe A (Botox) digunakan secara klinis untuk mengobati berbagai kondisi: blepharospasme, strabismus, distonia servikal, spastisitas otot, dan secara kosmetik untuk mengurangi kerutan wajah. Dosisnya sangat kecil, dan efeknya sementara (beberapa bulan) karena neuron perlu mensintesis ulang SNARE dan membentuk terminal baru.</p>
+
+ <h3 class="lesson-subheading">C. Diabetes Tipe 2 dan Sekresi Insulin</h3>
+ <p class="lesson-text">Sekresi insulin dari sel $\beta$ pankreas bergantung pada eksositosis terstimulasi. Pada diabetes tipe 2, sekresi insulin dapat terganggu pada berbagai tingkat: sensitivitas glukosa, metabolisme sel $\beta$, atau mesin eksositosis (SNARE, Rab, Munc13). Pemahaman mekanisme eksositosis telah mengarah pada pengembangan obat yang meningkatkan sekresi insulin (misalnya sulfonilurea, GLP-1 agonist), meskipun terapi modern lebih menekankan pada sensitivitas insulin dan pengurangan beban sel $\beta$.</p>
+
+ <h3 class="lesson-subheading">D. Penyakit Lisosomal</h3>
+ <p class="lesson-text">Banyak penyakit genetik disebabkan oleh gangguan pada enzim lisosomal, yang biasanya dikirim ke lisosom melalui jalur M6P. Contoh: penyakit Tay–Sachs, Gaucher, Niemann–Pick, dan Pompe. Pada beberapa penyakit ini, enzim yang seharusnya sampai ke lisosom malah disekresikan keluar sel, atau di degradasi sebelum mencapai lisosom. Terapi penggantian enzim (enzyme replacement therapy) berupaya memberikan enzim yang hilang melalui infus, yang kemudian diambil oleh sel melalui endositosis diperantarai reseptor M6P.</p>
+
+ <h3 class="lesson-subheading">E. Kanker dan Endositosis</h3>
+ <p class="lesson-text">Endositosis berperan dalam beberapa aspek kanker:</p>
+ <ul>
+  <li><strong>Downregulation reseptor</strong> — reseptor faktor pertumbuhan (EGFR, HER2) diinternalisasi setelah aktivasi. Overekspresi atau mutasi yang mencegah endositosis dapat meningkatkan signaling dan mendorong kanker.</li>
+  <li><strong>Nutrisi</strong> — sel kanker dapat meningkatkan macropinocytosis untuk mengambil nutrisi dari lingkungan, terutama saat kekurangan glukosa.</li>
+  <li><strong>Resistensi obat</strong> — beberapa sel kanker mengurangi penyerapan obat melalui penurunan endositosis atau meningkatkan efluks melalui pompa ABC.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">F. Virus dan Endositosis</h3>
+ <p class="lesson-text">Banyak virus masuk ke sel melalui endositosis:</p>
+ <ul>
+  <li><strong>Influenza</strong> — masuk melalui endositosis diperantarai clathrin; lingkungan asam di endosom memicu fusi membran virus dengan membran endosom, melepaskan genom ke sitoplasma.</li>
+  <li><strong>HIV</strong> — masuk melalui fusi langsung dengan membran plasma (bukan endositosis) setelah berikatan dengan CD4 dan koreseptor CCR5/CXCR4.</li>
+  <li><strong>SARS-CoV-2</strong> — masuk melalui dua jalur: fusi langsung di membran plasma (jalur TMPRSS2) atau endositosis (jalur cathepsin L di endosom).</li>
+  <li><strong>SV40</strong> — masuk melalui caveolae-mediated endocytosis.</li>
+  <li><strong>Adenovirus</strong> — masuk melalui endositosis diperantarai clathrin, tetapi kemudian melarikan diri dari endosom sebelum sampai ke lisosom.</li>
+ </ul>
+
+ <div class="lesson-note">
+  <p class="lesson-text"><strong>Vaksin mRNA dan endositosis:</strong> Vaksin mRNA (misalnya Pfizer-BioNTech dan Moderna COVID-19) dikemas dalam nanopartikel lipid (LNP) yang diinternalisasi oleh sel melalui endositosis. Setelah berada di endosom, mRNA harus "melarikan diri" ke sitoplasma untuk diterjemahkan oleh ribosom. Desain LNP mencakup komponen ionizable lipid yang merespons pH asam endosom, memicu pelepasan mRNA ke sitoplasma. Ini adalah contoh bagaimana pemahaman endositosis dan pH intraseluler menghasilkan teknologi medis yang mengubah dunia.</p>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira endositosis sama dengan fagositosis.</strong> Fagositosis adalah <em>salah satu jenis</em> endositosis, khusus untuk partikel besar. Endositosis mencakup juga pinositosis, RME, caveolae, macropinocytosis, dan lainnya.</li>
+  <li><strong>Mengira pinositosis selektif.</strong> Pinositosis adalah non-selektif — semua molekul dalam cairan yang terperangkap ikut masuk. Selektivitas dicapai melalui reseptor spesifik (RME), bukan pinositosis.</li>
+  <li><strong>Mengira clathrin adalah satu-satunya protein yang membentuk vesikel endositosis.</strong> Clathrin adalah yang paling banyak dipelajari, tetapi ada juga caveolin, CLIC/GEEC, dan jalur lain.</li>
+  <li><strong>Mengira endositosis selalu berakhir di lisosom.</strong> Banyak reseptor dan ligan didaur ulang ke membran plasma. Hanya sebagian yang diarahkan ke lisosom untuk degradasi.</li>
+  <li><strong>Mengira eksositosis selalu terstimulasi.</strong> Ada juga eksositosis konstitutif yang berlangsung terus-menerus tanpa sinyal (misalnya sekresi albumin oleh hati).</li>
+  <li><strong>Mengira SNARE hanya ditemukan di neuron.</strong> SNARE ditemukan di semua sel eukariot dan terlibat dalam hampir semua fusi membran intraseluler (Golgi, endosom, lisosom, dll.).</li>
+  <li><strong>Mengira synaptotagmin adalah SNARE.</strong> Synaptotagmin adalah sensor kalsium, bukan SNARE. Ia berinteraksi dengan SNARE, tetapi fungsinya berbeda.</li>
+  <li><strong>Mengira kalsium selalu diperlukan untuk eksositosis.</strong> Eksositosis konstitutif umumnya tidak memerlukan kalsium, sedangkan eksositosis terstimulasi hampir selalu memerlukan kalsium.</li>
+  <li><strong>Mengira toksin botulinum hanya memotong satu SNARE.</strong> Toksin botulinum memiliki beberapa serotipe (A, B, C, D, E, F, G), masing-masing memotong SNARE yang berbeda (SNAP-25, syntaxin, atau VAMP). Efeknya bergantung pada serotipe.</li>
+  <li><strong>Mengira endositosis hanya untuk mengambil nutrisi.</strong> Endositosis juga berperan dalam signaling, presentasi antigen, downregulation reseptor, daur ulang membran, dan masuknya patogen.</li>
+  <li><strong>Mengira vesikel endositik langsung menuju lisosom.</strong> Vesikel endositik berfusi dengan endosom awal dulu, kemudian endosom lambat, baru kemudian lisosom. Setiap tahap melibatkan protein dan pH yang berbeda.</li>
+  <li><strong>Mengira macropinocytosis sama dengan fagositosis.</strong> Meskipun keduanya melibatkan aktin, fagositosis menelan partikel besar secara selektif (melalui reseptor), sedangkan macropinocytosis mengambil cairan secara non-selektif.</li>
+  <li><strong>Mengira eksositosis hanya untuk melepaskan isi vesikel.</strong> Eksositosis juga menyisipkan lipid dan protein baru ke membran plasma, berperan dalam pembaruan membran.</li>
+  <li><strong>Mengira dynamin hanya terlibat dalam endositosis.</strong> Dynamin juga terlibat dalam beberapa bentuk eksositosis dan dalam pembentukan vesikel dari organel lain (misalnya dari Golgi).</li>
+  <li><strong>Mengira penyakit lisosomal hanya disebabkan oleh defisiensi enzim.</strong> Meskipun banyak penyakit lisosomal disebabkan oleh defisiensi enzim, ada juga yang disebabkan oleh cacat pada transporter membran lisosom, protein targeting (M6P), atau protein aksesori.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Endositosis</strong> adalah pengambilan materi dari luar sel melalui pembentukan vesikel dari membran plasma. <strong>Eksositosis</strong> adalah pengeluaran materi dari dalam sel melalui fusi vesikel dengan membran plasma.</li>
+  <li>Fungsi endositosis: nutrisi, downregulation reseptor, pertahanan imun, daur ulang membran, transduksi sinyal.</li>
+  <li>Fungsi eksositosis: sekresi protein, neurotransmisi, sekresi hormon, presentasi antigen, pembaruan membran, pembentukan sinaptik.</li>
+  <li><strong>Fagositosis</strong> — penelanan partikel besar (bakteri, sel mati) oleh fagosit profesional (makrofag, neutrofil), melibatkan aktin dan pseudopodia.</li>
+  <li><strong>Pinositosis</strong> — pengambilan cairan non-selektif, vesikel kecil, berlangsung terus-menerus.</li>
+  <li><strong>Endositosis diperantarai reseptor (RME)</strong> — endositosis selektif melalui reseptor spesifik, umumnya menggunakan clathrin. Contoh: LDL, transferrin, insulin, EGF.</li>
+  <li><strong>Clathrin-coated pits</strong> dibentuk oleh clathrin dan adaptor AP2; dynamin memotong leher vesikel; uncoating memerlukan Hsc70 dan auxilin.</li>
+  <li><strong>Jalur endositosis lain</strong>: caveolae (caveolin, lipid rafts), macropinocytosis (ruffling), CLIC/GEEC (non-clathrin, non-caveolin).</li>
+  <li><strong>Nasib endosom</strong>: daur ulang cepat (ke membran plasma), daur ulang lambat (melalui recycling endosome), degradasi (ke lisosom), atau transcytosis (ke sisi berlawanan sel).</li>
+  <li><strong>Eksositosis</strong> melibatkan jalur sekretori (RE → Golgi → TGN → vesikel → membran plasma).</li>
+  <li><strong>SNARE complex</strong> (v-SNARE VAMP + t-SNARE syntaxin/SNAP-25) adalah mesin utama fusi; <strong>synaptotagmin</strong> adalah sensor kalsium; <strong>Rab GTPase</strong> berperan dalam pengalamatan; <strong>NSF/α-SNAP</strong> memisahkan SNARE setelah fusi.</li>
+  <li><strong>Eksositosis konstitutif</strong> berlangsung terus-menerus (albumin, kolagen); <strong>eksositosis terstimulasi</strong> memerlukan sinyal (neurotransmiter, insulin).</li>
+  <li><strong>Aplikasi klinis</strong>: familial hypercholesterolemia (mutasi LDLR), toksin botulinum (memotong SNARE, menyebabkan botulisme; juga digunakan sebagai Botox), toksin tetanus (memotong VAMP, menyebabkan tetanus), diabetes (gangguan sekresi insulin), penyakit lisosomal (gangguan targeting enzim), dan vaksin mRNA (endositosis LNP).</li>
+  <li>Endositosis dan eksositosis bekerja bersama untuk mempertahankan homeostasis membran plasma, pertukaran materi, dan komunikasi sel dengan lingkungannya.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
