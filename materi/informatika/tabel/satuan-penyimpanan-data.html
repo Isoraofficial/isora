@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel Satuan Penyimpanan Data — Informatika</title>
+<meta name="description" content="Tabel satuan penyimpanan data: Bit, Byte, KB, MB, GB, TB, PB, hingga YB, beserta perbedaan standar Desimal (SI) dan Biner (IEC).">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main>
+<h1 class="title-page-mid">Tabel Satuan Penyimpanan Data</h1>
+
+<p class="lesson-text" style="text-align:center; margin-bottom:1rem;">
+  Kapasitas penyimpanan digital diukur dalam satuan byte dan kelipatannya.<br>
+  Terdapat dua standar konversi yang umum digunakan: <strong>Desimal (SI)</strong> berbasis kelipatan $1.000$, dan <strong>Biner (IEC)</strong> berbasis kelipatan $1.024$.
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">A. Satuan Utama Penyimpanan Data</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Satuan</th>
+<th>Simbol</th>
+<th>Standar Desimal (SI)</th>
+<th>Standar Biner (IEC)</th>
+<th>Perkiraan Kapasitas Fisik</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Bit</strong> (Binary Digit)</td><td>$\text{b}$</td><td>$1$ atau $0$</td><td>$1$ atau $0$</td><td>Satuan data terkecil (sinyal digital).</td></tr>
+<tr><td><strong>Byte</strong></td><td>$\text{B}$</td><td>$8\ \text{bit}$</td><td>$8\ \text{bit}$</td><td>Menyimpan 1 karakter ASCII (misal: 'A' atau '1').</td></tr>
+<tr><td><strong>Kilobyte / Kibibyte</strong></td><td>$\text{KB}$ / $\text{KiB}$</td><td>$1.000\ \text{B}$ ($10^3$)</td><td>$1.024\ \text{B}$ ($2^{10}$)</td><td>Satu halaman teks tanpa gambar.</td></tr>
+<tr><td><strong>Megabyte / Mebibyte</strong></td><td>$\text{MB}$ / $\text{MiB}$</td><td>$1.000.000\ \text{B}$ ($10^6$)</td><td>$1.048.576\ \text{B}$ ($2^{20}$)</td><td>File dokumen Word atau foto resolusi rendah.</td></tr>
+<tr><td><strong>Gigabyte / Gibibyte</strong></td><td>$\text{GB}$ / $\text{GiB}$</td><td>$10^9\ \text{B}$</td><td>$2^{30}\ \text{B}$</td><td>Video definisi standar (1 jam) atau sistem operasi.</td></tr>
+<tr><td><strong>Terabyte / Tebibyte</strong></td><td>$\text{TB}$ / $\text{TiB}$</td><td>$10^{12}\ \text{B}$</td><td>$2^{40}\ \text{B}$</td><td>Hard disk eksternal konsumen atau server skala kecil.</td></tr>
+<tr><td><strong>Petabyte / Pebibyte</strong></td><td>$\text{PB}$ / $\text{PiB}$</td><td>$10^{15}\ \text{B}$</td><td>$2^{50}\ \text{B}$</td><td>Pusat data besar (Data Center) atau total data Google.</td></tr>
+<tr><td><strong>Exabyte / Exbibyte</strong></td><td>$\text{EB}$ / $\text{EiB}$</td><td>$10^{18}\ \text{B}$</td><td>$2^{60}\ \text{B}$</td><td>Seluruh data internet yang dibuat dalam beberapa tahun.</td></tr>
+<tr><td><strong>Zettabyte / Zebibyte</strong></td><td>$\text{ZB}$ / $\text{ZiB}$</td><td>$10^{21}\ \text{B}$</td><td>$2^{70}\ \text{B}$</td><td>Total data digital dunia pada tahun 2010-an.</td></tr>
+<tr><td><strong>Yottabyte / Yobibyte</strong></td><td>$\text{YB}$ / $\text{YiB}$</td><td>$10^{24}\ \text{B}$</td><td>$2^{80}\ \text{B}$</td><td>Kapasitas ekstrem; mendekati jumlah informasi di alam semesta.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">B. Mengapa Ada Perbedaan SI vs IEC?</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Standar Desimal (SI / $Base-10$)</th>
+<th>Standar Biner (IEC / $Base-2$)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Kelipatan</td><td>$1.000$ (seperti Kilometer)</td><td>$1.024$ ($2^{10}$, karena sistem biner)</td></tr>
+<tr><td>Penamaan</td><td>KB, MB, GB, TB</td><td>KiB, MiB, GiB, TiB</td></tr>
+<tr><td>Pengguna</td><td>Pabrikan perangkat keras (HDD, SSD, Flashdisk)</td><td>Sistem Operasi (Windows, Linux, macOS)</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:1rem;">
+  <strong>Studi Kasus:</strong> Mengapa Hard Disk 500 GB di toko terbaca sebagai ± 465 GB di Windows?<br>
+  Pabrikan HDD menggunakan standar SI ($500\ \text{GB} = 500.000.000.000\ \text{Byte}$). Namun, Windows menghitungnya menggunakan standar Biner (meskipun masih menuliskan label "GB"). Jadi: $500.000.000.000 / 1.073.741.824 \approx 465{,}6\ \text{GiB}$.
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">C. Satuan Kecepatan Transfer Data</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Satuan</th>
+<th>Simbol</th>
+<th>Nilai</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Bit per second</strong></td><td>$\text{bps}$</td><td>$1\ \text{bit/detik}$</td><td>Satuan dasar kecepatan transfer data jaringan.</td></tr>
+<tr><td><strong>Kilobit per second</strong></td><td>$\text{Kbps}$</td><td>$1.000\ \text{bps}$</td><td>Kecepatan jaringan era dial-up.</td></tr>
+<tr><td><strong>Megabit per second</strong></td><td>$\text{Mbps}$</td><td>$1.000.000\ \text{bps}$</td><td>Kecepatan internet rumah (misal: paket 20 Mbps).</td></tr>
+<tr><td><strong>Gigabit per second</strong></td><td>$\text{Gbps}$</td><td>$1.000.000.000\ \text{bps}$</td><td>Jaringan fiber optic, LAN modern, koneksi 5G.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:1rem;">
+  <strong>Penting:</strong> Perhatikan perbedaan huruf besar dan kecil! <strong>$\text{b}$ (bit)</strong> digunakan untuk kecepatan jaringan (Mbps). <strong>$\text{B}$ (Byte)</strong> digunakan untuk ukuran file (MB).<br>
+  Kecepatan internet $100\ \text{Mbps}$ setara dengan kecepatan unduh maksimal $12{,}5\ \text{MB/detik}$ (karena $100 / 8 = 12{,}5$).
+</p>
+
+</main>
+
+</body>
+</html>

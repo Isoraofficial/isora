@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel Kompleksitas Algoritma (Big O) — Informatika</title>
+<meta name="description" content="Tabel kompleksitas waktu algoritma (Big O Notation): urutan efisiensi, algoritma sorting, searching, dan operasi struktur data.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main>
+<h1 class="title-page-mid">Tabel Kompleksitas Algoritma</h1>
+
+<p class="lesson-text" style="text-align:center; margin-bottom:1rem;">
+  <strong>Kompleksitas Algoritma</strong> (Notasi Big O) adalah cara untuk mengukur seberapa efisien suatu algoritma dalam hal waktu eksekusi atau penggunaan memori seiring bertambahnya ukuran input ($n$).
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">A. Urutan Kompleksitas (Tingkat Efisiensi)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Notasi Big O</th>
+<th>Nama</th>
+<th>Tingkat Efisiensi</th>
+<th>Contoh Kasus / Algoritma</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$\mathcal{O}(1)$</td><td>Konstan</td><td>Sangat Baik</td><td>Mengakses elemen array berdasarkan indeks, insert di awal Linked List.</td></tr>
+<tr><td>$\mathcal{O}(\log n)$</td><td>Logaritmik</td><td>Baik</td><td>Binary Search, operasi pada Balanced Binary Search Tree (BST).</td></tr>
+<tr><td>$\mathcal{O}(n)$</td><td>Linear</td><td>Cukup</td><td>Linear Search, iterasi satu kali (loop) pada array berukuran $n$.</td></tr>
+<tr><td>$\mathcal{O}(n \log n)$</td><td>Linearitmik</td><td>Menengah</td><td>Merge Sort, Quick Sort (rata-rata), Heap Sort.</td></tr>
+<tr><td>$\mathcal{O}(n^2)$</td><td>Kuadratik</td><td>Buruk</td><td>Bubble Sort, Selection Sort, Insertion Sort, nested loop (loop di dalam loop).</td></tr>
+<tr><td>$\mathcal{O}(2^n)$</td><td>Eksponensial</td><td>Sangat Buruk</td><td>Menyelesaikan masalah Knapsack 0/1 dengan cara brute-force, rekursi Fibonacci naif.</td></tr>
+<tr><td>$\mathcal{O}(n!)$</td><td>Faktorial</td><td>Terburuk</td><td>Menyelesaikan Travelling Salesman Problem (TSP) dengan brute-force.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">B. Kompleksitas Algoritma Pengurutan (Sorting)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Algoritma</th>
+<th>Best Case ($\Omega$)</th>
+<th>Average Case ($\Theta$)</th>
+<th>Worst Case ($\mathcal{O}$)</th>
+<th>Stabil?</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Bubble Sort</strong></td><td>$\mathcal{O}(n)$</td><td>$\mathcal{O}(n^2)$</td><td>$\mathcal{O}(n^2)$</td><td>Ya</td></tr>
+<tr><td><strong>Selection Sort</strong></td><td>$\mathcal{O}(n^2)$</td><td>$\mathcal{O}(n^2)$</td><td>$\mathcal{O}(n^2)$</td><td>Tidak</td></tr>
+<tr><td><strong>Insertion Sort</strong></td><td>$\mathcal{O}(n)$</td><td>$\mathcal{O}(n^2)$</td><td>$\mathcal{O}(n^2)$</td><td>Ya</td></tr>
+<tr><td><strong>Merge Sort</strong></td><td>$\mathcal{O}(n \log n)$</td><td>$\mathcal{O}(n \log n)$</td><td>$\mathcal{O}(n \log n)$</td><td>Ya</td></tr>
+<tr><td><strong>Quick Sort</strong></td><td>$\mathcal{O}(n \log n)$</td><td>$\mathcal{O}(n \log n)$</td><td>$\mathcal{O}(n^2)$</td><td>Tidak</td></tr>
+<tr><td><strong>Heap Sort</strong></td><td>$\mathcal{O}(n \log n)$</td><td>$\mathcal{O}(n \log n)$</td><td>$\mathcal{O}(n \log n)$</td><td>Tidak</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">C. Kompleksitas Algoritma Pencarian (Searching)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Algoritma</th>
+<th>Struktur Data</th>
+<th>Kompleksitas Waktu</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Linear Search</strong></td><td>Array (tidak terurut)</td><td>$\mathcal{O}(n)$</td><td>Memeriksa setiap elemen satu per satu dari awal hingga akhir.</td></tr>
+<tr><td><strong>Binary Search</strong></td><td>Array (terurut)</td><td>$\mathcal{O}(\log n)$</td><td>Membagi dua ruang pencarian setiap kali iterasi. Syarat: data harus terurut.</td></tr>
+<tr><td><strong>Hash Table Lookup</strong></td><td>Hash Table</td><td>$\mathcal{O}(1)$ (rata-rata)</td><td>Menggunakan fungsi hash untuk langsung menuju ke lokasi data.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">D. Kompleksitas Operasi Struktur Data</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Struktur Data</th>
+<th>Akses (Access)</th>
+<th>Pencarian (Search)</th>
+<th>Penyisipan (Insert)</th>
+<th>Penghapusan (Delete)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Array</strong></td><td>$\mathcal{O}(1)$</td><td>$\mathcal{O}(n)$</td><td>$\mathcal{O}(n)$</td><td>$\mathcal{O}(n)$</td></tr>
+<tr><td><strong>Linked List</strong></td><td>$\mathcal{O}(n)$</td><td>$\mathcal{O}(n)$</td><td>$\mathcal{O}(1)$</td><td>$\mathcal{O}(1)$</td></tr>
+<tr><td><strong>Hash Table</strong></td><td>—</td><td>$\mathcal{O}(1)$</td><td>$\mathcal{O}(1)$</td><td>$\mathcal{O}(1)$</td></tr>
+<tr><td><strong>Binary Search Tree (BST)</strong></td><td>$\mathcal{O}(\log n)$</td><td>$\mathcal{O}(\log n)$</td><td>$\mathcal{O}(\log n)$</td><td>$\mathcal{O}(\log n)$</td></tr>
+</tbody>
+</table>
+</div>
+<p class="lesson-text" style="margin-top:0.5rem;">
+  <em>*Catatan: Kompleksitas pada BST di atas mengasumsikan pohon dalam keadaan seimbang (Balanced). Jika tidak seimbang (skewed), kompleksitasnya bisa memburuk menjadi $\mathcal{O}(n)$.</em>
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">E. Simbol Notasi Asimtotik</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Notasi</th>
+<th>Nama</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>$\mathcal{O}$ (Big O)</strong></td><td>Upper Bound (Batas Atas)</td><td>Menunjukkan skenario <strong>terburuk (Worst Case)</strong> — batas maksimum waktu yang dibutuhkan algoritma.</td></tr>
+<tr><td><strong>$\Omega$ (Big Omega)</strong></td><td>Lower Bound (Batas Bawah)</td><td>Menunjukkan skenario <strong>terbaik (Best Case)</strong> — batas minimum waktu yang dibutuhkan algoritma.</td></tr>
+<tr><td><strong>$\Theta$ (Big Theta)</strong></td><td>Tight Bound (Batas Ketat)</td><td>Menunjukkan skenario <strong>rata-rata (Average Case)</strong> — jika batas atas dan batas bawah sama.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:1rem;">
+  <strong>Catatan:</strong>
+</p>
+<ul>
+  <li>Simbol $n$ menyatakan ukuran input (misal: jumlah elemen dalam array).</li>
+  <li>Konstanta selalu diabaikan dalam Notasi Big O. Contoh: $\mathcal{O}(2n)$ disederhanakan menjadi $\mathcal{O}(n)$; $\mathcal{O}(n/2)$ menjadi $\mathcal{O}(n)$.</li>
+  <li>Hanya suku dengan pertumbuhan tercepat yang dipertahankan. Contoh: $\mathcal{O}(n^2 + n + 5)$ disederhanakan menjadi $\mathcal{O}(n^2)$.</li>
+  <li>Algoritma <em>Stabil</em> (pada kolom Sorting) berarti algoritma tersebut mempertahankan urutan relatif elemen yang memiliki nilai sama.</li>
+</ul>
+
+</main>
+
+</body>
+</html>

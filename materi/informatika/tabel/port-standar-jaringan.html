@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel Port Standar Jaringan — Informatika</title>
+<meta name="description" content="Tabel port standar jaringan komputer (well-known ports): nomor port, protokol transport (TCP/UDP), dan layanan yang berjalan di atasnya.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main>
+<h1 class="title-page-mid">Tabel Port Standar Jaringan</h1>
+
+<p class="lesson-text" style="text-align:center; margin-bottom:1rem;">
+  <strong>Port Number</strong> adalah angka 16-bit ($0 - 65535$) yang digunakan untuk mengidentifikasi aplikasi atau layanan spesifik pada suatu perangkat.<br>
+  Port <strong>0–1023</strong> disebut <em>Well-Known Ports</em> (Port Standar) yang telah ditetapkan oleh IANA untuk layanan umum.
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">A. Port Standar (Well-Known Ports: 0–1023)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Protokol Transport</th>
+<th>Layanan / Aplikasi</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+
+<tr><td colspan="4"><strong>Web &amp; Internet</strong></td></tr>
+<tr><td><strong>$80$</strong></td><td>TCP</td><td><strong>HTTP</strong> (Hypertext Transfer Protocol)</td><td>Layanan web standar (tidak terenkripsi).</td></tr>
+<tr><td><strong>$443$</strong></td><td>TCP</td><td><strong>HTTPS</strong> (HTTP Secure)</td><td>Layanan web aman (terenkripsi via SSL/TLS).</td></tr>
+<tr><td><strong>$8080$</strong></td><td>TCP</td><td>HTTP Alternatif</td><td>Sering digunakan sebagai proxy atau web server alternatif (bukan well-known, tapi sangat umum).</td></tr>
+
+<tr><td colspan="4"><strong>Remote Access &amp; File Transfer</strong></td></tr>
+<tr><td><strong>$20$</strong></td><td>TCP</td><td><strong>FTP</strong> (Data)</td><td>Saluran transfer data pada File Transfer Protocol.</td></tr>
+<tr><td><strong>$21$</strong></td><td>TCP</td><td><strong>FTP</strong> (Control)</td><td>Saluran kontrol (perintah) pada File Transfer Protocol.</td></tr>
+<tr><td><strong>$22$</strong></td><td>TCP</td><td><strong>SSH</strong> (Secure Shell) / SFTP</td><td>Akses jarak jauh dan transfer file yang terenkripsi.</td></tr>
+<tr><td><strong>$23$</strong></td><td>TCP</td><td><strong>Telnet</strong></td><td>Akses jarak jauh tanpa enkripsi (sudah usang dan tidak aman).</td></tr>
+<tr><td><strong>$3389$</strong></td><td>TCP / UDP</td><td><strong>RDP</strong> (Remote Desktop Protocol)</td><td>Remote desktop Windows (bukan well-known, tapi sering dipakai).</td></tr>
+
+<tr><td colspan="4"><strong>Email</strong></td></tr>
+<tr><td><strong>$25$</strong></td><td>TCP</td><td><strong>SMTP</strong> (Simple Mail Transfer Protocol)</td><td>Pengiriman email antar server.</td></tr>
+<tr><td><strong>$110$</strong></td><td>TCP</td><td><strong>POP3</strong> (Post Office Protocol v3)</td><td>Mengunduh email dari server ke perangkat lokal.</td></tr>
+<tr><td><strong>$143$</strong></td><td>TCP</td><td><strong>IMAP</strong> (Internet Message Access Protocol)</td><td>Mengakses dan menyinkronkan email langsung di server.</td></tr>
+<tr><td><strong>$465$</strong></td><td>TCP</td><td>SMTP (SSL)</td><td>Pengiriman email terenkripsi menggunakan SSL.</td></tr>
+<tr><td><strong>$587$</strong></td><td>TCP</td><td>SMTP (TLS)</td><td>Pengiriman email terenkripsi menggunakan STARTTLS (standar modern).</td></tr>
+<tr><td><strong>$993$</strong></td><td>TCP</td><td>IMAP (SSL)</td><td>Akses email IMAP yang terenkripsi.</td></tr>
+<tr><td><strong>$995$</strong></td><td>TCP</td><td>POP3 (SSL)</td><td>Mengunduh email POP3 yang terenkripsi.</td></tr>
+
+<tr><td colspan="4"><strong>Jaringan &amp; Infrastruktur</strong></td></tr>
+<tr><td><strong>$53$</strong></td><td>UDP / TCP</td><td><strong>DNS</strong> (Domain Name System)</td><td>Menerjemahkan nama domain ke IP. Umumnya UDP, menggunakan TCP untuk transfer zona.</td></tr>
+<tr><td><strong>$67$</strong></td><td>UDP</td><td><strong>DHCP</strong> (Server)</td><td>Server yang membagikan alamat IP secara otomatis.</td></tr>
+<tr><td><strong>$68$</strong></td><td>UDP</td><td><strong>DHCP</strong> (Client)</td><td>Klien yang menerima alamat IP dari server DHCP.</td></tr>
+<tr><td><strong>$123$</strong></td><td>UDP</td><td><strong>NTP</strong> (Network Time Protocol)</td><td>Sinkronisasi waktu antar perangkat jaringan.</td></tr>
+<tr><td><strong>$161$</strong></td><td>UDP</td><td><strong>SNMP</strong> (Simple Network Management Protocol)</td><td>Pemantauan dan pengelolaan perangkat jaringan (router, switch).</td></tr>
+<tr><td><strong>$162$</strong></td><td>UDP</td><td>SNMP Trap</td><td>Notifikasi (trap) dari perangkat jaringan ke sistem monitoring.</td></tr>
+
+<tr><td colspan="4"><strong>Database &amp; Layanan Khusus</strong></td></tr>
+<tr><td><strong>$1433$</strong></td><td>TCP</td><td><strong>Microsoft SQL Server</strong></td><td>Layanan database SQL Server (bukan well-known).</td></tr>
+<tr><td><strong>$3306$</strong></td><td>TCP</td><td><strong>MySQL / MariaDB</strong></td><td>Layanan database MySQL (bukan well-known).</td></tr>
+<tr><td><strong>$5432$</strong></td><td>TCP</td><td><strong>PostgreSQL</strong></td><td>Layanan database PostgreSQL (bukan well-known).</td></tr>
+<tr><td><strong>$6379$</strong></td><td>TCP</td><td><strong>Redis</strong></td><td>Layanan penyimpanan data in-memory (bukan well-known).</td></tr>
+<tr><td><strong>$27017$</strong></td><td>TCP</td><td><strong>MongoDB</strong></td><td>Layanan database NoSQL MongoDB (bukan well-known).</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">B. Kategori Rentang Port Number (IANA)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Rentang Port</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Well-Known Ports</strong></td><td>$0 - 1023$</td><td>Ditetapkan oleh IANA untuk protokol dan layanan standar (membutuhkan hak akses administrator/root).</td></tr>
+<tr><td><strong>Registered Ports</strong></td><td>$1024 - 49151$</td><td>Dapat didaftarkan oleh pengguna atau perusahaan untuk aplikasi spesifik mereka (misal: MySQL 3306).</td></tr>
+<tr><td><strong>Dynamic / Private Ports</strong></td><td>$49152 - 65535$</td><td>Disebut juga <em>Ephemeral Ports</em>, digunakan secara sementara oleh klien saat membuat koneksi keluar.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:1rem;">
+  <strong>Catatan:</strong>
+</p>
+<ul>
+  <li><strong>IANA</strong> (<em>Internet Assigned Numbers Authority</em>) adalah organisasi yang mengelola alokasi port number secara global.</li>
+  <li>Sebuah port bisa menggunakan protokol <strong>TCP</strong>, <strong>UDP</strong>, atau keduanya. Port yang sama dapat digunakan pada TCP dan UDP secara bersamaan tanpa konflik (misal: DNS menggunakan port 53 untuk TCP dan UDP).</li>
+  <li><strong>Ephemeral Ports</strong> (Port Dinamis) diberikan secara acak oleh sistem operasi klien saat membuka koneksi keluar (misal: saat browser mengakses web). Contoh: browser menggunakan port acak seperti 54321 untuk terhubung ke port 443 server.</li>
+  <li>Memahami port sangat penting untuk konfigurasi <strong>Firewall</strong> (memblokir atau membuka port tertentu) dan <strong>Port Forwarding</strong> pada router.</li>
+</ul>
+
+</main>
+
+</body>
+</html>

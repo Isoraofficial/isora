@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel Struktur Data — Informatika</title>
+<meta name="description" content="Tabel struktur data: klasifikasi, perbandingan Array vs Linked List, Stack vs Queue, dan jenis-jenis Tree beserta kompleksitasnya.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main>
+<h1 class="title-page-mid">Tabel Struktur Data</h1>
+
+<p class="lesson-text" style="text-align:center; margin-bottom:1rem;">
+  <strong>Struktur data</strong> adalah cara menyimpan, mengorganisasi, dan mengelola data di dalam memori komputer agar dapat diakses dan dimodifikasi secara efisien.<br>
+  Struktur data dibagi menjadi dua kategori utama: <strong>Linear</strong> (berurutan) dan <strong>Non-Linear</strong> (hierarkis/jaringan).
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">A. Klasifikasi Struktur Data</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Struktur Data</th>
+<th>Kategori</th>
+<th>Prinsip Kerja</th>
+<th>Contoh Penggunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Array</strong></td><td>Linear</td><td>Elemen berjenis sama disimpan dalam blok memori yang berurutan (kontigu).</td><td>Menyimpan daftar nilai, tabel matriks, buffer gambar.</td></tr>
+<tr><td><strong>Linked List</strong></td><td>Linear</td><td>Elemen (Node) tersebar di memori, saling terhubung melalui <em>pointer</em>.</td><td>Implementasi Stack/Queue, fitur <em>Undo/Redo</em>, manajemen memori dinamis.</td></tr>
+<tr><td><strong>Stack</strong></td><td>Linear</td><td><strong>LIFO</strong> (<em>Last In, First Out</em>): Data yang terakhir masuk adalah yang pertama keluar.</td><td>Fitur <em>Back/Forward</em> browser, evaluasi ekspresi matematika, pemanggilan fungsi (Call Stack).</td></tr>
+<tr><td><strong>Queue</strong></td><td>Linear</td><td><strong>FIFO</strong> (<em>First In, First Out</em>): Data yang pertama masuk adalah yang pertama keluar.</td><td>Antrean printer, penjadwalan proses CPU, antrean pesan (Message Queue).</td></tr>
+<tr><td><strong>Hash Table</strong></td><td>Asosiatif</td><td>Menyimpan pasangan <em>Key-Value</em> menggunakan fungsi <em>hash</em> untuk menentukan indeks.</td><td>Implementasi Dictionary/Object, database caching, pengindeksan data.</td></tr>
+<tr><td><strong>Tree</strong></td><td>Non-Linear</td><td>Struktur hierarkis dengan elemen <em>Root</em> (akar), <em>Branch</em> (cabang), dan <em>Leaf</em> (daun).</td><td>Sistem file direktori, DOM pada HTML, indeks database (B-Tree).</td></tr>
+<tr><td><strong>Graph</strong></td><td>Non-Linear</td><td>Kumpulan simpul (<em>Vertex</em>) yang dihubungkan oleh sisi (<em>Edge</em>), dapat berarah atau tidak.</td><td>Peta navigasi (Google Maps), jaringan sosial, rekomendasi teman.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">B. Perbandingan Array vs Linked List</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Array</th>
+<th>Linked List</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Ukuran Memori</strong></td><td>Statis (tetap saat dibuat).</td><td>Dinamis (dapat bertambah/berkurang).</td></tr>
+<tr><td><strong>Alokasi Memori</strong></td><td>Kontigu (bersebelahan).</td><td>Non-kontigu (terpencar, menggunakan pointer).</td></tr>
+<tr><td><strong>Akses Elemen</strong></td><td>$\mathcal{O}(1)$ — Akses langsung via indeks.</td><td>$\mathcal{O}(n)$ — Harus menelusuri dari awal (Head).</td></tr>
+<tr><td><strong>Penyisipan/Penghapusan</strong></td><td>$\mathcal{O}(n)$ — Harus menggeser elemen lain.</td><td>$\mathcal{O}(1)$ — Jika posisi node sudah diketahui (hanya mengubah pointer).</td></tr>
+<tr><td><strong>Kelebihan Memori</strong></td><td>Hemat memori (tanpa pointer).</td><td>Butuh memori ekstra untuk menyimpan pointer.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">C. Perbandingan Stack vs Queue</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Stack</th>
+<th>Queue</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Prinsip</strong></td><td>LIFO (Last In, First Out)</td><td>FIFO (First In, First Out)</td></tr>
+<tr><td><strong>Ujung Operasi</strong></td><td>Hanya di satu ujung (Top / Atas).</td><td>Di dua ujung berbeda (Front / Depan &amp; Rear / Belakang).</td></tr>
+<tr><td><strong>Operasi Utama</strong></td><td><code>Push</code> (Tambah), <code>Pop</code> (Hapus), <code>Peek</code> (Lihat).</td><td><code>Enqueue</code> (Tambah), <code>Dequeue</code> (Hapus), <code>Front</code> (Lihat).</td></tr>
+<tr><td><strong>Visualisasi</strong></td><td>Seperti tumpukan piring.</td><td>Seperti antrean kasir supermarket.</td></tr>
+<tr><td><strong>Contoh Kasus</strong></td><td>Fitur Undo, evaluasi postfix, DFS (Depth-First Search) pada Graph.</td><td>Penjadwalan CPU, BFS (Breadth-First Search) pada Graph.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">D. Jenis-Jenis Struktur Tree</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Jenis Tree</th>
+<th>Karakteristik</th>
+<th>Kompleksitas Waktu (Pencarian)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Binary Tree</strong></td><td>Setiap node memiliki maksimal 2 anak (Kiri dan Kanan).</td><td>$\mathcal{O}(n)$</td></tr>
+<tr><td><strong>Binary Search Tree (BST)</strong></td><td>Nilai anak kiri &lt; Root &lt; Nilai anak kanan.</td><td>$\mathcal{O}(h)$ — di mana $h$ adalah tinggi tree.</td></tr>
+<tr><td><strong>AVL Tree</strong></td><td>BST yang menyeimbangkan dirinya sendiri (<em>Self-balancing</em>); selisih tinggi anak maksimal 1.</td><td>$\mathcal{O}(\log n)$ (dijamin selalu seimbang).</td></tr>
+<tr><td><strong>B-Tree / B+ Tree</strong></td><td>Tree dengan banyak anak (<em>multi-way tree</em>) yang dioptimalkan untuk penyimpanan disk/database.</td><td>$\mathcal{O}(\log n)$</td></tr>
+<tr><td><strong>Heap (Min/Max)</strong></td><td>Tree biner komplet di mana nilai Root selalu paling kecil (Min-Heap) atau paling besar (Max-Heap).</td><td>$\mathcal{O}(1)$ (mengakses root), $\mathcal{O}(\log n)$ (insert/delete).</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:1rem;">
+  <strong>Catatan:</strong>
+</p>
+<ul>
+  <li><strong>Pointer</strong> adalah variabel yang menyimpan alamat memori dari variabel lain. Pointer digunakan pada Linked List dan Tree untuk menghubungkan antar elemen.</li>
+  <li>Pada Linked List, operasi penyisipan/penghapusan dikatakan $\mathcal{O}(1)$ <em>hanya jika</em> posisi (pointer) node tersebut sudah diketahui. Untuk mencari posisi node tersebut terlebih dahulu, dibutuhkan waktu $\mathcal{O}(n)$.</li>
+  <li><strong>Hash Table</strong> sangat cepat ($\mathcal{O}(1)$) untuk operasi <em>search</em>, <em>insert</em>, dan <em>delete</em> pada kondisi ideal. Namun, jika terjadi <strong>Hash Collision</strong> (dua key menghasilkan indeks yang sama), performanya bisa menurun mendekati $\mathcal{O}(n)$.</li>
+  <li>Pada Binary Search Tree (BST) biasa, jika data dimasukkan secara berurutan (misal: 1, 2, 3, 4, 5), tree akan menjadi miring (<em>skewed</em>) seperti Linked List, sehingga performa pencariannya memburuk menjadi $\mathcal{O}(n)$. AVL Tree mencegah hal ini terjadi.</li>
+</ul>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabel Perintah Dasar Windows (CMD) — Informatika</title>
+<meta name="description" content="Tabel perintah dasar Command Prompt (CMD) Windows: manajemen file, jaringan, manajemen sistem, dan utilitas beserta contoh penggunaannya.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main>
+<h1 class="title-page-mid">Tabel Perintah Dasar Windows (CMD)</h1>
+
+<p class="lesson-text" style="text-align:center; margin-bottom:1rem;">
+  <strong>Command Prompt</strong> (CMD) adalah emulator baris perintah di Windows yang memungkinkan pengguna berinteraksi dengan sistem operasi menggunakan perintah teks.<br>
+  Tabel ini memuat perintah-perintah dasar yang paling sering digunakan.
+</p>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">A. Manajemen File &amp; Direktori</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Kepanjangan</th>
+<th>Fungsi Utama</th>
+<th>Contoh Penggunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>dir</code></td><td>Directory</td><td>Menampilkan daftar file dan folder di direktori saat ini.</td><td><code>dir</code></td></tr>
+<tr><td><code>cd</code></td><td>Change Directory</td><td>Berpindah ke direktori (folder) lain.</td><td><code>cd C:\Users\Documents</code></td></tr>
+<tr><td><code>mkdir</code> / <code>md</code></td><td>Make Directory</td><td>Membuat folder baru.</td><td><code>mkdir FolderBaru</code></td></tr>
+<tr><td><code>rmdir</code> / <code>rd</code></td><td>Remove Directory</td><td>Menghapus folder kosong.</td><td><code>rmdir FolderBaru</code></td></tr>
+<tr><td><code>copy</code></td><td>—</td><td>Menyalin file dari satu lokasi ke lokasi lain.</td><td><code>copy file.txt D:\Backup</code></td></tr>
+<tr><td><code>move</code></td><td>—</td><td>Memindahkan file atau folder.</td><td><code>move file.txt D:\Arsip</code></td></tr>
+<tr><td><code>del</code> / <code>erase</code></td><td>Delete</td><td>Menghapus satu atau beberapa file.</td><td><code>del file.txt</code></td></tr>
+<tr><td><code>ren</code></td><td>Rename</td><td>Mengubah nama file atau folder.</td><td><code>ren lama.txt baru.txt</code></td></tr>
+<tr><td><code>type</code></td><td>—</td><td>Menampilkan isi dari file teks.</td><td><code>type file.txt</code></td></tr>
+<tr><td><code>cls</code></td><td>Clear Screen</td><td>Membersihkan layar Command Prompt.</td><td><code>cls</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">B. Jaringan (Networking)</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Kepanjangan</th>
+<th>Fungsi Utama</th>
+<th>Contoh Penggunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>ipconfig</code></td><td>Internet Protocol Configuration</td><td>Menampilkan informasi konfigurasi jaringan (IP Address, Subnet Mask, Gateway).</td><td><code>ipconfig</code> atau <code>ipconfig /all</code></td></tr>
+<tr><td><code>ping</code></td><td>Packet Internet Groper</td><td>Menguji konektivitas jaringan ke alamat IP atau domain tertentu.</td><td><code>ping google.com</code></td></tr>
+<tr><td><code>tracert</code></td><td>Traceroute</td><td>Melacak jalur (rute) yang dilalui paket data menuju tujuan.</td><td><code>tracert 8.8.8.8</code></td></tr>
+<tr><td><code>netstat</code></td><td>Network Statistics</td><td>Menampilkan koneksi jaringan aktif, tabel routing, dan statistik antarmuka.</td><td><code>netstat -an</code></td></tr>
+<tr><td><code>nslookup</code></td><td>Name Server Lookup</td><td>Mencari alamat IP dari nama domain (DNS query).</td><td><code>nslookup facebook.com</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">C. Manajemen Sistem &amp; Proses</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Kepanjangan</th>
+<th>Fungsi Utama</th>
+<th>Contoh Penggunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>systeminfo</code></td><td>System Information</td><td>Menampilkan informasi detail tentang sistem operasi dan perangkat keras.</td><td><code>systeminfo</code></td></tr>
+<tr><td><code>tasklist</code></td><td>Task List</td><td>Menampilkan daftar semua proses (aplikasi) yang sedang berjalan beserta PID-nya.</td><td><code>tasklist</code></td></tr>
+<tr><td><code>taskkill</code></td><td>Task Kill</td><td>Menghentikan proses yang sedang berjalan berdasarkan nama atau PID.</td><td><code>taskkill /IM notepad.exe /F</code></td></tr>
+<tr><td><code>sfc</code></td><td>System File Checker</td><td>Memindai dan memperbaiki file sistem Windows yang rusak.</td><td><code>sfc /scannow</code></td></tr>
+<tr><td><code>chkdsk</code></td><td>Check Disk</td><td>Memeriksa integritas dan memperbaiki error pada hard disk/drive.</td><td><code>chkdsk C: /f /r</code></td></tr>
+<tr><td><code>shutdown</code></td><td>—</td><td>Mematikan, me-restart, atau log off komputer.</td><td><code>shutdown /s /t 0</code> (Matikan sekarang)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="lesson-text" style="text-align:center; margin-top:1.5rem;">D. Perintah Utilitas Lainnya</h2>
+<div class="box-table">
+<table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Kepanjangan</th>
+<th>Fungsi Utama</th>
+<th>Contoh Penggunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>help</code></td><td>—</td><td>Menampilkan daftar semua perintah CMD yang tersedia.</td><td><code>help</code></td></tr>
+<tr><td><code>attrib</code></td><td>Attribute</td><td>Menampilkan atau mengubah atribut file (Read-only, Hidden, System, Archive).</td><td><code>attrib file.txt</code></td></tr>
+<tr><td><code>tree</code></td><td>—</td><td>Menampilkan struktur direktori (folder) secara visual dalam bentuk pohon.</td><td><code>tree C:\ /f</code></td></tr>
+<tr><td><code>color</code></td><td>—</td><td>Mengubah warna teks dan latar belakang Command Prompt.</td><td><code>color 0A</code> (Teks hijau, latar hitam)</td></tr>
+<tr><td><code>echo</code></td><td>—</td><td>Menampilkan pesan teks ke layar atau menulis teks ke dalam file.</td><td><code>echo Halo Dunia</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="lesson-text" style="margin-top:1rem;">
+  <strong>Catatan:</strong>
+</p>
+<ul>
+  <li>Untuk membuka Command Prompt, tekan tombol <strong>Windows + R</strong>, ketik <code>cmd</code>, lalu tekan Enter. (Beberapa perintah sistem memerlukan hak akses Administrator, jadi buka CMD dengan klik kanan → <em>Run as administrator</em>).</li>
+  <li>Perintah di Windows CMD umumnya <strong>tidak membedakan huruf besar dan kecil</strong> (case-insensitive). <code>DIR</code> sama dengan <code>dir</code>.</li>
+  <li>Untuk melihat cara penggunaan (syntax) spesifik dari suatu perintah, tambahkan <code>/?</code> setelah perintah tersebut. Contoh: <code>ipconfig /?</code>.</li>
+  <li>Di sistem operasi modern seperti Windows 10 dan 11, disarankan menggunakan <strong>PowerShell</strong> atau <strong>Windows Terminal</strong> yang menawarkan fitur lebih canggih dibanding CMD klasik, meskipun sebagian besar perintah dasar CMD masih kompatibel di dalamnya.</li>
+</ul>
+
+</main>
+
+</body>
+</html>
