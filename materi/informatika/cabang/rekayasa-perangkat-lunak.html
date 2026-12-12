@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Rekayasa Perangkat Lunak — Informatika</title>
+ <meta name="description" content="Pengenalan Rekayasa Perangkat Lunak: pengertian, sejarah, metodologi, prinsip desain, pengujian, DevOps, dan penerapannya dalam industri.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Rekayasa Perangkat Lunak</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Rekayasa Perangkat Lunak?</h2>
+ <p class="lesson-text"><strong>Rekayasa Perangkat Lunak (RPL) adalah disiplin yang mempelajari cara membangun, memelihara, dan mengembangkan perangkat lunak secara sistematis, terukur, dan efisien — dengan menerapkan prinsip rekayasa untuk menghasilkan perangkat lunak yang andal, aman, dan sesuai kebutuhan pengguna.</strong></p>
+ <p class="lesson-text">Jika ilmu komputer bertanya "apa yang bisa dihitung oleh mesin?", RPL bertanya: "bagaimana membangun perangkat lunak yang benar, tepat waktu, dalam anggaran, dan dapat dirawat dalam jangka panjang?"</p>
+ <p class="lesson-text">Istilah "rekayasa perangkat lunak" (<em>software engineering</em>) dipopulerkan pada konferensi NATO di Garmisch, Jerman, pada 1968 — sebagai respons terhadap "krisis perangkat lunak" (<em>software crisis</em>), ketika proyek-proyek perangkat lunak skala besar sering gagal, melebihi anggaran, atau tidak sesuai kebutuhan. Istilah ini menekankan bahwa pengembangan perangkat lunak adalah aktivitas rekayasa, bukan sekadar seni atau keahlian pemrograman.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Rekayasa Perangkat Lunak</h2>
+ <p class="lesson-text">RPL adalah fondasi seluruh industri perangkat lunak modern. Hampir semua sistem yang bergantung pada perangkat lunak — dari aplikasi ponsel sampai sistem kendali penerbangan, dari e-commerce sampai rekam medis elektronik — dibangun dan dirawat dengan prinsip-prinsip RPL. Tanpa RPL, perangkat lunak skala besar tidak dapat dibangun dengan andal.</p>
+ <p class="lesson-text">Inti dari RPL adalah pengelolaan kompleksitas. Perangkat lunak modern dapat terdiri atas jutaan baris kode, melibatkan puluhan hingga ribuan pengembang, dan berjalan di berbagai platform. Kompleksitas ini tidak dapat dikelola hanya dengan pemrograman yang baik — diperlukan proses, metodologi, alat, dan prinsip desain yang matang. Salah satu prinsip paling fundamental adalah bahwa biaya perubahan perangkat lunak meningkat secara eksponensial seiring tahap pengembangan:</p>
+ <p class="lesson-text">$$\text{Biaya perbaikan pada tahap } n \approx C_0 \cdot k^n$$</p>
+ <p class="lesson-text">dengan $C_0$ = biaya perbaikan pada tahap awal, $k$ = faktor pengali (biasanya 5–10 untuk banyak proyek), dan $n$ = tahap di mana cacat ditemukan. Inilah sebabnya menemukan dan memperbaiki cacat pada tahap analisis kebutuhan jauh lebih murah daripada menemukannya setelah perangkat lunak diluncurkan — dan mengapa RPL sangat menekankan validasi dan pengujian dini.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">RPL bukan hanya tentang "menulis kode". Ia mencakup seluruh siklus hidup perangkat lunak — dari pengumpulan kebutuhan, desain arsitektur, implementasi, pengujian, hingga pemeliharaan dan pensiun. Bahkan dalam praktik modern yang menekankan pengembangan iteratif dan cepat, prinsip-prinsip RPL seperti modularitas, abstraksi, dan pengujian tetap menjadi fondasi. Tanpa prinsip-prinsip ini, kecepatan pengembangan hanya menghasilkan utang teknis yang menumpuk.</p>
+ </div>
+ <p class="lesson-text">Karena itu, RPL menjadi fondasi banyak bidang lain. Kecerdasan buatan memakainya untuk membangun sistem ML yang dapat diandalkan (MLOps). Keamanan siber memakainya untuk membangun perangkat lunak yang aman sejak desain (<em>security by design</em>). Sistem terdistribusi memakainya untuk membangun layanan mikro yang dapat diskalakan. Interaksi manusia-komputer memakainya untuk memastikan perangkat lunak dapat digunakan secara efektif. Grafika komputer memakainya untuk membangun game dan aplikasi visual berskala besar.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Rekayasa Perangkat Lunak</h2>
+ <p class="lesson-text">RPL berkembang dari krisis perangkat lunak pada 1960-an menjadi disiplin yang matang dengan metodologi, alat, dan praktik yang beragam pada abad ke-21.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Tokoh Kunci</th>
+     <th>Kontribusi</th>
+     <th>Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Krisis Perangkat Lunak</td>
+     <td>1968</td>
+     <td>Konferensi NATO</td>
+     <td>Istilah "software engineering"</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Waterfall</td>
+     <td>1970</td>
+     <td>Winston Royce</td>
+     <td>Model waterfall (sering disalahpahami)</td>
+     <td>Managing the Development of Large Software Systems</td>
+    </tr>
+    <tr>
+     <td>Mythical Man-Month</td>
+     <td>1975</td>
+     <td>Fred Brooks</td>
+     <td>Hukum Brooks, esensi dan aksidental perangkat lunak</td>
+     <td>The Mythical Man-Month</td>
+    </tr>
+    <tr>
+     <td>Structured Programming</td>
+     <td>1968–1972</td>
+     <td>Edsger Dijkstra</td>
+     <td>Pemrograman terstruktur, kritik terhadap GOTO</td>
+     <td>Notes on Structured Programming</td>
+    </tr>
+    <tr>
+     <td>Spiral Model</td>
+     <td>1986</td>
+     <td>Barry Boehm</td>
+     <td>Model spiral, manajemen risiko</td>
+     <td>A Spiral Model of Software Development</td>
+    </tr>
+    <tr>
+     <td>OOP & UML</td>
+     <td>1990-an</td>
+     <td>Booch, Rumbaugh, Jacobson</td>
+     <td>Pemodelan berorientasi objek, UML</td>
+     <td>The Unified Modeling Language</td>
+    </tr>
+    <tr>
+     <td>Design Patterns</td>
+     <td>1994</td>
+     <td>Gang of Four</td>
+     <td>Pola desain berorientasi objek</td>
+     <td>Design Patterns</td>
+    </tr>
+    <tr>
+     <td>Extreme Programming</td>
+     <td>1999</td>
+     <td>Kent Beck</td>
+     <td>XP, pengembangan iteratif</td>
+     <td>Extreme Programming Explained</td>
+    </tr>
+    <tr>
+     <td>Agile Manifesto</td>
+     <td>2001</td>
+     <td>17 praktisi</td>
+     <td>Manifesto Agile</td>
+     <td>Manifesto for Agile Software Development</td>
+    </tr>
+    <tr>
+     <td>DevOps</td>
+     <td>2009</td>
+     <td>Patrick Debois, Andrew Shafer</td>
+     <td>Integrasi pengembangan dan operasi</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Microservices</td>
+     <td>2014</td>
+     <td>Lewis, Fowler</td>
+     <td>Arsitektur layanan mikro</td>
+     <td>Microservices</td>
+    </tr>
+    <tr>
+     <td>MLOps</td>
+     <td>2015–sekarang</td>
+     <td>Berbagai praktisi</td>
+     <td>Rekayasa untuk sistem machine learning</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Platform Engineering</td>
+     <td>2020–sekarang</td>
+     <td>Berbagai praktisi</td>
+     <td>Platform internal untuk pengembang</td>
+     <td>—</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Rekayasa Kebutuhan</h3>
+ <p class="lesson-text">Mempelajari cara menggali, menganalisis, mendokumentasikan, dan memvalidasi kebutuhan pengguna dan sistem.</p>
+ <ul>
+  <li>Elicitasi dan analisis kebutuhan</li>
+  <li>Spesifikasi kebutuhan (SRS)</li>
+  <li>Manajemen dan pelacakan kebutuhan</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Desain Perangkat Lunak</h3>
+ <p class="lesson-text">Mempelajari cara merancang arsitektur dan komponen perangkat lunak agar memenuhi kebutuhan, mudah diubah, dan mudah diuji.</p>
+ <ul>
+  <li>Arsitektur perangkat lunak (layered, event-driven, microservices)</li>
+  <li>Desain berorientasi objek (SOLID)</li>
+  <li>Pola desain (design patterns)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Konstruksi Perangkat Lunak</h3>
+ <p class="lesson-text">Mempelajari praktik pemrograman yang baik — dari gaya penulisan kode sampai konfigurasi dan integrasi.</p>
+ <ul>
+  <li>Clean code dan refactoring</li>
+  <li>Pair programming dan code review</li>
+  <li>Kontrol versi dan manajemen konfigurasi</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Pengujian Perangkat Lunak</h3>
+ <p class="lesson-text">Mempelajari strategi dan teknik pengujian untuk memastikan perangkat lunak memenuhi kebutuhan dan bebas cacat.</p>
+ <ul>
+  <li>Unit test, integration test, system test, acceptance test</li>
+  <li>Test-driven development (TDD)</li>
+  <li>Automated testing dan continuous testing</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Pemeliharaan Perangkat Lunak</h3>
+ <p class="lesson-text">Mempelajari cara merawat dan mengembangkan perangkat lunak setelah diluncurkan — korektif, adaptif, perfektif, dan preventif.</p>
+ <ul>
+  <li>Refactoring dan penanganan technical debt</li>
+  <li>Legacy code modernization</li>
+  <li>Perencanaan sunat (sunset) perangkat lunak</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Manajemen Proyek Perangkat Lunak</h3>
+ <p class="lesson-text">Mempelajari perencanaan, pengorganisasian, dan pengendalian proyek perangkat lunak — termasuk estimasi dan manajemen risiko.</p>
+ <ul>
+  <li>Estimasi biaya dan jadwal (COCOMO, story points)</li>
+  <li>Manajemen risiko</li>
+  <li>Metodologi (Waterfall, Agile, Scrum, Kanban)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Rekayasa Perangkat Lunak Berbasis Komponen</h3>
+ <p class="lesson-text">Mempelajari cara membangun perangkat lunak dari komponen yang dapat digunakan ulang.</p>
+ <ul>
+  <li>Reuse dan komposisi komponen</li>
+  <li>Arsitektur berbasis layanan (SOA, microservices)</li>
+  <li>Manajemen dependensi dan paket</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Kualitas Perangkat Lunak</h3>
+ <p class="lesson-text">Mempelajari cara menjamin dan meningkatkan kualitas perangkat lunak — dari proses sampai produk.</p>
+ <ul>
+  <li>Model kualitas (ISO/IEC 25010)</li>
+  <li>Software quality assurance (SQA)</li>
+  <li>Review, audit, dan metrik kualitas</li>
+ </ul>
+
+ <h3 class="lesson-subheading">DevOps dan Rekayasa Rilis</h3>
+ <p class="lesson-text">Mempelajari praktik yang menggabungkan pengembangan dan operasi untuk pengiriman perangkat lunak yang cepat dan andal.</p>
+ <ul>
+  <li>CI/CD (continuous integration/continuous delivery)</li>
+  <li>Infrastructure as code (IaC)</li>
+  <li>Monitoring, observability, dan incident response</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Rekayasa Perangkat Lunak untuk Sistem Kritis</h3>
+ <p class="lesson-text">Mempelajari praktik khusus untuk sistem yang kegagalannya dapat menyebabkan kerugian besar — keselamatan, keamanan, atau finansial.</p>
+ <ul>
+  <li>Sistem keselamatan kritis (pesawat, medis, nuklir)</li>
+  <li>Sertifikasi dan standar (DO-178C, IEC 62304, ISO 26262)</li>
+  <li>Formal methods dan verifikasi</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Objek</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>MLOps</td>
+     <td>Sistem machine learning</td>
+     <td>Rekayasa sistem ML yang dapat diandalkan</td>
+    </tr>
+    <tr>
+     <td>Platform Engineering</td>
+     <td>Platform internal pengembang</td>
+     <td>Tooling dan self-service untuk tim pengembang</td>
+    </tr>
+    <tr>
+     <td>Site Reliability Engineering (SRE)</td>
+     <td>Keandalan sistem</td>
+     <td>SLI, SLO, error budget, dan otomasi operasi</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Siklus Hidup Pengembangan Perangkat Lunak (SDLC)</h3>
+ <p class="lesson-text">SDLC adalah kerangka yang mendeskripsikan tahapan pengembangan perangkat lunak, dari ide sampai pensiun. Tahapan umumnya:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tahap</th>
+     <th>Aktivitas Utama</th>
+     <th>Keluaran</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Analisis Kebutuhan</td>
+     <td>Menggali kebutuhan pengguna dan sistem</td>
+     <td>Dokumen kebutuhan (SRS)</td>
+    </tr>
+    <tr>
+     <td>Desain</td>
+     <td>Merancang arsitektur dan komponen</td>
+     <td>Dokumen desain, diagram arsitektur</td>
+    </tr>
+    <tr>
+     <td>Implementasi</td>
+     <td>Menulis kode dan unit test</td>
+     <td>Kode sumber, executable</td>
+    </tr>
+    <tr>
+     <td>Pengujian</td>
+     <td>Memverifikasi dan memvalidasi perangkat lunak</td>
+     <td>Laporan pengujian</td>
+    </tr>
+    <tr>
+     <td>Deployment</td>
+     <td>Merilis ke pengguna</td>
+     <td>Perangkat lunak produksi</td>
+    </tr>
+    <tr>
+     <td>Pemeliharaan</td>
+     <td>Memperbaiki, memperbarui, dan meningkatkan</td>
+     <td>Versi baru, patch</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Tahapan ini dapat dijalankan secara linear (waterfall), iteratif (spiral), atau berulang dan bertahap (agile). Pilihan metodologi bergantung pada sifat proyek, ukuran tim, dan ketidakpastian kebutuhan.</p>
+
+ <h3 class="lesson-subheading">Metodologi: Waterfall, Agile, dan Scrum</h3>
+ <p class="lesson-text">Tiga metodologi utama yang sering dibandingkan:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Waterfall</th>
+     <th>Agile</th>
+     <th>Scrum</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Pendekatan</td>
+     <td>Linear, tahap berurutan</td>
+     <td>Iteratif dan inkremental</td>
+     <td>Kerangka agile dengan peran dan upacara khusus</td>
+    </tr>
+    <tr>
+     <td>Kebutuhan</td>
+     <td>Ditetapkan di awal</td>
+     <td>Berkembang sepanjang proyek</td>
+     <td>Dikelola dalam product backlog</td>
+    </tr>
+    <tr>
+     <td>Iterasi</td>
+     <td>Tidak ada; satu siklus</td>
+     <td>Sprint 1–4 minggu</td>
+     <td>Sprint 1–4 minggu dengan upacara tetap</td>
+    </tr>
+    <tr>
+     <td>Kapan cocok</td>
+     <td>Kebutuhan stabil, proyek terdefinisi jelas</td>
+     <td>Kebutuhan berubah, inovasi</td>
+     <td>Tim kecil-menengah yang butuh struktur</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Waterfall sering dikritik karena tidak fleksibel, tetapi masih sesuai untuk proyek dengan kebutuhan yang sangat stabil atau kontrak dengan spesifikasi ketat. Agile — yang dipopulerkan oleh Agile Manifesto (2001) — menekankan kolaborasi, iterasi cepat, dan respons terhadap perubahan. Scrum adalah kerangka agile paling populer, dengan peran (Product Owner, Scrum Master, Development Team), artefak (Product Backlog, Sprint Backlog, Increment), dan upacara (Sprint Planning, Daily Standup, Sprint Review, Sprint Retrospective).</p>
+
+ <h3 class="lesson-subheading">Prinsip SOLID</h3>
+ <p class="lesson-text">Lima prinsip desain berorientasi objek yang dirumuskan oleh Robert C. Martin (Uncle Bob):</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Prinsip</th>
+     <th>Kepanjangan</th>
+     <th>Makna</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>S</td>
+     <td>Single Responsibility</td>
+     <td>Setiap kelas hanya memiliki satu alasan untuk berubah</td>
+    </tr>
+    <tr>
+     <td>O</td>
+     <td>Open/Closed</td>
+     <td>Terbuka untuk ekstensi, tertutup untuk modifikasi</td>
+    </tr>
+    <tr>
+     <td>L</td>
+     <td>Liskov Substitution</td>
+     <td>Subtipe harus dapat menggantikan tipe induknya</td>
+    </tr>
+    <tr>
+     <td>I</td>
+     <td>Interface Segregation</td>
+     <td>Antarmuka kecil dan spesifik lebih baik daripada antarmuka besar</td>
+    </tr>
+    <tr>
+     <td>D</td>
+     <td>Dependency Inversion</td>
+     <td>Bergantung pada abstraksi, bukan konkretisasi</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Prinsip-prinsip ini membantu menghasilkan desain yang lebih mudah diuji, diubah, dan dirawat. Meskipun awalnya dirumuskan untuk pemrograman berorientasi objek, semangatnya berlaku juga dalam desain fungsional dan arsitektur sistem.</p>
+
+ <h3 class="lesson-subheading">Pola Desain (Design Patterns)</h3>
+ <p class="lesson-text">Pola desain adalah solusi umum untuk masalah desain yang sering muncul. Gang of Four (1994) mengklasifikasikan pola desain menjadi tiga kategori:</p>
+ <ul>
+  <li><strong>Creational</strong> — pola untuk membuat objek: Singleton, Factory Method, Abstract Factory, Builder, Prototype</li>
+  <li><strong>Structural</strong> — pola untuk menyusun kelas dan objek: Adapter, Bridge, Composite, Decorator, Facade, Proxy</li>
+  <li><strong>Behavioral</strong> — pola untuk komunikasi antar-objek: Observer, Strategy, Command, State, Template Method</li>
+ </ul>
+ <p class="lesson-text">Pola desain bukan "resep ajaib" — ia harus digunakan dengan tepat. Penggunaan pola yang berlebihan atau tidak sesuai dapat menghasilkan kode yang lebih kompleks daripada yang diperlukan (over-engineering). Prinsip KISS (Keep It Simple, Stupid) dan YAGNI (You Aren't Gonna Need It) menjadi pengingat bahwa kesederhanaan lebih penting daripada kepatuhan dogmatis terhadap pola.</p>
+
+ <h3 class="lesson-subheading">Tingkat Pengujian</h3>
+ <p class="lesson-text">Pengujian perangkat lunak dilakukan pada berbagai tingkat, dari yang paling kecil sampai yang paling terintegrasi:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tingkat</th>
+     <th>Cakupan</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Unit test</td>
+     <td>Satu fungsi atau kelas</td>
+     <td>Test fungsi kalkulator</td>
+    </tr>
+    <tr>
+     <td>Integration test</td>
+     <td>Interaksi antar-komponen</td>
+     <td>Test API dengan database</td>
+    </tr>
+    <tr>
+     <td>System test</td>
+     <td>Seluruh sistem sebagai satu kesatuan</td>
+     <td>Test seluruh alur pengguna</td>
+    </tr>
+    <tr>
+     <td>Acceptance test</td>
+     <td>Kesesuaian dengan kebutuhan pengguna</td>
+     <td>UAT oleh pengguna akhir</td>
+    </tr>
+    <tr>
+     <td>Regression test</td>
+     <td>Memastikan fitur lama tetap berjalan</td>
+     <td>Automated test suite</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Piramida pengujian menyarankan proporsi: banyak unit test (cepat dan murah), lebih sedikit integration test, dan paling sedikit system/end-to-end test (lambat dan mahal). Test-driven development (TDD) — yang dipopulerkan Kent Beck — membalik urutan: tulis test terlebih dahulu, lalu tulis kode yang membuat test lulus, lalu refactor. Siklus ini dikenal sebagai "red–green–refactor".</p>
+
+ <h3 class="lesson-subheading">Arsitektur Perangkat Lunak</h3>
+ <p class="lesson-text">Arsitektur mendeskripsikan struktur tingkat tinggi perangkat lunak — komponen utama, tanggung jawabnya, dan interaksinya. Beberapa gaya arsitektur umum:</p>
+ <ul>
+  <li><strong>Layered</strong> — sistem dibagi menjadi lapisan (presentasi, logika bisnis, data); setiap lapisan hanya bergantung pada lapisan di bawahnya</li>
+  <li><strong>Event-driven</strong> — komponen berkomunikasi melalui event; cocok untuk sistem yang sangat responsif dan terdistribusi</li>
+  <li><strong>Microservices</strong> — sistem dibangun dari layanan kecil yang independen dan berkomunikasi melalui API; memungkinkan pengembangan dan deployment independen</li>
+  <li><strong>Monolitik</strong> — seluruh sistem dibangun sebagai satu unit; lebih sederhana untuk proyek kecil, tetapi sulit diskalakan untuk tim besar</li>
+  <li><strong>Serverless</strong> — kode dijalankan sebagai fungsi di infrastruktur cloud tanpa manajemen server</li>
+ </ul>
+
+ <h3 class="lesson-subheading">DevOps dan CI/CD</h3>
+ <p class="lesson-text">DevOps adalah budaya dan praktik yang menggabungkan pengembangan (Dev) dan operasi (Ops) untuk mempercepat pengiriman perangkat lunak yang andal. Pilar utamanya adalah CI/CD (Continuous Integration / Continuous Delivery):</p>
+ <ul>
+  <li><strong>Continuous Integration (CI)</strong> — setiap commit diintegrasikan ke branch utama dan diuji secara otomatis</li>
+  <li><strong>Continuous Delivery (CD)</strong> — setiap perubahan yang lulus uji siap dirilis ke produksi; rilis dilakukan secara otomatis atau dengan persetujuan manual</li>
+  <li><strong>Continuous Deployment</strong> — setiap perubahan yang lulus uji otomatis dirilis ke produksi tanpa persetujuan manual</li>
+ </ul>
+ <p class="lesson-text">Pipeline CI/CD mencakup build, test, static analysis, security scan, dan deployment. Praktik ini mengurangi risiko rilis, mempercepat umpan balik, dan memungkinkan tim merilis puluhan hingga ratusan kali per hari — berbeda dari rilis tahunan atau bulanan yang umum di era waterfall.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Hukum dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Hukum Brooks</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Keterangan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Pernyataan</td>
+     <td>Menambah tenaga kerja ke proyek perangkat lunak yang terlambat justru membuatnya lebih lambat</td>
+    </tr>
+    <tr>
+     <td>Sumber</td>
+     <td>Fred Brooks, <em>The Mythical Man-Month</em> (1975)</td>
+    </tr>
+    <tr>
+     <td>Alasan</td>
+     <td>Biaya komunikasi antar-anggota tim meningkat kuadratik; anggota baru butuh waktu untuk produktif</td>
+    </tr>
+    <tr>
+     <td>Implikasi</td>
+     <td>Perangkat lunak bukan proses manufaktur yang dapat dipercepat hanya dengan menambah pekerja</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Brooks juga membedakan antara kompleksitas <em>esensial</em> (yang melekat pada masalah) dan <em>aksidental</em> (yang berasal dari alat dan proses). Sebagian besar kemajuan RPL — dari bahasa tingkat tinggi sampai version control — mengurangi kompleksitas aksidental, tetapi kompleksitas esensial tetap menjadi tantangan utama.</p>
+
+ <h3 class="lesson-subheading">Hukum Conway</h3>
+ <p class="lesson-text">Hukum Conway menyatakan bahwa struktur sistem perangkat lunak cenderung mencerminkan struktur komunikasi organisasi yang membangunnya:</p>
+ <p class="lesson-text">$$\text{Arsitektur sistem} \sim \text{Struktur komunikasi organisasi}$$</p>
+ <p class="lesson-text">Implikasi praktisnya: jika ingin arsitektur microservices, organisasi perlu dipecah menjadi tim kecil yang otonom untuk setiap layanan. Konsep <em>Inverse Conway Maneuver</em> — mengubah struktur organisasi untuk mencapai arsitektur yang diinginkan — menjadi dasar dari banyak transformasi digital modern.</p>
+
+ <h3 class="lesson-subheading">Prinsip DRY, KISS, dan YAGNI</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Prinsip</th>
+     <th>Kepanjangan</th>
+     <th>Makna</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>DRY</td>
+     <td>Don't Repeat Yourself</td>
+     <td>Setiap pengetahuan dalam sistem harus memiliki representasi tunggal dan otoritatif</td>
+    </tr>
+    <tr>
+     <td>KISS</td>
+     <td>Keep It Simple, Stupid</td>
+     <td>Sistem bekerja paling baik jika dibuat sederhana; hindari kompleksitas yang tidak perlu</td>
+    </tr>
+    <tr>
+     <td>YAGNI</td>
+     <td>You Aren't Gonna Need It</td>
+     <td>Jangan membangun fitur yang belum dibutuhkan hanya karena "mungkin akan dibutuhkan"</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Ketiga prinsip ini — bersama SOLID — membentuk dasar dari apa yang dikenal sebagai "clean code" dan praktik pengembangan yang sehat. Prinsip-prinsip ini bukan aturan mutlak, tetapi heuristik yang membantu pengembang membuat keputusan yang lebih baik dalam jangka panjang.</p>
+
+ <h3 class="lesson-subheading">Hukum Amdahl</h3>
+ <p class="lesson-text">Hukum Amdahl mendeskripsikan batas percepatan yang dapat dicapai dengan paralelisasi:</p>
+ <p class="lesson-text">$$S(N) = \frac{1}{(1 - P) + \frac{P}{N}}$$</p>
+ <p class="lesson-text">dengan $S(N)$ = percepatan dengan $N$ prosesor, $P$ = fraksi pekerjaan yang dapat diparalelkan, dan $N$ = jumlah prosesor. Jika hanya 90% pekerjaan yang dapat diparalelkan, percepatan maksimum adalah 10×, tidak peduli berapa banyak prosesor yang ditambahkan. Hukum ini menjelaskan mengapa optimalisasi paralel sering memiliki batas — dan mengapa profiling dan optimalisasi algoritma lebih penting daripada menambah perangkat keras.</p>
+
+ <h3 class="lesson-subheading">Model COCOMO</h3>
+ <p class="lesson-text">Constructive Cost Model (COCOMO) — dikembangkan Barry Boehm (1981) — adalah model estimasi biaya perangkat lunak berdasarkan ukuran dan faktor-faktor lain:</p>
+ <p class="lesson-text">$$\text{Usaha} = a \cdot (\text{KLOC})^b \cdot \text{EAF}$$</p>
+ <p class="lesson-text">dengan KLOC = ribuan baris kode, $a$ dan $b$ = konstanta yang bergantung pada tipe proyek (organic, semidetached, embedded), dan EAF = Effort Adjustment Factor untuk atribut seperti kompleksitas, pengalaman tim, dan kendala jadwal. Meskipun model ini bersifat empiris dan memiliki keterbatasan, COCOMO masih menjadi salah satu model estimasi biaya perangkat lunak yang paling banyak dipakai dan dirujuk.</p>
+
+ <h3 class="lesson-subheading">The Twelve-Factor App</h3>
+ <p class="lesson-text">Dua belas faktor aplikasi — yang dirumuskan oleh Heroku (2011) — adalah metodologi untuk membangun aplikasi SaaS modern yang portabel dan skalabel. Dua belas faktor tersebut meliputi codebase, dependencies, config, backing services, build/release/run, processes, port binding, concurrency, disposability, dev/prod parity, logs, dan admin processes. Prinsip ini menjadi standar de facto untuk aplikasi cloud-native dan sangat relevan dengan praktik DevOps modern.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Industri Perangkat Lunak</h3>
+ <p class="lesson-text">RPL adalah fondasi seluruh industri perangkat lunak global — salah satu industri terbesar di dunia dengan nilai triliunan dolar. Perusahaan seperti Google, Microsoft, Apple, Amazon, dan Meta mempekerjakan ratusan ribu software engineer dan mengandalkan praktik RPL untuk membangun sistem yang melayani miliaran pengguna. Startup teknologi juga menerapkan RPL untuk membangun produk dengan cepat dan aman.</p>
+
+ <h3 class="lesson-subheading">Sistem Kritis Keselamatan</h3>
+ <p class="lesson-text">Sistem perangkat lunak yang kegagalannya dapat menyebabkan kerugian jiwa — avionik pesawat, kendali reaktor nuklir, perangkat medis, kendaraan otonom — memerlukan praktik RPL yang sangat ketat. Standar seperti DO-178C (avionik), IEC 62304 (perangkat medis), dan ISO 26262 (otomotif) mendefinisikan proses pengembangan, verifikasi, dan validasi yang harus dipenuhi. Formal methods — menggunakan matematika untuk membuktikan kebenaran perangkat lunak — menjadi bagian penting dalam domain ini.</p>
+
+ <h3 class="lesson-subheading">Keamanan Siber</h3>
+ <p class="lesson-text">RPL dan keamanan siber sangat erat terkait. Praktik seperti <em>security by design</em>, threat modeling, secure coding, dan security testing menjadi bagian integral dari siklus hidup pengembangan perangkat lunak modern (Secure SDLC). Kerentanan perangkat lunak — dari buffer overflow sampai injection — adalah penyebab utama insiden keamanan, dan RPL menyediakan kerangka untuk mencegah dan mendeteksinya.</p>
+
+ <h3 class="lesson-subheading">Transformasi Digital</h3>
+ <p class="lesson-text">RPL adalah inti dari transformasi digital di hampir semua sektor — perbankan, kesehatan, pemerintahan, pendidikan, ritel, dan manufaktur. Perusahaan yang berhasil dalam transformasi digital biasanya memiliki praktik RPL yang matang: pengembangan iteratif, otomasi, pengukuran (metrik DORA seperti lead time for changes, deployment frequency, MTTR, change failure rate), dan budaya kolaborasi antara pengembangan dan operasi.</p>
+
+ <h3 class="lesson-subheading">AI dan Machine Learning Engineering</h3>
+ <p class="lesson-text">RPL semakin terintegrasi dengan rekayasa sistem machine learning (MLOps) — memperlakukan model ML sebagai komponen perangkat lunak yang harus diuji, dipantau, dan dipelihara. Tantangan unik dalam MLOps meliputi data drift, reproducibility, model versioning, dan pipeline training yang kompleks. AI generatif — seperti LLM — juga mulai mengubah cara perangkat lunak dibangun, dengan asisten kode seperti GitHub Copilot dan alat serupa menjadi bagian dari alur kerja pengembang modern.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Pendidikan: pengajaran RPL di universitas dan bootcamp</li>
+  <li>Penelitian: reproducible research dan scientific software</li>
+  <li>Pemerintahan: sistem pemerintahan digital dan layanan publik</li>
+  <li>Kesehatan: rekam medis elektronik dan sistem informasi rumah sakit</li>
+  <li>Keuangan: sistem perdagangan, perbankan, dan pembayaran</li>
+  <li>Game: pengembangan game berskala besar dan engine</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Margaret Hamilton</h3>
+ <p class="lesson-text">Hamilton (1936–) adalah ilmuwan komputer Amerika yang memimpin pengembangan perangkat lunak navigasi Apollo di MIT Instrumentation Laboratory. Karyanya pada perangkat lunak penerbangan Apollo — termasuk pengembangan perangkat lunak yang menyelamatkan misi Apollo 11 dari kegagalan — meletakkan dasar bagi RPL modern. Ia juga dikenal karena mempopulerkan istilah "software engineering" untuk mendapatkan pengakuan yang layak bagi disiplin ini. Ia menerima Presidential Medal of Freedom 2016.</p>
+
+ <h3 class="lesson-subheading">Fred Brooks</h3>
+ <p class="lesson-text">Brooks (1931–2022) adalah ilmuwan komputer Amerika yang memimpin pengembangan OS/360 di IBM dan kemudian menulis <em>The Mythical Man-Month</em> (1975) — salah satu buku paling berpengaruh dalam RPL. Ia merumuskan Hukum Brooks dan membedakan kompleksitas esensial dari aksidental. Ia menerima Turing Award 1999.</p>
+
+ <h3 class="lesson-subheading">Edsger Dijkstra</h3>
+ <p class="lesson-text">Dijkstra (1930–2002) adalah ilmuwan komputer Belanda yang berkontribusi fundamental pada algoritma, pemrograman terstruktur, dan verifikasi program. Esainya "Go To Statement Considered Harmful" (1968) mengubah cara orang berpikir tentang struktur kontrol dan meletakkan dasar pemrograman terstruktur. Ia menerima Turing Award 1972.</p>
+
+ <h3 class="lesson-subheading">Barry Boehm</h3>
+ <p class="lesson-text">Boehm (1935–2022) adalah ilmuwan komputer Amerika yang mengembangkan model spiral (1986) dan model COCOMO (1981) untuk estimasi biaya perangkat lunak. Karyanya meletakkan dasar bagi manajemen risiko dalam proyek perangkat lunak dan menjadi rujukan standar dalam RPL. Ia menerima banyak penghargaan, termasuk IEEE Simon Ramo Medal.</p>
+
+ <h3 class="lesson-subheading">Winston Royce</h3>
+ <p class="lesson-text">Royce (1929–1995) adalah insinyur perangkat lunak Amerika yang pada 1970 mempublikasikan makalah "Managing the Development of Large Software Systems" — yang sering dikutip sebagai asal model waterfall. Ironisnya, Royce sendiri menyarankan pendekatan iteratif dan mengkritik penggunaan waterfall secara naif; tetapi diagram waterfall-nya menjadi ikon yang bertahan lama. Makalahnya menjadi salah satu dokumen paling berpengaruh (dan paling disalahpahami) dalam sejarah RPL.</p>
+
+ <h3 class="lesson-subheading">Kent Beck</h3>
+ <p class="lesson-text">Beck (1961–) adalah insinyur perangkat lunak Amerika yang menciptakan Extreme Programming (XP) dan mempopulerkan test-driven development (TDD). Ia adalah salah satu penandatangan Agile Manifesto dan memberikan kontribusi besar pada praktik agile, pengujian, dan desain perangkat lunak. Bukunya <em>Extreme Programming Explained</em> (1999) menjadi salah satu teks dasar gerakan agile.</p>
+
+ <h3 class="lesson-subheading">Martin Fowler</h3>
+ <p class="lesson-text">Fowler (1963–) adalah pengembang perangkat lunak dan penulis Inggris yang dikenal karena bukunya tentang refactoring, pola desain, dan arsitektur perangkat lunak — termasuk <em>Refactoring</em> (1999) dan <em>Patterns of Enterprise Application Architecture</em> (2002). Ia juga mempopulerkan konsep microservices dan menjadi suara penting dalam diskusi tentang praktik RPL modern.</p>
+
+ <h3 class="lesson-subheading">Grady Booch, Ivar Jacobson, dan James Rumbaugh</h3>
+ <p class="lesson-text">Ketiganya — sering disebut "the Three Amigos" — menggabungkan metodologi pemodelan berorientasi objek mereka menjadi Unified Modeling Language (UML) pada 1990-an. UML menjadi standar untuk memodelkan sistem perangkat lunak dan masih dipakai luas sampai hari ini. Booch, Jacobson, dan Rumbaugh juga berperan besar dalam pengembangan Rational Unified Process (RUP).</p>
+
+ <h3 class="lesson-subheading">Robert C. Martin (Uncle Bob)</h3>
+ <p class="lesson-text">Martin (1952–) adalah insinyur perangkat lunak Amerika yang merumuskan prinsip SOLID dan mempopulerkan praktik "clean code". Bukunya <em>Clean Code</em> (2008) dan <em>Clean Architecture</em> (2017) menjadi rujukan standar bagi pengembang yang ingin menulis kode yang mudah dirawat. Ia juga salah satu penandatangan Agile Manifesto.</p>
+
+ <h3 class="lesson-subheading">Ward Cunningham</h3>
+ <p class="lesson-text">Cunningham (1949–) adalah programmer Amerika yang menciptakan wiki pertama (WikiWikiWeb, 1995) dan mempopulerkan konsep technical debt. Ia juga salah satu penandatangan Agile Manifesto dan pelopor dalam pola desain dan pengembangan perangkat lunak yang kolaboratif.</p>
+
+ <h3 class="lesson-subheading">Gene Kim</h3>
+ <p class="lesson-text">Kim adalah penulis dan peneliti Amerika yang dikenal karena bukunya <em>The Phoenix Project</em> (2013) dan <em>The DevOps Handbook</em> (2016), serta sebagai salah satu pendiri gerakan DevOps. Karyanya mempopulerkan gagasan bahwa budaya kolaborasi antara pengembangan dan operasi adalah kunci keberhasilan pengiriman perangkat lunak modern.</p>
+
+ <h3 class="lesson-subheading">Nicole Forsgren</h3>
+ <p class="lesson-text">Forsgren adalah peneliti dan penulis Amerika yang memimpin penelitian DORA (DevOps Research and Assessment) — studi tahunan yang mengukur kinerja tim perangkat lunak. Bukunya <em>Accelerate</em> (2018) — ditulis bersama Jez Humble dan Gene Kim — menunjukkan bahwa praktik DevOps dan continuous delivery berkorelasi dengan kinerja bisnis yang lebih baik. Karyanya memberikan dasar empiris bagi transformasi DevOps di banyak organisasi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Rekayasa perangkat lunak</strong> — disiplin yang mempelajari pembangunan perangkat lunak secara sistematis dan terukur.</li>
+  <li><strong>Krisis perangkat lunak</strong> — fenomena kegagalan proyek perangkat lunak skala besar pada 1960-an yang memicu lahirnya RPL.</li>
+  <li><strong>SDLC (Software Development Life Cycle)</strong> — siklus hidup pengembangan perangkat lunak dari kebutuhan sampai pensiun.</li>
+  <li><strong>Waterfall</strong> — model pengembangan linear dengan tahapan berurutan.</li>
+  <li><strong>Agile</strong> — pendekatan pengembangan iteratif dan inkremental yang menekankan kolaborasi dan respons terhadap perubahan.</li>
+  <li><strong>Scrum</strong> — kerangka agile dengan peran, artefak, dan upacara khusus.</li>
+  <li><strong>Kanban</strong> — metode visual untuk mengelola alur kerja.</li>
+  <li><strong>Extreme Programming (XP)</strong> — metodologi agile yang menekankan praktik teknis seperti TDD dan pair programming.</li>
+  <li><strong>Sprint</strong> — iterasi pendek dalam Scrum (biasanya 1–4 minggu).</li>
+  <li><strong>Product Backlog</strong> — daftar fitur dan kebutuhan produk yang diprioritaskan.</li>
+  <li><strong>Sprint Backlog</strong> — daftar item yang dikerjakan dalam satu sprint.</li>
+  <li><strong>Daily Standup</strong> — pertemuan harian singkat dalam Scrum.</li>
+  <li><strong>Requirements engineering</strong> — disiplin menggali, menganalisis, dan mendokumentasikan kebutuhan.</li>
+  <li><strong>SRS (Software Requirements Specification)</strong> — dokumen spesifikasi kebutuhan perangkat lunak.</li>
+  <li><strong>User story</strong> — deskripsi singkat fitur dari perspektif pengguna.</li>
+  <li><strong>Use case</strong> — skenario interaksi antara pengguna dan sistem.</li>
+  <li><strong>Arsitektur perangkat lunak</strong> — struktur tingkat tinggi perangkat lunak: komponen dan interaksinya.</li>
+  <li><strong>Layered architecture</strong> — arsitektur berlapis (presentasi, logika bisnis, data).</li>
+  <li><strong>Microservices</strong> — arsitektur yang membangun sistem dari layanan kecil independen.</li>
+  <li><strong>Monolitik</strong> — sistem yang dibangun sebagai satu unit.</li>
+  <li><strong>Serverless</strong> — model komputasi di mana kode dijalankan sebagai fungsi tanpa manajemen server.</li>
+  <li><strong>SOLID</strong> — lima prinsip desain berorientasi objek.</li>
+  <li><strong>Design pattern</strong> — solusi umum untuk masalah desain yang sering muncul.</li>
+  <li><strong>Gang of Four (GoF)</strong> — empat penulis buku <em>Design Patterns</em> (1994).</li>
+  <li><strong>Refactoring</strong> — proses memperbaiki struktur kode tanpa mengubah perilakunya.</li>
+  <li><strong>Clean code</strong> — kode yang mudah dibaca, dipahami, dan dirawat.</li>
+  <li><strong>Technical debt</strong> — biaya tersembunyi dari solusi cepat yang kurang optimal.</li>
+  <li><strong>DRY (Don't Repeat Yourself)</strong> — prinsip menghindari duplikasi pengetahuan dalam kode.</li>
+  <li><strong>KISS (Keep It Simple, Stupid)</strong> — prinsip kesederhanaan dalam desain.</li>
+  <li><strong>YAGNI (You Aren't Gonna Need It)</strong> — prinsip menghindari fitur yang belum dibutuhkan.</li>
+  <li><strong>Pair programming</strong> — praktik dua pengembang bekerja bersama pada satu komputer.</li>
+  <li><strong>Code review</strong> — pemeriksaan kode oleh pengembang lain sebelum digabungkan.</li>
+  <li><strong>Version control</strong> — sistem untuk melacak perubahan kode (Git, SVN).</li>
+  <li><strong>Git</strong> — sistem version control terdistribusi paling populer.</li>
+  <li><strong>Repository</strong> — penyimpanan kode sumber dan riwayat perubahannya.</li>
+  <li><strong>Branch</strong> — cabang pengembangan terpisah dari jalur utama.</li>
+  <li><strong>Merge</strong> — penggabungan perubahan dari satu branch ke branch lain.</li>
+  <li><strong>Pull request</strong> — permintaan untuk menggabungkan perubahan dari satu branch ke branch lain.</li>
+  <li><strong>Unit test</strong> — pengujian satu fungsi atau kelas.</li>
+  <li><strong>Integration test</strong> — pengujian interaksi antar-komponen.</li>
+  <li><strong>System test</strong> — pengujian seluruh sistem sebagai satu kesatuan.</li>
+  <li><strong>Acceptance test</strong> — pengujian kesesuaian dengan kebutuhan pengguna.</li>
+  <li><strong>Regression test</strong> — pengujian untuk memastikan fitur lama tetap berjalan.</li>
+  <li><strong>TDD (Test-Driven Development)</strong> — pengembangan yang dimulai dengan menulis test.</li>
+  <li><strong>BDD (Behavior-Driven Development)</strong> — pengembangan yang dimulai dengan perilaku yang diharapkan.</li>
+  <li><strong>Red-green-refactor</strong> — siklus TDD: test gagal, kode lulus, refactor.</li>
+  <li><strong>Test coverage</strong> — persentase kode yang dicakup oleh test.</li>
+  <li><strong>CI (Continuous Integration)</strong> — praktik mengintegrasikan kode secara sering dan otomatis.</li>
+  <li><strong>CD (Continuous Delivery/Deployment)</strong> — praktik mengirim perangkat lunak secara otomatis dan sering.</li>
+  <li><strong>Pipeline</strong> — rangkaian otomasi build, test, dan deploy.</li>
+  <li><strong>DevOps</strong> — budaya dan praktik yang menggabungkan pengembangan dan operasi.</li>
+  <li><strong>SRE (Site Reliability Engineering)</strong> — disiplin yang menerapkan prinsip rekayasa pada operasi sistem.</li>
+  <li><strong>SLI (Service Level Indicator)</strong> — metrik yang mengukur kualitas layanan (latency, error rate).</li>
+  <li><strong>SLO (Service Level Objective)</strong> — target kualitas layanan internal.</li>
+  <li><strong>SLA (Service Level Agreement)</strong> — kontrak kualitas layanan dengan pelanggan.</li>
+  <li><strong>Error budget</strong> — jumlah error yang dapat ditoleransi dalam periode tertentu.</li>
+  <li><strong>MTTR (Mean Time To Recovery)</strong> — waktu rata-rata untuk pulih dari kegagalan.</li>
+  <li><strong>MTBF (Mean Time Between Failures)</strong> — waktu rata-rata antar-kegagalan.</li>
+  <li><strong>Observability</strong> — kemampuan memahami keadaan internal sistem dari outputnya (logs, metrics, traces).</li>
+  <li><strong>Infrastructure as Code (IaC)</strong> — pengelolaan infrastruktur melalui kode dan konfigurasi.</li>
+  <li><strong>Containerization</strong> — pengemasan aplikasi dan dependensinya ke dalam container (Docker).</li>
+  <li><strong>Orchestration</strong> — pengelolaan dan koordinasi container (Kubernetes).</li>
+  <li><strong>Twelve-Factor App</strong> — metodologi untuk aplikasi cloud-native modern.</li>
+  <li><strong>Deployment</strong> — proses merilis perangkat lunak ke produksi.</li>
+  <li><strong>Rollback</strong> — pengembalian ke versi sebelumnya jika deployment gagal.</li>
+  <li><strong>Blue-green deployment</strong> — strategi rilis dengan dua lingkungan identik.</li>
+  <li><strong>Canary release</strong> — strategi rilis dengan sebagian kecil pengguna terlebih dahulu.</li>
+  <li><strong>Feature flag</strong> — mekanisme mengaktifkan/menonaktifkan fitur tanpa deployment ulang.</li>
+  <li><strong>Hukum Brooks</strong> — menambah tenaga kerja ke proyek yang terlambat justru memperlambatnya.</li>
+  <li><strong>Hukum Conway</strong> — arsitektur sistem mencerminkan struktur komunikasi organisasi.</li>
+  <li><strong>Hukum Amdahl</strong> — batas percepatan dari paralelisasi.</li>
+  <li><strong>COCOMO</strong> — model estimasi biaya perangkat lunak.</li>
+  <li><strong>Story point</strong> — unit estimasi relatif dalam agile.</li>
+  <li><strong>Velocity</strong> — jumlah pekerjaan yang diselesaikan tim per iterasi.</li>
+  <li><strong>Burndown chart</strong> — grafik sisa pekerjaan sepanjang sprint.</li>
+  <li><strong>Krisis perangkat lunak</strong> — fenomena 1960-an yang memicu lahirnya RPL.</li>
+  <li><strong>Over-engineering</strong> — merancang sistem dengan kompleksitas yang melebihi kebutuhan.</li>
+  <li><strong>Legacy code</strong> — kode lama yang masih dipakai tetapi sulit dirawat.</li>
+  <li><strong>Code smell</strong> — indikasi masalah desain dalam kode yang dapat memicu refactoring.</li>
+  <li><strong>Design pattern</strong> — solusi umum untuk masalah desain berulang.</li>
+  <li><strong>Anti-pattern</strong> — solusi yang tampak benar tetapi menghasilkan masalah.</li>
+  <li><strong>Formal methods</strong> — penggunaan matematika untuk membuktikan kebenaran perangkat lunak.</li>
+  <li><strong>Security by design</strong> — prinsip membangun perangkat lunak yang aman sejak desain.</li>
+  <li><strong>Threat modeling</strong> — proses mengidentifikasi dan menilai ancaman keamanan.</li>
+  <li><strong>Secure SDLC</strong> — SDLC yang mengintegrasikan praktik keamanan.</li>
+  <li><strong>MLOps</strong> — praktik RPL untuk sistem machine learning.</li>
+  <li><strong>Platform engineering</strong> — disiplin membangun platform internal untuk pengembang.</li>
+  <li><strong>Software quality</strong> — kesesuaian perangkat lunak dengan kebutuhan dan harapan pengguna.</li>
+  <li><strong>ISO/IEC 25010</strong> — standar model kualitas perangkat lunak.</li>
+  <li><strong>Software quality assurance (SQA)</strong> — proses menjamin kualitas perangkat lunak.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

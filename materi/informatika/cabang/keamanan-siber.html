@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Keamanan Siber — Informatika</title>
+ <meta name="description" content="Pengenalan Keamanan Siber: pengertian, sejarah, CIA triad, kriptografi, jenis serangan, dan penerapannya.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Keamanan Siber</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Keamanan Siber?</h2>
+ <p class="lesson-text"><strong>Keamanan siber (cybersecurity) adalah cabang informatika yang mempelajari cara melindungi sistem, jaringan, data, dan pengguna dari ancaman digital — termasuk akses tidak sah, perusakan, pencurian data, dan gangguan layanan.</strong></p>
+ <p class="lesson-text">Jika rekayasa perangkat lunak bertanya "bagaimana membangun sistem yang berfungsi?", keamanan siber bertanya: "bagaimana membangun sistem yang <em>tidak dapat disalahgunakan</em> oleh pihak yang berniat jahat?"</p>
+ <p class="lesson-text">Istilah "cybersecurity" mulai populer pada 1990-an, seiring meningkatnya ketergantungan pada teknologi digital dan munculnya ancaman siber berskala besar. Ia menggabungkan prinsip-prinsip kriptografi, keamanan jaringan, keamanan sistem operasi, keamanan aplikasi, dan keamanan manusia (social engineering).</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Keamanan Siber</h2>
+ <p class="lesson-text">Keamanan siber adalah fondasi kepercayaan dalam ekosistem digital. Tanpa keamanan, transaksi online, komunikasi pribadi, infrastruktur kritis, dan data sensitif tidak dapat diandalkan. Serangan siber dapat menyebabkan kerugian finansial, kebocoran data pribadi, gangguan layanan publik, bahkan ancaman terhadap keselamatan jiwa.</p>
+ <p class="lesson-text">Inti dari keamanan siber adalah model ancaman (threat model) — pemahaman tentang siapa yang mungkin menyerang, apa yang ingin mereka capai, dan bagaimana mereka mungkin melakukannya. Keamanan yang baik bukan tentang "membuat sistem yang tidak dapat ditembus" (yang tidak mungkin), tetapi tentang mengelola risiko secara proporsional — mempersulit serangan, membatasi dampak jika berhasil, dan memastikan pemulihan yang cepat.</p>
+ <p class="lesson-text">Prinsip dasar keamanan diringkas dalam <em>CIA Triad</em>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Prinsip</th>
+     <th>Makna</th>
+     <th>Ancaman</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Confidentiality</td>
+     <td>Data hanya dapat diakses oleh pihak berwenang</td>
+     <td>Penyadapan, kebocoran data</td>
+    </tr>
+    <tr>
+     <td>Integrity</td>
+     <td>Data tidak berubah tanpa otorisasi</td>
+     <td>Modifikasi, manipulasi data</td>
+    </tr>
+    <tr>
+     <td>Availability</td>
+     <td>Sistem dan data tersedia saat dibutuhkan</td>
+     <td>DDoS, ransomware, kegagalan sistem</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="lesson-note">
+  <p class="lesson-text">Keamanan siber bukan hanya masalah teknis. Faktor manusia — kesalahan konfigurasi, kelalaian, dan social engineering — sering menjadi titik terlemah. Prinsip "manusia adalah mata rantai terlemah" menjadi pengingat bahwa teknologi saja tidak cukup; kesadaran pengguna, kebijakan organisasi, dan budaya keamanan sama pentingnya.</p>
+ </div>
+ <p class="lesson-text">Keamanan siber menjadi fondasi banyak bidang lain: sistem terdistribusi (keamanan cloud, zero trust), kecerdasan buatan (AI untuk deteksi ancaman dan keamanan AI itu sendiri), jaringan komputer (keamanan jaringan), dan rekayasa perangkat lunak (secure SDLC).</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Keamanan Siber</h2>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Kontribusi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kriptografi Klasik</td>
+     <td>Sebelum 1970-an</td>
+     <td>Enigma, sandi klasik, awal teori informasi</td>
+    </tr>
+    <tr>
+     <td>Kriptografi Modern</td>
+     <td>1976–1977</td>
+     <td>Diffie–Hellman (1976), RSA (1977)</td>
+    </tr>
+    <tr>
+     <td>Virus &amp; Worm</td>
+     <td>1988</td>
+     <td>Morris Worm — serangan internet pertama berskala besar</td>
+    </tr>
+    <tr>
+     <td>Firewall &amp; Antivirus</td>
+     <td>1990-an</td>
+     <td>Perlindungan jaringan dan endpoint komersial</td>
+    </tr>
+    <tr>
+     <td>SSL/TLS</td>
+     <td>1994–1999</td>
+     <td>Enkripsi lalu lintas web (HTTPS)</td>
+    </tr>
+    <tr>
+     <td>Botnet &amp; DDoS</td>
+     <td>2000-an</td>
+     <td>Serangan terdistribusi skala besar</td>
+    </tr>
+    <tr>
+     <td>APT &amp; Ransomware</td>
+     <td>2010-an</td>
+     <td>Advanced Persistent Threats; ransomware WannaCry (2017)</td>
+    </tr>
+    <tr>
+     <td>Zero Trust &amp; AI</td>
+     <td>2020–sekarang</td>
+     <td>Zero trust architecture, AI untuk deteksi ancaman</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Kriptografi</h3>
+ <p class="lesson-text">Ilmu tentang enkripsi dan perlindungan informasi.</p>
+ <ul>
+  <li>Kriptografi simetris (AES, ChaCha20)</li>
+  <li>Kriptografi asimetris (RSA, ECC)</li>
+  <li>Fungsi hash (SHA-256, SHA-3)</li>
+  <li>Tanda tangan digital dan PKI</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Keamanan Jaringan</h3>
+ <p class="lesson-text">Melindungi lalu lintas data dan infrastruktur jaringan.</p>
+ <ul>
+  <li>Firewall, IDS/IPS</li>
+  <li>VPN, TLS, IPsec</li>
+  <li>Segmentasi jaringan dan zero trust</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Keamanan Aplikasi</h3>
+ <p class="lesson-text">Membangun perangkat lunak yang tahan terhadap serangan.</p>
+ <ul>
+  <li>OWASP Top 10 (injeksi, XSS, autentikasi lemah)</li>
+  <li>Secure coding dan security testing</li>
+  <li>Secure SDLC</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Keamanan Sistem dan Endpoint</h3>
+ <p class="lesson-text">Melindungi sistem operasi, perangkat, dan endpoint.</p>
+ <ul>
+  <li>Hardening sistem operasi</li>
+  <li>Manajemen patch dan konfigurasi</li>
+  <li>Endpoint detection and response (EDR)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Keamanan Cloud</h3>
+ <p class="lesson-text">Melindungi infrastruktur dan layanan berbasis cloud.</p>
+ <ul>
+  <li>Shared responsibility model</li>
+  <li>IAM (Identity and Access Management)</li>
+  <li>Keamanan container dan serverless</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Keamanan Manusia (Human Security)</h3>
+ <p class="lesson-text">Melindungi dari manipulasi psikologis dan kesalahan pengguna.</p>
+ <ul>
+  <li>Social engineering (phishing, pretexting)</li>
+  <li>Pelatihan kesadaran keamanan</li>
+  <li>Kebijakan dan budaya keamanan</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Forensik Digital</h3>
+ <p class="lesson-text">Menganalisis bukti digital setelah insiden keamanan.</p>
+ <ul>
+  <li>Investigasi insiden dan analisis malware</li>
+  <li>Chain of custody dan bukti digital</li>
+  <li>Incident response</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Keamanan Operasional (SecOps)</h3>
+ <p class="lesson-text">Mengintegrasikan keamanan ke dalam operasi sehari-hari.</p>
+ <ul>
+  <li>SOC (Security Operations Center)</li>
+  <li>SIEM (Security Information and Event Management)</li>
+  <li>Threat intelligence dan hunting</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Keamanan Berbasis AI</h3>
+ <p class="lesson-text">AI untuk deteksi dan respons ancaman, serta keamanan sistem AI itu sendiri.</p>
+ <ul>
+  <li>Deteksi anomali dan prediksi ancaman</li>
+  <li>Keamanan model ML (adversarial attacks)</li>
+  <li>AI untuk otomasi respons</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Keamanan Kripto Pasca-Kuantum</td>
+     <td>Algoritma tahan serangan komputer kuantum</td>
+    </tr>
+    <tr>
+     <td>Keamanan Perangkat IoT</td>
+     <td>Perlindungan perangkat dengan sumber daya terbatas</td>
+    </tr>
+    <tr>
+     <td>Keamanan Infrastruktur Kritis</td>
+     <td>Perlindungan listrik, air, transportasi, kesehatan</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Kriptografi Simetris vs Asimetris</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Simetris</th>
+     <th>Asimetris</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kunci</td>
+     <td>Satu kunci untuk enkripsi dan dekripsi</td>
+     <td>Kunci publik dan kunci privat</td>
+    </tr>
+    <tr>
+     <td>Kecepatan</td>
+     <td>Cepat</td>
+     <td>Lambat (biasanya untuk pertukaran kunci)</td>
+    </tr>
+    <tr>
+     <td>Contoh</td>
+     <td>AES, ChaCha20</td>
+     <td>RSA, ECC, Diffie–Hellman</td>
+    </tr>
+    <tr>
+     <td>Distribusi kunci</td>
+     <td>Sulit (butuh kanal aman)</td>
+     <td>Mudah (kunci publik dapat disebarkan)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Dalam praktik, keduanya dipakai bersama — model hibrida seperti pada TLS: asimetris untuk pertukaran kunci, simetris untuk enkripsi data yang sebenarnya.</p>
+
+ <h3 class="lesson-subheading">RSA dan Diffie–Hellman</h3>
+ <p class="lesson-text">RSA (Rivest–Shamir–Adleman, 1977) mengandalkan kesulitan memfaktorkan bilangan besar menjadi faktor prima. Untuk modulus $n = p \cdot q$ dengan $p, q$ prima besar, keamanan RSA bergantung pada sulitnya menemukan $p$ dan $q$ dari $n$. Enkripsi RSA menggunakan pasangan kunci $(e, n)$ untuk enkripsi dan $(d, n)$ untuk dekripsi:</p>
+ <p class="lesson-text">$$c = m^e \bmod n, \qquad m = c^d \bmod n$$</p>
+ <p class="lesson-text">Diffie–Hellman (1976) memungkinkan dua pihak menyepakati kunci rahasia melalui kanal publik — tanpa pernah mengirim kunci itu sendiri. Prinsipnya: $(g^a \bmod p)^b = (g^b \bmod p)^a \bmod p$. Kedua pihak hanya bertukar nilai publik, tetapi keduanya dapat menghitung nilai rahasia yang sama.</p>
+
+ <h3 class="lesson-subheading">Fungsi Hash dan Integritas</h3>
+ <p class="lesson-text">Fungsi hash kriptografis mengubah input menjadi output dengan panjang tetap (misalnya SHA-256 → 256 bit). Sifat pentingnya:</p>
+ <ul>
+  <li><strong>Deterministik</strong> — input sama selalu menghasilkan hash yang sama</li>
+  <li><strong>Cepat dihitung</strong></li>
+  <li><strong>One-way</strong> — sulit menemukan input dari hash (preimage resistance)</li>
+  <li><strong>Collision-resistant</strong> — sulit menemukan dua input dengan hash yang sama</li>
+  <li><strong>Avalanche effect</strong> — perubahan kecil pada input menghasilkan hash yang sangat berbeda</li>
+ </ul>
+ <p class="lesson-text">Fungsi hash dipakai untuk verifikasi integritas file, penyimpanan kata sandi (dengan salt dan iterasi, misalnya bcrypt, Argon2), dan tanda tangan digital.</p>
+
+ <h3 class="lesson-subheading">Tanda Tangan Digital dan PKI</h3>
+ <p class="lesson-text">Tanda tangan digital menggunakan kriptografi asimetris: pengirim menandatangani hash pesan dengan kunci privatnya, dan penerima memverifikasi dengan kunci publik pengirim. Ini menjamin autentisitas, integritas, dan non-repudiation. PKI (Public Key Infrastructure) — dengan sertifikat digital yang diterbitkan oleh Certificate Authority (CA) — memungkinkan verifikasi identitas pemilik kunci publik.</p>
+
+ <h3 class="lesson-subheading">Autentikasi dan Otorisasi</h3>
+ <p class="lesson-text">Autentikasi membuktikan identitas (siapa Anda), sedangkan otorisasi menentukan akses (apa yang boleh Anda lakukan). Prinsip-prinsip penting:</p>
+ <ul>
+  <li><strong>Least privilege</strong> — hanya memberikan akses minimum yang diperlukan</li>
+  <li><strong>Separation of duties</strong> — memisahkan tanggung jawab untuk mencegah penyalahgunaan</li>
+  <li><strong>Defense in depth</strong> — beberapa lapis perlindungan</li>
+  <li><strong>MFA (Multi-Factor Authentication)</strong> — kombinasi faktor: sesuatu yang Anda tahu (kata sandi), miliki (token), atau adalah (biometrik)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Jenis Ancaman Umum</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Ancaman</th>
+     <th>Deskripsi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Malware</td>
+     <td>Perangkat lunak berbahaya (virus, worm, trojan, ransomware, spyware)</td>
+    </tr>
+    <tr>
+     <td>Phishing</td>
+     <td>Penipuan melalui email, pesan, atau situs palsu untuk mencuri kredensial</td>
+    </tr>
+    <tr>
+     <td>SQL Injection</td>
+     <td>Menyisipkan perintah SQL berbahaya melalui input aplikasi</td>
+    </tr>
+    <tr>
+     <td>XSS (Cross-Site Scripting)</td>
+     <td>Menyisipkan skrip berbahaya ke halaman web yang dilihat pengguna lain</td>
+    </tr>
+    <tr>
+     <td>DDoS (Distributed Denial of Service)</td>
+     <td>Membanjiri layanan dengan lalu lintas palsu hingga tidak dapat diakses</td>
+    </tr>
+    <tr>
+     <td>Man-in-the-Middle (MitM)</td>
+     <td>Penyerang menyadap atau memodifikasi komunikasi antara dua pihak</td>
+    </tr>
+    <tr>
+     <td>Ransomware</td>
+     <td>Malware yang mengenkripsi data korban dan meminta tebusan</td>
+    </tr>
+    <tr>
+     <td>Zero-day</td>
+     <td>Eksploitasi kerentanan yang belum diketahui pembuat perangkat lunak</td>
+    </tr>
+    <tr>
+     <td>Social engineering</td>
+     <td>Manipulasi psikologis untuk memperoleh akses atau informasi</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">OWASP Top 10</h3>
+ <p class="lesson-text">OWASP (Open Worldwide Application Security Project) menerbitkan daftar risiko keamanan aplikasi web paling kritis. Kategori umumnya meliputi:</p>
+ <ul>
+  <li>Broken access control</li>
+  <li>Cryptographic failures</li>
+  <li>Injection (SQL, NoSQL, command)</li>
+  <li>Insecure design</li>
+  <li>Security misconfiguration</li>
+  <li>Vulnerable and outdated components</li>
+  <li>Identification and authentication failures</li>
+  <li>Software and data integrity failures</li>
+  <li>Security logging and monitoring failures</li>
+  <li>Server-side request forgery (SSRF)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Zero Trust Architecture</h3>
+ <p class="lesson-text">Model keamanan modern yang tidak mengasumsikan bahwa apa pun di dalam jaringan "terpercaya". Prinsipnya: <em>"never trust, always verify"</em>. Setiap akses — dari dalam atau luar jaringan — harus diautentikasi dan diotorisasi, dengan verifikasi berkelanjutan dan prinsip least privilege. Model ini menggantikan pendekatan perimeter tradisional yang mengandalkan firewall sebagai satu-satunya garis pertahanan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Hukum dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Kerckhoffs's Principle</h3>
+ <p class="lesson-text">Keamanan sistem kriptografi harus bergantung pada kerahasiaan kunci, bukan pada kerahasiaan algoritma. Algoritma boleh diketahui publik (bahkan harus), selama kunci tetap rahasia. Prinsip ini menjadi dasar dari semua kriptografi modern — AES, RSA, dan SHA semuanya publik dan telah dianalisis secara luas.</p>
+
+ <h3 class="lesson-subheading">Prinsip Shannon (Confusion dan Diffusion)</h3>
+ <p class="lesson-text">Claude Shannon merumuskan dua prinsip untuk cipher yang aman:</p>
+ <ul>
+  <li><strong>Confusion</strong> — hubungan antara plaintext, ciphertext, dan kunci harus kompleks sehingga sulit dianalisis</li>
+  <li><strong>Diffusion</strong> — perubahan kecil pada plaintext atau kunci harus menyebar ke banyak bit ciphertext</li>
+ </ul>
+ <p class="lesson-text">Prinsip ini mendasari desain cipher modern seperti AES dan menjadi alasan mengapa enkripsi modern sulit dipecahkan secara analitis.</p>
+
+ <h3 class="lesson-subheading">Kerckhoffs dan Uji Keamanan</h3>
+ <p class="lesson-text">Keamanan sistem harus dapat diuji dan diverifikasi secara terbuka. Prinsip ini juga mencakup <em>security through obscurity</em> sebagai praktik yang lemah — menyembunyikan cara kerja sistem tidak menjadikannya aman dalam jangka panjang.</p>
+
+ <h3 class="lesson-subheading">Hukum Keamanan Berlapis</h3>
+ <p class="lesson-text">Keamanan yang baik tidak bergantung pada satu kontrol tunggal, melainkan pada beberapa lapisan pertahanan (defense in depth). Jika satu lapisan gagal, lapisan lain masih melindungi. Contoh: firewall, enkripsi, autentikasi MFA, dan pemantauan adalah lapisan yang saling melengkapi.</p>
+
+ <h3 class="lesson-subheading">Postulat Keamanan Kriptografi</h3>
+ <p class="lesson-text">Keamanan kriptografi modern bergantung pada asumsi komputasi sulit:</p>
+ <ul>
+  <li><strong>Faktorisasi bilangan besar</strong> — dasar RSA; tidak ada algoritma klasik yang efisien</li>
+  <li><strong>Logaritma diskret</strong> — dasar Diffie–Hellman dan ECC; sulit dihitung pada grup siklik besar</li>
+  <li><strong>Collision resistance hash</strong> — dasar integritas; SHA-256 dianggap aman</li>
+ </ul>
+ <p class="lesson-text">Ancaman utama terhadap asumsi ini adalah komputer kuantum, yang berpotensi memecahkan RSA dan ECC dengan algoritma Shor. Inilah sebabnya dunia sedang bertransisi ke kriptografi pasca-kuantum (PQC).</p>
+
+ <h3 class="lesson-subheading">Confidentiality, Integrity, Availability (CIA)</h3>
+ <p class="lesson-text">Triad CIA adalah kerangka fundamental untuk mengevaluasi keamanan sistem. Setiap keputusan keamanan harus mempertimbangkan dampaknya pada ketiga aspek ini, dan seringkali ada trade-off — misalnya, enkripsi yang kuat meningkatkan confidentiality tetapi dapat menurunkan availability jika kunci hilang.</p>
+
+ <h3 class="lesson-subheading">Model Ancaman (Threat Model)</h3>
+ <p class="lesson-text">Threat modeling adalah proses sistematis untuk mengidentifikasi aset, ancaman, kerentanan, dan kontrol. Kerangka umum (STRIDE) mengklasifikasikan ancaman menjadi: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, dan Elevation of privilege.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Infrastruktur Kritis</h3>
+ <p class="lesson-text">Keamanan siber melindungi infrastruktur kritis — listrik, air, transportasi, kesehatan, dan keuangan. Serangan terhadap infrastruktur ini dapat mengganggu kehidupan jutaan orang. Regulasi dan standar seperti NIST CSF, ISO 27001, dan IEC 62443 (untuk ICS/SCADA) memandu praktik keamanan di sektor ini.</p>
+
+ <h3 class="lesson-subheading">E-commerce dan Perbankan</h3>
+ <p class="lesson-text">Sektor keuangan dan e-commerce sangat bergantung pada keamanan siber untuk melindungi transaksi, mencegah penipuan, dan menjaga kepercayaan pelanggan. PCI DSS (Payment Card Industry Data Security Standard) mengatur perlindungan data kartu kredit, dan deteksi penipuan berbasis AI menjadi standar di industri ini.</p>
+
+ <h3 class="lesson-subheading">Kesehatan</h3>
+ <p class="lesson-text">Data medis sangat sensitif dan menjadi target serangan. Ransomware terhadap rumah sakit dapat mengganggu layanan darurat dan mengancam jiwa. Regulasi seperti HIPAA di Amerika Serikat menetapkan standar perlindungan data kesehatan, sementara adopsi zero trust dan segmentasi jaringan menjadi praktik penting.</p>
+
+ <h3 class="lesson-subheading">Cloud dan SaaS</h3>
+ <p class="lesson-text">Model shared responsibility menempatkan tanggung jawab keamanan pada penyedia cloud dan pelanggan — dengan pembagian yang berbeda untuk IaaS, PaaS, dan SaaS. Konfigurasi yang salah (misconfiguration) menjadi penyebab utama kebocoran data cloud, sehingga praktik seperti CSPM (Cloud Security Posture Management) menjadi penting.</p>
+
+ <h3 class="lesson-subheading">Keamanan Individu dan Privasi</h3>
+ <p class="lesson-text">Keamanan siber juga melindungi individu — dari pencurian identitas, penipuan online, sampai pelanggaran privasi. Praktik dasar seperti menggunakan kata sandi kuat dan unik, MFA, memperbarui perangkat lunak, dan berhati-hati terhadap phishing sangat efektif mengurangi risiko.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Pemerintahan: keamanan nasional dan pertahanan siber</li>
+  <li>Pendidikan: kesadaran keamanan dan kurikulum</li>
+  <li>Industri: OT (operational technology) security</li>
+  <li>Otomotif: keamanan kendaraan terhubung</li>
+  <li>IoT: keamanan perangkat rumah pintar</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Claude Shannon</h3>
+ <p class="lesson-text">Shannon (1916–2001) meletakkan dasar teori informasi (1948) dan kriptografi modern. Makalahnya "Communication Theory of Secrecy Systems" (1949) memperkenalkan prinsip confusion dan diffusion, serta gagasan bahwa keamanan harus bergantung pada kunci, bukan pada kerahasiaan algoritma.</p>
+
+ <h3 class="lesson-subheading">Whitfield Diffie dan Martin Hellman</h3>
+ <p class="lesson-text">Diffie (1944–) dan Hellman (1945–) memperkenalkan kriptografi kunci publik pada 1976 — memungkinkan pertukaran kunci rahasia melalui kanal publik. Karya ini mengubah kriptografi dari monopoli militer menjadi fondasi internet modern. Keduanya menerima Turing Award 2015.</p>
+
+ <h3 class="lesson-subheading">Ron Rivest, Adi Shamir, dan Leonard Adleman</h3>
+ <p class="lesson-text">Ketiganya mengembangkan RSA (1977) — algoritma kriptografi kunci publik pertama yang praktis dan masih banyak dipakai hingga kini. Ketiganya menerima Turing Award 2002.</p>
+
+ <h3 class="lesson-subheading">Bruce Schneier</h3>
+ <p class="lesson-text">Schneier (1963–) adalah kriptografer dan penulis Amerika yang dikenal melalui buku <em>Applied Cryptography</em> (1994) dan <em>Secrets and Lies</em> (2000). Ia mempopulerkan gagasan bahwa keamanan adalah proses, bukan produk, dan menjadi salah satu suara paling berpengaruh dalam diskusi kebijakan keamanan.</p>
+
+ <h3 class="lesson-subheading">Dan Kaminsky</h3>
+ <p class="lesson-text">Kaminsky (1979–2021) adalah peneliti keamanan Amerika yang pada 2008 menemukan kerentanan kritis pada DNS (DNS cache poisoning) yang dapat mematikan internet. Penemuannya memicu respons darurat global dan menunjukkan pentingnya penelitian keamanan independen.</p>
+
+ <h3 class="lesson-subheading">Katie Moussouris</h3>
+ <p class="lesson-text">Moussouris adalah peneliti keamanan Amerika yang mempopulerkan program bug bounty di Microsoft dan pemerintah AS. Karyanya mengubah cara organisasi bekerja sama dengan peneliti keamanan — dari konfrontasi menjadi kolaborasi untuk menemukan dan memperbaiki kerentanan.</p>
+
+ <h3 class="lesson-subheading">Moxie Marlinspike</h3>
+ <p class="lesson-text">Marlinspike (1982–) adalah kriptografer dan pendiri Signal, aplikasi pesan terenkripsi end-to-end yang menjadi standar privasi. Protokol Signal dipakai oleh WhatsApp, Google Messages, dan banyak aplikasi lain. Karyanya menjadikan enkripsi kuat dapat diakses oleh miliaran pengguna.</p>
+
+ <h3 class="lesson-subheading">Eugene Kaspersky</h3>
+ <p class="lesson-text">Kaspersky (1965–) adalah pakar keamanan Rusia yang mendirikan Kaspersky Lab — salah satu perusahaan keamanan siber terbesar di dunia. Karyanya pada deteksi malware dan threat intelligence membantu melindungi jutaan pengguna.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Keamanan siber</strong> — perlindungan sistem dan data dari ancaman digital.</li>
+  <li><strong>CIA Triad</strong> — Confidentiality, Integrity, Availability.</li>
+  <li><strong>Kriptografi</strong> — ilmu tentang enkripsi dan perlindungan informasi.</li>
+  <li><strong>Enkripsi</strong> — proses mengubah data sehingga tidak dapat dibaca tanpa kunci.</li>
+  <li><strong>Dekripsi</strong> — proses mengembalikan data terenkripsi ke bentuk asli.</li>
+  <li><strong>Kriptografi simetris</strong> — enkripsi dengan satu kunci.</li>
+  <li><strong>Kriptografi asimetris</strong> — enkripsi dengan pasangan kunci publik-privat.</li>
+  <li><strong>Kunci publik</strong> — kunci yang dapat dibagikan untuk enkripsi atau verifikasi.</li>
+  <li><strong>Kunci privat</strong> — kunci rahasia untuk dekripsi atau tanda tangan.</li>
+  <li><strong>AES</strong> — Advanced Encryption Standard; cipher simetris standar.</li>
+  <li><strong>RSA</strong> — algoritma kriptografi kunci publik berbasis faktorisasi.</li>
+  <li><strong>ECC</strong> — Elliptic Curve Cryptography; kriptografi kurva eliptik.</li>
+  <li><strong>Diffie–Hellman</strong> — protokol pertukaran kunci.</li>
+  <li><strong>Fungsi hash</strong> — fungsi satu arah untuk integritas data.</li>
+  <li><strong>SHA-256</strong> — fungsi hash kriptografis 256-bit.</li>
+  <li><strong>Salt</strong> — data acak ditambahkan sebelum hashing.</li>
+  <li><strong>bcrypt / Argon2</strong> — algoritma hashing kata sandi yang aman.</li>
+  <li><strong>Tanda tangan digital</strong> — bukti kriptografis autentisitas dan integritas.</li>
+  <li><strong>PKI (Public Key Infrastructure)</strong> — infrastruktur sertifikat kunci publik.</li>
+  <li><strong>Certificate Authority (CA)</strong> — entitas yang menerbitkan sertifikat digital.</li>
+  <li><strong>TLS</strong> — protokol enkripsi untuk komunikasi jaringan.</li>
+  <li><strong>HTTPS</strong> — HTTP di atas TLS.</li>
+  <li><strong>VPN</strong> — jaringan privat virtual.</li>
+  <li><strong>Firewall</strong> — sistem penyaring lalu lintas jaringan.</li>
+  <li><strong>IDS / IPS</strong> — Intrusion Detection / Prevention System.</li>
+  <li><strong>SIEM</strong> — Security Information and Event Management.</li>
+  <li><strong>SOC</strong> — Security Operations Center.</li>
+  <li><strong>EDR</strong> — Endpoint Detection and Response.</li>
+  <li><strong>Malware</strong> — perangkat lunak berbahaya.</li>
+  <li><strong>Virus</strong> — malware yang menempel pada file dan menyebar saat file dieksekusi.</li>
+  <li><strong>Worm</strong> — malware yang menyebar sendiri melalui jaringan.</li>
+  <li><strong>Trojan</strong> — malware yang menyamar sebagai perangkat lunak sah.</li>
+  <li><strong>Ransomware</strong> — malware yang mengenkripsi data dan meminta tebusan.</li>
+  <li><strong>Spyware</strong> — malware yang memata-matai pengguna.</li>
+  <li><strong>Botnet</strong> — jaringan perangkat yang terinfeksi dan dikendalikan penyerang.</li>
+  <li><strong>DDoS</strong> — Distributed Denial of Service.</li>
+  <li><strong>Phishing</strong> — penipuan untuk mencuri kredensial atau informasi.</li>
+  <li><strong>Spear phishing</strong> — phishing yang ditargetkan pada individu tertentu.</li>
+  <li><strong>Social engineering</strong> — manipulasi psikologis untuk memperoleh akses.</li>
+  <li><strong>SQL injection</strong> — serangan dengan menyisipkan perintah SQL.</li>
+  <li><strong>XSS</strong> — Cross-Site Scripting.</li>
+  <li><strong>CSRF</strong> — Cross-Site Request Forgery.</li>
+  <li><strong>MitM</strong> — Man-in-the-Middle attack.</li>
+  <li><strong>Zero-day</strong> — kerentanan yang belum diketahui pembuatnya.</li>
+  <li><strong>Exploit</strong> — kode yang mengeksploitasi kerentanan.</li>
+  <li><strong>Patch</strong> — pembaruan untuk memperbaiki kerentanan.</li>
+  <li><strong>Vulnerability</strong> — kelemahan yang dapat dieksploitasi.</li>
+  <li><strong>Threat</strong> — potensi ancaman terhadap keamanan.</li>
+  <li><strong>Risk</strong> — kombinasi probabilitas dan dampak ancaman.</li>
+  <li><strong>Threat model</strong> — model sistematis tentang ancaman dan aset.</li>
+  <li><strong>STRIDE</strong> — kerangka klasifikasi ancaman (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege).</li>
+  <li><strong>OWASP Top 10</strong> — daftar risiko keamanan aplikasi web.</li>
+  <li><strong>Least privilege</strong> — prinsip memberikan akses minimum.</li>
+  <li><strong>Defense in depth</strong> — keamanan berlapis.</li>
+  <li><strong>MFA</strong> — Multi-Factor Authentication.</li>
+  <li><strong>Zero Trust</strong> — model keamanan "never trust, always verify".</li>
+  <li><strong>IAM</strong> — Identity and Access Management.</li>
+  <li><strong>Forensik digital</strong> — analisis bukti digital setelah insiden.</li>
+  <li><strong>Incident response</strong> — proses menangani insiden keamanan.</li>
+  <li><strong>Penetration testing</strong> — pengujian keamanan dengan mensimulasikan serangan.</li>
+  <li><strong>Bug bounty</strong> — program hadiah untuk peneliti yang menemukan kerentanan.</li>
+  <li><strong>Kerckhoffs's Principle</strong> — keamanan bergantung pada kunci, bukan kerahasiaan algoritma.</li>
+  <li><strong>Confusion dan diffusion</strong> — prinsip desain cipher (Shannon).</li>
+  <li><strong>Security through obscurity</strong> — praktik lemah yang mengandalkan kerahasiaan desain.</li>
+  <li><strong>Post-quantum cryptography (PQC)</strong> — algoritma yang tahan serangan komputer kuantum.</li>
+  <li><strong>Algoritma Shor</strong> — algoritma kuantum yang dapat memecahkan RSA dan ECC.</li>
+  <li><strong>ISO 27001</strong> — standar internasional untuk sistem manajemen keamanan informasi.</li>
+  <li><strong>NIST CSF</strong> — NIST Cybersecurity Framework.</li>
+  <li><strong>PCI DSS</strong> — standar keamanan data industri kartu pembayaran.</li>
+  <li><strong>HIPAA</strong> — regulasi perlindungan data kesehatan (AS).</li>
+  <li><strong>GDPR</strong> — regulasi perlindungan data pribadi Uni Eropa.</li>
+  <li><strong>Dark web</strong> — bagian internet yang tidak terindeks mesin pencari.</li>
+  <li><strong>Honeypot</strong> — sistem umpan untuk mendeteksi dan mempelajari serangan.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
