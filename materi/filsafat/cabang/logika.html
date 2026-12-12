@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Logika — Filsafat</title>
+ <meta name="description" content="Pengenalan Logika: pengertian, sejarah, logika proposisional, predikat, inferensi, dan tokoh-tokoh kunci.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Logika</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Logika?</h2>
+ <p class="lesson-text"><strong>Logika adalah cabang filsafat yang mempelajari prinsip-prinsip penalaran valid — bagaimana menyimpulkan kesimpulan dari premis secara benar, membedakan argumen yang sah dari yang tidak, dan merumuskan aturan-aturan inferensi yang dapat diandalkan.</strong></p>
+ <p class="lesson-text">Jika epistemologi bertanya "bagaimana kita tahu?", logika bertanya: "kapan suatu kesimpulan benar-benar mengikuti dari premisnya — dan mengapa?"</p>
+ <p class="lesson-text">Istilah "logika" berasal dari kata Yunani <em>λόγος</em> (<em>logos</em>, "kata", "nalar", atau "prinsip"). Logika sebagai disiplin sistematis lahir dari karya Aristoteles — terutama <em>Organon</em> — yang merumuskan silogisme dan menjadi dasar logika Barat selama lebih dari 2.000 tahun.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Logika</h2>
+ <p class="lesson-text">Logika adalah fondasi seluruh filsafat, matematika, ilmu komputer, dan sains. Tanpa logika, kita tidak dapat membedakan argumen yang baik dari yang buruk, membuktikan teorema, merancang algoritma yang benar, atau mengevaluasi klaim secara rasional.</p>
+ <p class="lesson-text">Inti dari logika adalah pembedaan antara <em>validitas</em> dan <em>kebenaran</em>. Sebuah argumen valid jika kesimpulannya mengikuti dari premis-premisnya secara niscaya — apa pun isi premisnya. Argumen dikatakan sound jika valid dan semua premisnya benar. Hubungan ini dapat dinyatakan:</p>
+ <p class="lesson-text">$$\text{Sound}(A) \iff \text{Valid}(A) \wedge \forall p \in \text{Premis}(A): \text{True}(p)$$</p>
+ <p class="lesson-text">dengan $A$ = argumen. Argumen valid bisa memiliki premis yang salah — validitas hanya soal bentuk, bukan isi. Argumen sound memerlukan keduanya: bentuk yang valid dan premis yang benar.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Logika bukan "ilmu berpikir benar" secara psikologis. Ia mempelajari <em>struktur normatif</em> penalaran — bukan bagaimana orang benar-benar berpikir (itu psikologi kognitif), melainkan bagaimana orang <em>seharusnya</em> berpikir jika ingin sampai pada kesimpulan yang dapat diandalkan. Logika formal modern menggunakan simbol dan sistem untuk menganalisis struktur argumen secara presisi.</p>
+ </div>
+ <p class="lesson-text">Logika menjadi fondasi bagi filsafat ilmu, matematika, ilmu komputer, linguistik, dan kecerdasan buatan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Logika</h2>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Kontribusi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Aristoteles</td>
+     <td>Abad ke-4 SM</td>
+     <td>Silogisme; logika term</td>
+    </tr>
+    <tr>
+     <td>Stoa</td>
+     <td>Abad ke-3 SM</td>
+     <td>Logika proposisional awal</td>
+    </tr>
+    <tr>
+     <td>Abad Pertengahan</td>
+     <td>Abad ke-12–14</td>
+     <td>Logika skolastik; Ockham, Abelard</td>
+    </tr>
+    <tr>
+     <td>Leibniz</td>
+     <td>Abad ke-17</td>
+     <td>Visi logika simbolik universal</td>
+    </tr>
+    <tr>
+     <td>Boole</td>
+     <td>1847</td>
+     <td>Aljabar Boolean — dasar logika modern</td>
+    </tr>
+    <tr>
+     <td>Frege</td>
+     <td>1879</td>
+     <td>Logika predikat modern (Begriffsschrift)</td>
+    </tr>
+    <tr>
+     <td>Russell–Whitehead</td>
+     <td>1910–1913</td>
+     <td>Principia Mathematica — fondasi matematika</td>
+    </tr>
+    <tr>
+     <td>Gödel</td>
+     <td>1931</td>
+     <td>Teorema ketidaklengkapan</td>
+    </tr>
+    <tr>
+     <td>Logika modal</td>
+     <td>1918–1963</td>
+     <td>Lewis, Kripke — semantik dunia mungkin</td>
+    </tr>
+    <tr>
+     <td>Logika non-klasik</td>
+     <td>1960+</td>
+     <td>Logika intuisionistik, parakonsisten, fuzzy</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Logika Proposisional</h3>
+ <p class="lesson-text">Mempelajari struktur argumen berdasarkan hubungan antar-proposisi dan operator logika.</p>
+ <ul>
+  <li>Operator: negasi, konjungsi, disjungsi, implikasi, bikondisional</li>
+  <li>Tabel kebenaran dan tautologi</li>
+  <li>Metode deduksi natural</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Logika Predikat</h3>
+ <p class="lesson-text">Memperluas logika proposisional dengan kuantor dan predikat untuk menganalisis struktur internal proposisi.</p>
+ <ul>
+  <li>Kuantor universal ($\forall$) dan eksistensial ($\exists$)</li>
+  <li>Variabel, predikat, dan relasi</li>
+  <li>Model dan semantik Tarski</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Logika Modal</h3>
+ <p class="lesson-text">Mempelajari logika keniscayaan dan kemungkinan.</p>
+ <ul>
+  <li>Operator $\Box$ (niscaya) dan $\Diamond$ (mungkin)</li>
+  <li>Semantik dunia mungkin (Kripke)</li>
+  <li>Logika epistemik dan deontik</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Logika Non-Klasik</h3>
+ <p class="lesson-text">Sistem logika yang menyimpang dari asumsi logika klasik.</p>
+ <ul>
+  <li>Logika intuisionistik</li>
+  <li>Logika parakonsisten</li>
+  <li>Logika fuzzy dan logika relevansi</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Logika Matematika</h3>
+ <p class="lesson-text">Penerapan logika dalam fondasi matematika.</p>
+ <ul>
+  <li>Teori himpunan dan aksiomatika</li>
+  <li>Teori model dan teori bukti</li>
+  <li>Teorema ketidaklengkapan Gödel</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Logika Filosofis</h3>
+ <p class="lesson-text">Studi tentang konsep-konsep logis dan implikasi filosofisnya.</p>
+ <ul>
+  <li>Kebenaran dan makna</li>
+  <li>Implikasi material vs implikasi ketat</li>
+  <li>Paradoks material implication</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Logika Informal</h3>
+ <p class="lesson-text">Studi tentang argumen dalam bahasa sehari-hari.</p>
+ <ul>
+  <li>Falasi logika</li>
+  <li>Analisis argumen retoris</li>
+  <li>Penalaran dalam konteks praktis</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Logika Komputasional</h3>
+ <p class="lesson-text">Penerapan logika dalam ilmu komputer.</p>
+ <ul>
+  <li>Sirkuit logika dan aljabar Boolean</li>
+  <li>Pemrograman logika (Prolog)</li>
+  <li>Verifikasi formal dan pembuktian otomatis</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Logika Terapan</h3>
+ <p class="lesson-text">Penerapan logika di berbagai bidang.</p>
+ <ul>
+  <li>Logika hukum (penalaran yuridis)</li>
+  <li>Logika medis (diagnosis)</li>
+  <li>Logika dalam AI dan sistem pakar</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Logika Kategori</td>
+     <td>Struktur logis dengan kategori</td>
+    </tr>
+    <tr>
+     <td>Logika Linear</td>
+     <td>Logika sumber daya (dipakai dalam teori komputasi)</td>
+    </tr>
+    <tr>
+     <td>Logika Temporal</td>
+     <td>Logika tentang waktu dan urutan</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Argumen, Premis, dan Kesimpulan</h3>
+ <p class="lesson-text">Argumen adalah rangkaian pernyataan yang terdiri atas premis (alasan) dan kesimpulan (yang didukung oleh premis). Argumen berbeda dari opini atau penjelasan — ia mengklaim bahwa kesimpulan mengikuti dari premis. Tugas logika adalah menilai apakah klaim ini benar.</p>
+ <p class="lesson-text">Argumen deduktif mengklaim bahwa kesimpulan mengikuti secara niscaya dari premis (jika premis benar, kesimpulan pasti benar). Argumen induktif mengklaim bahwa kesimpulan mengikuti secara probabilistik (jika premis benar, kesimpulan <em>mungkin</em> benar).</p>
+
+ <h3 class="lesson-subheading">Operator Logika Proposisional</h3>
+ <p class="lesson-text">Logika proposisional memakai lima operator utama untuk membangun proposisi kompleks dari proposisi sederhana:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Operator</th>
+     <th>Simbol</th>
+     <th>Makna</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Negasi</td>
+     <td>$\neg p$</td>
+     <td>"tidak p"</td>
+     <td>"Bukan hujan"</td>
+    </tr>
+    <tr>
+     <td>Konjungsi</td>
+     <td>$p \wedge q$</td>
+     <td>"p dan q"</td>
+     <td>"Hujan dan dingin"</td>
+    </tr>
+    <tr>
+     <td>Disjungsi</td>
+     <td>$p \vee q$</td>
+     <td>"p atau q"</td>
+     <td>"Hujan atau cerah"</td>
+    </tr>
+    <tr>
+     <td>Implikasi</td>
+     <td>$p \to q$</td>
+     <td>"jika p, maka q"</td>
+     <td>"Jika hujan, jalan basah"</td>
+    </tr>
+    <tr>
+     <td>Bikondisional</td>
+     <td>$p \leftrightarrow q$</td>
+     <td>"p jika dan hanya jika q"</td>
+     <td>"p benar jika dan hanya jika q benar"</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Tabel Kebenaran</h3>
+ <p class="lesson-text">Tabel kebenaran mendefinisikan operator logika berdasarkan nilai kebenaran (B/S atau 1/0) dari proposisi komponennya. Contoh untuk implikasi:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>$p$</th>
+     <th>$q$</th>
+     <th>$p \to q$</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>B</td><td>B</td><td>B</td></tr>
+    <tr><td>B</td><td>S</td><td>S</td></tr>
+    <tr><td>S</td><td>B</td><td>B</td></tr>
+    <tr><td>S</td><td>S</td><td>B</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Implikasi hanya salah ketika anteseden ($p$) benar dan konsekuen ($q$) salah. Ini disebut <em>material implication</em> — dan sering dianggap kontra-intuitif, karena "jika bulan terbuat dari keju, maka 2 + 2 = 4" dianggap benar dalam logika klasik (karena antesedennya salah, implikasi benar secara vacuous).</p>
+
+ <h3 class="lesson-subheading">Tautologi, Kontradiksi, dan Kontingensi</h3>
+ <p class="lesson-text">Berdasarkan tabel kebenaran, proposisi dapat diklasifikasikan:</p>
+ <ul>
+  <li><strong>Tautologi</strong> — benar di semua kemungkinan nilai kebenaran; contoh: $p \vee \neg p$</li>
+  <li><strong>Kontradiksi</strong> — salah di semua kemungkinan; contoh: $p \wedge \neg p$</li>
+  <li><strong>Kontingensi</strong> — benar atau salah tergantung nilai kebenaran komponennya</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Aturan Inferensi</h3>
+ <p class="lesson-text">Aturan inferensi adalah pola argumen yang valid. Beberapa aturan klasik:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aturan</th>
+     <th>Bentuk</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Modus Ponens</td>
+     <td>$p \to q, \; p \;\; \vdash \;\; q$</td>
+    </tr>
+    <tr>
+     <td>Modus Tollens</td>
+     <td>$p \to q, \; \neg q \;\; \vdash \;\; \neg p$</td>
+    </tr>
+    <tr>
+     <td>Silogisme hipotetis</td>
+     <td>$p \to q, \; q \to r \;\; \vdash \;\; p \to r$</td>
+    </tr>
+    <tr>
+     <td>Silogisme disjungtif</td>
+     <td>$p \vee q, \; \neg p \;\; \vdash \;\; q$</td>
+    </tr>
+    <tr>
+     <td>Konjungsi</td>
+     <td>$p, \; q \;\; \vdash \;\; p \wedge q$</td>
+    </tr>
+    <tr>
+     <td>Simplifikasi</td>
+     <td>$p \wedge q \;\; \vdash \;\; p$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Silogisme Aristotelian</h3>
+ <p class="lesson-text">Silogisme adalah bentuk argumen deduktif dengan dua premis dan satu kesimpulan, masing-masing berbentuk subjek–predikat. Contoh klasik:</p>
+ <ul>
+  <li>Premis mayor: Semua manusia adalah makhluk fana</li>
+  <li>Premis minor: Sokrates adalah manusia</li>
+  <li>Kesimpulan: Sokrates adalah makhluk fana</li>
+ </ul>
+ <p class="lesson-text">Struktur formal:</p>
+ <p class="lesson-text">$$\forall x (M(x) \to F(x)), \quad M(s) \;\; \vdash \;\; F(s)$$</p>
+ <p class="lesson-text">dengan $M$ = manusia, $F$ = fana, $s$ = Sokrates. Silogisme ini valid berdasarkan bentuknya — terlepas dari isi premisnya.</p>
+
+ <h3 class="lesson-subheading">Logika Predikat: Kuantor</h3>
+ <p class="lesson-text">Logika predikat memperluas logika proposisional dengan kuantor untuk menganalisis struktur internal proposisi:</p>
+ <ul>
+  <li><strong>Kuantor universal ($\forall$)</strong> — "untuk semua"; $\forall x\, P(x)$ berarti semua x memiliki properti P</li>
+  <li><strong>Kuantor eksistensial ($\exists$)</strong> — "ada"; $\exists x\, P(x)$ berarti ada setidaknya satu x dengan properti P</li>
+ </ul>
+ <p class="lesson-text">Kedua kuantor saling terhubung melalui negasi:</p>
+ <p class="lesson-text">$$\neg \forall x\, P(x) \iff \exists x\, \neg P(x), \qquad \neg \exists x\, P(x) \iff \forall x\, \neg P(x)$$</p>
+ <p class="lesson-text">Logika predikat memungkinkan analisis argumen yang jauh lebih kaya daripada logika proposisional — termasuk argumen tentang relasi, identitas, dan struktur kompleks.</p>
+
+ <h3 class="lesson-subheading">Logika Modal</h3>
+ <p class="lesson-text">Logika modal menambahkan operator untuk keniscayaan ($\Box$) dan kemungkinan ($\Diamond$) ke logika klasik:</p>
+ <p class="lesson-text">$$\Box p \leftrightarrow \neg \Diamond \neg p, \qquad \Diamond p \leftrightarrow \neg \Box \neg p$$</p>
+ <p class="lesson-text">Kripke (1959, 1963) mengembangkan semantik dunia mungkin untuk logika modal — bahwa $\Box p$ benar di dunia $w$ jika $p$ benar di semua dunia yang dapat diakses dari $w$. Sistem modal yang berbeda (T, S4, S5) menentukan aksesibilitas yang berbeda antar-dunia.</p>
+
+ <h3 class="lesson-subheading">Falasi Logika</h3>
+ <p class="lesson-text">Falasi adalah kesalahan dalam penalaran yang membuat argumen tidak valid meskipun tampak meyakinkan. Falasi formal melanggar aturan logika; falasi informal muncul dari ambiguitas bahasa atau isu psikologis. Contoh falasi umum:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Falasi</th>
+     <th>Deskripsi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Ad hominem</td>
+     <td>Menyerang pribadi, bukan argumen</td>
+    </tr>
+    <tr>
+     <td>Straw man</td>
+     <td>Menyerang versi lemah dari argumen lawan</td>
+    </tr>
+    <tr>
+     <td>Appeal to authority</td>
+     <td>Mengandalkan otoritas yang tidak relevan</td>
+    </tr>
+    <tr>
+     <td>Appeal to popularity</td>
+     <td>Menganggap populer berarti benar</td>
+    </tr>
+    <tr>
+     <td>False dilemma</td>
+     <td>Menyajikan dua opsi padahal ada lebih banyak</td>
+    </tr>
+    <tr>
+     <td>Begging the question</td>
+     <td>Mengasumsikan yang hendak dibuktikan</td>
+    </tr>
+    <tr>
+     <td>Slippery slope</td>
+     <td>Mengklaim rantai konsekuensi tanpa dasar</td>
+    </tr>
+    <tr>
+     <td>Post hoc</td>
+     <td>Menganggap korelasi berarti kausalitas</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Teorema Ketidaklengkapan Gödel</h3>
+ <p class="lesson-text">Gödel (1931) membuktikan bahwa setiap sistem aksiomatik yang konsisten dan cukup kuat untuk mengungkapkan aritmetika dasar akan selalu memiliki proposisi yang benar tetapi tidak dapat dibuktikan di dalam sistem itu — dan bahwa sistem seperti itu tidak dapat membuktikan konsistensinya sendiri. Teorema ini mengubah pemahaman tentang batas logika formal dan memiliki implikasi besar bagi filsafat matematika.</p>
+ <p class="lesson-text">Secara informal:</p>
+ <p class="lesson-text">$$\text{Sistem konsisten} \wedge \text{cukup kuat} \Rightarrow \exists p\, (\text{True}(p) \wedge \neg \text{Provable}(p))$$</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Hukum dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Hukum Non-Kontradiksi</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Keterangan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Pernyataan</td>
+     <td>Tidak mungkin proposisi dan negasinya keduanya benar</td>
+    </tr>
+    <tr>
+     <td>Bentuk</td>
+     <td>$\neg (p \wedge \neg p)$</td>
+    </tr>
+    <tr>
+     <td>Sumber</td>
+     <td>Aristoteles, <em>Metafisika</em> IV</td>
+    </tr>
+    <tr>
+     <td>Status</td>
+     <td>Prinsip dasar logika klasik</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Hukum Excluded Middle</h3>
+ <p class="lesson-text">Setiap proposisi pasti benar atau salah — tidak ada nilai kebenaran ketiga:</p>
+ <p class="lesson-text">$$p \vee \neg p$$</p>
+ <p class="lesson-text">Prinsip ini menjadi dasar logika klasik, tetapi ditolak oleh logika intuisionistik (Brouwer) — yang tidak menerima bukti eksistensi berdasarkan kontradiksi. Dalam logika intuisionistik, "p atau bukan-p" tidak otomatis berlaku tanpa bukti konstruktif.</p>
+
+ <h3 class="lesson-subheading">Hukum Identitas</h3>
+ <p class="lesson-text">Setiap proposisi identik dengan dirinya sendiri:</p>
+ <p class="lesson-text">$$p \to p$$</p>
+ <p class="lesson-text">Prinsip ini tampak trivial tetapi menjadi dasar bagi banyak aturan inferensi dan pembuktian dalam logika.</p>
+
+ <h3 class="lesson-subheading">Modus Ponens</h3>
+ <p class="lesson-text">Aturan inferensi paling dasar:</p>
+ <p class="lesson-text">$$p \to q, \; p \;\; \vdash \;\; q$$</p>
+ <p class="lesson-text">Jika implikasi benar dan anteseden benar, maka konsekuen harus benar. Aturan ini menjadi inti dari semua sistem deduksi dalam logika klasik.</p>
+
+ <h3 class="lesson-subheading">Modus Tollens</h3>
+ <p class="lesson-text">Bentuk valid lain dari inferensi:</p>
+ <p class="lesson-text">$$p \to q, \; \neg q \;\; \vdash \;\; \neg p$$</p>
+ <p class="lesson-text">Jika implikasi benar dan konsekuen salah, maka anteseden harus salah. Aturan ini sering dipakai dalam pembuktian dengan kontradiksi — termasuk dalam sains dan matematika.</p>
+
+ <h3 class="lesson-subheading">Teorema Deduksi</h3>
+ <p class="lesson-text">Jika $q$ dapat dibuktikan dari premis $p$, maka $p \to q$ adalah teorema:</p>
+ <p class="lesson-text">$$\text{Jika } \Gamma \cup \{p\} \vdash q, \text{ maka } \Gamma \vdash p \to q$$</p>
+ <p class="lesson-text">Teorema ini menghubungkan inferensi (⊢) dengan implikasi (→) — dan menjadi salah satu hasil paling penting dalam logika formal. Ia memungkinkan pembuktian implikasi melalui asumsi sementara.</p>
+
+ <h3 class="lesson-subheading">Teorema Ketidaklengkapan Gödel</h3>
+ <p class="lesson-text">Sistem aksiomatik yang konsisten dan cukup kuat untuk aritmetika tidak dapat lengkap — selalu ada proposisi benar yang tidak dapat dibuktikan di dalam sistem:</p>
+ <p class="lesson-text">$$\text{Consistent}(S) \wedge \text{Strong}(S) \Rightarrow \text{Incomplete}(S)$$</p>
+ <p class="lesson-text">Teorema ini menunjukkan batas fundamental dari sistem formal dan memiliki implikasi besar bagi filsafat matematika, logika, dan ilmu komputer (terutama teori komputabilitas).</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Matematika dan Pembuktian</h3>
+ <p class="lesson-text">Logika adalah fondasi matematika — semua pembuktian matematis menggunakan aturan inferensi logis. Sistem aksiomatik (Peano, Zermelo–Fraenkel) menyediakan fondasi bagi matematika, dan logika formal memungkinkan verifikasi bukti secara mekanis.</p>
+
+ <h3 class="lesson-subheading">Ilmu Komputer</h3>
+ <p class="lesson-text">Logika adalah fondasi sirkuit digital (gerbang AND, OR, NOT berdasarkan aljabar Boolean), bahasa pemrograman (semantik formal, tipe sistem), dan kecerdasan buatan (sistem pakar berbasis aturan, pemrograman logika). Verifikasi perangkat lunak dan perangkat keras memakai logika formal untuk membuktikan kebenaran sistem.</p>
+
+ <h3 class="lesson-subheading">Filsafat dan Analisis Konsep</h3>
+ <p class="lesson-text">Logika dipakai untuk menganalisis argumen filosofis — dari argumen ontologis tentang Tuhan sampai argumen tentang kehendak bebas. Filsafat analitik modern sangat bergantung pada alat-alat logika formal untuk membuat argumen yang presisi.</p>
+
+ <h3 class="lesson-subheading">Hukum dan Penalaran Yuridis</h3>
+ <p class="lesson-text">Logika dipakai dalam analisis hukum — dari interpretasi statuta sampai penalaran tentang preseden. Logika deontik (logika tentang kewajiban) sangat relevan untuk memahami struktur norma hukum.</p>
+
+ <h3 class="lesson-subheading">Bahasa dan Linguistik</h3>
+ <p class="lesson-text">Logika formal menyediakan kerangka untuk analisis semantik bahasa alami — dari struktur kalimat sampai implikatur dan presuposisi. Linguistik formal dan filsafat bahasa sangat bergantung pada alat logika.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Kecerdasan buatan: representasi pengetahuan dan penalaran otomatis</li>
+  <li>Kedokteran: penalaran diagnostik dan pengambilan keputusan klinis</li>
+  <li>Ekonomi: teori pilihan rasional dan teori permainan</li>
+  <li>Sains: metodologi ilmiah dan pengujian hipotesis</li>
+  <li>Pendidikan: pengembangan kemampuan berpikir kritis</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Aristoteles</h3>
+ <p class="lesson-text">Aristoteles (384–322 SM) merumuskan sistem logika formal pertama dalam <em>Organon</em> — termasuk teori silogisme, kategori, dan prinsip non-kontradiksi. Karyanya menjadi dasar logika Barat selama lebih dari 2.000 tahun, dan istilah "logika Aristotelian" masih dipakai sampai hari ini.</p>
+
+ <h3 class="lesson-subheading">Chrysippus</h3>
+ <p class="lesson-text">Chrysippus (sekitar 279–206 SM) mengembangkan logika Stoik — yang mencakup versi awal logika proposisional. Meskipun karyanya sebagian besar hilang, gagasannya tentang operator logika dan inferensi proposisional memengaruhi perkembangan logika modern.</p>
+
+ <h3 class="lesson-subheading">Gottfried Wilhelm Leibniz</h3>
+ <p class="lesson-text">Leibniz (1646–1716) memimpikan <em>characteristica universalis</em> dan <em>calculus ratiocinator</em> — bahasa dan kalkulus universal yang memungkinkan penyelesaian semua perselisihan filosofis melalui perhitungan. Meskipun visinya tidak terwujud sepenuhnya, gagasannya mengilhami pengembangan logika simbolik modern.</p>
+
+ <h3 class="lesson-subheading">George Boole</h3>
+ <p class="lesson-text">Boole (1815–1864) mengembangkan aljabar Boolean (1847, 1854) — sistem aljabar yang memakai nilai 0 dan 1 untuk mewakili kebenaran dan kesalahan. Karyanya menjadi fondasi logika simbolik modern dan sirkuit digital — komputer modern pada dasarnya adalah implementasi fisik dari aljabar Boolean.</p>
+
+ <h3 class="lesson-subheading">Gottlob Frege</h3>
+ <p class="lesson-text">Frege (1848–1925) mengembangkan logika predikat modern dalam <em>Begriffsschrift</em> (1879) — memperkenalkan kuantor, variabel terikat, dan notasi logika yang menjadi standar saat ini. Karyanya merevolusi logika dan menjadi fondasi filsafat analitik.</p>
+
+ <h3 class="lesson-subheading">Bertrand Russell</h3>
+ <p class="lesson-text">Russell (1872–1970) mengembangkan logika modern bersama Whitehead dalam <em>Principia Mathematica</em> (1910–1913) — upaya monumental untuk menurunkan seluruh matematika dari logika. Ia juga mengembangkan teori deskripsi dan teori tipe, yang memengaruhi filsafat bahasa dan logika modern.</p>
+
+ <h3 class="lesson-subheading">Kurt Gödel</h3>
+ <p class="lesson-text">Gödel (1906–1978) membuktikan teorema ketidaklengkapan (1931) — bahwa setiap sistem aksiomatik yang konsisten dan cukup kuat untuk aritmetika tidak dapat lengkap. Teorema ini menghancurkan program Hilbert untuk membuktikan konsistensi matematika dan menjadi salah satu hasil paling penting dalam sejarah logika.</p>
+
+ <h3 class="lesson-subheading">Alfred Tarski</h3>
+ <p class="lesson-text">Tarski (1901–1983) mengembangkan semantik formal untuk logika — termasuk teori kebenaran semantik (kebenaran sebagai korespondensi dalam model) dan teori model. Karyanya menjadi fondasi logika matematika modern dan filsafat bahasa.</p>
+
+ <h3 class="lesson-subheading">Saul Kripke</h3>
+ <p class="lesson-text">Kripke (1940–2022) mengembangkan semantik dunia mungkin untuk logika modal (1959, 1963) — yang merevolusi logika modal dan memungkinkan aplikasinya dalam metafisika, epistemologi, dan ilmu komputer. Karyanya menjadi salah satu kontribusi paling berpengaruh dalam logika abad ke-20.</p>
+
+ <h3 class="lesson-subheading">Ludwig Wittgenstein</h3>
+ <p class="lesson-text">Wittgenstein (1889–1951) mengembangkan filsafat logika dalam <em>Tractatus Logico-Philosophicus</em> (1921) — berargumen bahwa struktur logika mencerminkan struktur dunia. Meskipun pandangannya kemudian berubah, karyanya tetap menjadi salah satu teks paling berpengaruh dalam filsafat abad ke-20.</p>
+
+ <h3 class="lesson-subheading">L.E.J. Brouwer</h3>
+ <p class="lesson-text">Brouwer (1881–1966) mengembangkan logika intuisionistik — menolak hukum excluded middle dan menekankan konstruktivisme dalam matematika. Karyanya memicu perdebatan besar tentang fondasi matematika dan mengilhami pengembangan logika non-klasik.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Logika</strong> — cabang filsafat yang mempelajari prinsip penalaran valid.</li>
+  <li><strong>Argumen</strong> — rangkaian premis yang mendukung kesimpulan.</li>
+  <li><strong>Premis</strong> — pernyataan yang menjadi alasan dalam argumen.</li>
+  <li><strong>Kesimpulan</strong> — pernyataan yang didukung oleh premis.</li>
+  <li><strong>Validitas</strong> — sifat argumen di mana kesimpulan mengikuti secara niscaya dari premis.</li>
+  <li><strong>Soundness</strong> — validitas plus kebenaran semua premis.</li>
+  <li><strong>Deduksi</strong> — penalaran dari umum ke khusus; kesimpulan niscaya.</li>
+  <li><strong>Induksi</strong> — penalaran dari khusus ke umum; kesimpulan probabilistik.</li>
+  <li><strong>Abduksi</strong> — penalaran ke penjelasan terbaik.</li>
+  <li><strong>Proposisi</strong> — pernyataan yang dapat bernilai benar atau salah.</li>
+  <li><strong>Operator logika</strong> — simbol yang menghubungkan proposisi (negasi, konjungsi, dll.).</li>
+  <li><strong>Negasi ($\neg$)</strong> — "tidak"; membalik nilai kebenaran.</li>
+  <li><strong>Konjungsi ($\wedge$)</strong> — "dan"; benar jika keduanya benar.</li>
+  <li><strong>Disjungsi ($\vee$)</strong> — "atau"; benar jika salah satu benar.</li>
+  <li><strong>Implikasi ($\to$)</strong> — "jika... maka..."; salah hanya jika anteseden benar dan konsekuen salah.</li>
+  <li><strong>Bikondisional ($\leftrightarrow$)</strong> — "jika dan hanya jika"; benar jika keduanya sama nilai.</li>
+  <li><strong>Anteseden</strong> — bagian "jika" dari implikasi.</li>
+  <li><strong>Konsekuen</strong> — bagian "maka" dari implikasi.</li>
+  <li><strong>Material implication</strong> — implikasi dalam logika klasik.</li>
+  <li><strong>Tabel kebenaran</strong> — tabel yang mendefinisikan nilai kebenaran operator.</li>
+  <li><strong>Tautologi</strong> — proposisi yang selalu benar.</li>
+  <li><strong>Kontradiksi</strong> — proposisi yang selalu salah.</li>
+  <li><strong>Kontingensi</strong> — proposisi yang benar atau salah tergantung kondisi.</li>
+  <li><strong>Aturan inferensi</strong> — pola argumen yang valid.</li>
+  <li><strong>Modus ponens</strong> — dari $p \to q$ dan $p$, simpulkan $q$.</li>
+  <li><strong>Modus tollens</strong> — dari $p \to q$ dan $\neg q$, simpulkan $\neg p$.</li>
+  <li><strong>Silogisme</strong> — argumen deduktif dengan dua premis dan satu kesimpulan.</li>
+  <li><strong>Silogisme hipotetis</strong> — rantai implikasi.</li>
+  <li><strong>Silogisme disjungtif</strong> — dari disjungsi dan negasi salah satu, simpulkan yang lain.</li>
+  <li><strong>Kuantor universal ($\forall$)</strong> — "untuk semua".</li>
+  <li><strong>Kuantor eksistensial ($\exists$)</strong> — "ada".</li>
+  <li><strong>Predikat</strong> — properti atau relasi yang dimiliki objek.</li>
+  <li><strong>Logika proposisional</strong> — logika yang mempelajari hubungan antar-proposisi.</li>
+  <li><strong>Logika predikat</strong> — logika yang menganalisis struktur internal proposisi.</li>
+  <li><strong>Logika modal</strong> — logika tentang keniscayaan dan kemungkinan.</li>
+  <li><strong>$\Box$ (niscaya)</strong> — "harus"; benar di semua dunia yang mungkin.</li>
+  <li><strong>$\Diamond$ (mungkin)</strong> — "dapat"; benar di beberapa dunia yang mungkin.</li>
+  <li><strong>Dunia mungkin</strong> — cara dunia bisa terjadi; alat semantik modal.</li>
+  <li><strong>Logika intuisionistik</strong> — logika yang menolak excluded middle (Brouwer).</li>
+  <li><strong>Logika parakonsisten</strong> — logika yang mengizinkan kontradiksi.</li>
+  <li><strong>Logika fuzzy</strong> — logika dengan nilai kebenaran kontinu.</li>
+  <li><strong>Hukum non-kontradiksi</strong> — $\neg(p \wedge \neg p)$.</li>
+  <li><strong>Excluded middle</strong> — $p \vee \neg p$.</li>
+  <li><strong>Hukum identitas</strong> — $p \to p$.</li>
+  <li><strong>Teorema deduksi</strong> — jika $\Gamma \cup \{p\} \vdash q$, maka $\Gamma \vdash p \to q$.</li>
+  <li><strong>Teorema ketidaklengkapan Gödel</strong> — sistem formal yang konsisten dan cukup kuat tidak dapat lengkap.</li>
+  <li><strong>Konsistensi</strong> — sistem tidak membuktikan kontradiksi.</li>
+  <li><strong>Kelengkapan</strong> — semua proposisi benar dapat dibuktikan dalam sistem.</li>
+  <li><strong>Falasi</strong> — kesalahan dalam penalaran.</li>
+  <li><strong>Ad hominem</strong> — menyerang pribadi, bukan argumen.</li>
+  <li><strong>Straw man</strong> — menyerang versi lemah dari argumen lawan.</li>
+  <li><strong>False dilemma</strong> — menyajikan dua opsi padahal ada lebih banyak.</li>
+  <li><strong>Begging the question</strong> — mengasumsikan yang hendak dibuktikan.</li>
+  <li><strong>Slippery slope</strong> — klaim rantai konsekuensi tanpa dasar.</li>
+  <li><strong>Post hoc</strong> — menganggap korelasi berarti kausalitas.</li>
+  <li><strong>Logika informal</strong> — studi argumen dalam bahasa sehari-hari.</li>
+  <li><strong>Aljabar Boolean</strong> — aljabar dengan nilai 0 dan 1 (Boole).</li>
+  <li><strong>Gerbang logika</strong> — implementasi fisik operator Boolean (AND, OR, NOT).</li>
+  <li><strong>Verifikasi formal</strong> — pembuktian kebenaran sistem secara matematis.</li>
+  <li><strong>Pemrograman logika</strong> — paradigma pemrograman berbasis logika (Prolog).</li>
+  <li><strong>Semantik Tarski</strong> — teori kebenaran formal dalam model.</li>
+  <li><strong>Teori model</strong> — studi tentang struktur yang memenuhi teori formal.</li>
+  <li><strong>Teori bukti</strong> — studi tentang struktur bukti formal.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
