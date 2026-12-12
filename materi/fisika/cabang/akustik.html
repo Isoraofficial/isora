@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Akustik — Fisika</title>
+ <meta name="description" content="Pengenalan Akustik: pengertian, sejarah, sub-bidang, konsep kunci, hukum, dan penerapannya.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Akustik</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Akustik?</h2>
+ <p class="lesson-text"><strong>Akustik adalah cabang fisika yang mempelajari bunyi — pembangkitan, perambatan, penerimaan, dan pengaruhnya terhadap medium dan pendengar.</strong></p>
+ <p class="lesson-text">Jika elektromagnetisme bertanya "bagaimana cahaya merambat?", akustik bertanya: "bagaimana getaran berubah menjadi gelombang, bagaimana gelombang itu merambat melalui medium, dan bagaimana telinga atau alat menangkapnya?"</p>
+ <p class="lesson-text">Istilah "akustik" berasal dari kata Yunani <em>ἀκουστικός</em> (<em>akoustikos</em>) yang berarti "berhubungan dengan pendengaran", dari akar <em>ἀκούειν</em> (<em>akouein</em>, "mendengar"). Awalnya akustik hanya tentang musik dan ruang pertunjukan; kini mencakup getaran mekanik pada semua frekuensi — dari infrasonik yang tak terdengar sampai ultrasonik yang dipakai dalam kedokteran.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Akustik</h2>
+ <p class="lesson-text">Akustik adalah jembatan antara mekanika dan teori gelombang. Bunyi adalah gelombang mekanik — getaran partikel yang merambat melalui medium — sehingga akustik mewarisi hampir semua konsep gelombang: frekuensi, panjang gelombang, amplitudo, interferensi, difraksi, dan resonansi. Namun ia juga berakar pada mekanika fluida dan elastisitas padatan, karena kecepatan bunyi bergantung pada sifat medium.</p>
+ <p class="lesson-text">Persamaan gelombang bunyi dalam medium satu dimensi dituliskan sebagai:</p>
+ <p class="lesson-text">$$\frac{\partial^2 p}{\partial x^2} = \frac{1}{v^2} \frac{\partial^2 p}{\partial t^2}$$</p>
+ <p class="lesson-text">dengan $p$ adalah tekanan akustik (simpangan dari tekanan setimbang) dan $v$ adalah kecepatan rambat bunyi di medium. Persamaan ini identik dalam bentuk dengan persamaan gelombang elektromagnetik, tetapi besaran yang bergetar adalah partikel medium, bukan medan.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Bunyi memerlukan medium. Di ruang hampa, tidak ada partikel yang bisa bergetar, sehingga bunyi tidak dapat merambat — meskipun adegan film sering mengabaikan fakta ini. Kecepatan bunyi justru umumnya lebih besar pada medium yang lebih rapat dan lebih kaku: $v \approx 343$ m/s di udara (20 °C), $1\,480$ m/s di air, dan sekitar $5\,000$ m/s di baja.</p>
+ </div>
+ <p class="lesson-text">Karena itu, akustik menjadi fondasi bagi banyak bidang lain. Teknik sipil memakai akustik ruang untuk merancang gedung konser. Kedokteran memakai ultrasonik untuk pencitraan dan terapi. Biologi memakai bioakustik untuk mempelajari komunikasi hewan. Industri memakai akustik untuk uji tak-rusak dan pengendalian kebisingan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Akustik</h2>
+ <p class="lesson-text">Akustik adalah salah satu cabang fisika tertua — sudah dipelajari sejak Pythagoras — tetapi baru menjadi ilmu kuantitatif pada abad ke-17 hingga ke-19.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Tokoh Kunci</th>
+     <th>Kontribusi</th>
+     <th>Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kuno</td>
+     <td>Abad ke-6 SM</td>
+     <td>Pythagoras</td>
+     <td>Hubungan interval musik dan rasio bilangan bulat</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Klasik</td>
+     <td>1638</td>
+     <td>Galileo Galilei</td>
+     <td>Hubungan frekuensi getaran dan tinggi nada</td>
+     <td>Discorsi e Dimostrazioni Matematiche</td>
+    </tr>
+    <tr>
+     <td>Kecepatan Bunyi</td>
+     <td>1660</td>
+     <td>Robert Boyle</td>
+     <td>Bukti bahwa bunyi tidak merambat dalam vakum</td>
+     <td>New Experiments Physico-Mechanical</td>
+    </tr>
+    <tr>
+     <td>Matematis</td>
+     <td>1747</td>
+     <td>d'Alembert, Euler</td>
+     <td>Persamaan gelombang dan solusinya</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Fisis</td>
+     <td>1863</td>
+     <td>Hermann von Helmholtz</td>
+     <td>Fisiologi pendengaran, resonansi, analisis nada</td>
+     <td>Die Lehre von den Tonempfindungen</td>
+    </tr>
+    <tr>
+     <td>Modern</td>
+     <td>1877</td>
+     <td>Lord Rayleigh</td>
+     <td>Teori akustik menyeluruh</td>
+     <td>The Theory of Sound</td>
+    </tr>
+    <tr>
+     <td>Teknologi</td>
+     <td>1915–1950</td>
+     <td>Langevin, Mason</td>
+     <td>Sonar, ultrasonik, transduser piezo</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Digital</td>
+     <td>1970–sekarang</td>
+     <td>—</td>
+     <td>Pemrosesan sinyal digital, akustik komputasional</td>
+     <td>—</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Akustik Fisik</h3>
+ <p class="lesson-text">Mempelajari dasar-dasar pembangkitan, perambatan, dan penerimaan bunyi sebagai gelombang mekanik — tanpa memperhatikan persepsi manusia.</p>
+ <ul>
+  <li>Persamaan gelombang akustik</li>
+  <li>Impedansi akustik dan pemantulan pada batas medium</li>
+  <li>Resonansi dan rongga akustik</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Akustik Arsitektural</h3>
+ <p class="lesson-text">Mempelajari perilaku bunyi dalam ruang tertutup — bagaimana bunyi dipantulkan, diserap, dan menyebar di dalam gedung.</p>
+ <ul>
+  <li>Waktu dengung (reverberation time)</li>
+  <li>Penyerapan dan difusi akustik</li>
+  <li>Desain ruang konser, studio, dan ruang kelas</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Akustik Musikal</h3>
+ <p class="lesson-text">Mempelajari bunyi dalam konteks musik: nada, harmoni, dan instrumen.</p>
+ <ul>
+  <li>Nada dasar dan harmonik</li>
+  <li>Tangga nada dan interval</li>
+  <li>Karakteristik akustik alat musik</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Psikoakustik</h3>
+ <p class="lesson-text">Mempelajari persepsi pendengaran manusia — bagaimana telinga dan otak mengubah gelombang bunyi menjadi sensasi.</p>
+ <ul>
+  <li>Ambang pendengaran dan ambang nyeri</li>
+  <li>Kurva kenyaringan (phon) dan tingkat tekanan bunyi (dB)</li>
+  <li>Lokalisasi sumber bunyi dan efek masking</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Elektroakustik</h3>
+ <p class="lesson-text">Mempelajari konversi antara sinyal listrik dan gelombang bunyi — inti dari semua teknologi audio.</p>
+ <ul>
+  <li>Mikrofon, pengeras suara, dan transduser</li>
+  <li>Rekaman dan reproduksi suara</li>
+  <li>Sistem audio digital</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Ultrasonik dan Infrasonik</h3>
+ <p class="lesson-text">Mempelajari bunyi di luar rentang pendengaran manusia ($&lt;$20 Hz untuk infrasonik, $&gt;$20 kHz untuk ultrasonik).</p>
+ <ul>
+  <li>Pencitraan medis dan sonografi</li>
+  <li>Sonar bawah air dan deteksi objek</li>
+  <li>Uji tak-rusak dan pembersihan ultrasonik</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Objek</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Aeroakustik</td>
+     <td>Bunyi dari aliran fluida</td>
+     <td>Kebisingan pesawat, turbulensi, jet</td>
+    </tr>
+    <tr>
+     <td>Bioakustik</td>
+     <td>Suara hewan dan manusia</td>
+     <td>Komunikasi, ekolokasi, vokal</td>
+    </tr>
+    <tr>
+     <td>Akustik Non-linear</td>
+     <td>Bunyi beramplitudo besar</td>
+     <td>Sonoluminesensi, gelombang kejut</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Getaran dan Gelombang Bunyi</h3>
+ <p class="lesson-text">Bunyi dihasilkan oleh sumber yang bergetar. Sumber itu menekan dan meregangkan medium di sekitarnya secara bergantian, menghasilkan gelombang longitudinal — partikel medium bergetar sejajar dengan arah rambat gelombang.</p>
+ <p class="lesson-text">Gelombang bunyi sederhana (harmonik) dapat dinyatakan sebagai fungsi sinusoidal dari posisi dan waktu:</p>
+ <p class="lesson-text">$$p(x,t) = p_0 \cos(kx - \omega t + \phi)$$</p>
+ <p class="lesson-text">dengan $p_0$ amplitudo tekanan, $k = 2\pi/\lambda$ bilangan gelombang, $\omega = 2\pi f$ frekuensi sudut, dan $\phi$ fase awal.</p>
+
+ <h3 class="lesson-subheading">Kecepatan Bunyi dalam Medium</h3>
+ <p class="lesson-text">Kecepatan rambat bunyi bergantung pada sifat elastis dan inersia medium. Untuk gas ideal:</p>
+ <p class="lesson-text">$$v = \sqrt{\frac{\gamma R T}{M}}$$</p>
+ <p class="lesson-text">dengan $\gamma$ rasio kalor spesifik, $R$ tetapan gas universal, $T$ suhu absolut, dan $M$ massa molar gas. Untuk udara pada 20 °C, $v \approx 343$ m/s. Untuk fluida dan padatan, rumusnya berbeda tetapi prinsipnya sama: makin kaku medium dan makin ringan partikelnya, makin cepat bunyi merambat.</p>
+
+ <h3 class="lesson-subheading">Frekuensi, Panjang Gelombang, dan Periode</h3>
+ <p class="lesson-text">Ketiga besaran ini saling terikat melalui hubungan dasar gelombang:</p>
+ <p class="lesson-text">$$v = f \lambda = \frac{\lambda}{T}$$</p>
+ <p class="lesson-text">dengan $f$ frekuensi (Hz), $\lambda$ panjang gelombang (m), dan $T = 1/f$ periode (s). Frekuensi menentukan tinggi nada (pitch); amplitudo menentukan kenyaringan (loudness); dan bentuk gelombang menentukan warna nada (timbre).</p>
+
+ <h3 class="lesson-subheading">Intensitas dan Tingkat Tekanan Bunyi</h3>
+ <p class="lesson-text">Intensitas bunyi $I$ adalah daya per satuan luas yang dibawa gelombang, dengan satuan W/m². Karena rentang intensitas yang didengar manusia sangat besar, digunakan skala logaritmik:</p>
+ <p class="lesson-text">$$L = 10 \log_{10}\!\left(\frac{I}{I_0}\right)\ \text{dB}$$</p>
+ <p class="lesson-text">dengan $I_0 = 10^{-12}$ W/m² adalah ambang pendengaran. Skala desibel memampatkan rentang raksasa (dari $10^{-12}$ sampai $10^{1}$ W/m²) menjadi rentang nyaman 0–130 dB. Kenaikan 10 dB berarti intensitas sepuluh kali lipat, tetapi subjektif hanya terasa "dua kali lebih keras".</p>
+
+ <h3 class="lesson-subheading">Impedansi Akustik</h3>
+ <p class="lesson-text">Impedansi akustik $Z$ dari medium didefinisikan sebagai hasil kali kerapatan dan kecepatan bunyi:</p>
+ <p class="lesson-text">$$Z = \rho v$$</p>
+ <p class="lesson-text">Ketika bunyi mencapai batas antara dua medium dengan impedansi berbeda, sebagian dipantulkan dan sebagian diteruskan. Koefisien pemantulan untuk insidensi tegak lurus:</p>
+ <p class="lesson-text">$$R = \left(\frac{Z_2 - Z_1}{Z_2 + Z_1}\right)^2$$</p>
+ <p class="lesson-text">Inilah alasan gelombang ultrasonik dipantulkan kuat oleh jaringan tubuh dan dipakai dalam sonografi — perbedaan impedansi antara jaringan lunak dan tulang atau udara sangat besar.</p>
+
+ <h3 class="lesson-subheading">Interferensi, Difraksi, dan Resonansi</h3>
+ <p class="lesson-text">Sebagai gelombang, bunyi mengalami interferensi (penguatan atau pelemahan saat gelombang bertumpuk), difraksi (pembelokan saat melewati celah atau rintangan), dan resonansi (penguatan amplitudo pada frekuensi alami sistem). Resonansi tabung tertutup atau terbuka menghasilkan deret nada harmonik yang menjadi dasar semua alat musik tiup dan organ pipa.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Hukum dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Persamaan Gelombang Akustik</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Keterangan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Bentuk</td>
+     <td>$\nabla^2 p = \dfrac{1}{v^2} \dfrac{\partial^2 p}{\partial t^2}$</td>
+    </tr>
+    <tr>
+     <td>Berasal dari</td>
+     <td>Persamaan kontinuitas + persamaan Euler + persamaan keadaan medium</td>
+    </tr>
+    <tr>
+     <td>Solusi umum</td>
+     <td>Superposisi gelombang bidang, silinder, atau bola</td>
+    </tr>
+    <tr>
+     <td>Implikasi</td>
+     <td>Bunyi adalah gelombang mekanik longitudinal dalam fluida</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Efek Doppler</h3>
+ <p class="lesson-text">Ketika sumber bunyi dan pengamat bergerak relatif satu sama lain, frekuensi yang didengar berbeda dari frekuensi yang dipancarkan:</p>
+ <p class="lesson-text">$$f' = f \frac{v \pm v_o}{v \mp v_s}$$</p>
+ <p class="lesson-text">dengan $v$ kecepatan bunyi di medium, $v_o$ kecepatan pengamat, dan $v_s$ kecepatan sumber. Tanda dipilih sesuai arah gerak. Efek Doppler dipakai dalam radar kecepatan, sonografi aliran darah, dan pengukuran kecepatan galaksi (pergeseran merah).</p>
+
+ <h3 class="lesson-subheading">Resonansi Tabung</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis Tabung</th>
+     <th>Frekuensi Harmonik</th>
+     <th>Catatan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Terbuka di kedua ujung (panjang $L$)</td>
+     <td>$f_n = \dfrac{n v}{2L}$, $n = 1, 2, 3, \ldots$</td>
+     <td>Semua harmonik muncul</td>
+    </tr>
+    <tr>
+     <td>Tertutup di satu ujung</td>
+     <td>$f_n = \dfrac{(2n-1) v}{4L}$, $n = 1, 2, 3, \ldots$</td>
+     <td>Hanya harmonik ganjil</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Hukum Snell untuk Bunyi</h3>
+ <p class="lesson-text">Ketika bunyi melewati batas dua medium dengan kecepatan rambat berbeda, arah rambatnya berubah mengikuti hukum Snell:</p>
+ <p class="lesson-text">$$\frac{\sin\theta_1}{v_1} = \frac{\sin\theta_2}{v_2}$$</p>
+ <p class="lesson-text">dengan $\theta_1$ dan $\theta_2$ sudut datang dan sudut bias terhadap garis normal. Prinsip ini menjadi dasar refraksi bunyi di atmosfer dan lautan, serta pemfokusan gelombang dalam sonar.</p>
+
+ <h3 class="lesson-subheading">Waktu Dengung Sabine</h3>
+ <p class="lesson-text">Wallace Sabine merumuskan waktu dengung $T_{60}$ — waktu yang diperlukan intensitas bunyi untuk turun 60 dB — sebagai:</p>
+ <p class="lesson-text">$$T_{60} = \frac{0{,}161\,V}{A}$$</p>
+ <p class="lesson-text">dengan $V$ volume ruangan (m³) dan $A$ penyerapan total (sabin, satuan m²). Rumus ini menjadi standar desain akustik ruang sejak awal abad ke-20.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Ruang Pertunjukan dan Rekaman</h3>
+ <p class="lesson-text">Gedung konser, studio rekaman, dan ruang teater dirancang dengan perhitungan reverberasi, penyerapan, dan difusi. Aula Konser Berlin dan Symphony Hall Boston adalah contoh klasik ruang dengan akustik yang sangat dihargai. Studio modern memakai panel penyerap, diffuser, dan bass trap untuk mengendalikan refleksi.</p>
+
+ <h3 class="lesson-subheading">Kedokteran dan Biologi</h3>
+ <p class="lesson-text">USG (ultrasonografi) memakai gelombang 1–15 MHz untuk mencitrakan organ dan janin. Ekokardiografi memantau jantung. Litotripsi memecah batu ginjal dengan gelombang kejut. Terapi ultrasonik dipakai untuk fisioterapi dan ablasi jaringan. Bioakustik mempelajari suara paus, kelelawar, dan burung untuk memahami komunikasi dan ekolokasi.</p>
+
+ <h3 class="lesson-subheading">Industri dan Teknologi</h3>
+ <p class="lesson-text">Uji tak-rusak (non-destructive testing) memakai ultrasonik untuk mendeteksi retak dalam logam dan las. Sonar kapal dan kapal selam memakai pemantulan bunyi untuk navigasi dan deteksi. Pengendalian kebisingan industri dan peredam suara kendaraan memakai prinsip penyerapan dan isolasi akustik.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Seismologi: gelombang seismik sebagai gelombang elastik dalam bumi</li>
+  <li>Oseanografi: akustik bawah laut untuk pemetaan dan komunikasi</li>
+  <li>Otomotif: peredaman kebisingan mesin dan kabin</li>
+  <li>Elektronik konsumen: mikrofon, speaker, headphone, dan asisten suara</li>
+  <li>Arkeologi: survei geofisika akustik untuk mendeteksi struktur bawah tanah</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Pythagoras</h3>
+ <p class="lesson-text">Pythagoras (sekitar 570–495 SM) dan pengikutnya menemukan bahwa interval musik yang harmonis berkaitan dengan rasio bilangan bulat panjang senar — oktaf adalah 2:1, kuint 3:2, kuart 4:3. Ini adalah salah satu hubungan kuantitatif pertama antara matematika dan fenomena fisik, dan menjadi titik awal akustik musikal.</p>
+
+ <h3 class="lesson-subheading">Galileo Galilei</h3>
+ <p class="lesson-text">Galileo (1564–1642) menunjukkan bahwa tinggi nada bergantung pada frekuensi getaran, bukan pada amplitudo. Ia juga mempelajari resonansi pendulum dan senar, meletakkan dasar bagi pemahaman bunyi sebagai getaran periodik.</p>
+
+ <h3 class="lesson-subheading">Robert Boyle</h3>
+ <p class="lesson-text">Boyle (1627–1691) membuktikan secara eksperimental pada 1660 bahwa bunyi tidak dapat merambat dalam ruang hampa — bukti kuat bahwa bunyi adalah gelombang mekanik yang memerlukan medium, bukan entitas yang bisa merambat sendiri.</p>
+
+ <h3 class="lesson-subheading">Hermann von Helmholtz</h3>
+ <p class="lesson-text">Helmholtz (1821–1894) adalah fisikawan dan fisiolog Jerman yang dalam <em>Die Lehre von den Tonempfindungen</em> (1863) menghubungkan fisika bunyi dengan fisiologi pendengaran. Ia menjelaskan bagaimana telinga menganalisis nada kompleks menjadi komponen harmoniknya, dan mengembangkan resonator yang kini memakai namanya.</p>
+
+ <h3 class="lesson-subheading">Lord Rayleigh (John William Strutt)</h3>
+ <p class="lesson-text">Rayleigh (1842–1919) menulis <em>The Theory of Sound</em> (1877–1878), karya yang menyatukan hampir semua pengetahuan akustik pada masanya dalam kerangka matematis yang ketat. Ia menerima Nobel Fisika 1904 untuk penemuan argon, tetapi kontribusinya pada akustik jauh lebih luas — mulai dari teori resonansi hingga perambatan gelombang permukaan (gelombang Rayleigh dalam seismologi).</p>
+
+ <h3 class="lesson-subheading">Wallace Clement Sabine</h3>
+ <p class="lesson-text">Sabine (1868–1919) adalah fisikawan Amerika yang merumuskan hubungan kuantitatif antara waktu dengung, volume ruangan, dan penyerapan — setelah mempelajari akustik ruang kuliah Fogg di Harvard. Rumus Sabine menjadi dasar akustik arsitektural modern dan mengubah desain ruang pertunjukan dari seni menjadi ilmu.</p>
+
+ <h3 class="lesson-subheading">Paul Langevin</h3>
+ <p class="lesson-text">Langevin (1872–1946) adalah fisikawan Prancis yang mengembangkan sonar aktif berbasis piezoelektrik selama Perang Dunia I untuk mendeteksi kapal selam. Karyanya menjadi fondasi teknologi ultrasonik modern, dari sonografi medis hingga uji tak-rusak.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Bunyi</strong> — gelombang mekanik longitudinal yang merambat melalui medium dan dapat didengar telinga manusia (20 Hz–20 kHz).</li>
+  <li><strong>Frekuensi ($f$)</strong> — jumlah getaran per detik; satuan hertz (Hz); menentukan tinggi nada.</li>
+  <li><strong>Panjang gelombang ($\lambda$)</strong> — jarak antara dua titik sefase berurutan; berhubungan dengan frekuensi melalui $v = f\lambda$.</li>
+  <li><strong>Amplitudo</strong> — simpangan maksimum gelombang dari posisi setimbang; menentukan kenyaringan.</li>
+  <li><strong>Intensitas bunyi ($I$)</strong> — daya per satuan luas yang dibawa gelombang; satuan W/m².</li>
+  <li><strong>Desibel (dB)</strong> — satuan logaritmik untuk intensitas atau tingkat tekanan bunyi.</li>
+  <li><strong>Impedansi akustik ($Z$)</strong> — hasil kali kerapatan dan kecepatan bunyi; menentukan pemantulan pada batas medium.</li>
+  <li><strong>Resonansi</strong> — penguatan amplitudo saat sistem digetarkan pada frekuensi alaminya.</li>
+  <li><strong>Harmonik</strong> — frekuensi kelipatan bilangan bulat dari frekuensi dasar.</li>
+  <li><strong>Waktu dengung ($T_{60}$)</strong> — waktu yang diperlukan intensitas bunyi di ruang tertutup untuk turun 60 dB.</li>
+  <li><strong>Ultrasonik</strong> — bunyi dengan frekuensi di atas 20 kHz, di luar pendengaran manusia.</li>
+  <li><strong>Infrasonik</strong> — bunyi dengan frekuensi di bawah 20 Hz, di luar pendengaran manusia.</li>
+  <li><strong>Efek Doppler</strong> — perubahan frekuensi yang didengar akibat gerak relatif sumber dan pengamat.</li>
+  <li><strong>Difraksi</strong> — pembelokan gelombang saat melewati celah atau rintangan.</li>
+  <li><strong>Transduser</strong> — perangkat yang mengubah energi listrik menjadi bunyi (atau sebaliknya), misalnya mikrofon dan speaker.</li>
+  <li><strong>Sabin</strong> — satuan penyerapan akustik total; satu sabin setara penyerapan 1 m² permukaan sempurna menyerap.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

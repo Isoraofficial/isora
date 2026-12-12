@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Fisika Plasma — Fisika</title>
+ <meta name="description" content="Pengenalan Fisika Plasma: pengertian, sejarah, sub-bidang, konsep kunci, hukum, dan penerapannya termasuk fusi terkendali dan plasma astrofisika.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Fisika Plasma</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Fisika Plasma?</h2>
+ <p class="lesson-text"><strong>Fisika plasma adalah cabang fisika yang mempelajari gas terionisasi — disebut plasma, keadaan materi keempat — di mana elektron dan ion bebas bergerak bersama dan berinteraksi melalui medan elektromagnetik kolektif.</strong></p>
+ <p class="lesson-text">Jika fisika benda terkondensasi bertanya "bagaimana atom tersusun rapat berperilaku?", fisika plasma bertanya: "bagaimana partikel bermuatan yang bergerak bebas merespons medan listrik dan magnet secara kolektif?"</p>
+ <p class="lesson-text">Istilah "plasma" dalam pengertian fisika dipakai pertama kali oleh Irving Langmuir pada 1928, terinspirasi dari kata Yunani <em>πλάσμα</em> (<em>plasma</em>, "sesuatu yang dibentuk") — merujuk pada cairan yang membawa sel-sel darah. Ia memakai istilah ini karena elektron dan ion dalam gas terionisasi tampak "mengalir" seperti cairan, bukan sekadar gas bebas. Sebelumnya, istilah ini hanya dipakai dalam kedokteran.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Fisika Plasma</h2>
+ <p class="lesson-text">Fisika plasma adalah bidang yang unik karena menyatukan elektromagnetisme, mekanika fluida, dan termodinamika dalam satu kerangka. Plasma adalah materi terbanyak di alam semesta — lebih dari 99% materi baryon di alam semesta berada dalam wujud plasma: bintang, nebula, medium antarbintang, angin matahari, dan plasma di sekitar lubang hitam.</p>
+ <p class="lesson-text">Inti dari fisika plasma adalah konsep <em>kolektivitas</em>. Karena partikel bermuatan berinteraksi melalui gaya Coulomb yang berjangkauan panjang, plasma tidak bisa dijelaskan hanya dari perilaku partikel tunggal. Gangguan pada satu partikel memengaruhi seluruh plasma. Konsep kunci dari perilaku kolektif ini adalah panjang Debye — skala jarak di mana muatan listrik "tertutup" oleh plasma di sekitarnya:</p>
+ <p class="lesson-text">$$\lambda_D = \sqrt{\frac{\varepsilon_0 k_B T_e}{n_e e^2}}$$</p>
+ <p class="lesson-text">dengan $T_e$ suhu elektron, $n_e$ kerapatan elektron, $e$ muatan elektron, dan $\varepsilon_0$ permitivitas vakum. Pada skala jauh lebih besar dari $\lambda_D$, plasma bersifat kuasinetral — jumlah muatan positif dan negatif hampir sama di setiap volume.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Plasma bukan sekadar "gas panas". Perbedaannya bersifat kualitatif: plasma memiliki perilaku kolektif, merespons medan elektromagnetik, dapat menghasilkan osilasi diri (gelombang plasma), dan dapat "menutupi" muatan listrik. Gas netral tidak memiliki semua sifat ini. Karena alasan inilah plasma dianggap sebagai keadaan materi tersendiri — bukan sekadar gas pada suhu tinggi.</p>
+ </div>
+ <p class="lesson-text">Karena itu, fisika plasma menjadi fondasi banyak bidang lain. Astrofisika memakainya untuk memahami bintang, angin bintang, dan medium antarbintang. Kosmologi memakainya untuk memahami plasma quark-gluon awal alam semesta. Energi memakainya untuk merancang reaktor fusi. Industri memakainya untuk etsa semikonduktor dan pelapisan. Kedokteran memakainya untuk plasma medis dan sterilisasi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Fisika Plasma</h2>
+ <p class="lesson-text">Fisika plasma lahir dari studi lucutan listrik dalam gas pada akhir abad ke-19, lalu berkembang pesat pada abad ke-20 — dari astrofisika sampai fusi terkendali.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Tokoh Kunci</th>
+     <th>Kontribusi</th>
+     <th>Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Awal</td>
+     <td>1879</td>
+     <td>William Crookes</td>
+     <td>Identifikasi "materi radian" dalam tabung lucutan</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Istilah</td>
+     <td>1928</td>
+     <td>Irving Langmuir</td>
+     <td>Istilah "plasma", teori selubung (sheath), osilasi plasma</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>MHD</td>
+     <td>1942</td>
+     <td>Hannes Alfvén</td>
+     <td>Magnetohidrodinamika, gelombang Alfvén</td>
+     <td>Existence of Electromagnetic-Hydrodynamic Waves</td>
+    </tr>
+    <tr>
+     <td>Landau</td>
+     <td>1946</td>
+     <td>Lev Landau</td>
+     <td>Redaman Landau pada gelombang plasma</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Astrofisika</td>
+     <td>1958</td>
+     <td>Eugene Parker</td>
+     <td>Prediksi angin matahari</td>
+     <td>Dynamics of the Interplanetary Gas and Magnetic Fields</td>
+    </tr>
+    <tr>
+     <td>Fusi</td>
+     <td>1950-an</td>
+     <td>Sakharov, Tamm, Artsimovich</td>
+     <td>Konsep tokamak untuk fusi terkendali</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Kriteria</td>
+     <td>1955</td>
+     <td>John Lawson</td>
+     <td>Kriteria Lawson untuk reaktor fusi</td>
+     <td>Some Criteria for a Power Producing Thermonuclear Reactor</td>
+    </tr>
+    <tr>
+     <td>Diagnostik</td>
+     <td>1960-an</td>
+     <td>Spitzer, Bohm</td>
+     <td>Difusi dan transport dalam plasma</td>
+     <td>Physics of Fully Ionized Gases</td>
+    </tr>
+    <tr>
+     <td>Tokamak</td>
+     <td>1968</td>
+     <td>Tim T-3 (Uni Soviet)</td>
+     <td>Suhu plasma tokamak pertama di atas 1 keV</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>ITER</td>
+     <td>2006–sekarang</td>
+     <td>Kolaborasi internasional</td>
+     <td>Reaktor fusi eksperimental terbesar</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Ignisi</td>
+     <td>2022</td>
+     <td>National Ignition Facility</td>
+     <td>Ignisi fusi pertama (fusi inersia)</td>
+     <td>—</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Plasma Dasar</h3>
+ <p class="lesson-text">Mempelajari sifat dasar plasma: osilasi, gelombang, selubung, dan transport — tanpa banyak mengacu pada aplikasi tertentu.</p>
+ <ul>
+  <li>Osilasi plasma dan panjang Debye</li>
+  <li>Gelombang plasma (elektron, ion, magnetik)</li>
+  <li>Selubung plasma (plasma sheath)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Magnetohidrodinamika (MHD)</h3>
+ <p class="lesson-text">Mendeskripsikan plasma sebagai fluida konduktif yang terpengaruh medan magnet — pendekatan skala besar yang berguna untuk astrofisika dan fusi.</p>
+ <ul>
+  <li>Persamaan MHD ideal</li>
+  <li>Gelombang Alfvén</li>
+  <li>Dinamo magnetik dan reconnection</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Plasma Fusi</h3>
+ <p class="lesson-text">Mempelajari plasma pada suhu sangat tinggi yang cukup untuk fusi nuklir — inti dari upaya energi fusi.</p>
+ <ul>
+  <li>Tokamak dan stellarator</li>
+  <li>Fusi inersia dan fusi magnetik</li>
+  <li>Kriteria Lawson dan breakeven</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Plasma Astrofisika</h3>
+ <p class="lesson-text">Mempelajari plasma di luar angkasa — dari korona matahari sampai medium antarbintang dan gugus galaksi.</p>
+ <ul>
+  <li>Angin matahari dan cuaca antariksa</li>
+  <li>Medan magnet planet (magnetosfer)</li>
+  <li>Plasma astrofisika relativistik (jet, akselerator kosmik)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Plasma Industri</h3>
+ <p class="lesson-text">Mempelajari plasma yang dibangkitkan untuk aplikasi industri — mulai dari etsa semikonduktor sampai pengolahan material.</p>
+ <ul>
+  <li>Plasma lucutan (glow, arc, RF, microwave)</li>
+  <li>Etsa dan deposisi plasma dalam mikroelektronika</li>
+  <li>Plasma untuk pengolahan permukaan dan pelapisan</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Plasma Medis dan Biologi</h3>
+ <p class="lesson-text">Mempelajari interaksi plasma dengan sel dan jaringan — bidang yang berkembang pesat dalam kedokteran.</p>
+ <ul>
+  <li>Sterilisasi plasma</li>
+  <li>Plasma untuk penyembuhan luka dan pengobatan kanker</li>
+  <li>Plasma untuk pertanian dan pengolahan pangan</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Objek</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Plasma Kuantum</td>
+     <td>Plasma pada kerapatan sangat tinggi</td>
+     <td>Plasma quark-gluon, plasma bintang neutron</td>
+    </tr>
+    <tr>
+     <td>Plasma Non-Neutral</td>
+     <td>Plasma tanpa ion atau elektron</td>
+     <td>Fisika plasma murni, uji fundamental</td>
+    </tr>
+    <tr>
+     <td>Plasma Relativistik</td>
+     <td>Plasma pada kecepatan mendekati $c$</td>
+     <td>Jet AGN, magnetar, akselerator plasma</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Apa yang Membuat Gas Menjadi Plasma?</h3>
+ <p class="lesson-text">Gas menjadi plasma ketika energinya cukup untuk mengionisasi atom — melepaskan elektron dari inti. Energi ini dapat berasal dari panas sangat tinggi, medan listrik kuat, radiasi, atau tumbukan partikel. Derajat ionisasi menentukan seberapa "plasma" suatu gas: plasma dapat berupa gas yang hampir seluruhnya terionisasi, atau hanya sebagian kecil atom yang terionisasi.</p>
+ <p class="lesson-text">Kesetimbangan ionisasi dijelaskan oleh persamaan Saha:</p>
+ <p class="lesson-text">$$\frac{n_i n_e}{n_n} = \left(\frac{2\pi m_e k_B T}{h^2}\right)^{3/2} \exp\!\left(-\frac{E_i}{k_B T}\right)$$</p>
+ <p class="lesson-text">dengan $n_i$ kerapatan ion, $n_n$ kerapatan atom netral, $m_e$ massa elektron, dan $E_i$ energi ionisasi. Persamaan ini menunjukkan bahwa ionisasi meningkat tajam dengan suhu.</p>
+
+ <h3 class="lesson-subheading">Panjang Debye dan Kuasinetralitas</h3>
+ <p class="lesson-text">Panjang Debye $\lambda_D$ (didefinisikan di section Peran) adalah skala jarak di mana pengaruh sebuah muatan listrik "tertutup" oleh plasma di sekitarnya. Potensial di sekitar sebuah muatan $q$ dalam plasma menjadi:</p>
+ <p class="lesson-text">$$\phi(r) = \frac{q}{4\pi\varepsilon_0 r} e^{-r/\lambda_D}$$</p>
+ <p class="lesson-text">Pada jarak jauh lebih besar dari $\lambda_D$, potensial menghilang — inilah <em>penapisan Debye</em> (Debye shielding). Konsekuensinya, plasma bersifat kuasinetral pada skala besar: $n_i \approx n_e$ pada setiap volume yang jauh lebih besar dari $\lambda_D^3$.</p>
+ <p class="lesson-text">Syarat agar gas dapat disebut plasma adalah bahwa jumlah partikel dalam bola Debye harus sangat besar:</p>
+ <p class="lesson-text">$$N_D = \frac{4\pi}{3} n_e \lambda_D^3 \gg 1$$</p>
+ <p class="lesson-text">Ketika $N_D \gg 1$, perilaku kolektif mendominasi atas tumbukan antar-partikel — inilah definisi plasma yang sesungguhnya. Jika $N_D$ kecil, gas hanya gas terionisasi, bukan plasma.</p>
+
+ <h3 class="lesson-subheading">Osilasi Plasma</h3>
+ <p class="lesson-text">Jika elektron dipindahkan dari posisi setimbang dalam plasma, gaya tarik Coulomb dari ion akan menariknya kembali, dan elektron akan berosilasi. Frekuensi osilasi ini disebut frekuensi plasma elektron:</p>
+ <p class="lesson-text">$$\omega_{pe} = \sqrt{\frac{n_e e^2}{\varepsilon_0 m_e}}$$</p>
+ <p class="lesson-text">Frekuensi ini menentukan banyak sifat plasma, termasuk bagaimana plasma merespons gelombang elektromagnetik. Gelombang dengan frekuensi di bawah $\omega_{pe}$ tidak dapat merambat dalam plasma — inilah sebabnya ionosfer memantulkan gelombang radio AM, tetapi melewatkan gelombang FM dan sinyal satelit.</p>
+
+ <h3 class="lesson-subheading">Gerak Partikel dalam Medan Magnet</h3>
+ <p class="lesson-text">Dalam medan magnet, partikel bermuatan bergerak melingkar mengelilingi garis medan, dengan frekuensi siklotron dan jari-jari Larmor:</p>
+ <p class="lesson-text">$$\omega_c = \frac{|q|B}{m}, \qquad r_L = \frac{m v_\perp}{|q|B}$$</p>
+ <p class="lesson-text">dengan $v_\perp$ komponen kecepatan tegak lurus medan magnet. Jika medan magnet tidak seragam atau berubah terhadap waktu, gerakan partikel menjadi lebih rumit — inilah dasar dari pengurungan magnetik dalam tokamak.</p>
+
+ <h3 class="lesson-subheading">Suhu Elektron dan Ion</h3>
+ <p class="lesson-text">Dalam plasma, elektron dan ion dapat memiliki suhu berbeda. Karena elektron jauh lebih ringan, mereka lebih mudah dipanaskan oleh medan listrik, tetapi lebih cepat kehilangan energi melalui radiasi. Dalam banyak plasma astrofisika dan laboratorium, $T_e \neq T_i$. Plasma seperti ini disebut <em>non-ekuilibrium</em> dan tidak dapat dideskripsikan dengan satu suhu tunggal.</p>
+
+ <h3 class="lesson-subheading">Parameter Beta Plasma</h3>
+ <p class="lesson-text">Parameter beta $\beta$ mengukur rasio tekanan plasma terhadap tekanan magnetik:</p>
+ <p class="lesson-text">$$\beta = \frac{p}{B^2/(2\mu_0)}$$</p>
+ <p class="lesson-text">dengan $p = n k_B T$ adalah tekanan plasma, dan $B^2/(2\mu_0)$ adalah tekanan magnetik. Jika $\beta \ll 1$, medan magnet mendominasi dinamika plasma (seperti di korona matahari). Jika $\beta \gg 1$, plasma mendominasi dan dapat "menyeret" medan magnet (seperti di interior bintang). Parameter ini adalah salah satu besaran diagnostik paling penting dalam fisika plasma.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Hukum dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Persamaan MHD Ideal</h3>
+ <p class="lesson-text">Magnetohidrodinamika (MHD) mendeskripsikan plasma sebagai fluida konduktif tunggal. Persamaan dasarnya adalah gabungan persamaan Maxwell dan mekanika fluida:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Persamaan</th>
+     <th>Bentuk</th>
+     <th>Makna</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kontinuitas</td>
+     <td>$\dfrac{\partial \rho}{\partial t} + \nabla \cdot (\rho \vec{v}) = 0$</td>
+     <td>Konservasi massa</td>
+    </tr>
+    <tr>
+     <td>Momentum</td>
+     <td>$\rho\left(\dfrac{\partial \vec{v}}{\partial t} + (\vec{v}\cdot\nabla)\vec{v}\right) = \vec{J}\times\vec{B} - \nabla p$</td>
+     <td>Gaya Lorentz dan gradien tekanan</td>
+    </tr>
+    <tr>
+     <td>Ohm</td>
+     <td>$\vec{E} + \vec{v}\times\vec{B} = \eta \vec{J}$</td>
+     <td>Medan listrik dalam fluida bergerak</td>
+    </tr>
+    <tr>
+     <td>Ampère</td>
+     <td>$\nabla \times \vec{B} = \mu_0 \vec{J}$</td>
+     <td>Arus menghasilkan medan magnet</td>
+    </tr>
+    <tr>
+     <td>Faraday</td>
+     <td>$\dfrac{\partial \vec{B}}{\partial t} = -\nabla \times \vec{E}$</td>
+     <td>Perubahan medan magnet menghasilkan medan listrik</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">dengan $\rho$ kerapatan massa, $\vec{v}$ kecepatan fluida, $\vec{J}$ kerapatan arus, $p$ tekanan, dan $\eta$ resistivitas. MHD ideal berlaku ketika $\eta \to 0$ — medan magnet "tertanam" dalam plasma dan bergerak bersama fluida.</p>
+
+ <h3 class="lesson-subheading">Gelombang Alfvén</h3>
+ <p class="lesson-text">Alfvén menemukan bahwa plasma yang ditembus medan magnet mendukung gelombang transversal yang merambat sepanjang garis medan — dianalogikan seperti getaran senar:</p>
+ <p class="lesson-text">$$v_A = \frac{B}{\sqrt{\mu_0 \rho}}$$</p>
+ <p class="lesson-text">dengan $B$ kuat medan magnet dan $\rho$ kerapatan massa plasma. Gelombang Alfvén sangat penting di ruang angkasa: gelombang ini mentransport energi dari permukaan Matahari ke korona dan angin matahari, dan berperan dalam pemanasan korona yang suhunya jutaan derajat.</p>
+
+ <h3 class="lesson-subheading">Kriteria Lawson</h3>
+ <p class="lesson-text">Agar reaktor fusi menghasilkan energi bersih, plasma harus memenuhi kriteria bahwa energi fusi yang dihasilkan melebihi energi yang hilang. Untuk fusi D–T (deuterium–tritium), syaratnya dinyatakan sebagai "produk tripel":</p>
+ <p class="lesson-text">$$n\, T\, \tau_E \gtrsim 3 \times 10^{21}\ \text{keV}\cdot\text{s/m}^3$$</p>
+ <p class="lesson-text">dengan $n$ kerapatan plasma, $T$ suhu, dan $\tau_E$ waktu pengurungan energi. Kriteria ini adalah target utama semua reaktor fusi: tokamak, stellarator, dan fusi inersia. Fusi D–T melepaskan 17,6 MeV per reaksi — sekitar 3,5 MeV dalam bentuk partikel alfa dan 14,1 MeV dalam bentuk neutron.</p>
+
+ <h3 class="lesson-subheading">Redaman Landau</h3>
+ <p class="lesson-text">Landau (1946) menunjukkan bahwa gelombang plasma dapat teredam bahkan tanpa tumbukan — melalui interaksi resonan dengan partikel yang kecepatannya hampir sama dengan kecepatan fase gelombang. Fenomena ini disebut <em>redaman Landau</em> (Landau damping) dan tidak memiliki analog dalam mekanika fluida klasik. Redaman Landau adalah salah satu mekanisme fundamental disipasi energi dalam plasma tanpa tumbukan.</p>
+
+ <h3 class="lesson-subheading">Difusi Bohm</h3>
+ <p class="lesson-text">Dalam banyak plasma laboratorium, transport melintang medan magnet jauh lebih cepat dari prediksi tumbukan klasik. Difusi Bohm mendeskripsikan laju kebocoran ini:</p>
+ <p class="lesson-text">$$D_B = \frac{1}{16} \frac{k_B T_e}{eB}$$</p>
+ <p class="lesson-text">Difusi Bohm telah lama membatasi kinerja tokamak awal, dan menjadi alasan mengapa pengurungan plasma magnetik sangat menantang.</p>
+
+ <h3 class="lesson-subheading">Selubung Plasma (Plasma Sheath)</h3>
+ <p class="lesson-text">Ketika plasma bersentuhan dengan dinding material, terbentuk lapisan tipis bermuatan — selubung — di mana kuasinetralitas rusak. Di dalam selubung, potensial listrik berubah tajam, mempercepat ion ke dinding dan memantulkan sebagian besar elektron. Selubung adalah pusat dari hampir semua aplikasi plasma industri: etsa, deposisi, dan pengolahan permukaan terjadi di dalam selubung ini.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Fusi Terkendali</h3>
+ <p class="lesson-text">Fusi terkendali adalah upaya untuk mereplikasi proses yang terjadi di Matahari dalam skala Bumi. Tokamak — ruang berbentuk donat yang menggunakan medan magnet untuk mengurung plasma — adalah desain paling maju. ITER, yang dibangun di Prancis, menargetkan $Q = 10$ (10 kali lebih banyak energi yang dihasilkan dibandingkan yang dibutuhkan untuk memanaskan plasma). Pada 2022, National Ignition Facility (NIF) mencapai ignisi fusi pertama dengan pendekatan fusi inersia (laser), meskipun masih jauh dari reaktor praktis.</p>
+
+ <h3 class="lesson-subheading">Industri Semikonduktor</h3>
+ <p class="lesson-text">Plasma adalah tulang punggung pembuatan chip modern. Etsa plasma (plasma etching) dipakai untuk membentuk sirkuit berukuran nanometer, dan deposisi plasma (PECVD, sputtering) dipakai untuk menumbuhkan lapisan tipis material. Tanpa plasma, tidak akan ada mikroprosesor modern, memori flash, atau layar OLED.</p>
+
+ <h3 class="lesson-subheading">Astrofisika dan Cuaca Antariksa</h3>
+ <p class="lesson-text">Matahari adalah bola plasma raksasa yang energinya dihasilkan oleh fusi nuklir dan ditransport ke permukaan oleh konveksi plasma. Angin matahari — aliran plasma dari korona — memengaruhi magnetosfer Bumi dan menghasilkan aurora. Badai geomagnetik yang dipicu oleh lontaran massa korona dapat mengganggu satelit, GPS, dan jaringan listrik. Prediksi cuaca antariksa adalah aplikasi penting fisika plasma.</p>
+
+ <h3 class="lesson-subheading">Plasma Medis</h3>
+ <p class="lesson-text">Plasma suhu rendah (cold atmospheric plasma) dapat membunuh bakteri dan virus, mempercepat penyembuhan luka, dan mengobati kanker tanpa merusak jaringan sehat. Plasma juga dipakai untuk sterilisasi alat medis — termasuk alat yang tidak tahan panas. Bidang ini masih berkembang, tetapi prospeknya sangat besar.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Penerangan: lampu neon, lampu fluorescent, dan layar plasma (teknologi lama)</li>
+  <li>Laser dan akselerator: plasma dipakai untuk akselerasi partikel (plasma wakefield acceleration)</li>
+  <li>Lingkungan: pengolahan limbah dan pembersihan gas buang</li>
+  <li>Pengelasan dan pemotongan logam: busur plasma untuk suhu sangat tinggi</li>
+  <li>Propulsi: pendorong ion dan pendorong plasma untuk satelit dan misi luar angkasa</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Irving Langmuir</h3>
+ <p class="lesson-text">Langmuir (1881–1957) adalah kimiawan dan fisikawan Amerika yang mempelajari lucutan listrik dalam gas dan menciptakan istilah "plasma" pada 1928. Ia mengembangkan teori selubung plasma (plasma sheath), menjelaskan osilasi elektron dalam plasma, dan merancang probe diagnostik plasma (Langmuir probe) yang masih dipakai sampai hari ini. Ia menerima Nobel Kimia 1932 untuk karyanya di bidang kimia permukaan.</p>
+
+ <h3 class="lesson-subheading">Hannes Alfvén</h3>
+ <p class="lesson-text">Alfvén (1908–1995) adalah fisikawan Swedia yang merumuskan magnetohidrodinamika (MHD) pada 1942 dan memprediksi gelombang Alfvén. Ia adalah salah satu pelopor fisika plasma astrofisika — mengusulkan bahwa plasma di ruang angkasa berperilaku sangat berbeda dari plasma laboratorium karena skalanya yang raksasa. Ia menerima Nobel Fisika 1970.</p>
+
+ <h3 class="lesson-subheading">Lev Landau</h3>
+ <p class="lesson-text">Landau (1908–1968) merumuskan redaman Landau pada 1946 — fenomena di mana gelombang plasma teredam tanpa tumbukan. Karyanya tentang fisika plasma teoretis menjadi landasan bagi hampir semua perhitungan plasma modern. Ia menerima Nobel Fisika 1962 untuk kontribusi pada teori materi terkondensasi, terutama superfluida helium.</p>
+
+ <h3 class="lesson-subheading">Lyman Spitzer</h3>
+ <p class="lesson-text">Spitzer (1914–1997) adalah astrofisikawan Amerika yang menulis <em>Physics of Fully Ionized Gases</em> (1956) — buku teks klasik yang meletakkan dasar fisika plasma modern. Ia juga mengusulkan stellarator (1951) sebagai desain reaktor fusi magnetik, yang kini kembali diminati setelah tokamak. Nama Spitzer juga melekat pada Teleskop Luar Angkasa Spitzer.</p>
+
+ <h3 class="lesson-subheading">David Bohm</h3>
+ <p class="lesson-text">Bohm (1917–1992) menemukan difusi Bohm — fenomena di mana plasma kehilangan partikel melintasi medan magnet jauh lebih cepat dari prediksi klasik. Karyanya juga mencakup mekanika kuantum fundamental (interpretasi Bohm) dan filsafat fisika. Difusi Bohm masih menjadi tantangan utama dalam desain reaktor fusi.</p>
+
+ <h3 class="lesson-subheading">Andrei Sakharov dan Igor Tamm</h3>
+ <p class="lesson-text">Sakharov (1921–1989) dan Tamm (1895–1971) pada awal 1950-an mengusulkan konsep tokamak — ruang berbentuk donat dengan medan magnet toroidal dan poloidal untuk mengurung plasma. Konsep ini kemudian dikembangkan oleh Lev Artsimovich dan timnya di Uni Soviet, dan pada 1968 tokamak T-3 mencapai suhu plasma pertama di atas 1 keV. Sakharov juga dikenal sebagai aktivis HAM; ia menerima Nobel Perdamaian 1975.</p>
+
+ <h3 class="lesson-subheading">John Lawson</h3>
+ <p class="lesson-text">Lawson (1923–2008) adalah fisikawan Inggris yang pada 1955 merumuskan kriteria Lawson — syarat agar reaktor fusi menghasilkan energi bersih. Karyanya menjadi acuan utama untuk semua upaya fusi terkendali, dan "produk tripel" $n T \tau_E$ masih menjadi metrik standar kinerja reaktor fusi.</p>
+
+ <h3 class="lesson-subheading">Eugene Parker</h3>
+ <p class="lesson-text">Parker (1927–2022) adalah astrofisikawan Amerika yang pada 1958 memprediksi keberadaan angin matahari — aliran plasma terus-menerus dari Matahari. Prediksinya awalnya ditolak, tetapi dikonfirmasi oleh satelit Mariner 2 pada 1962. Misi Parker Solar Probe diluncurkan pada 2018 untuk mempelajarinya secara langsung. Ia juga memberikan kontribusi penting pada teori dynamo magnetik dan fisika plasma astrofisika.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Plasma</strong> — gas terionisasi yang bersifat kuasinetral dan menunjukkan perilaku kolektif.</li>
+  <li><strong>Kuadinetralitas</strong> — sifat plasma di mana kerapatan muatan positif dan negatif hampir sama pada skala besar.</li>
+  <li><strong>Panjang Debye ($\lambda_D$)</strong> — skala jarak di mana pengaruh muatan listrik "tertutup" oleh plasma.</li>
+  <li><strong>Penapisan Debye</strong> — penghilangan medan listrik dari muatan pada jarak lebih besar dari $\lambda_D$.</li>
+  <li><strong>Parameter plasma ($N_D$)</strong> — jumlah partikel dalam bola Debye; $N_D \gg 1$ untuk plasma sejati.</li>
+  <li><strong>Frekuensi plasma ($\omega_{pe}$)</strong> — frekuensi osilasi elektron dalam plasma.</li>
+  <li><strong>Suhu elektron ($T_e$) dan suhu ion ($T_i$)</strong> — suhu masing-masing spesies partikel; dapat berbeda dalam plasma non-ekuilibrium.</li>
+  <li><strong>Persamaan Saha</strong> — persamaan yang mendeskripsikan kesetimbangan ionisasi dalam plasma termal.</li>
+  <li><strong>Frekuensi siklotron ($\omega_c$)</strong> — frekuensi gerak melingkar partikel dalam medan magnet.</li>
+  <li><strong>Jari-jari Larmor ($r_L$)</strong> — radius orbit partikel bermuatan dalam medan magnet.</li>
+  <li><strong>Magnetohidrodinamika (MHD)</strong> — deskripsi plasma sebagai fluida konduktif tunggal.</li>
+  <li><strong>Gelombang Alfvén</strong> — gelombang transversal plasma yang merambat sepanjang garis medan magnet.</li>
+  <li><strong>Parameter beta ($\beta$)</strong> — rasio tekanan plasma terhadap tekanan magnetik.</li>
+  <li><strong>Redaman Landau</strong> — peredaman gelombang plasma tanpa tumbukan melalui interaksi resonan.</li>
+  <li><strong>Selubung plasma (plasma sheath)</strong> — lapisan tipis bermuatan di sekitar objek yang bersentuhan dengan plasma.</li>
+  <li><strong>Tokamak</strong> — perangkat fusi berbentuk donat yang mengurung plasma dengan medan magnet toroidal dan poloidal.</li>
+  <li><strong>Stellarator</strong> — perangkat fusi alternatif dengan medan magnet yang dibentuk oleh kumparan eksternal.</li>
+  <li><strong>Kriteria Lawson</strong> — syarat agar reaktor fusi menghasilkan energi bersih ($n T \tau_E$).</li>
+  <li><strong>Breakeven</strong> — kondisi di mana energi fusi yang dihasilkan sama dengan energi yang dibutuhkan untuk memanaskan plasma ($Q = 1$).</li>
+  <li><strong>Ignisi</strong> — kondisi di mana fusi menghasilkan energi yang cukup untuk mempertahankan dirinya tanpa pemanasan eksternal ($Q \to \infty$).</li>
+  <li><strong>Difusi Bohm</strong> — transport partikel melintasi medan magnet yang lebih cepat dari prediksi tumbukan klasik.</li>
+  <li><strong>Angin matahari</strong> — aliran plasma terus-menerus dari korona Matahari ke ruang antarplanet.</li>
+  <li><strong>Aurora</strong> — cahaya yang dipancarkan ketika partikel bermuatan dari angin matahari berinteraksi dengan atmosfer Bumi.</li>
+  <li><strong>Cuaca antariksa</strong> — kondisi dinamis di ruang angkasa yang dipengaruhi aktivitas Matahari.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Fisika Matematika — Fisika</title>
+ <meta name="description" content="Pengenalan Fisika Matematika: pengertian, sejarah, sub-bidang, konsep kunci, teorema, dan penerapannya dalam fisika teoretis.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Fisika Matematika</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Fisika Matematika?</h2>
+ <p class="lesson-text"><strong>Fisika matematika adalah cabang fisika yang mengembangkan dan menerapkan metode matematis untuk merumuskan serta menyelesaikan masalah-masalah fisika — dari persamaan gerak klasik sampai teori medan kuantum.</strong></p>
+ <p class="lesson-text">Jika matematika murni bertanya "apakah ini benar secara logis?" dan fisika teoretis bertanya "bagaimana alam bekerja?", fisika matematika bertanya: "struktur matematis apa yang paling tepat menggambarkan fenomena fisika — dan bagaimana menyelesaikan persamaan yang muncul dengan metode yang paling efisien?"</p>
+ <p class="lesson-text">Istilah "fisika matematika" mulai dipakai pada abad ke-19 untuk merujuk pada penggunaan matematika dalam mekanika dan elektromagnetisme. Kini cakupannya jauh lebih luas, mencakup hampir semua cabang fisika teoretis dan sering beririsan dengan matematika murni seperti geometri diferensial, topologi, dan teori grup.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Fisika Matematika</h2>
+ <p class="lesson-text">Fisika matematika adalah bahasa dan perkakas fisika teoretis. Hampir setiap hukum fisika — dari Hukum Newton sampai persamaan medan Einstein — dinyatakan sebagai persamaan matematis, dan untuk menggunakannya, fisikawan harus mampu menyelesaikan atau menganalisis persamaan tersebut.</p>
+ <p class="lesson-text">Contoh paling mendasar adalah persamaan diferensial parsial (PDE), yang muncul di hampir semua cabang fisika. Persamaan gelombang, persamaan panas, persamaan Schrödinger, dan persamaan medan Einstein semuanya adalah PDE. Sebagai ilustrasi, persamaan gelombang satu dimensi:</p>
+ <p class="lesson-text">$$\frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2}$$</p>
+ <p class="lesson-text">dengan $u(x,t)$ simpangan dan $c$ kecepatan rambat. Solusi umumnya adalah superposisi dua gelombang yang merambat ke arah berlawanan:</p>
+ <p class="lesson-text">$$u(x,t) = f(x - ct) + g(x + ct)$$</p>
+ <p class="lesson-text">dengan $f$ dan $g$ fungsi sembarang yang ditentukan oleh kondisi awal dan batas.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Fisika matematika bukan hanya "matematika yang dipakai fisika". Ia adalah bidang yang aktif mengembangkan matematika baru ketika perkakas yang ada tidak mencukupi. Kalkulus ditemukan Newton untuk mekanika; kalkulus variasi dikembangkan Euler dan Lagrange untuk mekanika analitik; teori grup dipakai Wigner untuk mekanika kuantum; geometri diferensial menjadi bahasa relativitas umum. Sebaliknya, banyak konsep matematika murni — dari teori knot sampai geometri simplektik — mendapat aplikasi penting dalam fisika.</p>
+ </div>
+ <p class="lesson-text">Karena itu, fisika matematika menjadi fondasi banyak bidang lain. Mekanika klasik memakai kalkulus dan persamaan diferensial. Elektromagnetisme memakai analisis vektor dan PDE. Mekanika kuantum memakai aljabar linear, analisis spektral, dan teori grup. Relativitas umum memakai geometri diferensial dan topologi. Fisika statistik memakai kombinatorika dan teori probabilitas.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Fisika Matematika</h2>
+ <p class="lesson-text">Fisika matematika tumbuh bersamaan dengan fisika teoretis — banyak fisikawan besar juga adalah matematikawan besar, dan sebaliknya.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Era</th>
+     <th>Periode</th>
+     <th>Tokoh Kunci</th>
+     <th>Kontribusi</th>
+     <th>Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kalkulus</td>
+     <td>1687</td>
+     <td>Isaac Newton, Leibniz</td>
+     <td>Kalkulus diferensial dan integral</td>
+     <td>Principia Mathematica</td>
+    </tr>
+    <tr>
+     <td>Analitik</td>
+     <td>1736–1788</td>
+     <td>Euler, Lagrange</td>
+     <td>Kalkulus variasi, mekanika analitik</td>
+     <td>Mécanique Analytique</td>
+    </tr>
+    <tr>
+     <td>Fourier</td>
+     <td>1822</td>
+     <td>Joseph Fourier</td>
+     <td>Deret dan transformasi Fourier</td>
+     <td>Théorie Analytique de la Chaleur</td>
+    </tr>
+    <tr>
+     <td>Kompleks</td>
+     <td>1825–1851</td>
+     <td>Cauchy, Riemann</td>
+     <td>Analisis kompleks, teorema residu</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Vektor</td>
+     <td>1880-an</td>
+     <td>Gibbs, Heaviside</td>
+     <td>Analisis vektor, operator del</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Spektral</td>
+     <td>1900–1930</td>
+     <td>Hilbert, von Neumann</td>
+     <td>Ruang Hilbert, teori operator</td>
+     <td>Mathematische Grundlagen der Quantenmechanik</td>
+    </tr>
+    <tr>
+     <td>Grup</td>
+     <td>1920-an</td>
+     <td>Wigner, Weyl</td>
+     <td>Teori grup untuk simetri kuantum</td>
+     <td>Gruppentheorie und Quantenmechanik</td>
+    </tr>
+    <tr>
+     <td>Noether</td>
+     <td>1918</td>
+     <td>Emmy Noether</td>
+     <td>Teorema simetri–konservasi</td>
+     <td>Invariante Variationsprobleme</td>
+    </tr>
+    <tr>
+     <td>Geometri</td>
+     <td>1915–sekarang</td>
+     <td>Riemann, Einstein, Penrose</td>
+     <td>Geometri diferensial untuk relativitas umum</td>
+     <td>—</td>
+    </tr>
+    <tr>
+     <td>Modern</td>
+     <td>1950–sekarang</td>
+     <td>Atiyah, Witten, Connes</td>
+     <td>Topologi, geometri nonkomutatif, teori string</td>
+     <td>—</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Analisis Vektor dan Tensor</h3>
+ <p class="lesson-text">Mempelajari kalkulus untuk medan vektor dan tensor — dasar bagi elektromagnetisme, mekanika fluida, dan relativitas.</p>
+ <ul>
+  <li>Gradien, divergensi, curl</li>
+  <li>Teorema integral (Gauss, Stokes, Green)</li>
+  <li>Kalkulus tensor dan notasi indeks</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Persamaan Diferensial</h3>
+ <p class="lesson-text">Mempelajari ODE dan PDE yang muncul dalam fisika, serta metode penyelesaiannya.</p>
+ <ul>
+  <li>Persamaan diferensial biasa (ODE) linear dan non-linear</li>
+  <li>PDE klasik: gelombang, panas, Laplace, Schrödinger</li>
+  <li>Metode pemisahan variabel, fungsi Green, transformasi</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Analisis Kompleks</h3>
+ <p class="lesson-text">Mempelajari fungsi variabel kompleks — alat yang sangat ampuh untuk menghitung integral yang sulit dan menyelesaikan PDE.</p>
+ <ul>
+  <li>Fungsi analitik dan persamaan Cauchy–Riemann</li>
+  <li>Teorema Cauchy dan teorema residu</li>
+  <li>Transformasi konformal</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Transformasi Integral</h3>
+ <p class="lesson-text">Mempelajari transformasi yang mengubah persamaan diferensial menjadi persamaan aljabar atau lebih sederhana.</p>
+ <ul>
+  <li>Transformasi Fourier dan aplikasinya</li>
+  <li>Transformasi Laplace untuk masalah nilai awal</li>
+  <li>Transformasi Hankel dan Legendre</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Kalkulus Variasi</h3>
+ <p class="lesson-text">Mempelajari masalah optimisasi fungsional — mencari fungsi yang meminimumkan atau memaksimumkan suatu integral. Inti dari formulasi Lagrangian mekanika.</p>
+ <ul>
+  <li>Persamaan Euler–Lagrange</li>
+  <li>Prinsip aksi minimum</li>
+  <li>Masalah dengan kendala (pengali Lagrange)</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Teori Grup dan Simetri</h3>
+ <p class="lesson-text">Mempelajari struktur aljabar simetri — dari grup hingga sampai grup Lie — yang menjadi bahasa fundamental fisika modern.</p>
+ <ul>
+  <li>Grup hingga dan representasi</li>
+  <li>Grup Lie dan aljabar Lie</li>
+  <li>Simetri dalam mekanika kuantum dan teori medan</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Geometri Diferensial dan Topologi</h3>
+ <p class="lesson-text">Mempelajari struktur geometris ruang lengkung dan sifat topologi ruang — bahasa relativitas umum dan teori medan modern.</p>
+ <ul>
+  <li>Manifold dan tensor metrik</li>
+  <li>Kelengkungan (Riemann, Ricci, skalar)</li>
+  <li>Topologi dan invariant topologi</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Cabang</th>
+     <th>Objek</th>
+     <th>Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Geometri Simplektik</td>
+     <td>Ruang fase Hamiltonian</td>
+     <td>Formulasi geometris mekanika klasik dan kuantisasi</td>
+    </tr>
+    <tr>
+     <td>Teori Medan Topologi</td>
+     <td>Invariant topologi</td>
+     <td>Fase topologi, teori string, gravitasi kuantum</td>
+    </tr>
+    <tr>
+     <td>Metode Numerik</td>
+     <td>Persamaan fisika kompleks</td>
+     <td>Simulasi, algoritma, dan komputasi ilmiah</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Operator Diferensial Vektor</h3>
+ <p class="lesson-text">Operator del ($\nabla$) memainkan peran sentral dalam analisis vektor. Tiga operasi utamanya adalah gradien, divergensi, dan curl:</p>
+ <p class="lesson-text">$$\nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z}\right)$$</p>
+ <p class="lesson-text">$$\nabla \cdot \vec{F} = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$</p>
+ <p class="lesson-text">$$\nabla \times \vec{F} = \left(\frac{\partial F_z}{\partial y} - \frac{\partial F_y}{\partial z},\ \frac{\partial F_x}{\partial z} - \frac{\partial F_z}{\partial x},\ \frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}\right)$$</p>
+ <p class="lesson-text">dengan $f$ fungsi skalar dan $\vec{F}$ medan vektor. Ketiga operasi ini adalah inti dari persamaan Maxwell, persamaan Navier–Stokes, dan hampir semua teori medan.</p>
+
+ <h3 class="lesson-subheading">Persamaan Diferensial Parsial Klasik</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Persamaan</th>
+     <th>Bentuk</th>
+     <th>Fenomena</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Laplace</td>
+     <td>$\nabla^2 u = 0$</td>
+     <td>Potensial elektrostatik, aliran fluida irrotasional</td>
+    </tr>
+    <tr>
+     <td>Poisson</td>
+     <td>$\nabla^2 u = f$</td>
+     <td>Potensial dengan sumber (muatan, massa)</td>
+    </tr>
+    <tr>
+     <td>Panas (difusi)</td>
+     <td>$\dfrac{\partial u}{\partial t} = \alpha \nabla^2 u$</td>
+     <td>Difusi panas, difusi partikel</td>
+    </tr>
+    <tr>
+     <td>Gelombang</td>
+     <td>$\dfrac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u$</td>
+     <td>Gelombang bunyi, cahaya, getaran</td>
+    </tr>
+    <tr>
+     <td>Schrödinger</td>
+     <td>$i\hbar \dfrac{\partial \psi}{\partial t} = -\dfrac{\hbar^2}{2m}\nabla^2\psi + V\psi$</td>
+     <td>Mekanika kuantum</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Deret dan Transformasi Fourier</h3>
+ <p class="lesson-text">Fourier menunjukkan bahwa fungsi periodik dapat dinyatakan sebagai superposisi gelombang sinus dan kosinus:</p>
+ <p class="lesson-text">$$f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left[a_n \cos(n x) + b_n \sin(n x)\right]$$</p>
+ <p class="lesson-text">Untuk fungsi non-periodik, deret menjadi integral Fourier. Transformasi Fourier kontinu:</p>
+ <p class="lesson-text">$$\hat{f}(k) = \int_{-\infty}^{\infty} f(x)\, e^{-ikx}\, dx$$</p>
+ <p class="lesson-text">Transformasi Fourier mengubah persamaan diferensial menjadi persamaan aljabar dalam ruang-$k$, dan menjadi dasar analisis sinyal, mekanika kuantum (hubungan posisi–momentum), serta teori medan.</p>
+
+ <h3 class="lesson-subheading">Aljabar Linear dan Ruang Hilbert</h3>
+ <p class="lesson-text">Banyak masalah fisika dapat dirumuskan sebagai masalah nilai eigen:</p>
+ <p class="lesson-text">$$\hat{A} \vec{v} = \lambda \vec{v}$$</p>
+ <p class="lesson-text">dengan $\hat{A}$ operator linear, $\vec{v}$ vektor eigen, dan $\lambda$ nilai eigen. Dalam mekanika kuantum, keadaan sistem adalah vektor dalam ruang Hilbert, observabel adalah operator Hermitian, dan hasil pengukuran adalah nilai eigen operator tersebut.</p>
+ <p class="lesson-text">Untuk operator Hermitian, teorema spektral menjamin bahwa nilai eigen selalu real dan vektor eigen yang berbeda saling ortogonal — dasar dari seluruh formalisme mekanika kuantum.</p>
+
+ <h3 class="lesson-subheading">Analisis Kompleks dan Teorema Residu</h3>
+ <p class="lesson-text">Fungsi kompleks yang analitik (dapat diturunkan secara kompleks) memiliki sifat yang sangat kuat. Integral fungsi analitik sepanjang lintasan tertutup yang tidak melingkupi singularitas adalah nol (teorema Cauchy). Jika terdapat singularitas, integral dapat dihitung dengan teorema residu:</p>
+ <p class="lesson-text">$$\oint_C f(z)\, dz = 2\pi i \sum_k \text{Res}(f, z_k)$$</p>
+ <p class="lesson-text">dengan $z_k$ adalah kutub di dalam kontur $C$. Teorema ini dipakai untuk menghitung integral real yang sulit, menyelesaikan PDE, dan menganalisis respons sistem fisika di sekitar resonansi.</p>
+
+ <h3 class="lesson-subheading">Kalkulus Variasi dan Prinsip Aksi</h3>
+ <p class="lesson-text">Banyak hukum fisika dapat dinyatakan sebagai prinsip variasional: sistem berevolusi mengikuti lintasan yang membuat aksi $S$ stasioner. Aksi didefinisikan sebagai integral Lagrangian sepanjang waktu:</p>
+ <p class="lesson-text">$$S = \int_{t_1}^{t_2} L(q, \dot{q}, t)\, dt$$</p>
+ <p class="lesson-text">Prinsip aksi minimum ($\delta S = 0$) menghasilkan persamaan Euler–Lagrange:</p>
+ <p class="lesson-text">$$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0$$</p>
+ <p class="lesson-text">Pendekatan ini menjadi bahasa standar mekanika klasik, teori medan, dan bahkan relativitas umum.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Teorema dan Prinsip Kunci</h2>
+
+ <h3 class="lesson-subheading">Teorema Integral Vektor</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Teorema</th>
+     <th>Bentuk</th>
+     <th>Aplikasi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Divergensi (Gauss)</td>
+     <td>$\displaystyle\oint_S \vec{F}\cdot d\vec{A} = \int_V (\nabla\cdot\vec{F})\, dV$</td>
+     <td>Hukum Gauss listrik dan magnetik</td>
+    </tr>
+    <tr>
+     <td>Stokes</td>
+     <td>$\displaystyle\oint_C \vec{F}\cdot d\vec{l} = \int_S (\nabla\times\vec{F})\cdot d\vec{A}$</td>
+     <td>Hukum Ampère dan Faraday</td>
+    </tr>
+    <tr>
+     <td>Green</td>
+     <td>$\displaystyle\int_V (u\nabla^2 v - v\nabla^2 u)\, dV = \oint_S (u\nabla v - v\nabla u)\cdot d\vec{A}$</td>
+     <td>Fungsi Green, potensial elektrostatik</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Ketiga teorema ini menghubungkan integral pada batas dengan integral pada volume — dan menjadi alat fundamental untuk mengubah bentuk diferensial dan integral persamaan Maxwell.</p>
+
+ <h3 class="lesson-subheading">Teorema Cauchy dan Residu</h3>
+ <p class="lesson-text">Jika $f(z)$ analitik di dalam dan pada kontur tertutup $C$, maka:</p>
+ <p class="lesson-text">$$\oint_C f(z)\, dz = 0$$</p>
+ <p class="lesson-text">Jika ada singularitas di dalam $C$, integral sama dengan $2\pi i$ kali jumlah residu. Teorema ini dipakai luas dalam teori medan, teori hamburan, dan perhitungan respons sistem fisik.</p>
+
+ <h3 class="lesson-subheading">Teorema Spektral</h3>
+ <p class="lesson-text">Untuk operator Hermitian $\hat{A}$ pada ruang Hilbert, terdapat basis ortonormal dari vektor eigen dengan nilai eigen real. Secara formal, setiap operator Hermitian dapat ditulis sebagai:</p>
+ <p class="lesson-text">$$\hat{A} = \sum_n a_n |n\rangle\langle n|$$</p>
+ <p class="lesson-text">dengan $a_n$ nilai eigen dan $|n\rangle$ vektor eigen. Teorema ini menjadi dasar interpretasi mekanika kuantum — bahwa setiap observabel selalu memiliki hasil pengukuran real, dan bahwa hasil-hasil tersebut bersifat diskret jika spektrumnya diskret.</p>
+
+ <h3 class="lesson-subheading">Teorema Noether</h3>
+ <p class="lesson-text">Setiap simetri kontinu dari Lagrangian menghasilkan satu besaran yang kekal. Secara formal, jika aksi invarian terhadap transformasi kontinu $q_i \to q_i + \epsilon \delta q_i$, maka terdapat besaran:</p>
+ <p class="lesson-text">$$Q = \sum_i \frac{\partial L}{\partial \dot{q}_i}\delta q_i$$</p>
+ <p class="lesson-text">yang kekal terhadap waktu ($dQ/dt = 0$). Teorema Noether adalah jembatan paling dalam antara matematika simetri dan hukum fisika — menjadi fondasi mekanika analitik, teori medan, dan fisika partikel.</p>
+
+ <h3 class="lesson-subheading">Teorema Sisa (Residu) untuk Persamaan Diferensial</h3>
+ <p class="lesson-text">Banyak persamaan diferensial fisika memiliki solusi yang dapat dinyatakan dalam bentuk deret atau integral. Metode fungsi Green memberikan solusi formal untuk persamaan linear tak-homogen:</p>
+ <p class="lesson-text">$$\hat{L} u(x) = f(x) \implies u(x) = \int G(x, x')\, f(x')\, dx'$$</p>
+ <p class="lesson-text">dengan $G(x, x')$ adalah fungsi Green yang memenuhi $\hat{L} G(x,x') = \delta(x - x')$. Metode ini dipakai luas dalam elektrostatik, teori medan, dan mekanika kuantum banyak-partikel.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Mekanika Klasik dan Analitik</h3>
+ <p class="lesson-text">Formulasi Lagrangian dan Hamiltonian memakai kalkulus variasi dan geometri simplektik. Persamaan gerak diturunkan dari prinsip aksi, dan struktur ruang fase dianalisis dengan alat matematika canggih — dasar bagi teori chaos dan mekanika statistik.</p>
+
+ <h3 class="lesson-subheading">Elektromagnetisme dan Teori Medan</h3>
+ <p class="lesson-text">Persamaan Maxwell dinyatakan dalam bahasa analisis vektor dan tensor. Solusi gelombang elektromagnetik memakai transformasi Fourier dan analisis kompleks. Teori medan kuantum memperluas ini ke kerangka teori gauge dan geometri diferensial.</p>
+
+ <h3 class="lesson-subheading">Mekanika Kuantum</h3>
+ <p class="lesson-text">Mekanika kuantum hampir seluruhnya adalah matematika: ruang Hilbert, operator Hermitian, teori spektral, teori grup untuk simetri, dan analisis kompleks untuk hamburan. Perumusan von Neumann (1932) mengubah mekanika kuantum menjadi cabang matematika yang ketat.</p>
+
+ <h3 class="lesson-subheading">Relativitas Umum</h3>
+ <p class="lesson-text">Relativitas umum adalah teori geometri diferensial: ruang-waktu sebagai manifold empat dimensi dengan tensor metrik, kelengkungan Riemann, dan persamaan medan Einstein yang bersifat tensor. Konsep topologi juga penting — lubang hitam, singularitas, dan struktur global ruang-waktu.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Fisika statistik: kombinatorika, probabilitas, dan fungsi partisi</li>
+  <li>Fisika komputasi: metode numerik untuk PDE dan simulasi</li>
+  <li>Teori informasi kuantum: entropi von Neumann, saluran kuantum, dan koreksi galat</li>
+  <li>Fisika matematika modern: geometri nonkomutatif, teori knot, dan teori medan topologi</li>
+  <li>Kecerdasan buatan: aljabar linear, kalkulus, dan optimisasi (banyak teknik dari fisika matematika)</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Isaac Newton</h3>
+ <p class="lesson-text">Newton (1643–1727) mengembangkan kalkulus diferensial dan integral — perkakas matematika yang menjadi fondasi seluruh fisika modern. Dalam <em>Principia</em> (1687), ia merumuskan hukum gerak dan gravitasi dalam bentuk matematis yang ketat, dan menurunkan hukum Kepler dari hukum gravitasi. Karyanya menjadi model bagaimana fisika seharusnya ditulis — sebagai teori matematis.</p>
+
+ <h3 class="lesson-subheading">Leonhard Euler</h3>
+ <p class="lesson-text">Euler (1707–1783) adalah matematikawan dan fisikawan Swiss yang paling produktif dalam sejarah. Ia mengembangkan kalkulus variasi, persamaan Euler–Lagrange, persamaan Euler untuk fluida, dan notasi matematika modern (termasuk $e$, $\pi$, $i$, dan $f(x)$). Kontribusinya menjembatani matematika murni dan fisika teoretis.</p>
+
+ <h3 class="lesson-subheading">Joseph-Louis Lagrange</h3>
+ <p class="lesson-text">Lagrange (1736–1813) merumuskan mekanika analitik dalam bentuk yang sepenuhnya berbasis energi dan kalkulus variasi. Dalam <em>Mécanique Analytique</em> (1788), ia menunjukkan bahwa seluruh mekanika dapat diturunkan dari prinsip aksi minimum — tanpa perlu gambar geometris. Formulasi ini menjadi bahasa standar fisika teoretis modern.</p>
+
+ <h3 class="lesson-subheading">Joseph Fourier</h3>
+ <p class="lesson-text">Fourier (1768–1830) memperkenalkan deret dan transformasi Fourier dalam studinya tentang konduksi panas (1822). Ia menunjukkan bahwa fungsi sembarang dapat dinyatakan sebagai superposisi gelombang sinus. Metodenya kini menjadi alat universal dalam fisika, teknik, dan pemrosesan sinyal.</p>
+
+ <h3 class="lesson-subheading">Augustin-Louis Cauchy</h3>
+ <p class="lesson-text">Cauchy (1789–1857) meletakkan dasar analisis kompleks modern — termasuk definisi ketat limit, kontinuitas, turunan, dan integral kompleks, serta teorema Cauchy dan teorema residu. Karyanya mengubah kalkulus dari intuisi geometris menjadi ilmu yang ketat dan dapat diandalkan.</p>
+
+ <h3 class="lesson-subheading">David Hilbert</h3>
+ <p class="lesson-text">Hilbert (1862–1943) mengembangkan ruang Hilbert — ruang vektor berdimensi tak hingga dengan hasil kali dalam — yang menjadi bahasa standar mekanika kuantum. Ia juga merumuskan 23 masalah terbuka dalam matematika (1900) yang memengaruhi perkembangan matematika abad ke-20, beberapa di antaranya terkait fisika.</p>
+
+ <h3 class="lesson-subheading">Emmy Noether</h3>
+ <p class="lesson-text">Noether (1882–1935) membuktikan teorema yang menghubungkan simetri dan hukum kekekalan — salah satu hasil paling mendalam dalam fisika matematika. Teoremanya menjelaskan mengapa energi, momentum, dan momentum sudut kekal, dan menjadi fondasi teori medan modern. Einstein menyebutnya "genius matematika kreatif paling signifikan yang pernah hidup".</p>
+
+ <h3 class="lesson-subheading">John von Neumann</h3>
+ <p class="lesson-text">Von Neumann (1903–1957) mengembangkan formulasi aksiomatik mekanika kuantum dalam <em>Mathematische Grundlagen der Quantenmechanik</em> (1932), yang meletakkan dasar teori operator dan ruang Hilbert untuk fisika kuantum. Ia juga memberikan kontribusi fundamental pada teori permainan, komputasi, dan analisis fungsional.</p>
+
+ <h3 class="lesson-subheading">Eugene Wigner</h3>
+ <p class="lesson-text">Wigner (1902–1995) memperkenalkan teori grup ke dalam mekanika kuantum, menunjukkan bahwa simetri fundamental (seperti rotasi dan paritas) dapat diklasifikasikan dengan representasi grup. Ia menerima Nobel Fisika 1963 untuk kontribusi pada teori inti atom dan partikel elementer melalui simetri.</p>
+
+ <h3 class="lesson-subheading">Michael Atiyah dan Edward Witten</h3>
+ <p class="lesson-text">Atiyah (1929–2019) dan Witten (1951–) adalah tokoh fisika matematika modern yang menjembatani topologi, geometri, dan teori medan. Atiyah menerima Medali Fields 1966 dan Nobel tidak diberikan untuk matematika, tetapi kontribusinya pada fisika teoretis sangat besar. Witten menerima Medali Fields 1990 — satu-satunya fisikawan yang menerima penghargaan matematika tertinggi tersebut.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Persamaan diferensial parsial (PDE)</strong> — persamaan yang melibatkan turunan parsial fungsi multivariabel.</li>
+  <li><strong>Operator del ($\nabla$)</strong> — operator diferensial vektor untuk gradien, divergensi, dan curl.</li>
+  <li><strong>Fungsi analitik</strong> — fungsi kompleks yang dapat diturunkan secara kompleks di sekitar setiap titik domainnya.</li>
+  <li><strong>Residu</strong> — koefisien utama dalam ekspansi Laurent fungsi di sekitar singularitas; dipakai untuk menghitung integral kompleks.</li>
+  <li><strong>Transformasi Fourier</strong> — transformasi yang mengubah fungsi dari domain ruang/waktu ke domain frekuensi.</li>
+  <li><strong>Transformasi Laplace</strong> — transformasi integral yang sangat berguna untuk masalah nilai awal pada ODE.</li>
+  <li><strong>Deret Fourier</strong> — representasi fungsi periodik sebagai superposisi sinus dan kosinus.</li>
+  <li><strong>Fungsi Green</strong> — solusi fundamental operator diferensial linear; inti dari metode solusi PDE linear.</li>
+  <li><strong>Kalkulus variasi</strong> — cabang matematika yang mempelajari optimisasi fungsional (bukan fungsi biasa).</li>
+  <li><strong>Persamaan Euler–Lagrange</strong> — persamaan diferensial yang dihasilkan dari prinsip aksi minimum.</li>
+  <li><strong>Lagrangian ($L$)</strong> — fungsi $L = T - V$ yang mendeskripsikan sistem dalam formulasi analitik.</li>
+  <li><strong>Hamiltonian ($H$)</strong> — fungsi energi total yang mendeskripsikan evolusi sistem dalam formulasi kanonik.</li>
+  <li><strong>Ruang Hilbert</strong> — ruang vektor lengkap dengan hasil kali dalam; tempat vektor keadaan kuantum hidup.</li>
+  <li><strong>Operator Hermitian</strong> — operator yang sama dengan transpos konjugatnya; memiliki nilai eigen real dan vektor eigen ortogonal.</li>
+  <li><strong>Teorema spektral</strong> — teorema tentang dekomposisi operator Hermitian dalam basis vektor eigennya.</li>
+  <li><strong>Nilai eigen dan vektor eigen</strong> — pasangan $(\lambda, \vec{v})$ yang memenuhi $\hat{A}\vec{v} = \lambda\vec{v}$.</li>
+  <li><strong>Teori grup</strong> — cabang aljabar yang mempelajari simetri dan strukturnya.</li>
+  <li><strong>Grup Lie</strong> — grup kontinu yang sangat penting dalam fisika partikel dan teori medan.</li>
+  <li><strong>Aljabar Lie</strong> — struktur aljabar yang mendasari grup Lie.</li>
+  <li><strong>Manifold</strong> — ruang topologi yang secara lokal menyerupai ruang Euclidean; dasar ruang-waktu dalam relativitas umum.</li>
+  <li><strong>Tensor metrik ($g_{\mu\nu}$)</strong> — objek matematis yang mendeskripsikan jarak dan sudut dalam ruang lengkung.</li>
+  <li><strong>Tensor kelengkungan Riemann</strong> — objek matematis yang mengukur kelengkungan ruang-waktu.</li>
+  <li><strong>Geometri simplektik</strong> — struktur geometris ruang fase yang mendasari mekanika Hamiltonian.</li>
+  <li><strong>Teorema Noether</strong> — teorema yang menghubungkan simetri kontinu dengan besaran konservasi.</li>
+  <li><strong>Prinsip aksi minimum</strong> — prinsip bahwa lintasan sistem membuat aksi stasioner.</li>
+  <li><strong>Analisis tensor</strong> — kalkulus untuk objek matematis multi-indeks, dipakai dalam relativitas dan mekanika kontinum.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
