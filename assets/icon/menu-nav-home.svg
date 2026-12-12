@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  
+<svg id="sponsor" viewBox="-1.5 -1.5 48 48">
+ <path d="M3.5137500000000004 33.046875a4.921875 4.921875 0 1 0 9.84375 0 4.921875 4.921875 0 1 0 -9.84375 0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+ <path d="M15.466875000000002 43.59375a7.96875 7.96875 0 0 0 -14.0625 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+ <path d="M31.638749999999998 33.046875a4.921875 4.921875 0 1 0 9.84375 0 4.921875 4.921875 0 1 0 -9.84375 0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+ <path d="M43.591874999999995 43.59375a7.96875 7.96875 0 0 0 -14.0625 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+ <path d="M17.57625 6.328125a4.921875 4.921875 0 1 0 9.84375 0 4.921875 4.921875 0 1 0 -9.84375 0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+ <path d="M28.59 15.46875a8.004375 8.004375 0 0 0 -12.1875 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+ <path d="M16.96875 36.950625a15.519374999999998 15.519374999999998 0 0 0 11.145 -0.033749999999999995" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+ <path d="M11.9025 11.25a15.406875000000001 15.406875000000001 0 0 0 -4.875 11.25c0 0.474375 0.028124999999999997 0.9375 0.07125 1.40625" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+ <path d="M37.895624999999995 23.90625c0.041249999999999995 -0.46499999999999997 0.07125 -0.9375 0.07125 -1.40625a15.401250000000001 15.401250000000001 0 0 0 -4.875 -11.25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+
+<symbol id="dukungan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+ <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/>
+ <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/>
+ <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>
+</symbol>
+
+<symbol id="preferensi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M10 5H3"/>
+ <path d="M12 19H3"/>
+ <path d="M14 3v4"/>
+ <path d="M16 17v4"/>
+ <path d="M21 12h-9"/>
+ <path d="M21 19h-5"/>
+ <path d="M21 5h-7"/>
+ <path d="M8 10v4"/>
+ <path d="M8 12H3"/>
+</symbol>
+
+</svg>
+ 
