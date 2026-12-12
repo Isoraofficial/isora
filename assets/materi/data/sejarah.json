@@ -1,0 +1,25 @@
+{
+ "id": "sejarah",
+ "label": "Sejarah",
+ "path_icon": "/assets/icon/sejarah/menu-sejarah.svg",
+ "path_icon_branch": "/assets/icon/sejarah/menu-cabang.svg",
+ "base_url": "/sejarah",
+ "data": [
+  { "title": "Kajian", "url": "kajian", "icon": "kajian", "desc": "Bacaan konsep & topik", "children": [] },
+  { "title": "Peristiwa Besar", "url": "peristiwa-besar", "icon": "peristiwa-besar", "desc": "Peristiwa penting dunia", "children": [] },
+  { "title": "Sumber Sejarah", "url": "sumber-sejarah", "icon": "sumber-sejarah", "desc": "Bukti & artefak sejarah", "children": [] },
+  { "title": "Garis Waktu", "url": "garis-waktu", "icon": "garis-waktu", "desc": "Kronologi peristiwa", "children": [] },
+  { "title": "Tabel", "url": "tabel", "icon": "tabel", "desc": "Referensi data sejarah", "children": [
+   { "title": "Periodisasi Sejarah Indonesia", "url": "periodisasi-sejarah-indonesia", "icon": "placeholder" },
+   { "title": "Periodisasi Sejarah Dunia", "url": "periodisasi-sejarah-dunia", "icon": "placeholder" },
+   { "title": "Kerajaan Besar Nusantara", "url": "kerajaan-besar-nusantara", "icon": "placeholder" },
+   { "title": "Organisasi Pergerakan Nasional", "url": "organisasi-pergerakan-nasional", "icon": "placeholder" },
+   { "title": "Konferensi & Perjanjian Bersejarah", "url": "konferensi-perjanjian-bersejarah", "icon": "placeholder" },
+   { "title": "Perang Dunia I & II (Perbandingan)", "url": "perang-dunia-perbandingan", "icon": "placeholder" },
+   { "title": "Dinasti & Kekaisaran Besar Dunia", "url": "dinasti-dan-kekaisaran-dunia", "icon": "placeholder" },
+   { "title": "Dokumen & Deklarasi Bersejarah", "url": "dokumen-deklarasi-bersejarah", "icon": "placeholder" },
+   { "title": "Metode Penanggalan Arkeologi", "url": "metode-penanggalan-arkeologi", "icon": "placeholder" }
+  ]},
+  { "title": "Glossarium", "url": "glossarium", "icon": "glossarium", "desc": "Istilah & definisi", "children": [] }
+ ]
+}

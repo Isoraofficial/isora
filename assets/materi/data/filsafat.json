@@ -1,0 +1,37 @@
+{
+ "id": "filsafat",
+ "label": "Filsafat",
+ "path_icon": "/assets/icon/filsafat/menu-filsafat.svg",
+ "path_icon_branch": "/assets/icon/filsafat/menu-cabang.svg",
+ "base_url": "/filsafat",
+ "data": [
+  { "title": "Kajian", "url": "kajian", "icon": "kajian", "desc": "Bacaan konsep & topik", "children": [] },
+  { "title": "Cabang", "url": "cabang", "icon": "cabang", "desc": "Bidang-bidang filsafat", "children": [
+   { "title": "Metafisika", "url": "metafisika", "icon": "placeholder" },
+   { "title": "Epistemologi", "url": "epistemologi", "icon": "placeholder" },
+   { "title": "Etika", "url": "etika", "icon": "placeholder" },
+   { "title": "Estetika", "url": "estetika", "icon": "placeholder" },
+   { "title": "Logika", "url": "logika", "icon": "placeholder" },
+   { "title": "Filsafat Politik", "url": "filsafat-politik", "icon": "placeholder" },
+   { "title": "Filsafat Bahasa", "url": "filsafat-bahasa", "icon": "placeholder" },
+   { "title": "Filsafat Pikiran", "url": "filsafat-pikiran", "icon": "placeholder" }
+  ]},
+  { "title": "Aliran Filsafat", "url": "aliran-filsafat", "icon": "aliran-filsafat", "desc": "Mazhab pemikiran", "children": [] },
+  { "title": "Logika", "url": "logika", "icon": "logika", "desc": "Dasar penalaran & argumen", "children": [] },
+  { "title": "Konsep Kunci", "url": "konsep-kunci", "icon": "konsep-kunci", "desc": "Ide-ide utama filsafat", "children": [] },
+  { "title": "Tabel", "url": "tabel", "icon": "tabel", "desc": "Referensi data filsafat", "children": [
+   { "title": "Garis Waktu Filsafat", "url": "garis-waktu-filsafat", "icon": "placeholder" },
+   { "title": "Tokoh Filsuf & Kontribusi", "url": "tokoh-filsuf-dan-kontribusi", "icon": "placeholder" },
+   { "title": "Perbandingan Etika Normatif", "url": "perbandingan-etika-normatif", "icon": "placeholder" },
+   { "title": "Tabel Kebenaran Operator Logika", "url": "tabel-kebenaran-operator-logika", "icon": "placeholder" },
+   { "title": "Falasi Logika", "url": "falasi-logika", "icon": "placeholder" },
+   { "title": "Bentuk Silogisme Valid", "url": "bentuk-silogisme-valid", "icon": "placeholder" },
+   { "title": "Periodisasi Filsafat Islam", "url": "periodisasi-filsafat-islam", "icon": "placeholder" },
+   { "title": "Perbandingan Filsafat Timur & Barat", "url": "perbandingan-filsafat-timur-barat", "icon": "placeholder" },
+   { "title": "Paradoks Terkenal", "url": "paradoks-terkenal", "icon": "placeholder" },
+   { "title": "Perbandingan Teori Kebenaran", "url": "perbandingan-teori-kebenaran", "icon": "placeholder" }
+  ]},
+  { "title": "Penemuan Konsep", "url": "penemuan-konsep", "icon": "penemuan-konsep", "desc": "Sejarah pemikiran filsafat", "children": [] },
+  { "title": "Glossarium", "url": "glossarium", "icon": "glossarium", "desc": "Istilah & definisi", "children": [] }
+ ]
+}

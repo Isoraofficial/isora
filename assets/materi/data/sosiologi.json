@@ -1,0 +1,30 @@
+{
+ "id": "sosiologi",
+ "label": "Sosiologi",
+ "path_icon": "/assets/icon/sosiologi/menu-sosiologi.svg",
+ "path_icon_branch": "/assets/icon/sosiologi/menu-cabang.svg",
+ "base_url": "/sosiologi",
+ "data": [
+  { "title": "Kajian", "url": "kajian", "icon": "kajian", "desc": "Bacaan konsep & topik", "children": [] },
+  { "title": "Teori Sosiologi", "url": "teori-sosiologi", "icon": "teori-sosiologi", "desc": "Teori-teori sosial", "children": [] },
+  { "title": "Metode Penelitian", "url": "metode-penelitian", "icon": "metode-penelitian", "desc": "Cara meneliti masyarakat", "children": [] },
+  { "title": "Fenomena Sosial", "url": "fenomena-sosial", "icon": "fenomena-sosial", "desc": "Gejala & masalah sosial", "children": [] },
+  { "title": "Tabel", "url": "tabel", "icon": "tabel", "desc": "Referensi data sosiologi", "children": [
+   { "title": "Paradigma Sosiologi", "url": "paradigma-sosiologi", "icon": "placeholder" },
+   { "title": "Tahapan Sosialisasi", "url": "tahapan-sosialisasi", "icon": "placeholder" },
+   { "title": "Agen Sosialisasi & Peran", "url": "agen-sosialisasi-dan-peran", "icon": "placeholder" },
+   { "title": "Jenis Norma Sosial", "url": "jenis-norma-sosial", "icon": "placeholder" },
+   { "title": "Bentuk Kelompok Sosial", "url": "bentuk-kelompok-sosial", "icon": "placeholder" },
+   { "title": "Proses Sosial Asosiatif & Disosiatif", "url": "proses-sosial-asosiatif-dan-disosiatif", "icon": "placeholder" },
+   { "title": "Bentuk Stratifikasi Sosial", "url": "bentuk-stratifikasi-sosial", "icon": "placeholder" },
+   { "title": "Jenis Mobilitas Sosial", "url": "jenis-mobilitas-sosial", "icon": "placeholder" },
+   { "title": "Tipe Adaptasi Merton", "url": "tipe-adaptasi-merton", "icon": "placeholder" },
+   { "title": "Dampak Globalisasi", "url": "dampak-globalisasi", "icon": "placeholder" },
+   { "title": "Indikator & Statistik Sosial", "url": "indikator-dan-statistik-sosial", "icon": "placeholder" },
+   { "title": "Garis Waktu Sosiologi", "url": "garis-waktu-sosiologi", "icon": "placeholder" }
+  ]},
+  { "title": "Penemuan", "url": "penemuan", "icon": "penemuan", "desc": "Sejarah penemuan sosiologi", "children": [] },
+  { "title": "Penerapan", "url": "penerapan", "icon": "penerapan", "desc": "Sosiologi di dunia nyata", "children": [] },
+  { "title": "Glossarium", "url": "glossarium", "icon": "glossarium", "desc": "Istilah & definisi", "children": [] }
+ ]
+}
