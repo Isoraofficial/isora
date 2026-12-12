@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Materi</title>
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <style>
+ .menu-topic {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 15px 0px;}
+
+ .btn-menu-topic {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  background: var(--125);
+  border: 1px solid var(--250);
+  border-radius: 12px;
+  padding: 14px 16px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color .2s, transform .2s;}
+
+ .btn-menu-topic:hover {
+  border-color: var(--accent);}
+
+ .btn-menu-topic:active {
+  transform: scale(.99);}
+
+ .icon-topic {
+  display: block;
+  margin: auto 0px;
+  height: 36px;
+  width: 36px;
+  color: var(--accent);}
+
+ .title-topic {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fz-14-5);
+  font-weight: var(--fw-550);
+  color: var(--text-primary);
+  margin: 2px 0px 4px 0px;
+  letter-spacing: 0.4px;}
+
+ .sub-topic {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fz-12-5);
+  font-weight: var(--fw-400);
+  color: var(--500);}
+ </style>
+</head>
+<body>
+  
+<script src="/assets/core/nav.js"></script>
+
+<main>
+ <div class="menu-topic" id="menu-topic-container"></div>
+</main>
+
+<script>
+const menus = [
+ { id: 'matematika', title: 'Matematika', sub: 'Ilmu angka, logika dan pola' },
+ { id: 'fisika', title: 'Fisika', sub: 'Ilmu gerak, energi dan alam semesta' },
+ { id: 'kimia', title: 'Kimia', sub: 'Ilmu zat & perubahannya' },
+ { id: 'biologi', title: 'Biologi', sub: 'Ilmu makluk hidup dan kehidupannya' },
+ { id: 'astrofisika', title: 'Astrofisika', sub: 'Ilmu benda langit dan alam semesta' },
+ { id: 'informatika', title: 'Informatika', sub: 'Ilmu komputasi, data dan teknologi' },
+ { id: 'sains-kesehatan', title: 'Sains Kesehatan', sub: 'Ilmu tubuh, penyakit dan pengobatan' },
+ { id: 'psikologi', title: 'Psikologi', sub: 'Ilmu prilaku dan proses mental' },
+ { id: 'sosiologi', title: 'Sosiologi', sub: 'Ilmu masyarakat dan interaksi sosial' },
+ { id: 'sejarah', title: 'Sejarah', sub: 'Ilmu peristiwa masa lalu dan warisannya' },
+ { id: 'filsafat', title: 'Filsafat', sub: 'Ilmu berpikir kritis dan hakikat sesuatu' },
+ { id: 'akuntansi', title: 'Akuntansi', sub: 'Ilmu pencatatan dan laporan keuangan' },
+ { id: 'bahasa-inggris', title: 'Bahasa Inggris', sub: 'Ilmu bahasa, tata bahasa dan percakapan' }
+];
+
+document.getElementById('menu-topic-container').innerHTML = menus.map(m => `
+ <a class="btn-menu-topic" href="${m.id}">
+  <svg class="icon-topic">
+   <use href="/assets/materi/icon/list-topic.svg#${m.id}"/> 
+  </svg>
+  <div class="box-title-topic">
+   <p class="title-topic">${m.title}</p>
+   <span class="sub-topic">${m.sub}</span>
+  </div>
+ </a>`).join('');
+</script>
+
+</body>
+</html>
