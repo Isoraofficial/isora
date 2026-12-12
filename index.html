@@ -4,6 +4,7 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Beranda</title>
+ <link rel="stylesheet" href="/assets/core/global.css">
  <script src="/assets/core/head.js"></script>
  <style>
   .navbar {
@@ -25,7 +26,7 @@
  display: block;
  font-family: var(--font-brand);
  font-size: var(--fz-18);
- font-weight: var(--fw-medium-plus);
+ font-weight: var(--fw-650);
  color: var(--accent);
  margin: auto 0px auto 4%;
  letter-spacing: 1.4px;
@@ -82,13 +83,13 @@ main {
 .title-content {
  display: block;
  font-family: var(--font-display);
- font-size: var(--fz-24);
- font-weight: var(--fw-bold);
- color: var(--text-primary);
+ font-size: var(--fz-22);
+ font-weight: var(--fw-600);
+ color:var(--text-primary);
 }
 
 .title-content>em {
- font-weight: var(--fw-normal);
+ font-weight: var(--fw-400);
 }
 
 .menu-topic {
@@ -101,6 +102,7 @@ main {
 .btn-menu-topic {
  display: grid;
  gap: 8px;
+ align-content: start;
  background: var(--125);
  border: 1px solid var(--250);
  border-radius: 12px;
@@ -118,9 +120,17 @@ main {
  transform: scale(.99);
 }
 
+.box-title-topic{
+ display:block;
+ padding:0px;
+ margin:0px;
+ width:100%;
+ box-sizing:border-box;
+}
+
 .icon-topic {
  display: block;
- margin: auto 0px;
+ margin: 0 0px;
  height: 36px;
  width: 36px;
  color: var(--accent);
@@ -130,8 +140,7 @@ main {
  display: block;
  font-family: var(--font-display);
  font-size: var(--fz-14-5);
- font-weight: var(--fw-medium-plus);
- color: var(--text-primary);
+ font-weight: var(--fw-550);
  margin: 2px 0px 4px 0px;
  letter-spacing: 0.4px;
 }
@@ -140,14 +149,14 @@ main {
  display: block;
  font-family: var(--font-display);
  font-size: var(--fz-12-5);
- font-weight: var(--fw-normal);
+ font-weight: var(--fw-400);
  color: var(--500);
 }
 
 .text-content {
  display: block;
  font-size: var(--fz-14-5);
- font-weight: var(--fw-normal);
+ font-weight: var(--fw-400);
  color: var(--text-secondary);
  margin: 4px 0;
 }
@@ -207,8 +216,8 @@ main {
  padding: 0px;
  margin: 0 0 16px 0;
  font-size: var(--fz-16);
- font-weight: var(--fw-medium-plus);
- color: var(--850);
+ font-weight: var(--fw-500);
+ color: var(--875);
 }
 
 .status {
@@ -240,7 +249,7 @@ main {
 .status.ready li::before {
  content: "✓";
  font-size: var(--fz-14);
- font-weight: 700;
+ font-weight: var(--fw-700);
  color: var(--900);
 }
 
@@ -259,7 +268,7 @@ footer {
  display: block;
  font-family: var(--font-brand);
  font-size: var(--fz-14);
- font-weight: var(--fw-medium);
+ font-weight: var(--fw-500);
  color: var(--900);
  margin: 0px;
  letter-spacing: 0.7px;
@@ -281,7 +290,7 @@ footer {
  display: block;
  width: max-content;
  font-size: var(--fz-12);
- font-weight: var(--fw-medium);
+ font-weight: var(--fw-500);
  color: var(--600);
  text-transform: uppercase;
  letter-spacing: 1px;
@@ -289,36 +298,57 @@ footer {
 }
 
 .btn-menu-footer {
- display: block;
+ display: flex;
+ justify-content:flex-start;
+ gap:8px;
  width: max-content;
- font-size: var(--fz-13-5);
- font-weight: var(--fw-normal-plus);
- color: var(--750);
- letter-spacing: 0.4px;
  margin: 2px 0px;
+}
+
+.icon-menu-footer{
+ display:block;
+ height:24px;
+ width:24px;
+ margin:auto 0px;
+}
+
+.text-menu-footer{
+ display:block;
+ font-size: var(--fz-13);
+ font-weight: var(--fw-450);
+ margin:auto 0px;
+ letter-spacing: 0.4px;
+ color: var(--750);
 }
 
 .cr {
  display: block;
  font-size: var(--fz-12);
- font-weight: var(--fw-normal);
+ font-weight: var(--fw-400);
  color: var(--500);
 }
+ 
  </style>
+ <style></style>
 </head>
 <body>
  
 <nav class="navbar">
  <a class="brand" href="/">ISORA</a>
  <div class="menu-navbar">
-  <a class="btn-menu-navbar" href="#" style="display:none">
+  <a class="btn-menu-navbar" href="sponsor">
    <svg class="icon-btn-menu-navbar">
-    <use href="/assets/icon/menu-home.svg#donate" />
+    <use href="/assets/icon/menu-nav-home.svg#sponsor" />
+   </svg>
+  </a>
+  <a class="btn-menu-navbar" href="dukungan">
+   <svg class="icon-btn-menu-navbar">
+    <use href="/assets/icon/menu-nav-home.svg#dukungan" />
    </svg>
   </a>
   <a class="btn-menu-navbar" href="/preferensi">
    <svg class="icon-btn-menu-navbar">
-    <use href="/assets/icon/menu-home.svg#setting"/>
+    <use href="/assets/icon/menu-nav-home.svg#preferensi"/>
    </svg>
   </a>
  </div>
@@ -326,123 +356,24 @@ footer {
 
 <main>
 <div class="content">
- <h1 class="title-content">Pilih <em>Topikmu</em></h1>
+ <h1 class="title-content">Eksplorasi <em>isora</em></h1>
  <div class="menu-topic">
-  <a class="btn-menu-topic" href="matematika">
+  <a class="btn-menu-topic" href="materi">
    <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#matematika"/>
+    <use href="/assets/icon/menu-home.svg#materi"/>
    </svg>
    <div class="box-title-topic">
-    <p class="title-topic">Matematika</p>
-    <span class="sub-topic">Ilmu angka, logika dan pola</span>
+    <p class="title-topic">Materi</p>
+    <span class="sub-topic">Jelajahi materi dari berbagai bidang ilmu</span>
    </div>
   </a>
-  <a class="btn-menu-topic" href="fisika">
+  <a class="btn-menu-topic" href="game">
    <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#fisika"/>
+    <use href="/assets/icon/menu-home.svg#game"/>
    </svg>
    <div class="box-title-topic">
-    <p class="title-topic">Fisika</p>
-    <span class="sub-topic">Ilmu gerak, energi dan alam semesta</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="kimia">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#kimia" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Kimia</p>
-    <span class="sub-topic">Ilmu zat & perubahannya</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="biologi">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#biologi" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Biologi</p>
-    <span class="sub-topic">Ilmu makluk hidup dan kehidupannya</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="astrofisika">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#astrofisika" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Astrofisika</p>
-    <span class="sub-topic">Ilmu benda langit dan alam semesta</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="informatika">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#informatika" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Informatika</p>
-    <span class="sub-topic">Ilmu komputasi, data dan teknologi</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="sains-kesehatan">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#sains-kesehatan" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Sains Kesehatan</p>
-    <span class="sub-topic">Ilmu tubuh, penyakit dan pengobatan</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="psikologi">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#psikologi" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Psikologi</p>
-    <span class="sub-topic">Ilmu prilaku dan proses mental</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="sosiologi">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#sosiologi" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Sosiologi</p>
-    <span class="sub-topic">Ilmu masyarakat dan interaksi sosial</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="sejarah">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#sejarah" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Sejarah</p>
-    <span class="sub-topic">Ilmu peristiwa masa lalu dan warisannya</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="filsafat">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#filsafat" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Filsafat</p>
-    <span class="sub-topic">Ilmu berpikir kritis dan hakikat sesuatu</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="akuntansi">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#akuntansi" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Akuntansi</p>
-    <span class="sub-topic">Ilmu pencatatan dan laporan keuangan</span>
-   </div>
-  </a>
-  <a class="btn-menu-topic" href="bahasa-inggris">
-   <svg class="icon-topic">
-    <use href="/assets/icon/home-topic.svg#bahasa-inggris" />
-   </svg>
-   <div class="box-title-topic">
-    <p class="title-topic">Bahasa Inggris</p>
-    <span class="sub-topic">Ilmu bahasa, tata bahasa dan percakapan</span>
+    <p class="title-topic">Game</p>
+    <span class="sub-topic">Main, tantang, dan uji</span>
    </div>
   </a>
  </div>
@@ -454,9 +385,9 @@ footer {
  <h1 class="title-content">Dirancang untuk <em>fokus</em></h1>
  <p class="text-content">Antarmuka minimalis tanpa distraksi — tanpa iklan. Hanya kamu dan materi.</p>
  <ul class="list-radio">
-  <li>Format beragam: bacaan, tabel, latihan</li>
-  <li>Kuis untuk menguji pemahaman</li>
-  <li>Profil tokoh dan penemu</li>
+  <li>Format beragam: kajian, tabel, glossarium</li>
+  <li>Game untuk menguji pemahaman</li>
+  <li>Penerapan dan penemuan</li>
   <li>Contoh soal dengan pembahasan</li>
  </ul>
 </div>
@@ -469,8 +400,8 @@ footer {
   <div class="box-status">
    <p class="title-status">Sudah tersedia</p>
    <ul class="status ready">
-    <li>Topik Matematika & Fisika: bacaan, tabel, latihan, kuis, profil tokoh</li>
-    <li>Halaman Tentang, Dukungan, dan Pengaturan sudah bisa diakses</li>
+    <li>Topik Matematika & Fisika: kajian, tabel, cabang, penemuan, glossarium</li>
+    <li>Halaman Dukungan, dan Preferensi sudah bisa diakses</li>
     <li>Antarmuka minimalis, tanpa iklan dan tanpa biaya</li>
    </ul>
    </div>
@@ -478,8 +409,8 @@ footer {
     <p class="title-status">Segera hadir</p>
     <ul class="status soon">
      <li>Materi lengkap untuk Fisika, Kimia, Biologi</li>
-     <li>Lebih banyak soal latihan dan kuis</li>
-     <li>Lebih banyak profil tokoh</li>
+     <li>Lebih banyak kajian dan game</li>
+     <li>Lebih banyak bacaan</li>
     </ul>
    </div>
  </div>
@@ -496,9 +427,21 @@ footer {
  <div class="footer-menu">
   <div class="content-footer-menu">
    <p class="title-menu-footer">Sosial</p>
-   <a class="btn-menu-footer" target="_blank" href="https://www.tiktok.com/@isora_id">Tiktok</a>
-   <a class="btn-menu-footer" target="_blank" href="https://youtube.com/@isora_id">YouTube</a>
-   <a class="btn-menu-footer" target="_blank" href="https://www.instagram.com/isora_id_">Instagram</a>
+   <a class="btn-menu-footer" target="_blank" href="https://www.tiktok.com/@isora_id">
+    <svg class="icon-menu-footer">
+     <use href="/assets/icon/social.svg#tiktok"></use></svg>
+    <span class="text-menu-footer">Tiktok</span>
+   </a>
+   <a class="btn-menu-footer" target="_blank" href="https://youtube.com/@isora_id">
+    <svg class="icon-menu-footer">
+     <use href="/assets/icon/social.svg#youtube"></use></svg>
+    <span class="text-menu-footer">YouTube</span>
+   </a>
+   <a class="btn-menu-footer" target="_blank" href="https://www.instagram.com/isora_id_">
+    <svg class="icon-menu-footer">
+     <use href="/assets/icon/social.svg#instagram"></use></svg>
+    <span class="text-menu-footer">Instagram</span>
+   </a>
   </div>
  </div>
  <p class="cr">© 2026 isora • Publik Belajar</p>
