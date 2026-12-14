@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Game</title>
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <style>
+  .menu-game {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  background: var(--125);
+  border: var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 15px;
+  transition: 0.2s ease-in-out;
+}
+
+.menu-game:hover {
+  border-color: var(--700);
+}
+
+.icon-menu-game {
+  display: block;
+  height: 70px;
+  width: 70px;
+  margin: 0 0 0 auto;
+  box-sizing: border-box;
+  color: var(--900);
+}
+
+.box-menu-title {
+  display: block;
+}
+
+.title-menu-game {
+  display: block;
+  font-size: var(--fz-15-5);
+  font-weight: var(--fw-550);
+  color: var(--text-primary);
+}
+
+.desc-menu-game {
+  display: block;
+  font-size: var(--fz-13);
+  font-weight: var(--fw-400);
+  color: var(--550);
+}
+ </style>
+ <script src="/assets/core/head.js"></script>
+</head>
+<body>
+<script src="/assets/core/nav.js"></script>
+
+<main>
+  <div id="content-menu-game"></div>
+</main>
+
+<script>
+  const menuGameData = [
+    {
+      url: "kuis",
+      icon: "kuis",
+      title: "Kuis",
+      desc: "Uji pengetahuanmu dengan menjawab berbagai macam soal pilihan ganda."
+    },
+    {
+      url: "benar-salah",
+      icon: "benar-salah",
+      title: "Benar / Salah",
+      desc: "Tentukan apakah pernyataan yang muncul bernilai benar atau salah."
+    }
+  ];
+
+  const container = document.getElementById('content-menu-game');
+  
+  menuGameData.forEach(game => {
+    const a = document.createElement('a');
+    a.className = 'menu-game';
+    a.href = game.url;
+    
+    a.innerHTML = `
+      <svg class="icon-menu-game">
+        <use href="/assets/game/icon/menu-kuis.svg#${game.icon}"></use>
+      </svg>
+      <div class="box-menu-title">
+        <p class="title-menu-game">${game.title}</p>
+        <span class="desc-menu-game">${game.desc}</span>
+      </div>
+    `;
+    
+    container.appendChild(a);
+  });
+</script>
+
+</body>
+</html>
