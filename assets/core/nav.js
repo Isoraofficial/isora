@@ -3,11 +3,13 @@
  
  const NAV_TITLES = {
   "/404": "Error",
-  "/donate": "Donasi",
+  "/dukungan-dan-donasi": "Dukungan & Donasi",
   "/preferensi": "Preferensi",
-  "/tentang": "Tentang",
-  "/syarat-ketentuan": "Syarat & Ketentuan",
+  "/tentang-kami": "Tentang Kami",
+  "/syarat-dan-ketentuan": "Syarat & Ketentuan",
+  "/kebijakan-privasi": "Kebijakan & Privasi",
   
+  "/game": "Game",
   "/game/kuis": "Kuis",
   "/materi": "Materi",
   
