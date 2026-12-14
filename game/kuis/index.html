@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Pilih Kuis</title>
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <style>
+   #menuList {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+ gap: 16px;
+ margin-top: 16px;
+}
+
+#menuList .card {
+ position: relative;
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ background: var(--125);
+ border: var(--border);
+ border-radius: 12px;
+ padding: 16px 18px;
+ text-decoration: none;
+ transition: all 0.2s ease-in-out;
+ box-sizing: border-box;
+}
+
+#menuList .card * {
+ box-sizing: border-box;
+}
+
+#menuList .card:hover {
+ border-color: var(--700);
+}
+
+.card-top {
+ display: flex;
+ flex-direction: row;
+ align-items: flex-start;
+ gap: 20px;
+}
+
+.card-icon {
+ flex-shrink: 0;
+ display: block;
+ justify-content: center;
+ align-items: center;
+ width: 54px;
+ height: 54px;
+}
+
+.card-icon svg {
+ width: 64px;
+ height: 64px;
+ color:var(--accent);
+}
+
+.card-body {
+ flex: 1 1 0;
+ min-width: 0;
+ display: flex;
+ flex-direction: column;
+}
+
+#menuList .card-title {
+ display:block;
+ font-size: var(--fz-15);
+ font-weight: var(--fw-600);
+ color: var(--accent);
+}
+
+#menuList .card-text {
+ font-size: var(--fz-13);
+ color: var(--600);
+ margin: 0 0 4px 0;
+ line-height: 1.4;
+ flex-grow: 1;
+}
+
+.box-tag-chip {
+ margin-top: 4px;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+}
+
+.tag-chip {
+ background: var(--150);
+ border:var(--border);
+ color: var(--550);
+ font-size: var(--fz-11);
+ font-weight: var(--fw-400);
+ padding: 4px 10px;
+ border-radius: 999px;
+ letter-spacing: 0.5px;
+}
+
+#menuList .card .card-status {
+ display: block;
+ width: 100%;
+ padding: 8px 12px;
+ border-radius: 8px;
+ font-size: var(--fz-12-5);
+ font-weight: var(--fw-500);
+ text-align: center;
+}
+
+.status-baru { background: var(--800); color: var(--200); }
+.status-playing { background: var(--gold); color: var(--200); }
+.status-tamat{ background: var(--green); color: var(--200); }
+
+.empty {
+ grid-column: 1 / -1;
+ text-align: center;
+ color: #6c757d;
+ padding: 40px 0;
+}
+ </style>
+</head>
+<body>
+<script src="/assets/core/nav.js"></script>
+
+<main>
+  <h2 class="title-page">Pilih Kuis</h2>
+  <div id="menuList"></div>
+</main>
+
+<script src="/assets/game/state/kuis.js"></script>
+<script src="/assets/game/data/menu-kuis.js"></script>
+
+<script>
+(async function() {
+ 'use strict';
+
+ const menuList = document.getElementById('menuList');
+
+ if (typeof dataMenu === 'undefined') {
+   menuList.innerHTML = '<p class="empty">Data menu kuis tidak ditemukan.</p>';
+   return;
+ }
+
+ const frag = document.createDocumentFragment();
+
+ dataMenu.forEach(item => {
+   // gameName = data-game di HTML quiz (default 'matematika')
+   const gameName = item.game || 'matematika';
+   const typeName = item.slug;
+
+   const state = SaveGame.get(gameName, typeName);
+
+   let badgeClass = 'status-baru';
+   let badgeText = 'Belum dimainkan';
+
+   if (state.status === 'finish') {
+     badgeClass = 'status-tamat';
+     badgeText = 'Selesai';
+
+   } else if (state.totalSoal > 0 && state.currentId > 1) {
+     const persen = Math.min(100, Math.round(((state.currentId - 1) / state.totalSoal) * 100));
+     badgeClass = 'status-playing';
+     badgeText = state.tamat
+       ? `Progres ${persen}% · Pernah tamat (bebas)`
+       : `Progres ${persen}%`;
+
+   } else if (state.tamat) {
+     badgeClass = 'status-tamat';
+     badgeText = 'Pernah tamat (bebas)';
+   }
+
+   const link = document.createElement('a');
+   link.className = 'card';
+   link.href = item.slug + '.html';
+
+   link.innerHTML = `
+      <div class="card-top">
+        <div class="card-icon">
+          <svg><use href="/assets/game/image/menu/kuis.svg#${item.icon}"></use></svg>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-text">${item.desc}</p>
+          <div class="box-tag-chip">
+            ${item.category.map(t => `<span class="tag-chip">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      <span class="card-status ${badgeClass}">${badgeText}</span>
+   `;
+
+   frag.appendChild(link);
+ });
+
+ menuList.appendChild(frag);
+
+})();
+</script>
+
+</body>
+</html>
