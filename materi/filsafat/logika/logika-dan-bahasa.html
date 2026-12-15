@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Logika dan Bahasa (Proposisi sebagai Makna, Referensi, Ambiguitas, dan Implikatur dalam Penalaran)</title>
+ <meta name="description" content="Panduan lengkap tentang hubungan logika dan bahasa: perbedaan kalimat, pernyataan, dan proposisi; teori makna (sense dan reference dari Frege); teori deskripsi Russell dan perbedaan antara makna dan rujukan; ambiguitas leksikal, sintaksis, dan semantik; implikatur percakapan Grice (maksim kuantitas, kualitas, relevansi, cara) dan perbedaannya dengan implikasi logis; presuposisi dan bagaimana ia memengaruhi penalaran; pembedaan antara logika formal dan bahasa alami; serta kesalahan umum yang sering muncul. Dijelaskan dengan bahasa sederhana dan contoh konkret.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Logika dan Bahasa (Proposisi sebagai Makna, Referensi, Ambiguitas, dan Implikatur dalam Penalaran)</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Perhatikan percakapan berikut:</p>
+ <p class="lesson-text"><strong>A:</strong> <em>“Apakah kamu sudah makan?”</em></p>
+ <p class="lesson-text"><strong>B:</strong> <em>“Aku sudah makan siang.”</em></p>
+ <p class="lesson-text">Apa yang sebenarnya dikatakan B? Secara <strong>literal</strong>, B hanya menyatakan bahwa ia sudah makan siang — tidak lebih. Tetapi kita semua <strong>memahami</strong> bahwa B <strong>juga</strong> menjawab pertanyaan A, yaitu <strong>“ya, aku sudah makan”</strong>. Informasi itu <strong>tidak ada</strong> dalam kata-kata B, tetapi <strong>tersirat</strong> di dalamnya. Bagaimana mungkin kita memahami sesuatu yang <strong>tidak dikatakan</strong>? Inilah salah satu misteri paling mendasar tentang <strong>bahasa</strong> — dan salah satu topik paling penting dalam <strong>filsafat bahasa</strong> dan <strong>logika</strong>.</p>
+ <p class="lesson-text">Logika dan bahasa memiliki hubungan yang <strong>sangat erat</strong> tetapi <strong>tidak selalu harmonis</strong>. Di satu sisi, <strong>logika membutuhkan bahasa</strong> untuk mengekspresikan proposisi, argumen, dan inferensi. Di sisi lain, <strong>bahasa alami</strong> sering kali <strong>tidak memenuhi standar ketat</strong> yang dibutuhkan logika: ia <strong>ambigu</strong>, <strong>penuh presuposisi</strong>, <strong>menyiratkan banyak hal tanpa mengatakannya</strong>, dan <strong>tidak selalu dapat dipetakan secara bersih</strong> ke dalam bentuk-bentuk logis. <strong>Gottlob Frege</strong> — salah satu bapak logika modern — bahkan mengeluhkan bahwa bahasa alami “tidak memenuhi syarat” untuk pekerjaan logika yang ketat, dan karena itu ia menciptakan <strong>notasi formal</strong> (<em>Begriffsschrift</em>) yang bebas dari ambiguitas bahasa sehari-hari.</p>
+ <p class="lesson-text">Halaman ini akan memetakan <strong>titik-titik temu dan ketegangan</strong> antara logika dan bahasa: dari <strong>perbedaan kalimat, pernyataan, dan proposisi</strong>, <strong>teori makna</strong> (sense dan reference), <strong>teori deskripsi</strong> Russell, <strong>ambiguitas</strong> dalam berbagai bentuknya, <strong>implikatur percakapan</strong> Grice dan perbedaannya dengan implikasi logis, <strong>presuposisi</strong>, hingga <strong>pembedaan antara logika formal dan bahasa alami</strong>. Kita akan melihat bahwa <strong>memahami bahasa</strong> adalah <strong>prasyarat</strong> untuk memahami logika — dan sebaliknya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Kalimat, Pernyataan, dan Proposisi</h2>
+ <p class="lesson-text">Sebelum membahas lebih jauh, kita perlu <strong>membedakan tiga hal</strong> yang sering dianggap sama tetapi sebenarnya berbeda: <strong>kalimat</strong> (<em>sentence</em>), <strong>pernyataan</strong> (<em>statement</em>), dan <strong>proposisi</strong> (<em>proposition</em>). Pembedaan ini adalah <strong>fondasi</strong> bagi seluruh analisis logika tentang bahasa.</p>
+
+ <h3 class="lesson-subheading">A. Kalimat: Entitas Linguistik</h3>
+ <p class="lesson-text"><strong>Kalimat</strong> adalah <strong>rangkaian kata</strong> yang memiliki struktur gramatikal tertentu — entitas <strong>sintaksis</strong>. Contoh: “Hujan turun.”, “Apakah hujan turun?”, “Turunlah hujan!”. Ketiganya adalah <strong>kalimat</strong> dalam pengertian gramatikal — masing-masing memiliki <strong>bentuk sintaksis</strong> yang khas (deklaratif, interogatif, imperatif).</p>
+ <p class="lesson-text">Kalimat adalah <strong>entitas bahasa tertentu</strong>: kalimat “Hujan turun” dalam bahasa Indonesia berbeda <strong>secara linguistik</strong> dari “It is raining” dalam bahasa Inggris — meskipun keduanya bisa <strong>mengekspresikan hal yang sama</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Pernyataan: Isi yang Diklaim</h3>
+ <p class="lesson-text"><strong>Pernyataan</strong> adalah <strong>isi</strong> dari sebuah kalimat deklaratif — yaitu, <strong>apa yang diklaim</strong> sebagai benar atau salah. Pernyataan “Hujan turun” mengklaim bahwa <strong>hujan sedang turun</strong>. Pernyataan ini dapat <strong>benar</strong> atau <strong>salah</strong> tergantung pada keadaan dunia — bukan tergantung pada kata-kata yang digunakan.</p>
+ <p class="lesson-text">Sebuah pernyataan dapat <strong>diekspresikan</strong> oleh berbagai kalimat yang berbeda: “Hujan turun”, “It is raining”, “Sedang hujan”, “Hujan sedang turun” — semuanya mengekspresikan <strong>pernyataan yang sama</strong> (setidaknya dalam konteks tertentu). Sebaliknya, satu kalimat yang sama bisa mengekspresikan <strong>pernyataan yang berbeda</strong> dalam konteks yang berbeda: “Dia datang” bisa merujuk pada orang yang berbeda tergantung siapa yang dimaksud dengan “dia”.</p>
+
+ <h3 class="lesson-subheading">C. Proposisi: Makna Abstrak</h3>
+ <p class="lesson-text"><strong>Proposisi</strong> adalah <strong>makna abstrak</strong> yang diekspresikan oleh sebuah kalimat deklaratif — <strong>konten</strong> yang dapat <strong>benar atau salah</strong>. Proposisi adalah <strong>entitas abstrak</strong> yang <strong>tidak bergantung pada bahasa tertentu</strong>: proposisi bahwa hujan turun adalah <strong>satu hal yang sama</strong>, apakah diekspresikan dalam bahasa Indonesia, Inggris, atau Jawa.</p>
+ <p class="lesson-text">Proposisi juga <strong>tidak bergantung pada waktu atau tempat</strong>: proposisi “$2 + 2 = 4$” adalah <strong>satu proposisi yang sama</strong>, baik diucapkan hari ini atau seribu tahun lalu. Sebaliknya, proposisi “Sekarang hujan” <strong>berbeda</strong> tergantung kapan diucapkan — karena kata “sekarang” bersifat <strong>indeksikal</strong>.</p>
+
+ <h3 class="lesson-subheading">D. Hierarki: Kalimat → Pernyataan → Proposisi</h3>
+ <p class="lesson-text">Hierarkinya dapat diringkas sebagai berikut:</p>
+ <ul>
+  <li><strong>Kalimat</strong>: entitas <strong>sintaksis</strong> — rangkaian kata yang memiliki struktur gramatikal.</li>
+  <li><strong>Pernyataan</strong>: entitas <strong>semantik-pragmatis</strong> — isi klaim yang dapat benar atau salah, yang diekspresikan oleh kalimat dalam konteks tertentu.</li>
+  <li><strong>Proposisi</strong>: entitas <strong>abstrak</strong> — makna yang dapat benar atau salah, yang tidak bergantung pada bahasa atau konteks.</li>
+ </ul>
+ <p class="lesson-text">Dalam logika formal, kita <strong>bekerja dengan proposisi</strong> (atau lebih tepatnya, dengan <strong>formula</strong> yang mewakili proposisi), bukan dengan kalimat. Kita <strong>mengabstraksi</strong> dari keragaman linguistik dan <strong>fokus pada struktur logis</strong> dari proposisi-proposisi tersebut.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Teori Makna: Sense dan Reference</h2>
+ <p class="lesson-text">Salah satu pertanyaan paling mendasar dalam filsafat bahasa adalah: <strong>apa yang membuat sebuah ungkapan memiliki makna?</strong> <strong>Gottlob Frege</strong> (1848–1925) memberikan jawaban yang sangat berpengaruh: makna memiliki <strong>dua komponen</strong> — <strong>sense</strong> (<em>Sinn</em>) dan <strong>reference</strong> (<em>Bedeutung</em>).</p>
+
+ <h3 class="lesson-subheading">A. Reference (Rujukan): Objek yang Ditunjuk</h3>
+ <p class="lesson-text"><strong>Reference</strong> adalah <strong>objek</strong> yang <strong>ditunjuk</strong> oleh sebuah ungkapan — entitas <strong>konkret</strong> di dunia. Contoh:</p>
+ <ul>
+  <li>Reference dari “Jakarta” adalah <strong>kota Jakarta</strong> — entitas fisik tertentu.</li>
+  <li>Reference dari “Soekarno” adalah <strong>orang Soekarno</strong> — individu tertentu.</li>
+  <li>Reference dari “bintang kejora” adalah <strong>planet Venus</strong>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Sense (Makna): Cara Objek Diberikan</h3>
+ <p class="lesson-text"><strong>Sense</strong> adalah <strong>cara</strong> objek itu <strong>diberikan</strong> atau <strong>diakses</strong> — <strong>cara berpikir</strong> tentang objek tersebut. Contoh klasik Frege:</p>
+ <ul>
+  <li>“<strong>Bintang kejora</strong>” (<em>morning star</em>) dan “<strong>bintang sore</strong>” (<em>evening star</em>) memiliki <strong>reference yang sama</strong> — yaitu <strong>planet Venus</strong>.</li>
+  <li>Tetapi keduanya memiliki <strong>sense yang berbeda</strong>: “bintang kejora” merujuk pada Venus sebagai <strong>objek yang tampak di langit pagi</strong>; “bintang sore” merujuk pada Venus sebagai <strong>objek yang tampak di langit senja</strong>.</li>
+ </ul>
+ <p class="lesson-text">Perbedaan ini penting karena menjelaskan mengapa pernyataan seperti “Bintang kejora adalah bintang sore” memiliki <strong>nilai kognitif</strong> — ia mengajarkan sesuatu yang baru. Jika keduanya <strong>hanya</strong> memiliki reference yang sama tanpa sense yang berbeda, pernyataan ini akan menjadi tautologi seperti “$A = A$” — yang tidak mengajarkan apa pun.</p>
+
+ <h3 class="lesson-subheading">C. Implikasi untuk Logika</h3>
+ <p class="lesson-text">Pembedaan sense dan reference memiliki <strong>implikasi besar</strong> bagi logika:</p>
+ <ul>
+  <li><strong>Hukum substitusi</strong> (<em>substitutivity of identity</em>) menyatakan bahwa jika $a = b$, maka $a$ dan $b$ dapat disubstitusi dalam semua konteks tanpa mengubah nilai kebenaran. Tetapi dalam konteks <strong>kepercayaan</strong> atau <strong>modalitas</strong>, substitusi ini bisa <strong>gagal</strong>. Contoh: “Budi percaya bintang kejora adalah bintang sore” bisa benar, sementara “Budi percaya bintang kejora adalah bintang kejora” (yang ekuivalen setelah substitusi) bisa salah — karena Budi tidak tahu bahwa keduanya merujuk pada objek yang sama.</li>
+  <li>Kegagalan substitusi ini menunjukkan bahwa <strong>makna</strong> tidak sekadar <strong>reference</strong> — <strong>sense</strong> juga berperan penting dalam menentukan <strong>nilai kebenaran</strong> sebuah pernyataan.</li>
+  <li><strong>Frege</strong> menyimpulkan bahwa dalam konteks-konteks tertentu (seperti “percaya bahwa…”), ungkapan merujuk pada <strong>sense</strong>-nya, bukan pada reference-nya — inilah yang disebut <strong>konteks intensional</strong> (<em>intensional context</em>).</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Teori Deskripsi Russell: Makna vs Rujukan</h2>
+ <p class="lesson-text"><strong>Bertrand Russell</strong> (1872–1970) mengembangkan <strong>teori deskripsi</strong> (<em>theory of descriptions</em>) sebagai kritik terhadap teori Frege. Menurut Russell, <strong>deskripsi definit</strong> — seperti “raja Prancis saat ini” atau “penulis <em>Waverley</em>” — memiliki <strong>struktur logis</strong> yang <strong>tidak tampak</strong> dalam bentuk permukaan gramatikal.</p>
+
+ <h3 class="lesson-subheading">A. Deskripsi Definit dan Struktur Logisnya</h3>
+ <p class="lesson-text">Pernyataan seperti “Raja Prancis saat ini botak” <strong>tampaknya</strong> memiliki bentuk subjek-predikat sederhana: subjek “raja Prancis saat ini” + predikat “botak”. Tetapi Russell menunjukkan bahwa <strong>struktur logis sebenarnya</strong> lebih kompleks. Menurutnya, pernyataan ini sebenarnya <strong>mengandung tiga klaim</strong>:</p>
+ <ul>
+  <li><strong>Ada</strong> seorang raja Prancis saat ini ($\exists x \, R(x)$).</li>
+  <li><strong>Hanya ada satu</strong> raja Prancis saat ini ($\forall y (R(y) \to y = x)$).</li>
+  <li><strong>Orang itu</strong> botak ($B(x)$).</li>
+ </ul>
+ <p class="lesson-text">Secara formal: $\exists x (R(x) \wedge \forall y (R(y) \to y = x) \wedge B(x))$.</p>
+
+ <h3 class="lesson-subheading">B. Mengapa Ini Penting?</h3>
+ <p class="lesson-text">Analisis Russell memecahkan <strong>masalah</strong> yang membingungkan filsafat bahasa: bagaimana kita dapat <strong>berbicara tentang hal yang tidak ada</strong> (seperti “raja Prancis saat ini”, yang tidak ada)? Jika “raja Prancis saat ini” harus <strong>merujuk</strong> pada sesuatu, tetapi tidak ada yang dirujuk, bagaimana pernyataan itu bisa <strong>bermakna</strong>?</p>
+ <p class="lesson-text">Jawaban Russell: pernyataan “Raja Prancis saat ini botak” <strong>tidak merujuk</strong> pada objek yang tidak ada — ia <strong>mengklaim</strong> bahwa ada seorang raja Prancis yang botak. Karena tidak ada raja Prancis, klaim ini <strong>salah</strong> — tetapi tetap <strong>bermakna</strong>. Analisis logisnya menunjukkan bahwa <strong>makna</strong> tidak memerlukan <strong>rujukan aktual</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Perbandingan Frege dan Russell</h3>
+ <ul>
+  <li><strong>Frege</strong>: makna memiliki dua komponen — <strong>sense</strong> dan <strong>reference</strong>; ungkapan yang tidak merujuk bisa tetap memiliki sense (misalnya, “raja Prancis saat ini” memiliki sense tetapi tidak memiliki reference).</li>
+  <li><strong>Russell</strong>: <strong>deskripsi definit</strong> bukanlah <strong>nama</strong>; ia adalah <strong>struktur logis</strong> yang dapat dianalisis menjadi kuantifikasi dan predikasi. <strong>Makna</strong> tidak memerlukan <strong>rujukan</strong> — deskripsi dapat bermakna tanpa merujuk.</li>
+ </ul>
+ <p class="lesson-text">Perdebatan Frege–Russell ini masih menjadi <strong>titik tolak</strong> bagi banyak diskusi dalam filsafat bahasa hingga hari ini — termasuk perdebatan tentang <strong>nama</strong>, <strong>deskripsi</strong>, dan <strong>rujukan</strong> dalam karya <strong>Kripke</strong>, <strong>Donnellan</strong>, dan lainnya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Ambiguitas: Ketika Bahasa Menyesatkan</h2>
+ <p class="lesson-text"><strong>Ambiguitas</strong> (<em>ambiguity</em>) adalah <strong>kondisi</strong> di mana sebuah ungkapan memiliki <strong>lebih dari satu makna</strong>. Ambiguitas adalah <strong>musuh utama</strong> logika — karena argumen yang tampak valid bisa saja <strong>tidak valid</strong> ketika ambiguitasnya diungkap. Ada beberapa <strong>jenis ambiguitas</strong>:</p>
+
+ <h3 class="lesson-subheading">A. Ambiguitas Leksikal: Kata yang Bermakna Ganda</h3>
+ <p class="lesson-text"><strong>Ambiguitas leksikal</strong> terjadi ketika <strong>satu kata</strong> memiliki <strong>beberapa makna</strong>. Contoh:</p>
+ <ul>
+  <li>“<strong>Bank</strong>” — bisa berarti <strong>lembaga keuangan</strong> atau <strong>tepian sungai</strong>.</li>
+  <li>“<strong>Bisa</strong>” — bisa berarti <strong>mampu</strong> atau <strong>racun ular</strong>.</li>
+  <li>“<strong>Bunga</strong>” — bisa berarti <strong>bagian tanaman</strong> atau <strong>imbalan uang</strong>.</li>
+  <li>“<strong>Hak</strong>” — bisa berarti <strong>kaki</strong> atau <strong>kewenangan</strong>.</li>
+ </ul>
+ <p class="lesson-text">Ambiguitas leksikal dapat menyebabkan <strong>falasi ekuivokasi</strong> — ketika sebuah term digunakan dengan <strong>dua makna berbeda</strong> dalam satu argumen, seolah-olah maknanya sama. Contoh klasik: <em>“Manusia adalah makhluk sosial; setiap makhluk sosial harus berinteraksi; karena itu, manusia harus berinteraksi.”</em> (Ini valid.) Tetapi: <em>“Bunga adalah bagian tanaman; bunga juga berarti imbalan uang; karena itu, bagian tanaman adalah imbalan uang.”</em> (Ini tidak valid — “bunga” digunakan dengan dua makna berbeda.)</p>
+
+ <h3 class="lesson-subheading">B. Ambiguitas Sintaksis: Struktur yang Bermakna Ganda</h3>
+ <p class="lesson-text"><strong>Ambiguitas sintaksis</strong> terjadi ketika <strong>satu kalimat</strong> memiliki <strong>lebih dari satu struktur gramatikal</strong>, dan setiap struktur menghasilkan <strong>makna yang berbeda</strong>. Contoh klasik:</p>
+ <ul>
+  <li>“<strong>I saw the man with the telescope</strong>” — siapa yang memegang teleskop? Apakah “aku melihat pria itu dengan teleskop” (aku menggunakan teleskop) atau “aku melihat pria yang membawa teleskop”?</li>
+  <li>“<strong>Dia memukul anak itu dengan tongkat</strong>” — apakah tongkat itu <strong>alat</strong> yang digunakan untuk memukul, atau <strong>objek</strong> yang dipakai untuk memukul? Atau apakah anak itu <strong>membawa</strong> tongkat?</li>
+ </ul>
+ <p class="lesson-text">Ambiguitas sintaksis penting dalam logika karena <strong>struktur gramatikal</strong> yang berbeda dapat menghasilkan <strong>struktur logis</strong> yang berbeda — dan karena itu, <strong>nilai kebenaran</strong> yang berbeda. Analisis logis harus <strong>menentukan</strong> struktur mana yang dimaksud.</p>
+
+ <h3 class="lesson-subheading">C. Ambiguitas Semantik: Cakupan Kuantor</h3>
+ <p class="lesson-text"><strong>Ambiguitas semantik</strong> terjadi ketika <strong>cakupan</strong> (<em>scope</em>) operator logika <strong>tidak jelas</strong>. Contoh klasik: “<strong>Setiap orang mencintai seseorang</strong>.” Kalimat ini bisa berarti:</p>
+ <ul>
+  <li>$\forall x \exists y \, L(x,y)$ — “untuk setiap orang, ada seseorang yang ia cintai” (setiap orang mencintai <strong>seseorang</strong>, mungkin orang yang berbeda-beda).</li>
+  <li>$\exists y \forall x \, L(x,y)$ — “ada seseorang yang dicintai oleh semua orang” (ada <strong>satu orang</strong> yang dicintai semua orang).</li>
+ </ul>
+ <p class="lesson-text">Kedua struktur ini <strong>berbeda secara logis</strong> — yang pertama bisa benar sementara yang kedua salah. Ambiguitas cakupan kuantor adalah salah satu <strong>sumber kesalahan</strong> paling umum dalam penalaran formal.</p>
+
+ <h3 class="lesson-subheading">D. Ambiguitas Pragmatis: Makna dalam Konteks</h3>
+ <p class="lesson-text"><strong>Ambiguitas pragmatis</strong> terjadi ketika <strong>konteks</strong> menentukan makna, dan tanpa konteks yang jelas, makna menjadi ambigu. Contoh: “<strong>Dia</strong> datang.” — siapa “dia”? “<strong>Sekarang</strong> hujan.” — kapan “sekarang”? “<strong>Di sini</strong> ada kucing.” — di mana “di sini”?</p>
+ <p class="lesson-text">Kata-kata seperti “dia”, “sekarang”, “di sini”, “aku”, “kamu” disebut <strong>indeksikal</strong> (<em>indexicals</em>) — maknanya bergantung pada <strong>konteks penggunaan</strong>. Dalam logika formal, indeksikal biasanya <strong>diabstraksi</strong> atau <strong>diganti dengan konstanta</strong> yang merujuk pada objek tertentu.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Implikatur: Apa yang Tersirat tetapi Tidak Dikatakan</h2>
+ <p class="lesson-text">Salah satu kontribusi paling penting dalam filsafat bahasa abad ke-20 adalah teori <strong>implikatur</strong> (<em>implicature</em>) yang dikembangkan oleh <strong>H.P. Grice</strong> (1913–1988). Grice menunjukkan bahwa <strong>apa yang dikomunikasikan</strong> oleh sebuah ucapan <strong>tidak selalu sama</strong> dengan <strong>apa yang dikatakan secara literal</strong> — ada <strong>makna tambahan</strong> yang <strong>tersirat</strong> dan <strong>dipahami</strong> oleh pendengar berdasarkan <strong>prinsip-prinsip percakapan</strong>.</p>
+
+ <h3 class="lesson-subheading">A. Apa yang Dikatakan vs Apa yang Diimplikasikan</h3>
+ <p class="lesson-text">Perhatikan contoh klasik Grice:</p>
+ <p class="lesson-text"><strong>A:</strong> <em>“Apakah kamu bisa mengantar adikmu ke sekolah?”</em></p>
+ <p class="lesson-text"><strong>B:</strong> <em>“Saya sedang sibuk.”</em></p>
+ <p class="lesson-text"><strong>Yang dikatakan</strong> B secara literal: B sedang sibuk. <strong>Yang diimplikasikan</strong>: B <strong>tidak bisa</strong> mengantar adiknya ke sekolah. Implikasi ini <strong>tidak ada</strong> dalam kata-kata B, tetapi <strong>dipahami</strong> oleh A karena <strong>relevansi</strong> jawaban B dengan pertanyaan A.</p>
+
+ <h3 class="lesson-subheading">B. Implikatur vs Implikasi Logis</h3>
+ <p class="lesson-text">Penting untuk membedakan <strong>implikatur</strong> dari <strong>implikasi logis</strong>:</p>
+ <ul>
+  <li><strong>Implikasi logis</strong>: hubungan <strong>niscaya</strong> antara dua pernyataan — jika $A$ benar, maka $B$ <strong>pasti</strong> benar. Ini adalah hubungan <strong>semantik</strong> yang tidak bergantung pada konteks.</li>
+  <li><strong>Implikatur</strong>: makna tambahan yang <strong>tersirat</strong> berdasarkan <strong>konteks</strong> dan <strong>prinsip percakapan</strong>. Ini adalah hubungan <strong>pragmatis</strong> yang dapat <strong>dibatalkan</strong> (<em>cancellable</em>) — pembicara bisa <strong>menyangkal</strong> implikatur tanpa kontradiksi.</li>
+ </ul>
+ <p class="lesson-text">Contoh: “Saya sedang sibuk” <strong>tidak secara logis mengimplikasikan</strong> “Saya tidak bisa mengantar adik saya”. Bisa saja B sedang sibuk tetapi tetap bisa mengantar. Tetapi dalam konteks percakapan, B <strong>mengimplikasikan</strong> bahwa ia tidak bisa — dan A <strong>memahami</strong> implikatur itu.</p>
+
+ <h3 class="lesson-subheading">C. Maksim Percakapan Grice</h3>
+ <p class="lesson-text">Grice merumuskan <strong>empat maksim</strong> (<em>maxims</em>) yang <strong>secara umum</strong> diikuti oleh pembicara dalam percakapan kooperatif:</p>
+ <ul>
+  <li><strong>Maksim Kuantitas</strong>: berikan <strong>informasi yang cukup</strong> — tidak kurang, tidak lebih. Jangan berbicara terlalu sedikit atau terlalu banyak.</li>
+  <li><strong>Maksim Kualitas</strong>: katakan <strong>yang benar</strong> — jangan mengatakan sesuatu yang <strong>salah</strong> atau <strong>tidak memiliki bukti</strong>.</li>
+  <li><strong>Maksim Relevansi</strong>: katakan sesuatu yang <strong>relevan</strong> dengan topik percakapan.</li>
+  <li><strong>Maksim Cara</strong>: bicaralah dengan <strong>jelas</strong> — hindari ambiguitas, hindari kekaburan, bicaralah singkat dan teratur.</li>
+ </ul>
+ <p class="lesson-text">Ketika seorang pembicara <strong>tampak melanggar</strong> salah satu maksim, pendengar <strong>berasumsi</strong> bahwa pembicara tetap <strong>kooperatif</strong> — dan karena itu, pendengar <strong>mencari makna tambahan</strong> yang menjelaskan pelanggaran tersebut. Inilah yang menghasilkan <strong>implikatur</strong>.</p>
+
+ <h3 class="lesson-subheading">D. Contoh Implikatur</h3>
+ <ul>
+  <li><strong>Implikatur kuantitas</strong>: “<em>Sebagian</em> mahasiswa lulus ujian.” — Secara literal, ini tidak menyangkal bahwa <strong>semua</strong> mahasiswa lulus. Tetapi dalam percakapan, ucapan ini <strong>mengimplikasikan</strong> bahwa <strong>tidak semua</strong> mahasiswa lulus — karena jika semua lulus, pembicara seharusnya mengatakan “semua”.</li>
+  <li><strong>Implikatur kualitas</strong>: “<em>Katanya</em> dia sakit.” — Secara literal, ini hanya melaporkan apa yang dikatakan orang. Tetapi ucapan ini <strong>mengimplikasikan</strong> bahwa pembicara <strong>tidak yakin</strong> atau <strong>meragukan</strong> klaim tersebut.</li>
+  <li><strong>Implikatur relevansi</strong>: “<em>Apakah kamu sudah makan?</em>” — “<em>Aku sudah makan siang.</em>” — Ucapan B <strong>mengimplikasikan</strong> bahwa B sudah makan (dan karena itu, jawaban atas pertanyaan A adalah “ya”).</li>
+  <li><strong>Implikatur cara</strong>: “<em>Dia membuka pintu.</em>” — Ucapan ini <strong>mengimplikasikan</strong> bahwa dia membukanya dengan cara yang <strong>normal</strong> (bukan dengan mendobrak, bukan dengan sihir).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">E. Implikatur dan Penalaran</h3>
+ <p class="lesson-text">Implikatur memiliki <strong>implikasi penting</strong> bagi penalaran:</p>
+ <ul>
+  <li><strong>Implikatur dapat menyesatkan</strong>: karena implikatur <strong>tidak secara logis mengikat</strong>, seseorang dapat <strong>menggunakan implikatur</strong> untuk <strong>menyampaikan klaim</strong> tanpa <strong>secara eksplisit mengklaimnya</strong> — dan kemudian <strong>menyangkalnya</strong> jika diperlukan (<em>cancellability</em>).</li>
+  <li><strong>Implikatur dapat memengaruhi evaluasi argumen</strong>: argumen yang <strong>tampak valid</strong> bisa saja <strong>tidak valid</strong> ketika implikaturnya diungkap — atau sebaliknya.</li>
+  <li><strong>Implikatur adalah bagian dari pragmatik</strong>, bukan semantik: ia <strong>tidak</strong> termasuk dalam <strong>kondisi kebenaran</strong> (<em>truth conditions</em>) sebuah pernyataan, tetapi <strong>tetap</strong> berperan dalam <strong>komunikasi</strong> dan <strong>pemahaman</strong>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Presuposisi: Apa yang Diasumsikan</h2>
+ <p class="lesson-text"><strong>Presuposisi</strong> (<em>presupposition</em>) adalah <strong>asumsi latar belakang</strong> yang <strong>dibawa</strong> oleh sebuah pernyataan — bukan bagian dari <strong>apa yang dikatakan</strong>, tetapi <strong>harus benar</strong> agar pernyataan itu <strong>masuk akal</strong>.</p>
+
+ <h3 class="lesson-subheading">A. Contoh Presuposisi</h3>
+ <ul>
+  <li>“<strong>Raja Prancis</strong> saat ini botak.” — <strong>Mempresuposisikan</strong> bahwa ada raja Prancis saat ini. (Presuposisi ini salah — tetapi pernyataan tetap bermakna.)</li>
+  <li>“<strong>Adikmu</strong> sudah pulang.” — <strong>Mempresuposisikan</strong> bahwa kamu memiliki adik.</li>
+  <li>“<strong>Dia berhenti</strong> merokok.” — <strong>Mempresuposisikan</strong> bahwa dia <strong>pernah</strong> merokok.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Presuposisi vs Implikatur</h3>
+ <p class="lesson-text">Presuposisi dan implikatur <strong>berbeda</strong> dalam beberapa hal:</p>
+ <ul>
+  <li><strong>Presuposisi</strong> adalah <strong>asumsi latar belakang</strong> yang <strong>tidak dapat dibatalkan</strong> tanpa membuat pernyataan menjadi <strong>aneh</strong>. “Raja Prancis saat ini botak, dan tidak ada raja Prancis saat ini” terdengar <strong>kontradiktif</strong> — bukan sekadar menyangkal implikatur.</li>
+  <li><strong>Implikatur</strong> adalah <strong>makna tambahan</strong> yang <strong>dapat dibatalkan</strong> tanpa kontradiksi. “Sebagian mahasiswa lulus, dan sebenarnya semua lulus” tidak kontradiktif — hanya <strong>membatalkan</strong> implikatur.</li>
+  <li><strong>Presuposisi</strong> adalah bagian dari <strong>semantik</strong> (terkait dengan <strong>kondisi kebenaran</strong>), sedangkan <strong>implikatur</strong> adalah bagian dari <strong>pragmatik</strong> (terkait dengan <strong>penggunaan bahasa</strong>).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Presuposisi dan Penalaran</h3>
+ <p class="lesson-text">Presuposisi penting dalam penalaran karena:</p>
+ <ul>
+  <li><strong>Presuposisi dapat menyembunyikan asumsi</strong> yang <strong>tidak diuji</strong>. Contoh: “Setelah <strong>membuktikan</strong> bahwa Tuhan ada, kita dapat…” — kalimat ini <strong>mempresuposisikan</strong> bahwa Tuhan ada, dan pembicara mungkin <strong>tidak menyadari</strong> bahwa ia telah <strong>mengandaikan</strong> apa yang seharusnya dibuktikan.</li>
+  <li><strong>Presuposisi dapat menyesatkan</strong> dalam <strong>pertanyaan</strong>. Contoh: “Apakah kamu <strong>sudah berhenti</strong> memukul istrimu?” — <strong>mempresuposisikan</strong> bahwa kamu <strong>pernah</strong> memukul istrimu. Ini adalah <strong>falasi pertanyaan yang kompleks</strong> (<em>complex question fallacy</em>).</li>
+  <li><strong>Presuposisi harus diuji</strong> dalam evaluasi argumen — apakah asumsi latar belakang yang dibawa oleh premis-premis <strong>benar</strong> atau <strong>tidak</strong>?</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Logika Formal vs Bahasa Alami</h2>
+ <p class="lesson-text">Hubungan antara logika formal dan bahasa alami dapat diringkas sebagai berikut:</p>
+
+ <h3 class="lesson-subheading">A. Mengapa Logika Membutuhkan Bahasa Formal?</h3>
+ <p class="lesson-text">Logika formal menggunakan <strong>bahasa buatan</strong> (<em>artificial language</em>) dengan <strong>kosakata dan tata bahasa yang ditentukan secara eksplisit</strong>. Alasannya:</p>
+ <ul>
+  <li><strong>Menghindari ambiguitas</strong>: bahasa formal memiliki <strong>satu makna untuk setiap simbol</strong> — tidak ada ambiguitas leksikal atau sintaksis.</li>
+  <li><strong>Menghindari ambiguitas cakupan</strong>: struktur formula <strong>secara eksplisit</strong> menunjukkan cakupan operator — tidak ada ambiguitas seperti “setiap orang mencintai seseorang”.</li>
+  <li><strong>Menghindari implikatur dan presuposisi</strong>: bahasa formal <strong>hanya</strong> mengekspresikan <strong>kondisi kebenaran</strong> — tidak ada makna tambahan yang tersirat.</li>
+  <li><strong>Memungkinkan analisis mekanis</strong>: formula formal dapat <strong>dimanipulasi</strong> menurut aturan-aturan yang <strong>eksplisit</strong> — sesuatu yang tidak mungkin dilakukan dengan bahasa alami.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Mengapa Bahasa Alami Tetap Penting?</h3>
+ <p class="lesson-text">Meskipun logika formal lebih <strong>ketat</strong>, bahasa alami tetap <strong>tak tergantikan</strong>:</p>
+ <ul>
+  <li><strong>Bahasa alami adalah media komunikasi</strong>: kita <strong>berpikir</strong> dan <strong>berargumentasi</strong> dalam bahasa alami — bukan dalam bahasa formal.</li>
+  <li><strong>Bahasa alami lebih ekspresif</strong>: ia dapat mengekspresikan <strong>nuansa</strong>, <strong>emosi</strong>, <strong>implikatur</strong>, dan <strong>konteks</strong> yang tidak dapat ditangkap oleh bahasa formal.</li>
+  <li><strong>Logika formal adalah abstraksi</strong>: ia <strong>mengabstraksi</strong> dari <strong>kekayaan bahasa alami</strong> untuk <strong>fokus pada struktur</strong>. Ini adalah <strong>kekuatan</strong> sekaligus <strong>keterbatasan</strong> — apa yang <strong>hilang</strong> dalam abstraksi bisa saja <strong>penting</strong> untuk pemahaman.</li>
+  <li><strong>Penerjemahan bahasa alami ke bahasa formal</strong> bukanlah proses <strong>mekanis</strong> — ia memerlukan <strong>pemahaman</strong> tentang <strong>konteks</strong>, <strong>implikatur</strong>, dan <strong>maksud</strong> pembicara. Inilah salah satu <strong>tantangan utama</strong> dalam <strong>logika terapan</strong> dan <strong>kecerdasan buatan</strong>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Contoh: Menerjemahkan Bahasa Alami ke Logika Formal</h3>
+ <p class="lesson-text">Perhatikan kalimat: “<strong>Jika hujan turun, jalan basah.</strong>” Terjemahan formalnya: $H \to B$ (dengan $H$ = “hujan turun”, $B$ = “jalan basah”). Tetapi apakah terjemahan ini <strong>menangkap semua makna</strong> kalimat aslinya?</p>
+ <ul>
+  <li><strong>Implikasi material</strong> ($H \to B$) <strong>tidak</strong> menangkap gagasan bahwa hujan <strong>menyebabkan</strong> jalan basah — ia hanya mengatakan bahwa <strong>jika</strong> hujan turun, <strong>maka</strong> jalan basah (suatu kondisi yang bisa benar bahkan jika hujan tidak menyebabkan apa pun).</li>
+  <li><strong>Implikasi material</strong> juga <strong>tidak</strong> menangkap <strong>implikatur</strong> bahwa pembicara <strong>yakin</strong> hujan <strong>mungkin</strong> turun, atau bahwa jalan <strong>belum</strong> basah karena sebab lain.</li>
+  <li><strong>Implikasi material</strong> <strong>tidak</strong> menangkap <strong>presuposisi</strong> bahwa ada hubungan kausal antara hujan dan jalan basah.</li>
+ </ul>
+ <p class="lesson-text">Inilah mengapa <strong>penerjemahan</strong> dari bahasa alami ke bahasa formal <strong>selalu melibatkan abstraksi dan kehilangan</strong> — dan mengapa <strong>logika formal</strong> tidak dapat <strong>sepenuhnya menggantikan</strong> bahasa alami dalam <strong>komunikasi</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Penerapan: Analisis Bahasa dalam Penalaran</h2>
+ <p class="lesson-text">Memahami hubungan logika dan bahasa memiliki <strong>penerapan praktis</strong> dalam <strong>analisis argumen</strong>:</p>
+
+ <h3 class="lesson-subheading">A. Mengidentifikasi Ambiguitas dalam Argumen</h3>
+ <p class="lesson-text">Ketika mengevaluasi argumen, <strong>periksa apakah ada ambiguitas</strong> dalam premis atau kesimpulan. Jika ada, <strong>tentukan</strong> interpretasi mana yang dimaksud — dan <strong>evaluasi</strong> validitas berdasarkan interpretasi tersebut. Jika interpretasi yang berbeda menghasilkan <strong>status validitas yang berbeda</strong>, argumen itu <strong>ambigu</strong> dan perlu <strong>klarifikasi</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Mengungkap Implikatur dan Presuposisi</h3>
+ <p class="lesson-text">Ketika mengevaluasi argumen, <strong>periksa</strong> apakah ada <strong>implikatur</strong> atau <strong>presuposisi</strong> yang <strong>tersembunyi</strong> — dan <strong>uji</strong> apakah asumsi-asumsi itu <strong>benar</strong>. Banyak argumen yang <strong>tampak kuat</strong> sebenarnya <strong>bergantung</strong> pada <strong>asumsi tersembunyi</strong> yang <strong>tidak diuji</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Membedakan Makna Literal dan Makna Tersirat</h3>
+ <p class="lesson-text">Ketika mengevaluasi argumen, <strong>bedakan</strong> antara <strong>apa yang dikatakan secara literal</strong> dan <strong>apa yang diimplikasikan</strong>. Argumen yang <strong>valid secara literal</strong> bisa saja <strong>tidak valid</strong> ketika implikaturnya diungkap — dan sebaliknya. <strong>Kejelasan</strong> tentang <strong>apa yang sebenarnya diklaim</strong> adalah <strong>langkah pertama</strong> dalam evaluasi argumen yang jujur.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira kalimat, pernyataan, dan proposisi adalah hal yang sama.</strong> Kalimat adalah entitas <strong>sintaksis</strong>; pernyataan adalah isi <strong>semantik-pragmatis</strong>; proposisi adalah makna <strong>abstrak</strong>. Pembedaan ini penting untuk analisis logis.</li>
+  <li><strong>Mengira makna sama dengan rujukan.</strong> Menurut Frege, makna memiliki <strong>dua komponen</strong> — <strong>sense</strong> dan <strong>reference</strong>. Dua ungkapan dapat memiliki reference yang sama tetapi sense yang berbeda (misalnya, “bintang kejora” dan “bintang sore”).</li>
+  <li><strong>Mengira deskripsi definit selalu merujuk.</strong> Menurut Russell, deskripsi definit bukanlah nama — ia adalah <strong>struktur logis</strong> yang dapat <strong>bermakna tanpa merujuk</strong>. “Raja Prancis saat ini” bermakna tetapi tidak merujuk.</li>
+  <li><strong>Mengira implikatur sama dengan implikasi logis.</strong> Implikasi logis adalah hubungan <strong>niscaya</strong> yang tidak bergantung pada konteks; implikatur adalah makna <strong>tersirat</strong> berdasarkan <strong>konteks</strong> dan <strong>prinsip percakapan</strong>. Implikatur dapat <strong>dibatalkan</strong>; implikasi logis tidak.</li>
+  <li><strong>Mengira presuposisi sama dengan implikatur.</strong> Presuposisi adalah <strong>asumsi latar belakang</strong> yang <strong>tidak dapat dibatalkan</strong> tanpa membuat pernyataan menjadi aneh; implikatur adalah <strong>makna tambahan</strong> yang <strong>dapat dibatalkan</strong>.</li>
+  <li><strong>Mengira bahasa formal dapat sepenuhnya menggantikan bahasa alami.</strong> Bahasa formal <strong>mengabstraksi</strong> dari kekayaan bahasa alami — ia <strong>lebih ketat</strong> tetapi <strong>kurang ekspresif</strong>. Bahasa alami tetap <strong>tak tergantikan</strong> untuk komunikasi dan pemahaman konteks.</li>
+  <li><strong>Mengira penerjemahan bahasa alami ke logika formal adalah proses mekanis.</strong> Penerjemahan memerlukan <strong>pemahaman</strong> tentang <strong>konteks</strong>, <strong>implikatur</strong>, dan <strong>maksud</strong> pembicara — bukan sekadar substitusi simbol.</li>
+  <li><strong>Mengira ambiguitas hanya soal kata yang bermakna ganda.</strong> Ada <strong>berbagai jenis ambiguitas</strong>: leksikal (kata bermakna ganda), sintaksis (struktur gramatikal ganda), semantik (cakupan kuantor ganda), dan pragmatis (makna bergantung konteks).</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Kalimat</strong>, <strong>pernyataan</strong>, dan <strong>proposisi</strong> adalah tiga hal yang berbeda: kalimat adalah entitas <strong>sintaksis</strong>; pernyataan adalah isi <strong>semantik-pragmatis</strong>; proposisi adalah makna <strong>abstrak</strong>.</li>
+  <li><strong>Frege</strong> membedakan <strong>sense</strong> (cara objek diberikan) dan <strong>reference</strong> (objek yang ditunjuk). “Bintang kejora” dan “bintang sore” memiliki reference yang sama (Venus) tetapi sense yang berbeda.</li>
+  <li><strong>Russell</strong> mengembangkan <strong>teori deskripsi</strong>: deskripsi definit bukanlah nama, melainkan <strong>struktur logis</strong> yang dapat <strong>bermakna tanpa merujuk</strong>. “Raja Prancis saat ini botak” bermakna meskipun tidak ada raja Prancis saat ini.</li>
+  <li><strong>Ambiguitas</strong> ada beberapa jenis: <strong>leksikal</strong> (kata bermakna ganda), <strong>sintaksis</strong> (struktur gramatikal ganda), <strong>semantik</strong> (cakupan kuantor ganda), dan <strong>pragmatis</strong> (makna bergantung konteks). Ambiguitas adalah <strong>musuh utama</strong> logika.</li>
+  <li><strong>Implikatur</strong> (Grice) adalah <strong>makna tersirat</strong> yang dipahami berdasarkan <strong>konteks</strong> dan <strong>prinsip percakapan</strong>. <strong>Empat maksim</strong> percakapan: <strong>kuantitas</strong>, <strong>kualitas</strong>, <strong>relevansi</strong>, dan <strong>cara</strong>.</li>
+  <li><strong>Implikatur berbeda dari implikasi logis</strong>: implikasi logis adalah hubungan <strong>niscaya</strong> yang tidak bergantung pada konteks; implikatur adalah makna <strong>tersirat</strong> yang <strong>dapat dibatalkan</strong>.</li>
+  <li><strong>Presuposisi</strong> adalah <strong>asumsi latar belakang</strong> yang <strong>dibawa</strong> oleh sebuah pernyataan. Presuposisi <strong>tidak dapat dibatalkan</strong> tanpa membuat pernyataan menjadi aneh — berbeda dari implikatur.</li>
+  <li><strong>Logika formal</strong> menggunakan bahasa buatan yang <strong>bebas ambiguitas</strong>, <strong>bebas implikatur</strong>, dan <strong>bebas presuposisi</strong> — sehingga memungkinkan analisis <strong>mekanis</strong> dan <strong>ketat</strong>. Tetapi bahasa formal <strong>mengabstraksi</strong> dari kekayaan bahasa alami.</li>
+  <li><strong>Bahasa alami</strong> tetap <strong>tak tergantikan</strong> untuk komunikasi, pemahaman konteks, dan ekspresi nuansa. <strong>Penerjemahan</strong> bahasa alami ke bahasa formal bukanlah proses mekanis — ia memerlukan <strong>pemahaman</strong>.</li>
+  <li>Memahami hubungan logika dan bahasa memiliki <strong>penerapan praktis</strong> dalam <strong>analisis argumen</strong>: mengidentifikasi ambiguitas, mengungkap implikatur dan presuposisi, dan membedakan makna literal dari makna tersirat.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
