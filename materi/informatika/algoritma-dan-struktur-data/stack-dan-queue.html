@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Stack dan Queue</title>
+ <meta name="description" content="Panduan lengkap Stack dan Queue: pengertian, karakteristik LIFO dan FIFO, operasi-operasi dasar (push, pop, peek untuk stack; enqueue, dequeue, front untuk queue), implementasi menggunakan array dan linked list, kompleksitas waktu, variasi seperti circular queue dan deque, penerapan nyata dalam pemrograman, serta perbandingan keduanya.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+ <script src="/assets/core/highlight.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Stack dan Queue</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan dua situasi sehari-hari yang sangat berbeda. Pertama: <strong>tumpukan piring</strong> di dapur — ketika Anda mengambil piring — Anda mengambil yang <em>paling atas</em> — dan ketika Anda menambah piring — Anda menaruhnya di <em>paling atas</em>. Piring terakhir yang ditaruh adalah piring pertama yang diambil. Kedua: <strong>antrean di kasir</strong> — orang yang <em>pertama datang</em> dilayani lebih dulu — dan orang yang baru datang bergabung di <em>belakang</em>. Dua situasi ini menggambarkan dua struktur data paling fundamental dalam ilmu komputer: <strong>stack</strong> dan <strong>queue</strong>.</p>
+ <p class="lesson-text">Keduanya adalah <strong>struktur data linear</strong> — seperti array dan linked list — tetapi dengan <em>aturan akses</em> yang sangat spesifik. <strong>Stack</strong> menerapkan aturan <strong>LIFO</strong> (<em>Last In, First Out</em>) — elemen yang terakhir masuk adalah elemen yang pertama keluar. <strong>Queue</strong> menerapkan aturan <strong>FIFO</strong> (<em>First In, First Out</em>) — elemen yang pertama masuk adalah elemen yang pertama keluar. Aturan-aturan ini — meskipun tampak sederhana — memiliki implikasi yang sangat luas — dan menjadi fondasi bagi banyak algoritma dan sistem dalam ilmu komputer.</p>
+ <p class="lesson-text">Halaman ini membahas Stack dan Queue secara lengkap: pengertian dan karakteristik masing-masing, operasi-operasi dasar beserta kompleksitas waktunya, implementasi menggunakan array dan linked list, variasi-variasi penting seperti <em>circular queue</em> dan <em>deque</em>, penerapan nyata dalam pemrograman, serta perbandingan keduanya. Setelah memahami bagian ini, Anda akan bisa mengenali kapan sebuah masalah paling alami diselesaikan dengan stack — kapan dengan queue — dan bagaimana mengimplementasikan keduanya dengan benar.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Stack — Definisi dan Karakteristik</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian Stack</h3>
+ <p class="lesson-text"><strong>Stack</strong> — dalam bahasa Indonesia disebut <em>tumpukan</em> — adalah <strong>struktur data linear yang menerapkan aturan LIFO</strong> (<em>Last In, First Out</em>) — yaitu: elemen yang <strong>terakhir masuk</strong> adalah elemen yang <strong>pertama keluar</strong>. Semua operasi penambahan dan penghapusan elemen dilakukan di <strong>satu ujung</strong> — yang disebut <strong>puncak</strong> (<em>top</em>) — bukan di kedua ujung seperti array atau linked list biasa.</p>
+ <p class="lesson-text">Analogi sederhana: stack seperti <strong>tumpukan buku</strong> di meja. Anda hanya bisa menambah buku di <em>atas</em> tumpukan — dan hanya bisa mengambil buku dari <em>atas</em> tumpukan. Buku yang paling bawah — yang pertama ditaruh — hanya bisa diambil <em>setelah</em> semua buku di atasnya diambil. Inilah hakikat LIFO: yang terakhir masuk — yang pertama keluar.</p>
+
+ <h3 class="lesson-subheading">B. Karakteristik Stack</h3>
+ <p class="lesson-text">Beberapa karakteristik penting dari stack:</p>
+ <ul>
+  <li><strong>Satu ujung akses</strong> — hanya ada <em>satu</em> ujung — yaitu puncak — tempat operasi penambahan dan penghapusan dilakukan. Ujung yang lain — yaitu <em>dasar</em> — tidak bisa diakses secara langsung.</li>
+  <li><strong>LIFO</strong> — elemen yang terakhir ditambahkan adalah elemen yang pertama diambil. Ini adalah aturan fundamental stack.</li>
+  <li><strong>Operasi terbatas</strong> — operasi yang bisa dilakukan pada stack terbatas: <em>push</em> (menambah di puncak), <em>pop</em> (mengambil dari puncak), dan <em>peek</em> (melihat puncak tanpa mengambil). Tidak ada operasi untuk mengakses elemen di tengah — karena itu melanggar aturan LIFO.</li>
+  <li><strong>Abstraksi</strong> — stack adalah <strong>abstract data type</strong> (ADT) — yaitu: tipe data abstrak yang mendefinisikan <em>operasi</em> — bukan <em>implementasi</em>. Stack bisa diimplementasikan dengan array, linked list, atau struktur lain — yang penting adalah operasi push, pop, dan peek berfungsi sesuai spesifikasi.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Operasi-Operasi Dasar pada Stack</h3>
+ <p class="lesson-text">Stack memiliki beberapa operasi dasar:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Operasi</th>
+     <th>Deskripsi</th>
+     <th>Kompleksitas</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>push(x)</strong></td>
+     <td>Menambahkan elemen <code>x</code> ke puncak stack</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>pop()</strong></td>
+     <td>Menghapus dan mengembalikan elemen dari puncak stack</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>peek() / top()</strong></td>
+     <td>Melihat elemen di puncak stack — tanpa menghapusnya</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>isEmpty()</strong></td>
+     <td>Memeriksa apakah stack kosong</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>size()</strong></td>
+     <td>Mengembalikan jumlah elemen dalam stack</td>
+     <td>$O(1)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>semua operasi dasar stack adalah $O(1)$</strong> — ini adalah keunggulan utama stack: operasi-operasinya sangat cepat — tidak bergantung pada ukuran stack. Ini karena semua operasi hanya melibatkan <em>satu ujung</em> — yaitu puncak — dan tidak perlu menggeser elemen atau melakukan traversal.</p>
+
+ <h3 class="lesson-subheading">D. Ilustrasi Operasi Stack</h3>
+ <p class="lesson-text">Mari kita lihat bagaimana operasi stack bekerja dengan contoh konkret. Misalkan kita memiliki stack kosong — dan kita melakukan operasi berikut:</p>
+ <ol>
+  <li><strong>push(10)</strong> — stack: <code>[10]</code> — puncak: 10</li>
+  <li><strong>push(20)</strong> — stack: <code>[10, 20]</code> — puncak: 20</li>
+  <li><strong>push(30)</strong> — stack: <code>[10, 20, 30]</code> — puncak: 30</li>
+  <li><strong>peek()</strong> — mengembalikan 30 — stack tidak berubah: <code>[10, 20, 30]</code></li>
+  <li><strong>pop()</strong> — mengembalikan 30 — stack: <code>[10, 20]</code> — puncak: 20</li>
+  <li><strong>pop()</strong> — mengembalikan 20 — stack: <code>[10]</code> — puncak: 10</li>
+  <li><strong>push(40)</strong> — stack: <code>[10, 40]</code> — puncak: 40</li>
+  <li><strong>pop()</strong> — mengembalikan 40 — stack: <code>[10]</code> — puncak: 10</li>
+ </ol>
+ <p class="lesson-text">Perhatikan bahwa elemen yang <strong>terakhir ditambahkan</strong> (yaitu 40 — lalu 30 — lalu 20) <strong>keluar lebih dulu</strong> — sementara elemen yang <strong>pertama ditambahkan</strong> (yaitu 10) — yang berada di dasar stack — <strong>tetap tidak tersentuh</strong>. Inilah aturan LIFO dalam aksi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Implementasi Stack</h2>
+
+ <h3 class="lesson-subheading">A. Implementasi dengan Array</h3>
+ <p class="lesson-text">Stack bisa diimplementasikan dengan array — dengan <strong>indeks terakhir</strong> sebagai puncak stack. Berikut adalah implementasi dalam Python:</p>
+ <pre><code class="language-python">class StackArray:
+    def __init__(self):
+        self.items = []          # array internal untuk menyimpan elemen
+
+    def push(self, data):
+        """Menambahkan elemen ke puncak - O(1)."""
+        self.items.append(data)
+
+    def pop(self):
+        """Menghapus dan mengembalikan elemen dari puncak - O(1)."""
+        if self.is_empty():
+            raise IndexError("Stack kosong")
+        return self.items.pop()
+
+    def peek(self):
+        """Melihat elemen di puncak tanpa menghapus - O(1)."""
+        if self.is_empty():
+            raise IndexError("Stack kosong")
+        return self.items[-1]
+
+    def is_empty(self):
+        """Memeriksa apakah stack kosong - O(1)."""
+        return len(self.items) == 0
+
+    def size(self):
+        """Mengembalikan jumlah elemen - O(1)."""
+        return len(self.items)
+</code></pre>
+ <p class="lesson-text">Perhatikan bahwa implementasi ini <strong>sangat sederhana</strong> — karena Python <code>list</code> adalah dynamic array — yang operasi <code>append</code> dan <code>pop</code> di akhir adalah $O(1)$ amortized. Dalam bahasa lain — seperti C atau Java — kita perlu mengelola <em>indeks puncak</em> secara eksplisit — tetapi prinsipnya sama: puncak stack adalah elemen terakhir dalam array.</p>
+
+ <h3 class="lesson-subheading">B. Implementasi dengan Linked List</h3>
+ <p class="lesson-text">Stack juga bisa diimplementasikan dengan <strong>linked list</strong> — dengan <strong>head</strong> sebagai puncak stack. Operasi push dan pop dilakukan di <em>awal</em> linked list — yang keduanya $O(1)$:</p>
+ <pre><code class="language-python">class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class StackLinkedList:
+    def __init__(self):
+        self.head = None         # puncak stack
+
+    def push(self, data):
+        """Menambahkan elemen ke puncak - O(1)."""
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+
+    def pop(self):
+        """Menghapus dan mengembalikan elemen dari puncak - O(1)."""
+        if self.is_empty():
+            raise IndexError("Stack kosong")
+        data = self.head.data
+        self.head = self.head.next
+        return data
+
+    def peek(self):
+        """Melihat elemen di puncak tanpa menghapus - O(1)."""
+        if self.is_empty():
+            raise IndexError("Stack kosong")
+        return self.head.data
+
+    def is_empty(self):
+        """Memeriksa apakah stack kosong - O(1)."""
+        return self.head is None
+
+    def size(self):
+        """Mengembalikan jumlah elemen - O(n)."""
+        count = 0
+        current = self.head
+        while current:
+            count += 1
+            current = current.next
+        return count
+</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>push</strong> dan <strong>pop</strong> di awal linked list adalah $O(1)$ — karena kita hanya mengubah pointer <code>head</code>. Namun — operasi <code>size()</code> memerlukan <strong>traversal</strong> — sehingga $O(n)$ — kecuali kita menyimpan <em>counter</em> terpisah — yang akan membuatnya $O(1)$.</p>
+
+ <h3 class="lesson-subheading">C. Array vs Linked List untuk Stack</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Stack dengan Array</th>
+     <th>Stack dengan Linked List</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Push</strong></td>
+     <td>$O(1)$ amortized</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>Pop</strong></td>
+     <td>$O(1)$</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>Peek</strong></td>
+     <td>$O(1)$</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>Ukuran</strong></td>
+     <td>Dinamis — dengan resizing</td>
+     <td>Selalu dinamis</td>
+    </tr>
+    <tr>
+     <td><strong>Overhead memori</strong></td>
+     <td>Minimal</td>
+     <td>Ada — pointer per simpul</td>
+    </tr>
+    <tr>
+     <td><strong>Cache locality</strong></td>
+     <td>Sangat baik</td>
+     <td>Buruk</td>
+    </tr>
+    <tr>
+     <td><strong>Kemudahan implementasi</strong></td>
+     <td>Sederhana</td>
+     <td>Lebih kompleks</td>
+    </tr>
+    <tr>
+     <td><strong>Risiko stack overflow</strong></td>
+     <td>Ada — jika kapasitas tetap</td>
+     <td>Tidak — selama memori tersedia</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Dalam praktik — <strong>stack dengan array</strong> (atau dynamic array) <strong>lebih sering digunakan</strong> — karena lebih sederhana — cache locality lebih baik — dan overhead memori lebih kecil. Stack dengan linked list berguna dalam situasi tertentu — misalnya — ketika ukuran stack tidak diketahui sebelumnya dan bisa sangat besar — atau ketika memori terfragmentasi — dan kita ingin menghindari resizing.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Queue — Definisi dan Karakteristik</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian Queue</h3>
+ <p class="lesson-text"><strong>Queue</strong> — dalam bahasa Indonesia disebut <em>antrean</em> — adalah <strong>struktur data linear yang menerapkan aturan FIFO</strong> (<em>First In, First Out</em>) — yaitu: elemen yang <strong>pertama masuk</strong> adalah elemen yang <strong>pertama keluar</strong>. Berbeda dengan stack — yang menggunakan satu ujung — queue menggunakan <strong>dua ujung</strong>: <strong>belakang</strong> (<em>rear</em> atau <em>back</em>) untuk menambahkan elemen — dan <strong>depan</strong> (<em>front</em>) untuk mengambil elemen.</p>
+ <p class="lesson-text">Analogi sederhana: queue seperti <strong>antrean di kasir supermarket</strong>. Orang yang <em>pertama datang</em> — yang berada di depan antrean — dilayani lebih dulu — dan orang yang <em>baru datang</em> — bergabung di belakang antrean. Tidak ada yang bisa menyalip — atau keluar dari tengah antrean. Inilah hakikat FIFO: yang pertama masuk — yang pertama keluar.</p>
+
+ <h3 class="lesson-subheading">B. Karakteristik Queue</h3>
+ <p class="lesson-text">Beberapa karakteristik penting dari queue:</p>
+ <ul>
+  <li><strong>Dua ujung akses</strong> — queue memiliki dua ujung: <em>front</em> untuk mengambil elemen — dan <em>rear</em> untuk menambahkan elemen. Operasi penambahan dan penghapusan dilakukan di ujung yang berbeda.</li>
+  <li><strong>FIFO</strong> — elemen yang pertama ditambahkan adalah elemen yang pertama diambil. Ini adalah aturan fundamental queue.</li>
+  <li><strong>Operasi terbatas</strong> — operasi yang bisa dilakukan pada queue terbatas: <em>enqueue</em> (menambah di belakang), <em>dequeue</em> (mengambil dari depan), dan <em>front</em> (melihat elemen depan tanpa mengambil). Tidak ada operasi untuk mengakses elemen di tengah — karena itu melanggar aturan FIFO.</li>
+  <li><strong>Abstraksi</strong> — seperti stack — queue adalah <strong>abstract data type</strong> — bisa diimplementasikan dengan array, linked list, atau struktur lain.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Operasi-Operasi Dasar pada Queue</h3>
+ <p class="lesson-text">Queue memiliki beberapa operasi dasar:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Operasi</th>
+     <th>Deskripsi</th>
+     <th>Kompleksitas</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>enqueue(x)</strong></td>
+     <td>Menambahkan elemen <code>x</code> ke belakang queue</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>dequeue()</strong></td>
+     <td>Menghapus dan mengembalikan elemen dari depan queue</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>front() / peek()</strong></td>
+     <td>Melihat elemen di depan queue — tanpa menghapusnya</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>isEmpty()</strong></td>
+     <td>Memeriksa apakah queue kosong</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>size()</strong></td>
+     <td>Mengembalikan jumlah elemen dalam queue</td>
+     <td>$O(1)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>semua operasi dasar queue juga $O(1)$</strong> — sama seperti stack. Namun — implementasi queue dengan array <strong>tidak sesederhana</strong> stack — karena operasi <em>dequeue</em> dari depan array memerlukan $O(n)$ jika kita menggeser elemen. Untuk mengatasi ini — kita perlu menggunakan teknik khusus — seperti <em>circular array</em> atau <em>linked list</em>.</p>
+
+ <h3 class="lesson-subheading">D. Ilustrasi Operasi Queue</h3>
+ <p class="lesson-text">Mari kita lihat bagaimana operasi queue bekerja dengan contoh konkret. Misalkan kita memiliki queue kosong — dan kita melakukan operasi berikut:</p>
+ <ol>
+  <li><strong>enqueue(10)</strong> — queue: <code>[10]</code> — front: 10 — rear: 10</li>
+  <li><strong>enqueue(20)</strong> — queue: <code>[10, 20]</code> — front: 10 — rear: 20</li>
+  <li><strong>enqueue(30)</strong> — queue: <code>[10, 20, 30]</code> — front: 10 — rear: 30</li>
+  <li><strong>front()</strong> — mengembalikan 10 — queue tidak berubah: <code>[10, 20, 30]</code></li>
+  <li><strong>dequeue()</strong> — mengembalikan 10 — queue: <code>[20, 30]</code> — front: 20 — rear: 30</li>
+  <li><strong>dequeue()</strong> — mengembalikan 20 — queue: <code>[30]</code> — front: 30 — rear: 30</li>
+  <li><strong>enqueue(40)</strong> — queue: <code>[30, 40]</code> — front: 30 — rear: 40</li>
+  <li><strong>dequeue()</strong> — mengembalikan 30 — queue: <code>[40]</code> — front: 40 — rear: 40</li>
+ </ol>
+ <p class="lesson-text">Perhatikan bahwa elemen yang <strong>pertama ditambahkan</strong> (yaitu 10 — lalu 20 — lalu 30) <strong>keluar lebih dulu</strong> — sementara elemen yang <strong>terakhir ditambahkan</strong> (yaitu 40) — yang berada di belakang queue — harus menunggu sampai semua elemen di depannya keluar. Inilah aturan FIFO dalam aksi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Implementasi Queue</h2>
+
+ <h3 class="lesson-subheading">A. Implementasi Sederhana dengan List — dan Masalahnya</h3>
+ <p class="lesson-text">Cara paling naif untuk mengimplementasikan queue adalah dengan Python <code>list</code> — menggunakan <code>append</code> untuk enqueue — dan <code>pop(0)</code> untuk dequeue:</p>
+ <pre><code class="language-python">class QueueNaif:
+    def __init__(self):
+        self.items = []
+
+    def enqueue(self, data):
+        self.items.append(data)     # O(1)
+
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("Queue kosong")
+        return self.items.pop(0)    # O(n) — MASALAH!
+
+    def front(self):
+        if self.is_empty():
+            raise IndexError("Queue kosong")
+        return self.items[0]
+
+    def is_empty(self):
+        return len(self.items) == 0</code></pre>
+ <p class="lesson-text"><strong>Masalah utama</strong>: <code>pop(0)</code> adalah <strong>$O(n)$</strong> — karena Python harus <em>menggeser</em> semua elemen setelah indeks 0 ke kiri. Untuk queue yang besar — dan sering melakukan dequeue — ini <strong>sangat tidak efisien</strong>. Ini adalah kesalahan umum — yang sering dilakukan oleh programmer pemula.</p>
+
+ <h3 class="lesson-subheading">B. Implementasi dengan Circular Array — O(1)</h3>
+ <p class="lesson-text">Untuk mengatasi masalah di atas — kita bisa menggunakan <strong>circular array</strong> — yaitu: array dengan <em>dua indeks</em> — <code>front</code> dan <code>rear</code> — yang bergerak melingkar — ketika mencapai akhir array — mereka <em>kembali</em> ke indeks 0 — sehingga array bisa digunakan secara <em>melingkar</em>. Dengan teknik ini — enqueue dan dequeue sama-sama $O(1)$:</p>
+ <pre><code class="language-python">class QueueCircular:
+    def __init__(self, capacity=10):
+        self.capacity = capacity
+        self.items = [None] * capacity
+        self.front = 0          # indeks elemen depan
+        self.rear = -1          # indeks elemen belakang
+        self.size = 0
+
+    def enqueue(self, data):
+        """Menambah elemen di belakang - O(1)."""
+        if self.size == self.capacity:
+            self._resize()      # perbesar kapasitas jika penuh
+        self.rear = (self.rear + 1) % self.capacity
+        self.items[self.rear] = data
+        self.size += 1
+
+    def dequeue(self):
+        """Menghapus dan mengembalikan elemen dari depan - O(1)."""
+        if self.is_empty():
+            raise IndexError("Queue kosong")
+        data = self.items[self.front]
+        self.items[self.front] = None
+        self.front = (self.front + 1) % self.capacity
+        self.size -= 1
+        return data
+
+    def front_peek(self):
+        """Melihat elemen depan - O(1)."""
+        if self.is_empty():
+            raise IndexError("Queue kosong")
+        return self.items[self.front]
+
+    def is_empty(self):
+        return self.size == 0
+
+    def _resize(self):
+        """Perbesar kapasitas menjadi 2x lipat - O(n)."""
+        old_items = self.items
+        self.capacity *= 2
+        self.items = [None] * self.capacity
+        for i in range(self.size):
+            self.items[i] = old_items[(self.front + i) % len(old_items)]
+        self.front = 0
+        self.rear = self.size - 1</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>enqueue</strong> dan <strong>dequeue</strong> sama-sama $O(1)$ — karena kita hanya memindahkan indeks <code>front</code> dan <code>rear</code> — bukan menggeser elemen. Teknik circular array inilah yang membuat queue dengan array <em>efisien</em> — mengatasi kelemahan <code>pop(0)</code> yang $O(n)$.</p>
+
+ <h3 class="lesson-subheading">C. Implementasi dengan Linked List — O(1)</h3>
+ <p class="lesson-text">Queue juga bisa diimplementasikan dengan <strong>linked list</strong> — dengan <code>head</code> sebagai <em>front</em> — dan <code>tail</code> sebagai <em>rear</em>. Enqueue dilakukan di <em>tail</em> — dan dequeue di <em>head</em> — keduanya $O(1)$:</p>
+ <pre><code class="language-python">class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class QueueLinkedList:
+    def __init__(self):
+        self.head = None        # front — elemen depan
+        self.tail = None        # rear — elemen belakang
+        self.size = 0
+
+    def enqueue(self, data):
+        """Menambah elemen di belakang - O(1)."""
+        new_node = Node(data)
+        if self.tail is not None:
+            self.tail.next = new_node
+        else:
+            self.head = new_node  # queue kosong — head juga tail
+        self.tail = new_node
+        self.size += 1
+
+    def dequeue(self):
+        """Menghapus dan mengembalikan elemen dari depan - O(1)."""
+        if self.is_empty():
+            raise IndexError("Queue kosong")
+        data = self.head.data
+        self.head = self.head.next
+        if self.head is None:
+            self.tail = None    # queue menjadi kosong
+        self.size -= 1
+        return data
+
+    def front(self):
+        """Melihat elemen depan - O(1)."""
+        if self.is_empty():
+            raise IndexError("Queue kosong")
+        return self.head.data
+
+    def is_empty(self):
+        return self.head is None</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>enqueue</strong> dan <strong>dequeue</strong> sama-sama $O(1)$ — karena kita hanya mengubah pointer <code>head</code> atau <code>tail</code>. Teknik yang penting adalah <strong>menyimpan tail pointer</strong> — agar enqueue di belakang juga $O(1)$ — tanpa perlu traversal.</p>
+
+ <h3 class="lesson-subheading">D. Implementasi Menggunakan <code>collections.deque</code></h3>
+ <p class="lesson-text">Python menyediakan implementasi queue (dan deque) yang sangat efisien di modul <code>collections</code> — yaitu <code>deque</code> (<em>double-ended queue</em>) — yang diimplementasikan dengan <em>linked list</em> khusus — dan mendukung operasi $O(1)$ di kedua ujung:</p>
+ <pre><code class="language-python">from collections import deque
+
+# Menggunakan deque sebagai queue
+q = deque()
+
+# Enqueue — O(1)
+q.append(10)
+q.append(20)
+q.append(30)
+
+# Dequeue — O(1)
+print(q.popleft())    # 10
+print(q.popleft())    # 20
+
+# Front — O(1)
+print(q[0])           # 30
+
+# Ukuran — O(1)
+print(len(q))         # 1</code></pre>
+ <p class="lesson-text">Untuk sebagian besar kebutuhan — <strong>gunakan <code>collections.deque</code></strong> — daripada mengimplementasikan queue dari awal. <code>deque</code> adalah implementasi yang sudah <em>teruji</em> — <em>efisien</em> — dan <em>mendukung operasi $O(1)$ di kedua ujung</em>. Dalam praktik — tidak banyak alasan untuk mengimplementasikan queue sendiri — kecuali untuk keperluan pendidikan atau kasus khusus.</p>
+
+ <h3 class="lesson-subheading">E. Perbandingan Implementasi Queue</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Implementasi</th>
+     <th>Enqueue</th>
+     <th>Dequeue</th>
+     <th>Catatan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>List dengan <code>pop(0)</code></td>
+     <td>$O(1)$</td>
+     <td>$O(n)$</td>
+     <td>Hindari — tidak efisien</td>
+    </tr>
+    <tr>
+     <td>Circular Array</td>
+     <td>$O(1)$ amortized</td>
+     <td>$O(1)$</td>
+     <td>Efisien — perlu manajemen indeks</td>
+    </tr>
+    <tr>
+     <td>Linked List dengan tail</td>
+     <td>$O(1)$</td>
+     <td>$O(1)$</td>
+     <td>Efisien — memerlukan pointer</td>
+    </tr>
+    <tr>
+     <td><code>collections.deque</code></td>
+     <td>$O(1)$</td>
+     <td>$O(1)$</td>
+     <td>Rekomendasi untuk Python — efisien dan mudah</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Perbandingan Stack dan Queue</h2>
+
+ <h3 class="lesson-subheading">A. Tabel Perbandingan Lengkap</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Stack</th>
+     <th>Queue</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Aturan</strong></td>
+     <td>LIFO — Last In, First Out</td>
+     <td>FIFO — First In, First Out</td>
+    </tr>
+    <tr>
+     <td><strong>Ujung akses</strong></td>
+     <td>Satu ujung — puncak (top)</td>
+     <td>Dua ujung — depan (front) dan belakang (rear)</td>
+    </tr>
+    <tr>
+     <td><strong>Operasi tambah</strong></td>
+     <td><code>push(x)</code> — di puncak</td>
+     <td><code>enqueue(x)</code> — di belakang</td>
+    </tr>
+    <tr>
+     <td><strong>Operasi ambil</strong></td>
+     <td><code>pop()</code> — dari puncak</td>
+     <td><code>dequeue()</code> — dari depan</td>
+    </tr>
+    <tr>
+     <td><strong>Operasi lihat</strong></td>
+     <td><code>peek() / top()</code> — puncak</td>
+     <td><code>front() / peek()</code> — depan</td>
+    </tr>
+    <tr>
+     <td><strong>Kompleksitas operasi</strong></td>
+     <td>$O(1)$ untuk semua operasi</td>
+     <td>$O(1)$ untuk semua operasi — dengan implementasi yang tepat</td>
+    </tr>
+    <tr>
+     <td><strong>Analogi</strong></td>
+     <td>Tumpukan piring</td>
+     <td>Antrean di kasir</td>
+    </tr>
+    <tr>
+     <td><strong>Kasus penggunaan umum</strong></td>
+     <td>Undo/redo, parsing, evaluasi ekspresi, rekursi, DFS</td>
+     <td>Antrean, buffer, BFS, penjadwalan, message queue</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Persamaan Stack dan Queue</h3>
+ <p class="lesson-text">Meskipun berbeda dalam aturan akses — stack dan queue memiliki beberapa <strong>persamaan</strong>:</p>
+ <ul>
+  <li><strong>Keduanya adalah struktur data linear</strong> — elemen disusun dalam urutan tertentu.</li>
+  <li><strong>Keduanya adalah abstract data type</strong> — mendefinisikan operasi — bukan implementasi. Keduanya bisa diimplementasikan dengan array, linked list, atau struktur lain.</li>
+  <li><strong>Operasi dasarnya adalah $O(1)$</strong> — baik stack maupun queue — dengan implementasi yang tepat — memiliki operasi dasar yang konstan.</li>
+  <li><strong>Keduanya membatasi akses</strong> — tidak seperti array atau linked list — yang memungkinkan akses ke elemen mana pun — stack dan queue <em>membatasi</em> akses ke ujung-ujung tertentu. Pembatasan ini — meskipun tampak seperti kelemahan — justru membuat keduanya <em>berguna</em> — karena menyederhanakan pemodelan banyak masalah.</li>
+  <li><strong>Keduanya digunakan dalam algoritma graph</strong> — stack untuk DFS — queue untuk BFS — yang akan dibahas di topik <em>Graph: Representasi dan Traversal</em>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Kapan Menggunakan Stack — Kapan Menggunakan Queue?</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Gunakan Stack ketika…</th>
+     <th>Gunakan Queue ketika…</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Perlu <strong>membalik urutan</strong> — misalnya membalik string atau memeriksa palindrom</td>
+     <td>Perlu <strong>mempertahankan urutan</strong> — misalnya antrean pesan atau penjadwalan</td>
+    </tr>
+    <tr>
+     <td>Perlu melacak <strong>operasi untuk di-undo</strong> — misalnya undo/redo di aplikasi editor</td>
+     <td>Perlu <strong>memproses secara berurutan</strong> — misalnya BFS untuk mencari jalur terpendek</td>
+    </tr>
+    <tr>
+     <td>Perlu <strong>mengembalikan ke state sebelumnya</strong> — misalnya <em>backtracking</em>, DFS</td>
+     <td>Perlu <strong>menangani permintaan secara adil</strong> — misalnya <em>round-robin scheduling</em></td>
+    </tr>
+    <tr>
+     <td>Perlu <strong>evaluasi ekspresi</strong> — misalnya kalkulator yang memproses operator</td>
+     <td>Perlu <strong>buffer data streaming</strong> — misalnya <em>producer-consumer</em> pattern</td>
+    </tr>
+    <tr>
+     <td>Perlu <strong>manajemen rekursi</strong> — misalnya <em>call stack</em> dalam pemanggilan fungsi</td>
+     <td>Perlu <strong>message queue</strong> — misalnya sistem antrean pesan dalam aplikasi terdistribusi</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Cara mudah mengingat: <strong>stack</strong> cocok untuk masalah yang melibatkan <em>urutan terbalik</em> atau <em>kembali ke belakang</em> — sementara <strong>queue</strong> cocok untuk masalah yang melibatkan <em>urutan maju</em> atau <em>pemrosesan berurutan</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Variasi dan Pengembangan</h2>
+
+ <h3 class="lesson-subheading">A. Deque — Double-Ended Queue</h3>
+ <p class="lesson-text"><strong>Deque</strong> (<em>double-ended queue</em>) — kadang disebut <em>double-ended queue</em> atau <em>deque</em> — adalah <strong>struktur data yang mendukung penambahan dan penghapusan di <em>kedua ujung</em></strong> — yaitu: depan dan belakang. Deque bisa dianggap sebagai <em>gabungan</em> dari stack dan queue — karena mendukung operasi <code>push_front</code>, <code>push_back</code>, <code>pop_front</code>, dan <code>pop_back</code> — semuanya dalam $O(1)$.</p>
+ <p class="lesson-text">Deque bisa digunakan sebagai <strong>stack</strong> — dengan hanya menggunakan operasi di satu ujung — atau sebagai <strong>queue</strong> — dengan menggunakan operasi di dua ujung yang berbeda. Dalam Python — <code>collections.deque</code> adalah implementasi deque yang sangat efisien — dan sering menjadi pilihan default untuk stack dan queue.</p>
+ <p class="lesson-text">Deque digunakan dalam banyak algoritma — misalnya <em>sliding window maximum</em> — <em>palindrome checking</em> — dan implementasi <em>LRU cache</em>.</p>
+
+ <h3 class="lesson-subheading">B. Priority Queue — Antrean Prioritas</h3>
+ <p class="lesson-text"><strong>Priority queue</strong> adalah <strong>variasi queue di mana elemen memiliki <em>prioritas</em></strong> — dan elemen dengan <em>prioritas tertinggi</em> selalu dikeluarkan lebih dulu — bukan berdasarkan urutan kedatangan. Priority queue <strong>tidak</strong> menerapkan FIFO — tetapi menerapkan <em>urutan berdasarkan prioritas</em>.</p>
+ <p class="lesson-text">Priority queue bisa diimplementasikan dengan <strong>heap</strong> — yang akan dibahas di topik <em>Heap dan Priority Queue</em>. Operasi <code>insert</code> dan <code>extract-min</code> pada priority queue adalah $O(\log n)$ — bukan $O(1)$ — karena kita harus <em>mempertahankan properti heap</em>.</p>
+ <p class="lesson-text">Priority queue digunakan dalam banyak aplikasi — misalnya: <em>Dijkstra's algorithm</em> — <em>Huffman coding</em> — <em>task scheduling</em> berdasarkan prioritas — dan <em>event-driven simulation</em>.</p>
+
+ <h3 class="lesson-subheading">C. Circular Queue — Antrean Melingkar</h3>
+ <p class="lesson-text"><strong>Circular queue</strong> — atau <em>ring buffer</em> — adalah <strong>variasi queue di mana ujung belakang <em>terhubung</em> ke ujung depan</strong> — membentuk <em>lingkaran</em>. Ketika ujung belakang mencapai akhir array — ia <em>kembali</em> ke awal array — memanfaatkan ruang yang sudah dikosongkan oleh dequeue.</p>
+ <p class="lesson-text">Circular queue berguna untuk <strong>buffer tetap</strong> — di mana kita ingin menyimpan <em>elemen terbaru</em> — dan membuang <em>elemen lama</em> ketika buffer penuh. Ini digunakan dalam banyak aplikasi — misalnya: <em>audio/video streaming buffer</em> — <em>producer-consumer</em> — dan <em>round-robin scheduling</em>.</p>
+ <p class="lesson-text">Circular queue bisa diimplementasikan dengan array — menggunakan <em>modulo arithmetic</em> — seperti yang sudah ditunjukkan pada implementasi <code>QueueCircular</code> sebelumnya.</p>
+
+ <h3 class="lesson-subheading">D. Double-Ended Stack (Deque sebagai Stack)</h3>
+ <p class="lesson-text">Kadang-kadang — kita memerlukan <strong>stack yang bisa diakses dari dua ujung</strong> — yaitu: operasi <code>push</code> dan <code>pop</code> di kedua ujung. Ini disebut <strong>double-ended stack</strong> — atau lebih umum disebut <strong>deque</strong> — karena deque mendukung semua operasi stack di <em>kedua</em> ujung. Ini berguna untuk aplikasi seperti <em>undo/redo</em> yang lebih fleksibel — atau untuk <em>deque-based stack</em> yang bisa <em>membalik</em> urutan dengan cepat.</p>
+
+ <h3 class="lesson-subheading">E. Tabel Ringkasan Variasi</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Variasi</th>
+     <th>Ciri Khas</th>
+     <th>Kapan Digunakan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Stack</strong></td>
+     <td>LIFO — satu ujung</td>
+     <td>Undo/redo, parsing, DFS, rekursi</td>
+    </tr>
+    <tr>
+     <td><strong>Queue</strong></td>
+     <td>FIFO — dua ujung</td>
+     <td>Antrean, BFS, buffer, scheduling</td>
+    </tr>
+    <tr>
+     <td><strong>Deque</strong></td>
+     <td>Dua ujung — bisa sebagai stack atau queue</td>
+     <td>Sliding window, palindrome, LRU cache</td>
+    </tr>
+    <tr>
+     <td><strong>Priority Queue</strong></td>
+     <td>Berdasarkan prioritas — bukan urutan kedatangan</td>
+     <td>Dijkstra, Huffman, task scheduling</td>
+    </tr>
+    <tr>
+     <td><strong>Circular Queue</strong></td>
+     <td>Ujung belakang terhubung ke depan — ring buffer</td>
+     <td>Streaming buffer, producer-consumer, round-robin</td>
+    </tr>
+    <tr>
+     <td><strong>Double-Ended Stack</strong></td>
+     <td>Stack di kedua ujung — menggunakan deque</td>
+     <td>Undo/redo fleksibel, deque-based stack</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Penerapan Stack dan Queue</h2>
+
+ <h3 class="lesson-subheading">A. Penerapan Stack dalam Pemrograman</h3>
+ <p class="lesson-text">Stack memiliki banyak penerapan dalam pemrograman — beberapa di antaranya:</p>
+
+ <h4 class="lesson-subheading">1. Call Stack — Manajemen Pemanggilan Fungsi</h4>
+ <p class="lesson-text"><strong>Call stack</strong> adalah <em>stack</em> yang dikelola oleh runtime untuk melacak <em>pemanggilan fungsi</em>. Ketika sebuah fungsi dipanggil — runtime <em>push</em> <em>stack frame</em> baru — yang menyimpan informasi tentang pemanggilan — seperti parameter, variabel lokal, dan alamat kembali. Ketika fungsi selesai — runtime <em>pop</em> stack frame tersebut — dan kembali ke fungsi pemanggil.</p>
+ <p class="lesson-text">Inilah sebabnya — jika kita memiliki rekursi yang terlalu dalam — kita bisa mengalami <strong>stack overflow</strong> — karena call stack penuh — dan runtime tidak bisa menambah stack frame baru. Ini adalah contoh nyata bagaimana stack — dengan keterbatasan LIFO-nya — <em>membatasi</em> cara kerja rekursi.</p>
+
+ <h4 class="lesson-subheading">2. Undo/Redo — Aplikasi Editor</h4>
+ <p class="lesson-text">Aplikasi editor — seperti Microsoft Word atau text editor — menggunakan <strong>dua stack</strong> untuk <em>undo</em> dan <em>redo</em>:
+ <ul>
+  <li><strong>Undo stack</strong> — menyimpan <em>operasi</em> yang sudah dilakukan. Ketika pengguna menekan <em>Undo</em> — operasi terakhir di-<em>pop</em> — dan dibalik.</li>
+  <li><strong>Redo stack</strong> — menyimpan <em>operasi</em> yang sudah di-undo. Ketika pengguna menekan <em>Redo</em> — operasi terakhir di-<em>pop</em> — dan diterapkan kembali.</li>
+ </ul>
+ <p class="lesson-text">Inilah contoh sempurna di mana aturan LIFO stack sangat penting — karena kita ingin <em>membalik</em> operasi dalam urutan <em>terbalik</em> — yaitu: operasi yang terakhir dilakukan adalah operasi yang pertama di-undo.</p>
+
+ <h4 class="lesson-subheading">3. Balanced Parentheses — Pemeriksaan Kurung Seimbang</h4>
+ <p class="lesson-text">Stack digunakan untuk memeriksa apakah <em>tanda kurung</em> dalam sebuah string <em>seimbang</em> — misalnya <code>(())</code> dan <code>{[()]}</code> adalah seimbang — sementara <code>(()</code> dan <code>{[}]}</code> tidak. Algoritmanya:
+ <ol>
+  <li>Iterasi setiap karakter dalam string.</li>
+  <li>Jika karakter adalah <em>buka</em> (<code>(</code>, <code>{</code>, <code>[</code>) — <em>push</em> ke stack.</li>
+  <li>Jika karakter adalah <em>tutup</em> (<code>)</code>, <code>}</code>, <code>]</code>) — <em>pop</em> dari stack dan periksa apakah <em>sesuai</em>.</li>
+  <li>Setelah semua karakter — periksa apakah stack kosong.</li>
+ </ol>
+ <p class="lesson-text">Inilah contoh di mana stack — dengan aturan LIFO — <em>tepat</em> untuk masalah ini — karena tanda kurung <em>tutup</em> harus <em>sesuai</em> dengan tanda kurung <em>buka</em> yang <em>terakhir</em> — yang berada di <em>puncak</em> stack.</p>
+
+ <h4 class="lesson-subheading">4. Evaluasi Ekspresi — Kalkulator</h4>
+ <p class="lesson-text">Stack digunakan untuk <em>mengevaluasi ekspresi</em> — misalnya ekspresi <code>3 + 4 * 2</code> — atau ekspresi <em>postfix</em> (notasi Polandia) — seperti <code>3 4 2 * +</code>. Untuk ekspresi postfix — algoritmanya:
+ <ol>
+  <li>Iterasi setiap token dalam ekspresi.</li>
+  <li>Jika token adalah <em>angka</em> — <em>push</em> ke stack.</li>
+  <li>Jika token adalah <em>operator</em> — <em>pop</em> dua angka dari stack — lakukan operasi — dan <em>push</em> hasilnya.</li>
+  <li>Setelah semua token — <em>pop</em> hasil akhir dari stack.</li>
+ </ol>
+ <p class="lesson-text">Stack juga digunakan untuk <em>mengonversi ekspresi infix</em> (seperti <code>3 + 4 * 2</code>) ke <em>postfix</em> — atau untuk <em>mengevaluasi ekspresi</em> dengan <em>shunting-yard algorithm</em>.</p>
+
+ <h4 class="lesson-subheading">5. DFS — Depth-First Search</h4>
+ <p class="lesson-text">Stack adalah struktur data yang <em>alami</em> untuk <strong>DFS</strong> (<em>Depth-First Search</em>) — algoritma traversal graph yang menjelajahi sedalam mungkin sebelum <em>backtrack</em>. DFS menggunakan stack (atau rekursi — yang pada dasarnya menggunakan call stack) untuk melacak simpul-simpul yang perlu dikunjungi. Ini akan dibahas lebih detail di topik <em>Graph: Representasi dan Traversal</em>.</p>
+
+ <h3 class="lesson-subheading">B. Penerapan Queue dalam Pemrograman</h3>
+ <p class="lesson-text">Queue juga memiliki banyak penerapan dalam pemrograman — beberapa di antaranya:</p>
+
+ <h4 class="lesson-subheading">1. BFS — Breadth-First Search</h4>
+ <p class="lesson-text">Queue adalah struktur data yang <em>alami</em> untuk <strong>BFS</strong> (<em>Breadth-First Search</em>) — algoritma traversal graph yang menjelajahi <em>semua</em> tetangga simpul sebelum <em>melangkah lebih dalam</em>. BFS menggunakan queue untuk melacak simpul-simpul yang perlu dikunjungi — yang dimasukkan dalam urutan <em>kedatangan</em> — sehingga simpul yang <em>lebih dekat</em> ke simpul awal dikunjungi lebih dulu. BFS juga digunakan untuk mencari <strong>jalur terpendek</strong> dalam <em>unweighted graph</em>.</p>
+
+ <h4 class="lesson-subheading">2. Antrean Tugas — Task Scheduling</h4>
+ <p class="lesson-text">Queue digunakan untuk <strong>antrean tugas</strong> — misalnya: <em>printer queue</em> — di mana dokumen yang dikirim lebih dulu dicetak lebih dulu — atau <em>message queue</em> — di mana pesan yang dikirim lebih dulu diproses lebih dulu. Dalam sistem operasi — <em>round-robin scheduling</em> menggunakan queue untuk menjadwalkan proses — setiap proses mendapat <em>jatah waktu</em> — dan kemudian <em>dikembalikan</em> ke belakang queue — untuk menunggu giliran berikutnya.</p>
+
+ <h4 class="lesson-subheading">3. Producer-Consumer — Buffer Data</h4>
+ <p class="lesson-text">Queue digunakan dalam <strong>producer-consumer pattern</strong> — di mana <em>producer</em> menambahkan data ke queue — dan <em>consumer</em> mengambil data dari queue. Queue berfungsi sebagai <strong>buffer</strong> — yang <em>memisahkan</em> producer dan consumer — sehingga keduanya bisa berjalan <em>secara bersamaan</em> — tanpa saling menunggu. Ini adalah pola yang sangat umum dalam <em>multithreading</em> dan <em>sistem terdistribusi</em>.</p>
+
+ <h4 class="lesson-subheading">4. Message Queue — Sistem Terdistribusi</h4>
+ <p class="lesson-text">Queue digunakan dalam <strong>message queue</strong> — seperti RabbitMQ atau Kafka — yang memungkinkan <em>aplikasi yang berbeda</em> untuk <em>berkomunikasi</em> melalui <em>antrean pesan</em>. Aplikasi pengirim — <em>producer</em> — mengirim pesan ke queue — dan aplikasi penerima — <em>consumer</em> — mengambil pesan dari queue — untuk diproses. Ini memungkinkan <strong>decoupling</strong> antara pengirim dan penerima — dan memberikan <em>ketahanan</em> terhadap <em>kegagalan</em>.</p>
+
+ <h4 class="lesson-subheading">5. Cache — LRU Cache</h4>
+ <p class="lesson-text">Queue — khususnya <strong>deque</strong> — digunakan dalam implementasi <strong>LRU cache</strong> (<em>Least Recently Used</em>) — di mana elemen yang <em>paling lama tidak diakses</em> akan dihapus ketika cache penuh. Implementasi LRU cache menggunakan <em>kombinasi</em> <em>hash table</em> dan <em>doubly linked list</em> — yang memungkinkan akses, penyisipan, dan penghapusan dalam $O(1)$ — yang akan dibahas lebih detail di topik <em>Hash Table</em>.</p>
+
+ <h3 class="lesson-subheading">C. Tabel Ringkasan Penerapan</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Penerapan</th>
+     <th>Struktur</th>
+     <th>Alasan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Call stack — manajemen fungsi</td>
+     <td>Stack</td>
+     <td>LIFO — fungsi yang dipanggil terakhir harus selesai lebih dulu</td>
+    </tr>
+    <tr>
+     <td>Undo/redo — editor</td>
+     <td>Dua Stack</td>
+     <td>LIFO — operasi terakhir di-undo lebih dulu</td>
+    </tr>
+    <tr>
+     <td>Balanced parentheses</td>
+     <td>Stack</td>
+     <td>LIFO — kurung tutup sesuai dengan kurung buka terakhir</td>
+    </tr>
+    <tr>
+     <td>Evaluasi ekspresi postfix</td>
+     <td>Stack</td>
+     <td>LIFO — operator menggunakan operand terakhir</td>
+    </tr>
+    <tr>
+     <td>DFS — traversal graph</td>
+     <td>Stack</td>
+     <td>LIFO — menjelajahi sedalam mungkin sebelum backtrack</td>
+    </tr>
+    <tr>
+     <td>BFS — traversal graph</td>
+     <td>Queue</td>
+     <td>FIFO — menjelajahi semua tetangga sebelum lebih dalam</td>
+    </tr>
+    <tr>
+     <td>Antrean tugas — printer, scheduler</td>
+     <td>Queue</td>
+     <td>FIFO — tugas yang datang lebih dulu diproses lebih dulu</td>
+    </tr>
+    <tr>
+     <td>Producer-consumer — buffer</td>
+     <td>Queue</td>
+     <td>FIFO — data diproses dalam urutan kedatangan</td>
+    </tr>
+    <tr>
+     <td>Message queue — sistem terdistribusi</td>
+     <td>Queue</td>
+     <td>FIFO — pesan diproses dalam urutan pengiriman</td>
+    </tr>
+    <tr>
+     <td>LRU cache — cache</td>
+     <td>Deque + Hash Table</td>
+     <td>LRU — elemen yang paling lama tidak diakses dihapus</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira stack dan queue adalah struktur data yang sama.</strong> Stack dan queue adalah <strong>dua struktur data yang berbeda</strong> — dengan aturan akses yang <em>berlawanan</em>. Stack menerapkan LIFO — queue menerapkan FIFO. Menggunakan stack ketika seharusnya queue — atau sebaliknya — akan menghasilkan perilaku yang <em>salah</em>.</li>
+  <li><strong>Mengira stack dan queue harus diimplementasikan dengan array.</strong> Stack dan queue adalah <strong>abstract data type</strong> — yang mendefinisikan <em>operasi</em> — bukan <em>implementasi</em>. Keduanya bisa diimplementasikan dengan array, linked list, atau struktur lain — yang penting adalah operasi dasar berfungsi sesuai spesifikasi. Memilih implementasi yang tepat — berdasarkan kebutuhan — adalah keputusan <em>terpisah</em> dari pemahaman konsep.</li>
+  <li><strong>Mengira stack hanya untuk "tumpukan" — queue hanya untuk "antrean".</strong> Meskipun nama dan analoginya membantu — stack dan queue <strong>tidak terbatas</strong> pada aplikasi "tumpukan" atau "antrean". Stack digunakan untuk <em>parsing</em>, <em>evaluasi ekspresi</em>, <em>DFS</em>, <em>call stack</em> — dan banyak lagi. Queue digunakan untuk <em>BFS</em>, <em>buffer</em>, <em>scheduling</em> — dan banyak lagi. Keduanya adalah <strong>alat umum</strong> untuk memodelkan banyak masalah — bukan hanya yang terkait dengan tumpukan atau antrean.</li>
+  <li><strong>Mengira operasi <code>pop</code> pada stack mengembalikan elemen terbawah.</strong> Operasi <code>pop</code> pada stack mengembalikan elemen <strong>teratas</strong> — bukan terbawah. Elemen terbawah — yang pertama ditambahkan — hanya bisa diakses setelah <em>semua</em> elemen di atasnya di-<code>pop</code>. Ini adalah <strong>hakikat LIFO</strong> — dan kesalahan umum adalah mengira stack seperti array — yang bisa mengakses elemen mana pun.</li>
+  <li><strong>Mengira queue dengan array selalu O(1).</strong> Queue dengan array <strong>naif</strong> — dengan <code>pop(0)</code> — adalah <strong>$O(n)$</strong> untuk dequeue — karena harus menggeser elemen. Untuk mendapatkan $O(1)$ — kita perlu menggunakan <strong>circular array</strong> — atau <strong>linked list</strong> — atau <strong><code>collections.deque</code></strong>. Ini adalah kesalahan umum yang sering dilakukan programmer pemula.</li>
+  <li><strong>Mengira <code>size()</code> pada stack atau queue selalu O(1).</strong> Untuk stack dan queue yang diimplementasikan dengan array — <code>size()</code> adalah $O(1)$ — karena kita bisa langsung mengembalikan <code>len(array)</code>. Namun — untuk stack atau queue yang diimplementasikan dengan <strong>linked list</strong> — <code>size()</code> bisa jadi $O(n)$ — jika tidak ada <em>counter</em> terpisah — karena kita harus <em>traversal</em> untuk menghitung elemen. Solusinya: menyimpan <code>size</code> sebagai <em>field</em> terpisah — yang diperbarui pada setiap push/pop atau enqueue/dequeue — sehingga <code>size()</code> bisa $O(1)$.</li>
+  <li><strong>Mengira stack dan queue tidak bisa diimplementasikan dengan satu sama lain.</strong> Stack dan queue bisa <strong>diimplementasikan dengan satu sama lain</strong> — misalnya: <em>stack</em> bisa diimplementasikan dengan <em>dua queue</em> — dan <em>queue</em> bisa diimplementasikan dengan <em>dua stack</em>. Ini adalah fakta menarik — yang menunjukkan bahwa <em>keduanya</em> memiliki <em>kekuatan yang setara</em> — dalam pengertian komputabilitas — meskipun keduanya memiliki aturan akses yang berbeda. Implementasi ini jarang digunakan dalam praktik — tetapi berguna untuk <em>latihan</em> dan untuk <em>memahami</em> sifat dasar dari kedua struktur data.</li>
+  <li><strong>Mengira stack overflow hanya terjadi pada rekursi.</strong> <strong>Stack overflow</strong> — yaitu: kondisi di mana stack penuh — tidak hanya terjadi pada rekursi. Ini bisa terjadi pada <em>stack</em> apapun yang ukurannya <em>terbatas</em> — termasuk: <em>call stack</em> dalam program — <em>stack</em> yang diimplementasikan dengan array tetap — atau <em>stack</em> dalam <em>parser</em> yang memproses input yang sangat dalam. Istilah "stack overflow" sering dikaitkan dengan rekursi — karena rekursi adalah cara paling umum untuk mengisi call stack — tetapi bukan satu-satunya.</li>
+  <li><strong>Mengira <code>peek</code> dan <code>pop</code> sama.</strong> <code>peek</code> — atau <code>top</code> — <strong>melihat</strong> elemen puncak <em>tanpa menghapusnya</em>. <code>pop</code> — <strong>menghapus</strong> dan mengembalikan elemen puncak. Keduanya adalah operasi yang berbeda — dan penting untuk membedakannya. Kesalahan umum adalah menggunakan <code>pop</code> ketika seharusnya <code>peek</code> — yang mengakibatkan elemen terhapus — padahal kita hanya ingin <em>melihat</em>.</li>
+  <li><strong>Mengira priority queue selalu menggunakan heap.</strong> Priority queue <strong>tidak harus</strong> diimplementasikan dengan heap — bisa juga dengan array yang di-<em>sort</em> setiap kali insert — atau dengan linked list yang di-<em>sort</em> — atau dengan struktur lain. Namun — <strong>heap adalah implementasi yang paling efisien</strong> untuk priority queue — dengan operasi <code>insert</code> dan <code>extract-min</code> yang $O(\log n)$ — sedangkan implementasi lain bisa $O(n)$ atau lebih buruk. Karena itu — dalam praktik — priority queue hampir selalu diimplementasikan dengan heap.</li>
+  <li><strong>Mengira deque hanya untuk "double-ended queue".</strong> Meskipun namanya "<em>double-ended queue</em>" — deque <strong>tidak terbatas</strong> pada aplikasi "antrean". Deque bisa digunakan sebagai <strong>stack</strong> — dengan hanya menggunakan operasi di satu ujung — atau sebagai <strong>queue</strong> — dengan menggunakan operasi di dua ujung yang berbeda. Deque juga digunakan dalam algoritma seperti <em>sliding window maximum</em> — <em>palindrome checking</em> — dan <em>LRU cache</em> — yang <em>tidak</em> terkait dengan antrean.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Stack</strong> adalah struktur data linear dengan aturan <strong>LIFO</strong> (<em>Last In, First Out</em>) — elemen yang terakhir masuk adalah elemen yang pertama keluar. Operasi dasar: <code>push</code>, <code>pop</code>, <code>peek</code> — semuanya $O(1)$.</li>
+  <li><strong>Queue</strong> adalah struktur data linear dengan aturan <strong>FIFO</strong> (<em>First In, First Out</em>) — elemen yang pertama masuk adalah elemen yang pertama keluar. Operasi dasar: <code>enqueue</code>, <code>dequeue</code>, <code>front</code> — semuanya $O(1)$ dengan implementasi yang tepat.</li>
+  <li><strong>Stack</strong> menggunakan <strong>satu ujung</strong> akses — yaitu puncak. <strong>Queue</strong> menggunakan <strong>dua ujung</strong> akses — yaitu depan dan belakang.</li>
+  <li><strong>Implementasi stack</strong>: dengan array (puncak = elemen terakhir) — atau linked list (puncak = head). Keduanya memberikan operasi $O(1)$.</li>
+  <li><strong>Implementasi queue</strong>: dengan <em>circular array</em> — dengan linked list (head = front, tail = rear) — atau dengan <code>collections.deque</code>. Hindari queue dengan array yang menggunakan <code>pop(0)</code> — karena $O(n)$ untuk dequeue.</li>
+  <li><strong>Deque</strong> — <em>double-ended queue</em> — mendukung operasi di kedua ujung — dan bisa digunakan sebagai stack atau queue.</li>
+  <li><strong>Priority queue</strong> — antrean berdasarkan prioritas — bukan urutan kedatangan. Biasanya diimplementasikan dengan heap — operasi $O(\log n)$.</li>
+  <li><strong>Circular queue</strong> — <em>ring buffer</em> — ujung belakang terhubung ke ujung depan — berguna untuk streaming buffer dan producer-consumer.</li>
+  <li><strong>Penerapan stack</strong>: call stack — undo/redo — balanced parentheses — evaluasi ekspresi — DFS — dan rekursi.</li>
+  <li><strong>Penerapan queue</strong>: BFS — task scheduling — producer-consumer — message queue — dan LRU cache.</li>
+  <li><strong>Stack vs Queue</strong>: stack cocok untuk masalah yang melibatkan <em>urutan terbalik</em> atau <em>kembali ke belakang</em>. Queue cocok untuk masalah yang melibatkan <em>urutan maju</em> atau <em>pemrosesan berurutan</em>.</li>
+  <li><strong>Kesalahan umum</strong>: mengira stack dan queue sama — mengira harus diimplementasikan dengan array — mengira <code>pop</code> mengembalikan elemen terbawah — mengira queue dengan array selalu $O(1)$ — mengira <code>peek</code> dan <code>pop</code> sama — dan mengira stack overflow hanya terjadi pada rekursi.</li>
+  <li>Memahami stack dan queue adalah <strong>fondasi penting</strong> — karena keduanya digunakan dalam <em>banyak</em> algoritma dan sistem — dan menjadi <em>bekal</em> untuk topik-topik lanjutan seperti graph traversal, parsing, dan sistem terdistribusi.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Notasi Big O</title>
+ <meta name="description" content="Panduan lengkap Notasi Big O: pengertian, mengapa perlu notasi asimtotik, definisi formal Big O, Big Omega, dan Big Theta, aturan-aturan penyederhanaan, kelas-kelas kompleksitas umum (O(1) hingga O(n!)), cara menganalisis kompleksitas kode, analisis kasus terbaik-rata-rata-terburuk, serta kesalahan umum dalam memahami Big O.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+ <script src="/assets/core/highlight.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Notasi Big O</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan dua algoritma pengurutan untuk daftar berisi satu juta angka. Algoritma pertama memerlukan sekitar <em>satu triliun</em> operasi — yang pada komputer modern memerlukan berjam-jam. Algoritma kedua memerlukan sekitar <em>dua puluh juta</em> operasi — yang hanya memerlukan beberapa detik. Keduanya <em>benar</em> — keduanya mengurutkan daftar dengan hasil yang sama — tetapi efisiensinya berbeda hingga <strong>lima puluh ribu kali</strong>. Bagaimana kita bisa menyatakan perbedaan sebesar ini secara <em>ringkas</em> — dan <em>universal</em> — tanpa harus menghitung operasi satu per satu untuk setiap ukuran masukan?</p>
+ <p class="lesson-text">Jawabannya adalah <strong>Notasi Big O</strong> — sebuah alat matematis yang memungkinkan kita menyatakan <em>orde pertumbuhan</em> dari waktu atau ruang yang diperlukan oleh sebuah algoritma. Alih-alih mengatakan "algoritma ini memerlukan 1.000.003 operasi untuk masukan berukuran 1.000" — kita mengatakan "algoritma ini adalah $O(n^2)$" — yang berarti: waktu yang diperlukan tumbuh sebanding dengan kuadrat ukuran masukan. Notasi ini <em>mengabaikan</em> konstanta dan suku-suku kecil — yang tidak penting untuk ukuran masukan yang besar — dan <em>mempertahankan</em> hanya perilaku pertumbuhan yang paling dominan.</p>
+ <p class="lesson-text">Halaman ini membahas Notasi Big O secara lengkap: pengertian dan mengapa notasi ini diperlukan, definisi formal Big O beserta kerabatnya (Big Omega dan Big Theta), aturan-aturan penyederhanaan, kelas-kelas kompleksitas umum yang perlu dikenali, cara menganalisis kompleksitas kode program, analisis kasus terbaik-rata-rata-terburuk, serta kesalahan-kesalahan umum. Setelah memahami bagian ini, Anda akan bisa <em>membaca</em> kompleksitas sebuah algoritma dengan cepat — dan <em>membandingkan</em> efisiensi dua algoritma secara objektif.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Mengapa Perlu Notasi Asimtotik?</h2>
+
+ <h3 class="lesson-subheading">A. Masalah dengan Pengukuran Waktu Absolut</h3>
+ <p class="lesson-text">Cara paling naif untuk mengukur efisiensi algoritma adalah dengan <strong>mengukur waktu eksekusinya</strong> — dalam detik atau milidetik. Tetapi pendekatan ini memiliki banyak masalah:</p>
+ <ul>
+  <li><strong>Bergantung pada perangkat keras</strong> — algoritma yang sama bisa berjalan 10 kali lebih cepat di komputer baru — tetapi itu bukan karena algoritmanya lebih baik — melainkan karena perangkat kerasnya lebih cepat.</li>
+  <li><strong>Bergantung pada bahasa pemrograman</strong> — algoritma yang sama — jika diimplementasikan dalam Python dan C — bisa memiliki waktu eksekusi yang sangat berbeda — meskipun algoritmanya identik.</li>
+  <li><strong>Bergantung pada ukuran masukan</strong> — mengukur waktu untuk masukan berukuran 10 tidak memberi tahu apa-apa tentang waktu untuk masukan berukuran 1.000.000.</li>
+  <li><strong>Tidak universal</strong> — hasil pengukuran tidak bisa dibandingkan antar algoritma — karena kondisi pengukurannya berbeda.</li>
+ </ul>
+ <p class="lesson-text">Karena itu — kita memerlukan cara yang <strong>tidak bergantung pada perangkat keras, bahasa, atau ukuran masukan spesifik</strong> — untuk menyatakan efisiensi algoritma. Cara itulah yang disebut <strong>notasi asimtotik</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Orde Pertumbuhan</h3>
+ <p class="lesson-text">Ide dasar di balik notasi asimtotik adalah <strong>orde pertumbuhan</strong> (<em>growth rate</em>) — yaitu: bagaimana waktu atau ruang yang diperlukan oleh sebuah algoritma tumbuh — <em>seiring bertambahnya ukuran masukan</em>. Kita tidak peduli dengan waktu yang diperlukan untuk <em>satu</em> ukuran masukan spesifik — kita peduli dengan <em>pola pertumbuhan</em> — apakah waktu bertambah secara linear — kuadratik — atau eksponensial — seiring bertambahnya ukuran masukan.</p>
+ <p class="lesson-text">Contoh: anggaplah algoritma A memerlukan $1000n$ operasi — dan algoritma B memerlukan $2n^2$ operasi — untuk masukan berukuran $n$. Untuk $n = 100$ — algoritma A memerlukan 100.000 operasi — algoritma B memerlukan 20.000 operasi — algoritma B lebih cepat. Tetapi untuk $n = 1.000.000$ — algoritma A memerlukan 1.000.000.000 operasi — algoritma B memerlukan 2.000.000.000.000 operasi — algoritma A <em>jauh</em> lebih cepat. <strong>Orde pertumbuhan</strong> — bukan nilai untuk satu ukuran masukan spesifik — yang menentukan algoritma mana yang lebih baik untuk ukuran masukan yang besar.</p>
+ <p class="lesson-text">Notasi asimtotik mengabaikan <strong>konstanta</strong> (seperti 1000 atau 2) — karena untuk ukuran masukan yang besar — konstanta tidak lagi signifikan. Yang tersisa adalah <em>orde pertumbuhan</em>: algoritma A adalah $O(n)$ — algoritma B adalah $O(n^2)$. Dan karena $n$ tumbuh lebih lambat dari $n^2$ — algoritma A adalah pilihan yang lebih baik untuk ukuran masukan yang besar.</p>
+
+ <h3 class="lesson-subheading">C. "Asimtotik" — Apa Artinya?</h3>
+ <p class="lesson-text">Kata <strong>asimtotik</strong> (<em>asymptotic</em>) berasal dari kata Yunani <em>asymptotos</em> — yang berarti "tidak bertemu". Dalam matematika — kurva asimtotik adalah kurva yang <em>semakin mendekati</em> suatu garis — tetapi tidak pernah benar-benar menyentuhnya. Dalam notasi asimtotik — kita tertarik pada perilaku fungsi <strong>ketika ukuran masukan mendekati tak hingga</strong> — kita tidak peduli dengan nilai-nilai untuk ukuran masukan yang kecil — kita hanya peduli dengan <em>perilaku jangka panjang</em>.</p>
+ <p class="lesson-text">Karena itu — ketika kita mengatakan "$f(n) = O(g(n))$" — kita menyatakan bahwa untuk ukuran masukan yang <em>cukup besar</em> — $f(n)$ tumbuh tidak lebih cepat dari $g(n)$ — hingga faktor konstanta. Untuk ukuran masukan yang kecil — bisa ada penyimpangan — tetapi itu tidak dianggap penting — karena yang penting adalah <em>perilaku saat $n$ mendekati tak hingga</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Definisi Formal Big O</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Big O</h3>
+ <p class="lesson-text"><strong>Big O</strong> — dilambangkan dengan $O$ — menyatakan <strong>batas atas</strong> (<em>upper bound</em>) dari pertumbuhan sebuah fungsi. Jika kita menulis:</p>
+ <p class="lesson-text" style="text-align: center;">$f(n) = O(g(n))$</p>
+ <p class="lesson-text">Maka artinya: <em>untuk ukuran masukan yang cukup besar</em>, $f(n)$ tumbuh <strong>tidak lebih cepat</strong> dari $g(n)$ — hingga faktor konstanta. Secara formal:</p>
+ <p class="lesson-text" style="text-align: center;">$\exists c &gt; 0, \exists n_0 &gt; 0 : \forall n \geq n_0 \implies |f(n)| \leq c \cdot |g(n)|$</p>
+ <p class="lesson-text">Dengan kata lain: ada sebuah konstanta $c$ (yang positif) — dan sebuah titik $n_0$ (juga positif) — sehingga untuk semua $n$ yang <em>lebih besar atau sama dengan</em> $n_0$ — nilai $f(n)$ <em>tidak pernah melebihi</em> $c \cdot g(n)$. Konstanta $c$ ini adalah "faktor pengali" — yang mengabaikan perbedaan konstanta antara $f$ dan $g$ — dan $n_0$ adalah "titik mulai" — yang mengabaikan penyimpangan untuk ukuran masukan kecil.</p>
+
+ <h3 class="lesson-subheading">B. Contoh Konkret</h3>
+ <p class="lesson-text">Misalkan $f(n) = 2n + 5$. Kita ingin membuktikan bahwa $f(n) = O(n)$. Menurut definisi — kita perlu menemukan konstanta $c$ dan $n_0$ sehingga untuk semua $n \geq n_0$: $2n + 5 \leq c \cdot n$.</p>
+ <p class="lesson-text">Pilih $c = 3$ dan $n_0 = 5$. Untuk $n \geq 5$: $2n + 5 \leq 2n + n = 3n$ — karena untuk $n \geq 5$ — $n \geq 5$ — jadi $5 \leq n$. Maka $2n + 5 \leq 3n = c \cdot n$ — untuk semua $n \geq 5$. Terbukti: $2n + 5 = O(n)$.</p>
+ <p class="lesson-text">Perhatikan bahwa kita bisa memilih $c$ dan $n_0$ yang <em>berbeda</em> — misalnya $c = 7$ dan $n_0 = 1$ — dan pernyataannya juga benar. Yang penting adalah: <em>ada</em> konstanta $c$ dan $n_0$ yang memenuhi. Definisi Big O tidak memerlukan konstanta yang "spesifik" — hanya memerlukan <em>keberadaan</em> konstanta tersebut.</p>
+
+ <h3 class="lesson-subheading">C. Mengapa Disebut "Upper Bound"?</h3>
+ <p class="lesson-text">Big O disebut <strong>batas atas</strong> karena — jika $f(n) = O(g(n))$ — maka $g(n)$ adalah "pagar atas" — $f(n)$ tidak akan pernah tumbuh lebih cepat dari $g(n)$ (hingga faktor konstanta). Ini memberikan <strong>jaminan</strong>: "algoritma ini <em>tidak akan</em> memerlukan waktu lebih dari $O(g(n))$ — untuk ukuran masukan yang cukup besar".</p>
+ <p class="lesson-text">Jaminan ini penting dalam praktik — terutama ketika kita perlu memastikan bahwa algoritma akan selesai dalam batas waktu tertentu. Misalnya: jika kita tahu bahwa algoritma pengurutan adalah $O(n \log n)$ — kita bisa <em>memprediksi</em> waktu yang diperlukan untuk mengurutkan satu juta elemen — dan memastikan bahwa waktu itu masih dalam batas yang bisa diterima.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Kerabat Big O: Omega dan Theta</h2>
+
+ <h3 class="lesson-subheading">A. Big Omega — Lower Bound</h3>
+ <p class="lesson-text"><strong>Big Omega</strong> — dilambangkan dengan $\Omega$ — menyatakan <strong>batas bawah</strong> (<em>lower bound</em>) dari pertumbuhan sebuah fungsi. Jika kita menulis:</p>
+ <p class="lesson-text" style="text-align: center;">$f(n) = \Omega(g(n))$</p>
+ <p class="lesson-text">Maka artinya: <em>untuk ukuran masukan yang cukup besar</em>, $f(n)$ tumbuh <strong>tidak lebih lambat</strong> dari $g(n)$ — hingga faktor konstanta. Secara formal:</p>
+ <p class="lesson-text" style="text-align: center;">$\exists c &gt; 0, \exists n_0 &gt; 0 : \forall n \geq n_0 \implies |f(n)| \geq c \cdot |g(n)|$</p>
+ <p class="lesson-text">Perhatikan bahwa definisinya <em>mirip</em> dengan Big O — tetapi tanda ketidaksetaraannya <strong>dibalik</strong>: $|f(n)| \geq c \cdot |g(n)|$ — bukan $\leq$. Ini berarti: Big Omega menyatakan "batas bawah" — yaitu: "$f(n)$ tumbuh <em>minimal</em> secepat $g(n)$" — atau "tidak lebih lambat dari $g(n)$".</p>
+ <p class="lesson-text">Contoh: $f(n) = 2n + 5$. Kita bisa membuktikan bahwa $f(n) = \Omega(n)$ — dengan memilih $c = 2$ dan $n_0 = 0$: untuk semua $n \geq 0$ — $2n + 5 \geq 2n$. Terbukti. Perhatikan bahwa $f(n)$ juga bisa dinyatakan sebagai $\Omega(1)$ — tetapi ini pernyataan yang lebih lemah — karena $1$ tumbuh jauh lebih lambat dari $n$. Dalam praktik — kita biasanya tertarik pada <strong>batas bawah yang paling ketat</strong> — yaitu yang sedekat mungkin dengan pertumbuhan sebenarnya.</p>
+
+ <h3 class="lesson-subheading">B. Big Theta — Tight Bound</h3>
+ <p class="lesson-text"><strong>Big Theta</strong> — dilambangkan dengan $\Theta$ — menyatakan <strong>batas yang ketat</strong> (<em>tight bound</em>) — yaitu: <em>sekaligus</em> batas atas dan batas bawah. Jika kita menulis:</p>
+ <p class="lesson-text" style="text-align: center;">$f(n) = \Theta(g(n))$</p>
+ <p class="lesson-text">Maka artinya: $f(n)$ tumbuh <strong>sama</strong> dengan $g(n)$ — dalam pengertian asimtotik. Secara formal:</p>
+ <p class="lesson-text" style="text-align: center;">$\exists c_1, c_2, n_0 &gt; 0 : \forall n \geq n_0 \implies c_1 \cdot g(n) \leq f(n) \leq c_2 \cdot g(n)$</p>
+ <p class="lesson-text">Dengan kata lain: ada dua konstanta $c_1$ dan $c_2$ — sehingga $f(n)$ "terkurung" di antara $c_1 \cdot g(n)$ dan $c_2 \cdot g(n)$ — untuk semua $n$ yang cukup besar. Ini berarti: $f(n)$ tidak tumbuh lebih cepat dari $g(n)$ — dan tidak tumbuh lebih lambat dari $g(n)$ — sehingga pertumbuhannya <em>sebanding</em> dengan $g(n)$.</p>
+ <p class="lesson-text">Contoh: $f(n) = 2n + 5$. Kita bisa membuktikan bahwa $f(n) = \Theta(n)$ — karena $f(n) = O(n)$ (sudah dibuktikan) dan $f(n) = \Omega(n)$ (sudah dibuktikan) — sehingga $f(n) = \Theta(n)$.</p>
+
+ <h3 class="lesson-subheading">C. Perbandingan Ketiganya</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Notasi</th>
+     <th>Nama</th>
+     <th>Arti</th>
+     <th>Analogi</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>$O$</td>
+     <td>Big O</td>
+     <td>Batas atas — "tidak lebih cepat dari"</td>
+     <td>"$\leq$"</td>
+     <td>$2n + 5 = O(n)$</td>
+    </tr>
+    <tr>
+     <td>$\Omega$</td>
+     <td>Big Omega</td>
+     <td>Batas bawah — "tidak lebih lambat dari"</td>
+     <td>"$\geq$"</td>
+     <td>$2n + 5 = \Omega(n)$</td>
+    </tr>
+    <tr>
+     <td>$\Theta$</td>
+     <td>Big Theta</td>
+     <td>Batas ketat — "sama dengan"</td>
+     <td>"$=$"</td>
+     <td>$2n + 5 = \Theta(n)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Analogi dengan perbandingan bilangan sangat membantu: jika $f(n) = O(g(n))$ — maka $f$ "$\leq$" $g$ (dalam pengertian asimtotik). Jika $f(n) = \Omega(g(n))$ — maka $f$ "$\geq$" $g$. Jika $f(n) = \Theta(g(n))$ — maka $f$ "$=$" $g$. Dan benar — jika $f(n) = \Theta(g(n))$ — maka $f(n) = O(g(n))$ dan $f(n) = \Omega(g(n))$ — sama seperti jika $a = b$ — maka $a \leq b$ dan $a \geq b$.</p>
+
+ <h3 class="lesson-subheading">D. Notasi Lain yang Perlu Diketahui</h3>
+ <p class="lesson-text">Selain ketiga notasi utama — ada beberapa notasi lain yang kadang muncul:</p>
+ <ul>
+  <li><strong>Little-o</strong> ($o$) — batas atas yang <em>tidak ketat</em>. $f(n) = o(g(n))$ berarti $f(n)$ tumbuh <em>jauh lebih lambat</em> dari $g(n)$ — seperti "$&lt;$" pada bilangan. Contoh: $n = o(n^2)$ — karena $n$ tumbuh jauh lebih lambat dari $n^2$.</li>
+  <li><strong>Little-omega</strong> ($\omega$) — batas bawah yang <em>tidak ketat</em>. $f(n) = \omega(g(n))$ berarti $f(n)$ tumbuh <em>jauh lebih cepat</em> dari $g(n)$ — seperti "$&gt;$" pada bilangan. Contoh: $n^2 = \omega(n)$.</li>
+ </ul>
+ <p class="lesson-text">Dalam praktik — tiga notasi utama ($O$, $\Omega$, $\Theta$) sudah cukup untuk sebagian besar kebutuhan analisis algoritma. Little-o dan little-omega jarang digunakan — tetapi berguna untuk menyatakan "tumbuh jauh lebih cepat" atau "tumbuh jauh lebih lambat".</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Aturan-Aturan Penyederhanaan</h2>
+ <p class="lesson-text">Salah satu keindahan notasi Big O adalah <strong>kesederhanaannya</strong> — kita bisa mengabaikan banyak detail — dan hanya mempertahankan <em>perilaku pertumbuhan yang dominan</em>. Untuk itu — ada beberapa aturan penyederhanaan yang perlu dipahami:</p>
+
+ <h3 class="lesson-subheading">A. Aturan 1: Abaikan Konstanta</h3>
+ <p class="lesson-text">Konstanta pengali — seperti $2$, $5$, $100$ — <strong>diabaikan</strong>. Alasannya: konstanta tidak mempengaruhi <em>orde pertumbuhan</em>. Baik $n$ maupun $2n$ atau $100n$ — semuanya tumbuh secara <em>linear</em> — dan untuk $n$ yang cukup besar — perbedaan konstanta menjadi tidak signifikan.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Fungsi</th>
+     <th>Setelah Penyederhanaan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>$5n$</td>
+     <td>$O(n)$</td>
+    </tr>
+    <tr>
+     <td>$1000n$</td>
+     <td>$O(n)$</td>
+    </tr>
+    <tr>
+     <td>$3n^2$</td>
+     <td>$O(n^2)$</td>
+    </tr>
+    <tr>
+     <td>$0{,}5n \log n$</td>
+     <td>$O(n \log n)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa aturan ini <strong>hanya berlaku untuk Big O</strong> — ketika kita menyatakan <em>kelas pertumbuhan</em>. Konstanta tetap penting dalam praktik — misalnya — algoritma dengan $100n$ akan lebih lambat dari algoritma dengan $2n$ untuk <em>ukuran masukan yang sama</em>. Tetapi dalam analisis Big O — keduanya sama-sama $O(n)$ — karena untuk $n$ yang sangat besar — perbedaan konstanta menjadi tidak berarti.</p>
+
+ <h3 class="lesson-subheading">B. Aturan 2: Abaikan Suku-Suku yang Lebih Kecil</h3>
+ <p class="lesson-text">Jika sebuah fungsi adalah penjumlahan dari beberapa suku — kita <strong>hanya mempertahankan suku yang tumbuh paling cepat</strong> — dan mengabaikan suku-suku lain. Alasannya: untuk $n$ yang besar — suku yang tumbuh paling cepat akan <em>mendominasi</em> — suku-suku lain menjadi tidak signifikan.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Fungsi</th>
+     <th>Setelah Penyederhanaan</th>
+     <th>Alasan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>$n^2 + 3n + 5$</td>
+     <td>$O(n^2)$</td>
+     <td>$n^2$ tumbuh lebih cepat dari $n$ dan konstanta</td>
+    </tr>
+    <tr>
+     <td>$2n^3 + n^2 + 100$</td>
+     <td>$O(n^3)$</td>
+     <td>$n^3$ tumbuh lebih cepat dari $n^2$ dan konstanta</td>
+    </tr>
+    <tr>
+     <td>$n \log n + n$</td>
+     <td>$O(n \log n)$</td>
+     <td>$n \log n$ tumbuh lebih cepat dari $n$</td>
+    </tr>
+    <tr>
+     <td>$5n + 1000$</td>
+     <td>$O(n)$</td>
+     <td>$n$ tumbuh lebih cepat dari konstanta</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Aturan ini sering disebut <strong>aturan dominansi</strong> — suku yang paling dominan (yang tumbuh paling cepat) menentukan kelas Big O — suku-suku lain "tenggelam" saat $n$ menjadi besar.</p>
+
+ <h3 class="lesson-subheading">C. Aturan 3: Perkalian Konstanta Tidak Mengubah Kelas</h3>
+ <p class="lesson-text">Jika sebuah fungsi dikalikan dengan konstanta — kelas Big O-nya <strong>tidak berubah</strong>:</p>
+ <p class="lesson-text" style="text-align: center;">$O(c \cdot f(n)) = O(f(n))$ — untuk konstanta $c &gt; 0$</p>
+ <p class="lesson-text">Ini berarti: $O(5n^2) = O(n^2)$ — $O(100 \log n) = O(\log n)$ — dan seterusnya. Aturan ini <em>mengikuti</em> dari aturan 1 — tetapi penting untuk dinyatakan secara eksplisit — karena sering digunakan dalam analisis.</p>
+
+ <h3 class="lesson-subheading">D. Aturan 4: Penjumlahan Dua Kelas</h3>
+ <p class="lesson-text">Jika kita menjumlahkan dua fungsi — $O(f(n)) + O(g(n))$ — hasilnya adalah <strong>kelas yang lebih besar</strong> di antara keduanya:</p>
+ <p class="lesson-text" style="text-align: center;">$O(f(n)) + O(g(n)) = O(\max(f(n), g(n)))$</p>
+ <p class="lesson-text">Contoh: $O(n) + O(n^2) = O(n^2)$ — karena $n^2$ tumbuh lebih cepat dari $n$. $O(n \log n) + O(n) = O(n \log n)$. Aturan ini <em>konsisten</em> dengan aturan dominansi — suku yang lebih besar "menelan" suku yang lebih kecil.</p>
+
+ <h3 class="lesson-subheading">E. Aturan 5: Perkalian Dua Kelas</h3>
+ <p class="lesson-text">Jika kita mengalikan dua fungsi — $O(f(n)) \cdot O(g(n))$ — hasilnya adalah <strong>perkalian</strong> dari keduanya:</p>
+ <p class="lesson-text" style="text-align: center;">$O(f(n)) \cdot O(g(n)) = O(f(n) \cdot g(n))$</p>
+ <p class="lesson-text">Contoh: $O(n) \cdot O(\log n) = O(n \log n)$. $O(n) \cdot O(n) = O(n^2)$. Aturan ini berguna ketika kita menganalisis <em>loop bersarang</em> — loop luar $O(n)$ dan loop dalam $O(n)$ — totalnya $O(n \cdot n) = O(n^2)$.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Kelas-Kelas Kompleksitas Umum</h2>
+ <p class="lesson-text">Ada beberapa kelas pertumbuhan yang sering muncul dalam analisis algoritma — yang perlu dikenali agar bisa dengan cepat memahami kompleksitas sebuah algoritma. Berikut urutannya — dari yang <em>paling efisien</em> ke yang <em>paling tidak efisien</em>:</p>
+
+ <h3 class="lesson-subheading">A. O(1) — Konstan</h3>
+ <p class="lesson-text"><strong>$O(1)$</strong> — disebut <em>konstan</em> — berarti waktu yang diperlukan <strong>tidak bergantung pada ukuran masukan</strong>. Operasi apapun — yang selalu memerlukan waktu yang sama — terlepas dari seberapa besar data yang diproses — adalah $O(1)$.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Akses array berdasarkan indeks</strong> — <code>arr[5]</code> — mengambil elemen kelima — memerlukan waktu yang sama — tidak peduli apakah array berisi 10 atau 10 juta elemen.</li>
+  <li><strong>Operasi aritmetika</strong> — penambahan, pengurangan, perkalian, pembagian — pada bilangan dengan ukuran tetap.</li>
+  <li><strong>Operasi push dan pop pada stack</strong> — menambah atau menghapus elemen di puncak stack.</li>
+  <li><strong>Pemeriksaan kondisi sederhana</strong> — <code>if (x &gt; 0)</code>.</li>
+ </ul>
+ <p class="lesson-text">$O(1)$ adalah kompleksitas <strong>terbaik</strong> — algoritma dengan $O(1)$ akan selalu cepat — tidak peduli seberapa besar data yang diproses.</p>
+
+ <h3 class="lesson-subheading">B. O(log n) — Logaritmik</h3>
+ <p class="lesson-text"><strong>$O(\log n)$</strong> — disebut <em>logaritmik</em> — berarti waktu yang diperlukan tumbuh <strong>sangat lambat</strong> — sebanding dengan logaritma dari ukuran masukan. Ini adalah kompleksitas yang sangat efisien — karena logaritma tumbuh jauh lebih lambat dari linear.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Binary search</strong> — mencari elemen dalam array terurut — dengan membagi ruang pencarian menjadi dua di setiap langkah.</li>
+  <li><strong>Operasi pada balanced BST</strong> — pencarian, penyisipan, penghapusan — pada binary search tree yang seimbang.</li>
+  <li><strong>Operasi pada heap</strong> — <code>insert</code> dan <code>extract-min</code> — pada heap dengan n elemen.</li>
+ </ul>
+ <p class="lesson-text">Untuk memahami betapa lambatnya pertumbuhan logaritmik: $\log_2(1.000.000) \approx 20$ — artinya algoritma $O(\log n)$ untuk satu juta elemen hanya memerlukan sekitar 20 langkah. Bahkan untuk satu miliar elemen — hanya sekitar 30 langkah. Inilah mengapa binary search — dan struktur data berbasis pohon — sangat efisien.</p>
+
+ <h3 class="lesson-subheading">C. O(n) — Linear</h3>
+ <p class="lesson-text"><strong>$O(n)$</strong> — disebut <em>linear</em> — berarti waktu yang diperlukan tumbuh <strong>sebanding dengan ukuran masukan</strong>. Jika ukuran masukan berlipat dua — waktu yang diperlukan juga berlipat dua.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Linear search</strong> — mencari elemen dalam array yang tidak terurut — dengan memeriksa setiap elemen satu per satu.</li>
+  <li><strong>Iterasi array</strong> — menjumlahkan semua elemen — mencari nilai maksimum — mencetak semua elemen.</li>
+  <li><strong>Operasi pada linked list</strong> — traversal — mencari elemen.</li>
+  <li><strong>Menghitung panjang string</strong> — memeriksa setiap karakter.</li>
+ </ul>
+ <p class="lesson-text">$O(n)$ sering dianggap kompleksitas yang <strong>wajar</strong> — banyak algoritma yang efisien adalah $O(n)$ atau lebih baik. Namun — untuk data yang sangat besar — $O(n)$ bisa menjadi lambat — terutama jika ada algoritma $O(\log n)$ atau $O(1)$ yang bisa menggantikannya.</p>
+
+ <h3 class="lesson-subheading">D. O(n log n) — Linearitmik</h3>
+ <p class="lesson-text"><strong>$O(n \log n)$</strong> — disebut <em>linearitmik</em> — berarti waktu yang diperlukan tumbuh <strong>sedikit lebih cepat dari linear</strong>. Ini adalah kompleksitas yang umum untuk algoritma pengurutan yang efisien.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Merge sort</strong> — algoritma pengurutan dengan divide and conquer.</li>
+  <li><strong>Heap sort</strong> — algoritma pengurutan menggunakan heap.</li>
+  <li><strong>Quick sort</strong> — dalam kasus rata-rata.</li>
+  <li><strong>Beberapa operasi pada BST</strong> — traversal — pencarian semua elemen.</li>
+ </ul>
+ <p class="lesson-text">$O(n \log n)$ adalah kompleksitas yang <strong>sangat baik</strong> untuk pengurutan — dan sering dianggap sebagai "batas bawah" untuk algoritma pengurutan berbasis perbandingan. Untuk data berukuran satu juta — $O(n \log n)$ memerlukan sekitar 20 juta operasi — yang masih bisa diselesaikan dalam beberapa detik pada komputer modern.</p>
+
+ <h3 class="lesson-subheading">E. O(n²) — Kuadratik</h3>
+ <p class="lesson-text"><strong>$O(n^2)$</strong> — disebut <em>kuadratik</em> — berarti waktu yang diperlukan tumbuh <strong>sebanding dengan kuadrat ukuran masukan</strong>. Jika ukuran masukan berlipat dua — waktu yang diperlukan berlipat <em>empat</em>.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Bubble sort</strong>, <strong>insertion sort</strong>, <strong>selection sort</strong> — algoritma pengurutan sederhana.</li>
+  <li><strong>Loop bersarang</strong> — loop di dalam loop — misalnya untuk memeriksa semua pasangan elemen.</li>
+  <li><strong>Matrix multiplication</strong> — algoritma naif — tiga loop bersarang.</li>
+  <li><strong>Pencarian pasangan dengan jumlah tertentu</strong> — dalam array — dengan memeriksa semua pasangan.</li>
+ </ul>
+ <p class="lesson-text">$O(n^2)$ bisa menjadi <strong>sangat lambat</strong> untuk data yang besar. Untuk $n = 1.000$ — sekitar satu juta operasi — masih bisa diterima. Tetapi untuk $n = 100.000$ — sekitar sepuluh miliar operasi — yang bisa memerlukan waktu berjam-jam. Karena itu — algoritma $O(n^2)$ sebaiknya dihindari untuk data yang besar — jika ada algoritma yang lebih efisien.</p>
+
+ <h3 class="lesson-subheading">F. O(n³) — Kubik</h3>
+ <p class="lesson-text"><strong>$O(n^3)$</strong> — disebut <em>kubik</em> — berarti waktu yang diperlukan tumbuh <strong>sebanding dengan kubus ukuran masukan</strong>. Jika ukuran masukan berlipat dua — waktu yang diperlukan berlipat <em>delapan</em>.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Matrix multiplication</strong> — algoritma naif — tiga loop bersarang.</li>
+  <li><strong>Beberapa algoritma graph</strong> — seperti Floyd-Warshall untuk all-pairs shortest path.</li>
+  <li><strong>Pencarian triplet</strong> — dalam array — yang memenuhi kondisi tertentu.</li>
+ </ul>
+ <p class="lesson-text">$O(n^3)$ sudah <strong>sangat lambat</strong> — bahkan untuk data berukuran sedang — misalnya $n = 1.000$ — memerlukan satu miliar operasi. Algoritma $O(n^3)$ sebaiknya dihindari — kecuali untuk data yang sangat kecil — atau jika memang tidak ada algoritma yang lebih efisien.</p>
+
+ <h3 class="lesson-subheading">G. O(2ⁿ) — Eksponensial</h3>
+ <p class="lesson-text"><strong>$O(2^n)$</strong> — disebut <em>eksponensial</em> — berarti waktu yang diperlukan tumbuh <strong>sangat cepat</strong> — berlipat dua setiap kali ukuran masukan bertambah satu. Ini adalah kompleksitas yang <strong>sangat tidak efisien</strong> — dan biasanya hanya cocok untuk data yang sangat kecil.</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Brute-force solusi Traveling Salesman Problem</strong> — memeriksa semua kemungkinan rute.</li>
+  <li><strong>Pencarian semua subset</strong> — dari sebuah himpunan.</li>
+  <li><strong>Fibonacci rekursif naif</strong> — tanpa memoization.</li>
+  <li><strong>Menara Hanoi</strong> — untuk n cakram.</li>
+ </ul>
+ <p class="lesson-text">Untuk $n = 30$ — $2^{30} \approx 10^9$ — satu miliar operasi. Untuk $n = 100$ — $2^{100} \approx 10^{30}$ — jumlah operasi yang jauh melebihi jumlah atom di alam semesta. Algoritma eksponensial <strong>hanya berguna untuk data yang sangat kecil</strong> — dan biasanya perlu digantikan dengan algoritma yang lebih efisien — atau dengan pendekatan aproksimasi.</p>
+
+ <h3 class="lesson-subheading">H. O(n!) — Faktorial</h3>
+ <p class="lesson-text"><strong>$O(n!)$</strong> — disebut <em>faktorial</em> — berarti waktu yang diperlukan tumbuh <strong>lebih cepat dari eksponensial</strong>. Ini adalah kompleksitas yang <strong>paling tidak efisien</strong> — dan biasanya hanya cocok untuk data yang sangat kecil ($n \leq 10$).</p>
+ <p class="lesson-text">Contoh:</p>
+ <ul>
+  <li><strong>Brute-force solusi Traveling Salesman Problem</strong> — dengan memeriksa semua permutasi rute.</li>
+  <li><strong>Menghasilkan semua permutasi</strong> dari sebuah himpunan.</li>
+  <li><strong>Beberapa algoritma kombinatorial</strong> — yang memeriksa semua kemungkinan susunan.</li>
+ </ul>
+ <p class="lesson-text">Untuk $n = 10$ — $10! = 3.628.800$ — sekitar 3,6 juta operasi — masih bisa diterima. Untuk $n = 20$ — $20! \approx 2,4 \times 10^{18}$ — yang memerlukan waktu <em>jauh lebih lama dari usia alam semesta</em>. Algoritma faktorial <strong>hanya berguna untuk data yang sangat kecil</strong> — biasanya untuk $n$ kurang dari 15.</p>
+
+ <h3 class="lesson-subheading">I. Tabel Perbandingan</h3>
+ <p class="lesson-text">Untuk memahami perbedaan antar kelas — perhatikan tabel berikut — yang menunjukkan perkiraan jumlah operasi untuk berbagai ukuran masukan:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kompleksitas</th>
+     <th>$n = 10$</th>
+     <th>$n = 100$</th>
+     <th>$n = 1.000$</th>
+     <th>$n = 1.000.000$</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>$O(1)$</td>
+     <td>1</td>
+     <td>1</td>
+     <td>1</td>
+     <td>1</td>
+    </tr>
+    <tr>
+     <td>$O(\log n)$</td>
+     <td>3</td>
+     <td>7</td>
+     <td>10</td>
+     <td>20</td>
+    </tr>
+    <tr>
+     <td>$O(n)$</td>
+     <td>10</td>
+     <td>100</td>
+     <td>1.000</td>
+     <td>1.000.000</td>
+    </tr>
+    <tr>
+     <td>$O(n \log n)$</td>
+     <td>33</td>
+     <td>664</td>
+     <td>9.966</td>
+     <td>19.931.568</td>
+    </tr>
+    <tr>
+     <td>$O(n^2)$</td>
+     <td>100</td>
+     <td>10.000</td>
+     <td>1.000.000</td>
+     <td>1.000.000.000.000</td>
+    </tr>
+    <tr>
+     <td>$O(n^3)$</td>
+     <td>1.000</td>
+     <td>1.000.000</td>
+     <td>1.000.000.000</td>
+     <td>$10^{18}$</td>
+    </tr>
+    <tr>
+     <td>$O(2^n)$</td>
+     <td>1.024</td>
+     <td>$1{,}27 \times 10^{30}$</td>
+     <td>$1{,}07 \times 10^{301}$</td>
+     <td>$\approx 10^{301.030}$</td>
+    </tr>
+    <tr>
+     <td>$O(n!)$</td>
+     <td>3.628.800</td>
+     <td>$\approx 9{,}3 \times 10^{157}$</td>
+     <td>$\approx 4 \times 10^{2.567}$</td>
+     <td>$\approx 10^{5.565.708}$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa untuk $n = 1.000.000$ — $O(\log n)$ hanya memerlukan 20 operasi — sementara $O(n^2)$ memerlukan satu triliun operasi — dan $O(2^n)$ memerlukan jumlah yang <em>tidak bisa dibayangkan</em>. <strong>Perbedaan antar kelas pertumbuhan menjadi semakin dramatis seiring bertambahnya ukuran masukan</strong> — dan inilah mengapa analisis Big O sangat penting.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Cara Menganalisis Kompleksitas Kode</h2>
+ <p class="lesson-text">Salah satu keterampilan paling berguna dalam pemrograman adalah bisa <strong>membaca kode</strong> — dan <strong>menentukan kompleksitas Big O-nya</strong> — dengan cepat. Berikut adalah panduan sistematis:</p>
+
+ <h3 class="lesson-subheading">A. Operasi Konstan — O(1)</h3>
+ <p class="lesson-text">Operasi yang <strong>tidak bergantung pada ukuran masukan</strong> — seperti penugasan, aritmetika, perbandingan, akses array berdasarkan indeks — adalah $O(1)$.</p>
+ <pre><code class="language-python">def contoh_konstan(arr):
+    x = arr[0]        # O(1) - akses array
+    y = arr[-1]       # O(1) - akses array
+    return x + y      # O(1) - penjumlahan</code></pre>
+ <p class="lesson-text">Total: $O(1)$ — semua operasi konstan — tidak ada loop — tidak ada rekursi.</p>
+
+ <h3 class="lesson-subheading">B. Loop Sederhana — O(n)</h3>
+ <p class="lesson-text">Loop yang <strong>iterasinya sebanding dengan ukuran masukan</strong> — dan di dalamnya hanya ada operasi konstan — adalah $O(n)$.</p>
+ <pre><code class="language-python">def contoh_linear(arr):
+    total = 0
+    for x in arr:     # loop n kali
+        total += x    # O(1) per iterasi
+    return total</code></pre>
+ <p class="lesson-text">Total: $O(n)$ — loop berjalan n kali — masing-masing $O(1)$ — sehingga totalnya $O(n)$.</p>
+
+ <h3 class="lesson-subheading">C. Loop Bersarang — O(n²), O(n³), dst.</h3>
+ <p class="lesson-text">Jika ada <strong>loop di dalam loop</strong> — dan masing-masing loop berjalan sebanding dengan ukuran masukan — kompleksitasnya adalah <strong>perkalian</strong> dari kompleksitas masing-masing loop.</p>
+ <pre><code class="language-python">def contoh_kuadratik(arr):
+    n = len(arr)
+    total = 0
+    for i in range(n):        # loop luar n kali
+        for j in range(n):    # loop dalam n kali
+            total += arr[i] * arr[j]   # O(1)
+    return total</code></pre>
+ <p class="lesson-text">Total: $O(n \cdot n) = O(n^2)$ — loop luar n kali — loop dalam n kali — masing-masing $O(1)$ — sehingga totalnya $O(n^2)$.</p>
+ <p class="lesson-text">Perhatikan bahwa jika loop dalam berjalan <em>sebanyak i</em> — bukan <em>n</em> — maka totalnya adalah $\sum_{i=1}^{n} i = \frac{n(n+1)}{2} = O(n^2)$ — tetap $O(n^2)$. Konstanta $\frac{1}{2}$ diabaikan.</p>
+
+ <h3 class="lesson-subheading">D. Loop dengan Pembagian — O(log n)</h3>
+ <p class="lesson-text">Jika dalam loop — ukuran masukan <strong>dibagi dua</strong> di setiap iterasi — maka kompleksitasnya adalah $O(\log n)$ — karena loop akan berhenti setelah $\log_2 n$ iterasi.</p>
+ <pre><code class="language-python">def contoh_logaritmik(n):
+    hasil = 0
+    while n &gt; 1:
+        n = n // 2         # bagi dua setiap iterasi
+        hasil += 1
+    return hasil</code></pre>
+ <p class="lesson-text">Total: $O(\log n)$ — setiap iterasi membagi $n$ dengan 2 — sehingga loop berjalan sekitar $\log_2 n$ kali. Untuk $n = 1.000.000$ — sekitar 20 iterasi.</p>
+
+ <h3 class="lesson-subheading">E. Divide and Conquer — Seringkali O(n log n)</h3>
+ <p class="lesson-text">Algoritma <strong>divide and conquer</strong> — seperti merge sort — membagi masalah menjadi dua submasalah berukuran setengah — menyelesaikan masing-masing — dan menggabungkan hasilnya. Jika penggabungan memerlukan $O(n)$ — dan kedalaman rekursi adalah $O(\log n)$ — maka totalnya adalah $O(n \log n)$.</p>
+ <pre><code class="language-python">def merge_sort(arr):
+    if len(arr) &lt;= 1:
+        return arr
+    mid = len(arr) // 2
+    kiri = merge_sort(arr[:mid])      # rekursi pada setengah
+    kanan = merge_sort(arr[mid:])     # rekursi pada setengah
+    return merge(kiri, kanan)         # O(n) untuk menggabungkan
+
+def merge(kiri, kanan):
+    hasil = []
+    i = j = 0
+    while i &lt; len(kiri) and j &lt; len(kanan):
+        if kiri[i] &lt;= kanan[j]:
+            hasil.append(kiri[i])
+            i += 1
+        else:
+            hasil.append(kanan[j])
+            j += 1
+    hasil.extend(kiri[i:])
+    hasil.extend(kanan[j:])
+    return hasil</code></pre>
+ <p class="lesson-text">Total: $O(n \log n)$ — rekursi memiliki kedalaman $\log n$ (karena setiap level membagi dua) — dan setiap level melakukan $O(n)$ pekerjaan (untuk merge) — sehingga totalnya $O(n \log n)$.</p>
+
+ <h3 class="lesson-subheading">F. Rekursi — Tergantung pada Pola</h3>
+ <p class="lesson-text">Untuk fungsi rekursif — kompleksitasnya <strong>bergantung pada pola rekursinya</strong>:</p>
+ <ul>
+  <li><strong>Rekursi linear</strong> — satu panggilan rekursif per pemanggilan — biasanya $O(n)$ (misalnya faktorial).</li>
+  <li><strong>Rekursi bercabang</strong> — dua atau lebih panggilan rekursif per pemanggilan — bisa menjadi $O(2^n)$ (misalnya Fibonacci naif).</li>
+  <li><strong>Rekursi divide and conquer</strong> — dua panggilan rekursif pada setengah — biasanya $O(n \log n)$ (misalnya merge sort).</li>
+ </ul>
+ <pre><code class="language-python">def fibonacci_naif(n):
+    if n &lt;= 1:
+        return n
+    return fibonacci_naif(n - 1) + fibonacci_naif(n - 2)
+    # Setiap panggilan bercabang menjadi dua -&gt; O(2^n)</code></pre>
+ <p class="lesson-text">Fibonacci naif adalah $O(2^n)$ — karena setiap panggilan bercabang menjadi dua — dan kedalaman rekursi adalah $n$ — sehingga total panggilan sekitar $2^n$. Bandingkan dengan versi iteratif — yang $O(n)$ — atau versi dengan memoization — yang juga $O(n)$.</p>
+
+ <h3 class="lesson-subheading">G. Panduan Praktis</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Pola Kode</th>
+     <th>Kompleksitas</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Operasi tunggal — penugasan, aritmetika, akses array</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td>Satu loop — iterasi $n$ kali</td>
+     <td>$O(n)$</td>
+    </tr>
+    <tr>
+     <td>Dua loop bersarang — masing-masing $n$ kali</td>
+     <td>$O(n^2)$</td>
+    </tr>
+    <tr>
+     <td>Tiga loop bersarang — masing-masing $n$ kali</td>
+     <td>$O(n^3)$</td>
+    </tr>
+    <tr>
+     <td>Loop yang membagi dua ukuran masukan setiap iterasi</td>
+     <td>$O(\log n)$</td>
+    </tr>
+    <tr>
+     <td>Dua loop berurutan — masing-masing $n$ kali</td>
+     <td>$O(n)$ — bukan $O(n^2)$ — karena berurutan, bukan bersarang</td>
+    </tr>
+    <tr>
+     <td>Rekursi linear — satu panggilan rekursif</td>
+     <td>$O(n)$</td>
+    </tr>
+    <tr>
+     <td>Rekursi bercabang — dua panggilan rekursif</td>
+     <td>$O(2^n)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan perbedaan antara <strong>loop bersarang</strong> dan <strong>loop berurutan</strong>. Dua loop berurutan — masing-masing $n$ kali — totalnya adalah $O(n + n) = O(n)$ — bukan $O(n^2)$. Loop bersarang — loop di dalam loop — totalnya adalah $O(n \cdot n) = O(n^2)$. Ini adalah perbedaan yang sering menjadi jebakan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Analisis Kasus: Best, Average, dan Worst</h2>
+ <p class="lesson-text">Seringkali — kompleksitas sebuah algoritma <strong>berbeda-beda</strong> tergantung pada <em>masukan spesifik</em> — bahkan untuk ukuran masukan yang sama. Misalnya: algoritma quick sort bisa sangat cepat untuk beberapa masukan — tetapi sangat lambat untuk masukan lain. Karena itu — analisis kompleksitas biasanya mempertimbangkan <strong>tiga kasus</strong>:</p>
+
+ <h3 class="lesson-subheading">A. Best Case</h3>
+ <p class="lesson-text"><strong>Best case</strong> adalah kasus <strong>terbaik</strong> — yaitu: kompleksitas pada masukan yang "paling menguntungkan". Misalnya — untuk linear search — best case adalah ketika elemen yang dicari ada di posisi <em>pertama</em> — sehingga hanya memerlukan $O(1)$ waktu.</p>
+ <p class="lesson-text">Best case sering dianggap <strong>kurang berguna</strong> — karena hanya berlaku untuk kasus yang sangat khusus — dan tidak mencerminkan kinerja algoritma dalam praktik. Namun — best case berguna untuk memahami <strong>batas bawah</strong> dari algoritma — yaitu: "seberapa cepat algoritma <em>bisa</em> berjalan — dalam kasus terbaik".</p>
+
+ <h3 class="lesson-subheading">B. Worst Case</h3>
+ <p class="lesson-text"><strong>Worst case</strong> adalah kasus <strong>terburuk</strong> — yaitu: kompleksitas pada masukan yang "paling tidak menguntungkan". Untuk linear search — worst case adalah ketika elemen yang dicari ada di posisi <em>terakhir</em> — atau <em>tidak ada sama sekali</em> — sehingga memerlukan $O(n)$ waktu.</p>
+ <p class="lesson-text">Worst case <strong>paling sering digunakan</strong> dalam analisis kompleksitas — karena memberikan <strong>jaminan</strong> tentang kinerja algoritma: "algoritma ini <em>tidak akan</em> memerlukan waktu lebih dari $O(g(n))$ — apa pun masukannya". Jaminan ini penting untuk aplikasi yang memiliki batasan waktu — seperti sistem <em>real-time</em> — atau sistem yang melayani banyak pengguna.</p>
+
+ <h3 class="lesson-subheading">C. Average Case</h3>
+ <p class="lesson-text"><strong>Average case</strong> adalah kasus <strong>rata-rata</strong> — yaitu: kompleksitas pada masukan yang "khas" — berdasarkan <em>distribusi probabilitas</em> dari masukan yang mungkin. Untuk linear search — dengan asumsi elemen yang dicari ada — dan terdistribusi secara seragam — average case adalah $O(n)$ — karena rata-rata separuh elemen diperiksa.</p>
+ <p class="lesson-text">Average case <strong>lebih realistis</strong> daripada best case maupun worst case — tetapi <strong>lebih sulit dihitung</strong> — karena memerlukan asumsi tentang distribusi masukan. Untuk beberapa algoritma — seperti quick sort — average case adalah $O(n \log n)$ — tetapi worst case adalah $O(n^2)$. Karena itu — dalam praktik — quick sort menggunakan teknik seperti <em>pivot acak</em> — untuk menghindari worst case — dan memastikan kinerja yang dekat dengan average case.</p>
+
+ <h3 class="lesson-subheading">D. Tabel Ringkasan</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Algoritma</th>
+     <th>Best</th>
+     <th>Average</th>
+     <th>Worst</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Linear search</td>
+     <td>$O(1)$</td>
+     <td>$O(n)$</td>
+     <td>$O(n)$</td>
+    </tr>
+    <tr>
+     <td>Binary search</td>
+     <td>$O(1)$</td>
+     <td>$O(\log n)$</td>
+     <td>$O(\log n)$</td>
+    </tr>
+    <tr>
+     <td>Bubble sort</td>
+     <td>$O(n)$</td>
+     <td>$O(n^2)$</td>
+     <td>$O(n^2)$</td>
+    </tr>
+    <tr>
+     <td>Insertion sort</td>
+     <td>$O(n)$</td>
+     <td>$O(n^2)$</td>
+     <td>$O(n^2)$</td>
+    </tr>
+    <tr>
+     <td>Merge sort</td>
+     <td>$O(n \log n)$</td>
+     <td>$O(n \log n)$</td>
+     <td>$O(n \log n)$</td>
+    </tr>
+    <tr>
+     <td>Quick sort</td>
+     <td>$O(n \log n)$</td>
+     <td>$O(n \log n)$</td>
+     <td>$O(n^2)$</td>
+    </tr>
+    <tr>
+     <td>Heap sort</td>
+     <td>$O(n \log n)$</td>
+     <td>$O(n \log n)$</td>
+     <td>$O(n \log n)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>merge sort</strong> dan <strong>heap sort</strong> memiliki kompleksitas yang <em>sama</em> di semua kasus — $O(n \log n)$ — sehingga keduanya memberikan jaminan yang kuat. Sementara <strong>quick sort</strong> — meskipun average case-nya $O(n \log n)$ — worst case-nya $O(n^2)$ — sehingga perlu teknik tambahan (seperti pivot acak) untuk menghindari worst case.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira Big O adalah "waktu yang sebenarnya".</strong> Big O <em>bukanlah</em> waktu yang sebenarnya — melainkan <em>orde pertumbuhan</em> — yaitu: bagaimana waktu tumbuh seiring bertambahnya ukuran masukan. Algoritma $O(n)$ bisa jadi lebih lambat daripada algoritma $O(n^2)$ untuk ukuran masukan yang kecil — karena konstanta — tetapi untuk ukuran masukan yang besar — $O(n)$ akan jauh lebih cepat.</li>
+  <li><strong>Mengira konstanta tidak penting.</strong> Dalam analisis Big O — konstanta memang diabaikan — karena yang penting adalah <em>laju pertumbuhan</em> untuk ukuran masukan yang besar. Namun — dalam praktik — untuk ukuran masukan yang kecil atau sedang — konstanta bisa sangat penting. Algoritma $O(n)$ dengan konstanta $1000$ ($1000n$) bisa lebih lambat daripada algoritma $O(n^2)$ dengan konstanta $0{,}01$ ($0{,}01n^2$) — untuk ukuran masukan yang kecil.</li>
+  <li><strong>Mengira Big O hanya tentang waktu.</strong> Big O bisa digunakan untuk menyatakan kompleksitas <em>waktu</em> — tetapi juga untuk menyatakan kompleksitas <em>ruang</em> — atau <em>ukuran sumber daya lain</em>. Misalnya: "algoritma ini memerlukan ruang $O(n)$" — yang berarti: jumlah memori yang diperlukan tumbuh sebanding dengan ukuran masukan.</li>
+  <li><strong>Mengira Big O selalu berarti "kasus terburuk".</strong> Big O adalah <em>batas atas</em> — tetapi bisa digunakan untuk menyatakan batas atas dalam <em>kasus apa pun</em> — best, average, atau worst. Misalnya: "quick sort adalah $O(n \log n)$ dalam kasus rata-rata" — pernyataan ini benar — karena rata-rata kompleksitas quick sort adalah $O(n \log n)$. Namun — ketika kita mengatakan "quick sort adalah $O(n^2)$" — ini juga benar — dalam pengertian kasus terburuk. Yang penting adalah: <strong>selalu sebutkan kasusnya</strong> — atau — jika tidak disebutkan — biasanya yang dimaksud adalah kasus terburuk.</li>
+  <li><strong>Mengira $O(n)$ selalu lebih baik dari $O(n^2)$.</strong> Untuk ukuran masukan yang <em>sangat kecil</em> — misalnya $n = 5$ — algoritma $O(n^2)$ dengan konstanta kecil bisa lebih cepat daripada algoritma $O(n)$ dengan konstanta besar. Big O memberi kita gambaran tentang <em>perilaku jangka panjang</em> — bukan tentang kinerja untuk ukuran masukan spesifik. Dalam praktik — kita perlu mempertimbangkan <em>ukuran masukan yang diharapkan</em> — bukan hanya kelas Big O.</li>
+  <li><strong>Mengira $O(2n) = O(n)$ berarti keduanya benar-benar sama.</strong> $O(2n) = O(n)$ berarti: keduanya berada dalam <em>kelas pertumbuhan yang sama</em> — yaitu: keduanya tumbuh secara linear. Tetapi algoritma dengan $2n$ operasi jelas lebih lambat daripada algoritma dengan $n$ operasi — untuk ukuran masukan yang sama. Notasi Big O <em>mengabaikan</em> perbedaan konstanta — karena untuk ukuran masukan yang besar — perbedaan itu menjadi tidak signifikan — tetapi untuk ukuran masukan yang kecil — perbedaan itu bisa penting.</li>
+  <li><strong>Mengira semua operasi dalam loop adalah O(1).</strong> Operasi di dalam loop mungkin <em>bukan</em> $O(1)$ — misalnya: jika operasi tersebut adalah <em>pemanggilan fungsi</em> yang kompleks — atau <em>operasi pada struktur data</em> yang tidak konstan. Misalnya: loop $n$ kali — dan di dalamnya ada <em>pencarian dalam array</em> — yang $O(n)$ — maka totalnya adalah $O(n^2)$ — bukan $O(n)$. Selalu periksa kompleksitas operasi di dalam loop.</li>
+  <li><strong>Mengira Big O adalah "batas yang tepat".</strong> Big O adalah <em>batas atas</em> — bukan batas yang tepat. Algoritma $O(n^2)$ bisa jadi sebenarnya $O(n)$ — jika analisis kita terlalu longgar — tetapi pernyataan "$O(n^2)$" tetap <em>benar</em> — karena $O(n) \subseteq O(n^2)$. Untuk menyatakan batas yang <em>tepat</em> — kita perlu menggunakan Big Theta ($\Theta$).</li>
+  <li><strong>Mengira "N" dalam "Big O" adalah jumlah elemen.</strong> Huruf "n" dalam Big O adalah <em>variabel</em> yang mewakili ukuran masukan — tetapi "ukuran" ini bisa berbeda-beda: jumlah elemen array, jumlah karakter string, jumlah simpul graph, jumlah bit bilangan, dan sebagainya. Yang penting adalah: <strong>n harus didefinisikan dengan jelas</strong> — agar analisisnya bermakna.</li>
+  <li><strong>Mengira Big O hanya untuk algoritma.</strong> Big O juga bisa digunakan untuk <em>masalah</em> — bukan hanya untuk algoritma. Misalnya: "masalah pengurutan memiliki batas bawah $\Omega(n \log n)$" — yang berarti: tidak ada algoritma yang bisa menyelesaikan pengurutan lebih cepat dari $n \log n$ — dalam pengertian asimtotik. Ini adalah pernyataan tentang <em>masalah</em> — bukan tentang algoritma tertentu.</li>
+  <li><strong>Mengira analisis Big O selalu tepat.</strong> Analisis Big O adalah <strong>aproksimasi</strong> — bukan perhitungan yang tepat. Big O mengabaikan konstanta — dan seringkali kita hanya bisa menyatakan batas atas atau batas bawah — bukan nilai yang tepat. Ini adalah sifat dasar dari analisis asimtotik — yang tujuannya adalah memahami <em>perilaku pertumbuhan</em> — bukan waktu yang tepat.</li>
+  <li><strong>Mengira Big O adalah satu-satunya ukuran efisiensi.</strong> Big O adalah ukuran yang <strong>sangat berguna</strong> — tetapi bukan satu-satunya. Dalam praktik — kita juga perlu mempertimbangkan: <em>konstanta</em> — <em>pola akses memori</em> (cache locality) — <em>paralelisasi</em> — <em>kompleksitas implementasi</em> — dan <em>faktor-faktor lain</em>. Algoritma dengan Big O yang lebih baik belum tentu lebih cepat dalam praktik — jika konstanta-nya besar atau pola akses memorinya buruk.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Notasi Big O</strong> adalah alat matematis untuk menyatakan <em>orde pertumbuhan</em> dari waktu atau ruang yang diperlukan oleh sebuah algoritma — sebagai fungsi dari ukuran masukan.</li>
+  <li><strong>Notasi asimtotik diperlukan</strong> karena pengukuran waktu absolut tidak universal — bergantung pada perangkat keras, bahasa, dan ukuran masukan. Notasi asimtotik memberi ukuran yang <em>tidak bergantung</em> pada faktor-faktor tersebut.</li>
+  <li><strong>Big O ($O$)</strong> — batas atas — "$f(n)$ tumbuh tidak lebih cepat dari $g(n)$". Definisi formal: $\exists c &gt; 0, \exists n_0 &gt; 0 : \forall n \geq n_0 \implies |f(n)| \leq c \cdot |g(n)|$.</li>
+  <li><strong>Big Omega ($\Omega$)</strong> — batas bawah — "$f(n)$ tumbuh tidak lebih lambat dari $g(n)$".</li>
+  <li><strong>Big Theta ($\Theta$)</strong> — batas ketat — "$f(n)$ tumbuh sama dengan $g(n)$".</li>
+  <li><strong>Aturan penyederhanaan</strong>: abaikan konstanta; abaikan suku-suku yang lebih kecil (aturan dominansi); perkalian konstanta tidak mengubah kelas; penjumlahan dua kelas menghasilkan kelas yang lebih besar; perkalian dua kelas menghasilkan perkalian keduanya.</li>
+  <li><strong>Kelas-kelas kompleksitas umum</strong> — dari yang paling efisien ke yang paling tidak efisien:
+   <ul>
+    <li>$O(1)$ — konstan (akses array, operasi aritmetika)</li>
+    <li>$O(\log n)$ — logaritmik (binary search, operasi BST seimbang)</li>
+    <li>$O(n)$ — linear (linear search, iterasi array)</li>
+    <li>$O(n \log n)$ — linearitmik (merge sort, heap sort)</li>
+    <li>$O(n^2)$ — kuadratik (bubble sort, loop bersarang)</li>
+    <li>$O(n^3)$ — kubik (matrix multiplication naif)</li>
+    <li>$O(2^n)$ — eksponensial (Fibonacci naif, brute-force subset)</li>
+    <li>$O(n!)$ — faktorial (brute-force permutasi, TSP brute-force)</li>
+   </ul>
+  </li>
+  <li><strong>Cara menganalisis kode</strong>: operasi konstan = $O(1)$; satu loop = $O(n)$; loop bersarang = perkalian; loop yang membagi dua = $O(\log n)$; divide and conquer = seringkali $O(n \log n)$; rekursi bercabang = bisa $O(2^n)$.</li>
+  <li><strong>Analisis kasus</strong>: <strong>best case</strong> (masukan terbaik), <strong>worst case</strong> (masukan terburuk — paling sering digunakan untuk jaminan), <strong>average case</strong> (masukan rata-rata — paling realistis tetapi paling sulit dihitung).</li>
+  <li><strong>Big O bukan waktu yang sebenarnya</strong> — melainkan orde pertumbuhan. Konstanta diabaikan dalam Big O — tetapi bisa penting dalam praktik — untuk ukuran masukan yang kecil atau sedang.</li>
+  <li><strong>Big O bukan satu-satunya ukuran efisiensi</strong> — dalam praktik — kita juga perlu mempertimbangkan konstanta, pola akses memori, paralelisasi, dan kompleksitas implementasi.</li>
+  <li>Memahami Notasi Big O adalah <strong>keterampilan fundamental</strong> — yang memungkinkan kita membandingkan algoritma secara objektif — memprediksi skalabilitas — dan membuat keputusan yang <em>terukur</em> tentang pilihan algoritma dan struktur data.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Shortest Path: Dijkstra</title>
+ <meta name="description" content="Panduan lengkap algoritma Dijkstra untuk mencari shortest path: pengertian, syarat (bobot non-negatif), cara kerja dengan ilustrasi langkah demi langkah, implementasi dengan priority queue (heap) dan tanpa priority queue, kompleksitas waktu, perbandingan dengan Bellman-Ford dan BFS, penerapan nyata seperti GPS dan routing jaringan, serta kesalahan umum.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+ <script src="/assets/core/highlight.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Shortest Path: Dijkstra</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda menggunakan <strong>aplikasi peta</strong> — <em>seperti</em> Google Maps — <em>untuk</em> <strong>mencari jalur terpendek</strong> — <em>dari</em> <em>rumah</em> <em>Anda</em> <em>ke</em> <em>kantor</em> — <em>melalui</em> <strong>jaringan jalan</strong> <em>yang</em> <strong>rumit</strong>. <em>Setiap</em> <strong>persimpangan</strong> <em>adalah</em> <strong>simpul</strong> — <em>setiap</em> <strong>jalan</strong> <em>adalah</em> <strong>sisi</strong> — <em>dan</em> <strong>panjang</strong> <em>jalan</em> <em>atau</em> <strong>waktu</strong> <em>tempuh</em> <em>adalah</em> <strong>bobot</strong>. <em>Aplikasi</em> <em>peta</em> <em>harus</em> <strong>menemukan</strong> <strong>rute</strong> <em>dengan</em> <strong>total bobot minimum</strong> — <em>yaitu</em>: <strong>rute</strong> <em>tercepat</em> — <em>dalam</em> <strong>waktu</strong> <em>yang</em> <strong>sangat</strong> <strong>singkat</strong> — <em>yaitu</em>: <strong>milidetik</strong> — <em>meskipun</em> <strong>jaringan</strong> <em>jalan</em> <em>memiliki</em> <strong>jutaan</strong> <strong>simpul</strong>. <strong>Algoritma Dijkstra</strong> <em>adalah</em> <strong>salah</strong> <em>satu</em> <strong>algoritma</strong> <em>yang</em> <strong>memungkinkan</strong> <em>hal</em> <em>ini</em> — <em>dan</em> <em>telah</em> <em>menjadi</em> <strong>fondasi</strong> <em>dari</em> <strong>banyak</strong> <strong>sistem</strong> <em>nyata</em> <em>sejak</em> <strong>tahun</strong> 1956.</p>
+ <p class="lesson-text"><strong>Algoritma Dijkstra</strong> — <em>atau</em> <strong>Dijkstra's algorithm</strong> — <em>atau</em> <strong>algoritma Dijkstra</strong> — <em>adalah</em> <strong>algoritma</strong> <em>untuk</em> <strong>mencari jalur terpendek</strong> — <em>yaitu</em>: <strong>shortest path</strong> — <em>dari</em> <strong>satu simpul</strong> <em>awal</em> — <em>yaitu</em>: <strong>source</strong> — <em>ke</em> <strong>semua simpul lainnya</strong> — <em>dalam</em> <strong>graph berbobot</strong> — <em>yang</em> <strong>bobotnya non-negatif</strong>. <em>Algoritma</em> <em>ini</em> <em>ditemukan</em> <em>oleh</em> <strong>Edsger W. Dijkstra</strong> — <em>seorang</em> <strong>ilmuwan komputer</strong> <em>Belanda</em> — <em>pada</em> <strong>tahun</strong> 1956 — <em>dan</em> <em>dipublikasikan</em> <em>pada</em> <strong>tahun</strong> 1959. <em>Menurut</em> <em>cerita</em> <em>Dijkstra</em> <em>sendiri</em> — <em>algoritma</em> <em>ini</em> <em>dirancang</em> <em>dalam</em> <strong>20 menit</strong> — <em>di</em> <strong>kafe</strong> <em>di</em> <strong>Amsterdam</strong> — <em>tanpa</em> <strong>pensil</strong> <em>dan</em> <strong>kertas</strong>. <em>Meskipun</em> <em>sederhana</em> <em>konsepnya</em> — <strong>algoritma Dijkstra</strong> <em>telah</em> <em>menjadi</em> <strong>fondasi</strong> <em>bagi</em> <strong>banyak</strong> <strong>aplikasi</strong> — <em>dari</em> <strong>GPS</strong> <em>hingga</em> <strong>routing</strong> <strong>internet</strong> — <em>dari</em> <strong>game</strong> <strong>AI</strong> <em>hingga</em> <strong>sistem</strong> <strong>transportasi</strong>.</p>
+ <p class="lesson-text">Halaman ini membahas algoritma Dijkstra secara lengkap: pengertian dan <strong>syarat</strong> — <em>yaitu</em>: <strong>bobot non-negatif</strong>, cara kerja dengan <strong>ilustrasi</strong> langkah demi langkah, implementasi <strong>dengan priority queue</strong> — <em>yaitu</em>: <strong>heap</strong> — <em>dan</em> <strong>tanpa priority queue</strong> — <em>yaitu</em>: <strong>array</strong>, <strong>kompleksitas waktu</strong> — <em>yaitu</em>: $O((V + E) \log V)$ <em>dengan</em> <strong>heap</strong> — <em>dan</em> $O(V^2)$ <em>tanpa</em> <strong>heap</strong>, <strong>perbandingan</strong> <em>dengan</em> <strong>Bellman-Ford</strong> — <em>yang</em> <em>bisa</em> <em>menangani</em> <strong>bobot negatif</strong> — <em>dan</em> <strong>BFS</strong> — <em>yang</em> <em>hanya</em> <em>untuk</em> <strong>unweighted graph</strong>, <strong>penerapan nyata</strong> — <em>seperti</em> <strong>GPS</strong> — <strong>routing</strong> <strong>jaringan</strong> — <em>dan</em> <strong>game</strong> <strong>AI</strong>, serta <strong>kesalahan umum</strong>. Setelah memahami bagian ini, Anda akan bisa <em>mengimplementasikan</em> <strong>algoritma Dijkstra</strong> — <em>dan</em> <em>memahaminya</em> — <em>sebagai</em> <strong>salah</strong> <em>satu</em> <strong>algoritma</strong> <em>graph</em> <em>yang</em> <strong>paling</strong> <strong>fundamental</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Konsep Shortest Path</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian Shortest Path</h3>
+ <p class="lesson-text"><strong>Shortest path</strong> — <em>atau</em> <strong>jalur terpendek</strong> — <em>adalah</em> <strong>masalah</strong> <em>untuk</em> <strong>mencari jalur</strong> — <em>yaitu</em>: <strong>rute</strong> — <em>antara</em> <strong>dua simpul</strong> — <em>dalam</em> <strong>graph berbobot</strong> — <em>yang</em> <strong>total bobotnya minimum</strong>. <em>Bobot</em> <em>dari</em> <em>sebuah</em> <strong>jalur</strong> — <em>adalah</em> <strong>jumlah</strong> <em>dari</em> <strong>bobot</strong> <em>semua</em> <strong>sisi</strong> <em>yang</em> <strong>dilalui</strong>. <strong>Shortest path</strong> <em>tidak</em> <em>harus</em> <em>berarti</em> <strong>jalur</strong> <em>dengan</em> <strong>jumlah</strong> <em>sisi</em> <strong>paling</strong> <strong>sedikit</strong> — <em>tetapi</em> <strong>jalur</strong> <em>dengan</em> <strong>total</strong> <strong>bobot</strong> <strong>paling</strong> <strong>kecil</strong> — <em>yang</em> <em>bisa</em> <em>berbeda</em> <em>jika</em> <strong>bobotnya</strong> <em>berbeda-beda</em>.</p>
+ <p class="lesson-text">Analogi sederhana: <strong>shortest path</strong> seperti <strong>mencari rute tercepat</strong> <em>dari</em> <strong>rumah</strong> <em>ke</em> <strong>kantor</strong> — <em>dengan</em> <strong>pertimbangan</strong> <em>waktu</em> <em>tempuh</em> — <em>bukan</em> <strong>jarak</strong>. <em>Rute</em> <em>dengan</em> <strong>jarak</strong> <em>terpendek</em> — <em>belum</em> <em>tentu</em> <em>rute</em> <em>tercepat</em> — <em>jika</em> <strong>jalan</strong> <em>tersebut</em> <strong>macet</strong> — <em>atau</em> <strong>kecepatan</strong> <em>maksimalnya</em> <strong>rendah</strong>. <strong>Shortest path</strong> <em>memperhitungkan</em> <strong>bobot</strong> — <em>yaitu</em>: <strong>waktu</strong> <em>tempuh</em> — <em>dan</em> <strong>mencari</strong> <em>rute</em> <em>dengan</em> <strong>total waktu minimum</strong> — <em>yang</em> <em>bisa</em> <em>berbeda</em> <em>dari</em> <strong>rute</strong> <em>dengan</em> <strong>jarak</strong> <em>minimum</em>.</p>
+
+ <h3 class="lesson-subheading">B. Jenis-Jenis Shortest Path</h3>
+ <p class="lesson-text">Masalah <strong>shortest path</strong> <em>memiliki</em> <strong>beberapa</strong> <strong>varian</strong> — <em>tergantung</em> <em>pada</em> <strong>kebutuhan</strong>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis</th>
+     <th>Deskripsi</th>
+     <th>Algoritma</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Single-Source Shortest Path</strong></td>
+     <td>Mencari jalur terpendek dari <strong>satu simpul</strong> ke <strong>semua simpul</strong> lainnya</td>
+     <td><strong>Dijkstra</strong> — <strong>Bellman-Ford</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Single-Destination Shortest Path</strong></td>
+     <td>Mencari jalur terpendek dari <strong>semua simpul</strong> ke <strong>satu simpul</strong> tujuan</td>
+     <td><em>Dijkstra</em> <em>pada</em> <em>reversed</em> <em>graph</em></td>
+    </tr>
+    <tr>
+     <td><strong>All-Pairs Shortest Path</strong></td>
+     <td>Mencari jalur terpendek antara <strong>semua pasangan</strong> simpul</td>
+     <td><strong>Floyd-Warshall</strong> — <em>Dijkstra</em> <em>berulang</em></td>
+    </tr>
+    <tr>
+     <td><strong>Unweighted Shortest Path</strong></td>
+     <td>Mencari jalur dengan <strong>jumlah sisi minimum</strong></td>
+     <td><strong>BFS</strong></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text"><strong>Algoritma Dijkstra</strong> <em>adalah</em> <strong>algoritma</strong> <em>untuk</em> <strong>Single-Source Shortest Path</strong> — <em>yaitu</em>: <em>mencari</em> <strong>jalur terpendek</strong> <em>dari</em> <strong>satu</strong> <strong>simpul</strong> <em>awal</em> — <em>ke</em> <strong>semua</strong> <strong>simpul</strong> <em>lainnya</em> — <em>dalam</em> <strong>graph berbobot non-negatif</strong>. <em>Dengan</em> <em>menjalankan</em> <strong>Dijkstra</strong> <em>berkali-kali</em> — <em>satu</em> <em>kali</em> <em>untuk</em> <em>setiap</em> <strong>simpul</strong> <em>awal</em> — <em>kita</em> <em>bisa</em> <em>menemukan</em> <strong>all-pairs shortest path</strong> — <em>tetapi</em> <em>ada</em> <em>algoritma</em> <em>yang</em> <strong>lebih</strong> <strong>efisien</strong> — <em>seperti</em> <strong>Floyd-Warshall</strong> — <em>untuk</em> <strong>kasus</strong> <em>ini</em>.</p>
+
+ <h3 class="lesson-subheading">C. Syarat — Bobot Non-Negatif</h3>
+ <p class="lesson-text"><strong>Syarat mutlak</strong> <em>algoritma</em> <strong>Dijkstra</strong> — <em>yang</em> <strong>harus</strong> <em>dipenuhi</em> — <em>adalah</em>: <strong>semua bobot sisi harus non-negatif</strong> — <em>yaitu</em>: <strong>bobot</strong> $\geq 0$. <em>Jika</em> <em>ada</em> <strong>bobot</strong> <em>negatif</em> — <strong>algoritma Dijkstra</strong> <strong>bisa</strong> <em>menghasilkan</em> <em>hasil</em> <em>yang</em> <strong>salah</strong> — <em>atau</em> <strong>tidak</strong> <em>berhenti</em> — <em>jika</em> <em>ada</em> <strong>cycle</strong> <em>dengan</em> <strong>bobot</strong> <em>negatif</em>. <em>Alasannya</em>: <strong>algoritma Dijkstra</strong> <em>mengandalkan</em> <strong>asumsi</strong> — <em>bahwa</em> <em>ketika</em> <em>sebuah</em> <strong>simpul</strong> <em>diambil</em> <em>dari</em> <strong>priority queue</strong> — <em>jarak</em> <em>terpendeknya</em> <em>sudah</em> <strong>final</strong> — <em>yaitu</em>: <em>tidak</em> <em>bisa</em> <em>diperbaiki</em> <em>lagi</em>. <em>Asumsi</em> <em>ini</em> <strong>hanya</strong> <em>valid</em> <em>jika</em> <em>semua</em> <strong>bobot</strong> <em>non-negatif</em> — <em>karena</em> <em>dengan</em> <strong>bobot</strong> <em>non-negatif</em> — <em>menambah</em> <em>lebih</em> <em>banyak</em> <strong>sisi</strong> — <em>tidak</em> <em>akan</em> <strong>memperpendek</strong> <em>jalur</em> — <em>yaitu</em>: <em>jarak</em> <em>tidak</em> <em>akan</em> <em>pernah</em> <strong>berkurang</strong>.</p>
+ <p class="lesson-text">Jika <strong>graph</strong> <em>memiliki</em> <strong>bobot negatif</strong> — <em>gunakan</em> <strong>algoritma Bellman-Ford</strong> — <em>yang</em> <em>bisa</em> <em>menangani</em> <strong>bobot negatif</strong> — <em>tetapi</em> <em>dengan</em> <strong>kompleksitas</strong> <em>yang</em> <strong>lebih</strong> <strong>tinggi</strong> — <em>yaitu</em>: $O(V \cdot E)$ — <em>dibandingkan</em> <strong>Dijkstra</strong> — <em>yang</em> $O((V + E) \log V)$. <em>Untuk</em> <strong>graph</strong> <em>dengan</em> <strong>bobot</strong> <em>negatif</em> <em>dan</em> <strong>cycle</strong> <em>negatif</em> — <strong>Bellman-Ford</strong> <em>bisa</em> <strong>mendeteksi</strong> <strong>cycle</strong> <em>negatif</em> — <em>dan</em> <em>melaporkan</em> <em>bahwa</em> <strong>shortest path</strong> <em>tidak</em> <em>terdefinisi</em> — <em>karena</em> <em>kita</em> <em>bisa</em> <em>terus</em> <em>mengelilingi</em> <strong>cycle</strong> <em>untuk</em> <em>mendapatkan</em> <strong>bobot</strong> <em>yang</em> <em>semakin</em> <em>kecil</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Cara Kerja Algoritma Dijkstra</h2>
+
+ <h3 class="lesson-subheading">A. Inti Algoritma</h3>
+ <p class="lesson-text"><strong>Algoritma Dijkstra</strong> <em>bekerja</em> <em>dengan</em> <strong>pendekatan</strong> <strong>greedy</strong> — <em>yaitu</em>: <em>selalu</em> <em>memilih</em> <strong>simpul</strong> <em>dengan</em> <strong>jarak terkecil</strong> — <em>yang</em> <strong>belum</strong> <em>dikunjungi</em> — <em>dan</em> <strong>memperbarui</strong> <strong>jarak</strong> <em>ke</em> <strong>tetangga-tetangganya</strong>. <em>Proses</em> <em>ini</em> <em>diulang</em> — <em>sampai</em> <strong>semua</strong> <strong>simpul</strong> <em>dikunjungi</em>. <strong>Algoritmanya</strong>:</p>
+ <ol>
+  <li><strong>Inisialisasi</strong> — <em>jarak</em> <em>ke</em> <strong>simpul</strong> <em>awal</em> <em>adalah</em> 0 — <em>jarak</em> <em>ke</em> <strong>simpul</strong> <em>lainnya</em> <em>adalah</em> <strong>tak hingga</strong> ($\infty$).</li>
+  <li><strong>Masukkan</strong> <em>semua</em> <strong>simpul</strong> <em>ke</em> <strong>priority queue</strong> — <em>dengan</em> <strong>kunci</strong> <em>berupa</em> <strong>jarak</strong> <em>saat</em> <em>ini</em>.</li>
+  <li><strong>Selama</strong> <strong>priority queue</strong> <em>tidak</em> <em>kosong</em>:
+   <ul>
+    <li><strong>Ambil</strong> <strong>simpul</strong> <em>dengan</em> <strong>jarak</strong> <strong>terkecil</strong> — <em>yaitu</em>: <strong>extract-min</strong>.</li>
+    <li><strong>Tandai</strong> <strong>simpul</strong> <em>sebagai</em> <strong>sudah</strong> <strong>dikunjungi</em>.</li>
+    <li><strong>Untuk</strong> <em>setiap</em> <strong>tetangga</strong> <em>dari</em> <strong>simpul</strong> <em>tersebut</em> — <em>yang</em> <strong>belum</strong> <em>dikunjungi</em>:
+     <ul>
+      <li><strong>Hitung</strong> <strong>jarak</strong> <em>baru</em>: <em>jarak</em> <em>saat</em> <em>ini</em> + <strong>bobot</strong> <strong>sisi</strong>.</li>
+      <li><strong>Jika</strong> <strong>jarak</strong> <em>baru</em> <strong>lebih</strong> <strong>kecil</strong> — <em>perbarui</em> <strong>jarak</strong> <em>ke</em> <strong>tetangga</strong> — <em>dan</em> <strong>perbarui</strong> <strong>priority queue</strong> — <em>yaitu</em>: <strong>decrease-key</strong>.</li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li><strong>Setelah</strong> <strong>selesai</strong> — <em>jarak</em> <em>ke</em> <em>setiap</em> <strong>simpul</strong> — <em>adalah</em> <strong>shortest path</strong> <em>dari</em> <strong>simpul</strong> <em>awal</em> <em>ke</em> <strong>simpul</strong> <em>tersebut</em>.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">B. Ilustrasi Langkah demi Langkah</h3>
+ <p class="lesson-text">Misalkan kita memiliki <strong>graph</strong> <em>berikut</em> — <em>dengan</em> <strong>simpul</strong> <em>awal</em> A:</p>
+ <pre><code>    (A)──4──(B)
+     |      /|
+     1    2  5
+     |  /    |
+    (C)──8──(D)
+     |      /
+     7    3
+     |  /
+    (E)</code></pre>
+ <p class="lesson-text"><strong>Edge</strong> <em>dan</em> <strong>bobot</strong>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Edge</th>
+     <th>Bobot</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>A — B</td><td>4</td></tr>
+    <tr><td>A — C</td><td>1</td></tr>
+    <tr><td>B — C</td><td>2</td></tr>
+    <tr><td>B — D</td><td>5</td></tr>
+    <tr><td>C — D</td><td>8</td></tr>
+    <tr><td>C — E</td><td>7</td></tr>
+    <tr><td>D — E</td><td>3</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text"><strong>Inisialisasi</strong>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Simpul</th>
+     <th>Jarak</th>
+     <th>Sebelumnya</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>A</td><td>0</td><td>—</td></tr>
+    <tr><td>B</td><td>$\infty$</td><td>—</td></tr>
+    <tr><td>C</td><td>$\infty$</td><td>—</td></tr>
+    <tr><td>D</td><td>$\infty$</td><td>—</td></tr>
+    <tr><td>E</td><td>$\infty$</td><td>—</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text"><strong>Iterasi 1</strong> — <em>ambil</em> <strong>simpul</strong> <em>dengan</em> <strong>jarak</strong> <strong>terkecil</strong>: A — <em>jarak</em> 0:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Simpul</th>
+     <th>Jarak</th>
+     <th>Sebelumnya</th>
+     <th>Aksi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>A</td><td>0</td><td>—</td><td>✅ Dikunjungi</td></tr>
+    <tr><td>B</td><td>4</td><td>A</td><td>Perbarui — 0 + 4 = 4</td></tr>
+    <tr><td>C</td><td>1</td><td>A</td><td>Perbarui — 0 + 1 = 1</td></tr>
+    <tr><td>D</td><td>$\infty$</td><td>—</td><td>—</td></tr>
+    <tr><td>E</td><td>$\infty$</td><td>—</td><td>—</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text"><strong>Iterasi 2</strong> — <em>ambil</em> <strong>simpul</strong> <em>dengan</em> <strong>jarak</strong> <strong>terkecil</strong> — <em>yang</em> <strong>belum</strong> <em>dikunjungi</em>: C — <em>jarak</em> 1:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Simpul</th>
+     <th>Jarak</th>
+     <th>Sebelumnya</th>
+     <th>Aksi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>A</td><td>0</td><td>—</td><td>✅ Dikunjungi</td></tr>
+    <tr><td>B</td><td>4</td><td>A</td><td>—</td></tr>
+    <tr><td>C</td><td>1</td><td>A</td><td>✅ Dikunjungi</td></tr>
+    <tr><td>B</td><td>1 + 2 = 3</td><td>C</td><td>Perbarui — lebih kecil dari 4</td></tr>
+    <tr><td>D</td><td>1 + 8 = 9</td><td>C</td><td>Perbarui</td></tr>
+    <tr><td>E</td><td>1 + 7 = 8</td><td>C</td><td>Perbarui</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text"><strong>Iterasi 3</strong> — <em>ambil</em> <strong>simpul</strong> <em>dengan</em> <strong>jarak</strong> <strong>terkecil</strong>: B — <em>jarak</em> 3:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Simpul</th>
+     <th>Jarak</th>
+     <th>Sebelumnya</th>
+     <th>Aksi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>B</td><td>3</td><td>C</td><td>✅ Dikunjungi</td></tr>
+    <tr><td>D</td><td>3 + 5 = 8</td><td>B</td><td>Perbarui — lebih kecil dari 9</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text"><strong>Iterasi 4</strong> — <em>ambil</em> <strong>simpul</strong> <em>dengan</em> <strong>jarak</strong> <strong>terkecil</strong>: D — <em>jarak</em> 8 — <em>atau</em> E — <em>jarak</em> 8 — <em>keduanya</em> <em>sama</em>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Simpul</th>
+     <th>Jarak</th>
+     <th>Sebelumnya</th>
+     <th>Aksi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>D</td><td>8</td><td>B</td><td>✅ Dikunjungi</td></tr>
+    <tr><td>E</td><td>8 + 3 = 11</td><td>D</td><td>Tidak lebih kecil dari 8 — tidak berubah</td></tr>
+    <tr><td>E</td><td>8</td><td>C</td><td>✅ Dikunjungi</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text"><strong>Hasil akhir</strong> — <strong>shortest path</strong> <em>dari</em> A <em>ke</em> <strong>semua</strong> <strong>simpul</strong>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tujuan</th>
+     <th>Jarak</th>
+     <th>Jalur</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td>B</td><td>3</td><td>A → C → B</td></tr>
+    <tr><td>C</td><td>1</td><td>A → C</td></tr>
+    <tr><td>D</td><td>8</td><td>A → C → B → D</td></tr>
+    <tr><td>E</td><td>8</td><td>A → C → E</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Perhatikan bahwa <strong>jalur</strong> <em>ke</em> B — <em>yaitu</em>: A → C → B — <em>memiliki</em> <strong>total</strong> <em>bobot</em> 1 + 2 = 3 — <em>lebih</em> <strong>kecil</strong> <em>dari</em> <strong>jalur</strong> <em>langsung</em> A → B — <em>yang</em> <em>bobotnya</em> 4. <em>Ini</em> <em>menunjukkan</em> <strong>kekuatan</strong> <strong>algoritma Dijkstra</strong> — <em>yaitu</em>: <em>tidak</em> <strong>hanya</strong> <em>memeriksa</em> <strong>jalur</strong> <em>langsung</em> — <em>tetapi</em> <strong>mempertimbangkan</strong> <strong>semua</strong> <strong>kemungkinan</strong> — <em>dan</em> <strong>memilih</strong> <em>yang</em> <strong>total</strong> <strong>bobotnya</strong> <strong>minimum</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Mengapa Algoritma Dijkstra Bekerja — Greedy Choice</h3>
+ <p class="lesson-text"><strong>Algoritma Dijkstra</strong> <em>bekerja</em> — <em>karena</em> <em>memiliki</em> <strong>greedy choice property</strong> — <em>yaitu</em>: <strong>keputusan</strong> <em>untuk</em> <strong>memilih</strong> <strong>simpul</strong> <em>dengan</em> <strong>jarak</strong> <strong>terkecil</strong> — <em>yang</em> <strong>belum</strong> <em>dikunjungi</em> — <strong>selalu</strong> <em>merupakan</em> <strong>bagian</strong> <em>dari</em> <strong>solusi</strong> <em>yang</em> <strong>optimal</strong>. <em>Alasannya</em>: <em>karena</em> <em>semua</em> <strong>bobot</strong> <em>non-negatif</em> — <em>menambah</em> <em>lebih</em> <em>banyak</em> <strong>sisi</strong> — <em>tidak</em> <em>akan</em> <strong>memperpendek</strong> <em>jarak</em>. <em>Jika</em> <em>sebuah</em> <strong>simpul</strong> <em>memiliki</em> <strong>jarak</strong> <em>terkecil</em> <em>di</em> <strong>antara</strong> <em>semua</em> <strong>simpul</strong> <em>yang</em> <strong>belum</strong> <em>dikunjungi</em> — <em>maka</em> <strong>jarak</strong> <em>tersebut</em> <em>adalah</em> <strong>jarak</strong> <em>terpendek</em> <em>yang</em> <strong>mungkin</strong> — <em>dan</em> <em>tidak</em> <em>akan</em> <em>bisa</em> <strong>diperbaiki</strong> <em>lagi</em> <em>di</em> <strong>kemudian</strong> <em>hari</em>. <em>Inilah</em> <em>yang</em> <strong>membuat</strong> <strong>algoritma Dijkstra</strong> <em>bisa</em> <strong>berhenti</strong> <em>pada</em> <strong>setiap</strong> <strong>simpul</strong> — <em>yaitu</em>: <em>ketika</em> <strong>simpul</strong> <em>diambil</em> <em>dari</em> <strong>priority queue</strong> — <em>jaraknya</em> <strong>sudah</strong> <strong>final</strong> — <em>yaitu</em>: <em>tidak</em> <em>perlu</em> <em>diperiksa</em> <em>lagi</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Implementasi Algoritma Dijkstra</h2>
+
+ <h3 class="lesson-subheading">A. Implementasi dengan Priority Queue — Versi Efisien</h3>
+ <p class="lesson-text"><strong>Implementasi</strong> <em>yang</em> <strong>paling</strong> <strong>efisien</strong> — <em>untuk</em> <strong>algoritma Dijkstra</strong> — <em>menggunakan</em> <strong>priority queue</strong> — <em>yang</em> <em>diimplementasikan</em> <em>dengan</em> <strong>heap</strong>. <em>Berikut</em> <em>adalah</em> <strong>implementasi</strong> <em>dalam</em> <strong>Python</strong> — <em>menggunakan</em> <strong>modul</strong> <strong>heapq</strong>:</p>
+ <pre><code class="language-python">import heapq
+
+def dijkstra(adj_list, start):
+    """
+    Algoritma Dijkstra - O((V + E) log V) waktu.
+    adj_list = adjacency list graph berbobot
+                format: {simpul: [(tetangga, bobot), ...]}
+    start = simpul awal
+    Mengembalikan dict: jarak terpendek dari start ke setiap simpul.
+    """
+    # Inisialisasi jarak - semua tak hingga kecuali start
+    dist = {simpul: float('inf') for simpul in adj_list}
+    dist[start] = 0
+
+    # Priority queue - (jarak, simpul)
+    pq = [(0, start)]
+
+    # Track simpul yang sudah final
+    visited = set()
+
+    while pq:
+        jarak_sekarang, simpul = heapq.heappop(pq)
+
+        # Jika simpul sudah dikunjungi - skip
+        if simpul in visited:
+            continue
+        visited.add(simpul)
+
+        # Periksa semua tetangga
+        for tetangga, bobot in adj_list.get(simpul, []):
+            if tetangga in visited:
+                continue
+
+            jarak_baru = jarak_sekarang + bobot
+
+            # Jika jarak baru lebih kecil - perbarui
+            if jarak_baru &lt; dist[tetangga]:
+                dist[tetangga] = jarak_baru
+                heapq.heappush(pq, (jarak_baru, tetangga))
+
+    return dist
+
+
+def dijkstra_with_path(adj_list, start, end):
+    """
+    Dijkstra dengan rekonstruksi jalur - O((V + E) log V).
+    Mengembalikan (jarak, jalur) dari start ke end.
+    """
+    dist = {simpul: float('inf') for simpul in adj_list}
+    dist[start] = 0
+    prev = {}    # untuk rekonstruksi jalur
+
+    pq = [(0, start)]
+
+    while pq:
+        jarak_sekarang, simpul = heapq.heappop(pq)
+
+        if simpul == end:
+            break
+
+        if jarak_sekarang &gt; dist[simpul]:
+            continue
+
+        for tetangga, bobot in adj_list.get(simpul, []):
+            jarak_baru = jarak_sekarang + bobot
+
+            if jarak_baru &lt; dist.get(tetangga, float('inf')):
+                dist[tetangga] = jarak_baru
+                prev[tetangga] = simpul
+                heapq.heappush(pq, (jarak_baru, tetangga))
+
+    # Rekonstruksi jalur
+    if dist[end] == float('inf'):
+        return None, None
+
+    jalur = []
+    current = end
+    while current is not None:
+        jalur.append(current)
+        current = prev.get(current)
+    jalur.reverse()
+
+    return dist[end], jalur
+
+
+# Contoh - graph seperti pada ilustrasi
+adj_list = {
+    'A': [('B', 4), ('C', 1)],
+    'B': [('A', 4), ('C', 2), ('D', 5)],
+    'C': [('A', 1), ('B', 2), ('D', 8), ('E', 7)],
+    'D': [('B', 5), ('C', 8), ('E', 3)],
+    'E': [('C', 7), ('D', 3)]
+}
+
+print("Jarak dari A:", dijkstra(adj_list, 'A'))
+# Output: {'A': 0, 'B': 3, 'C': 1, 'D': 8, 'E': 8}
+
+print("Jarak dan jalur A→D:", dijkstra_with_path(adj_list, 'A', 'D'))
+# Output: (8, ['A', 'C', 'B', 'D'])</code></pre>
+
+ <p class="lesson-text">Perhatikan bahwa <strong>implementasi</strong> <em>ini</em> <strong>menggunakan</strong> <strong>heapq</strong> — <em>yang</em> <em>merupakan</em> <strong>priority queue</strong> <em>yang</em> <strong>efisien</strong> — <em>dengan</em> <strong>operasi</strong> <strong>heappush</strong> <em>dan</em> <strong>heappop</strong> <em>yang</em> <strong>keduanya</strong> $O(\log n)$. <em>Perhatikan</em> <em>bahwa</em> <em>kita</em> <strong>tidak</strong> <em>menggunakan</em> <strong>decrease-key</strong> — <em>yaitu</em>: <strong>operasi</strong> <em>untuk</em> <strong>memperbarui</strong> <strong>jarak</strong> <em>dalam</em> <strong>priority queue</strong> — <em>tetapi</em> <strong>memasukkan</strong> <em>ulang</em> <em>simpul</em> <em>dengan</em> <strong>jarak</strong> <em>baru</em> — <em>yaitu</em>: <strong>lazy</strong> <strong>deletion</strong>. <em>Teknik</em> <em>ini</em> <em>lebih</em> <strong>sederhana</strong> — <em>dan</em> <em>tetap</em> <em>efisien</em> — <em>karena</em> <strong>priority queue</strong> <em>akan</em> <em>berisi</em> <strong>beberapa</strong> <em>entri</em> <em>untuk</em> <strong>simpul</strong> <em>yang</em> <em>sama</em> — <em>tetapi</em> <em>kita</em> <em>hanya</em> <em>memproses</em> <em>yang</em> <strong>jaraknya</strong> <em>paling</em> <em>kecil</em> — <em>dan</em> <em>mengabaikan</em> <em>yang</em> <em>lain</em> — <em>dengan</em> <em>pemeriksaan</em> <code>if simpul in visited: continue</code>.</p>
+
+ <h3 class="lesson-subheading">B. Implementasi Tanpa Priority Queue — Versi Sederhana</h3>
+ <p class="lesson-text"><strong>Implementasi</strong> <em>yang</em> <strong>lebih</strong> <strong>sederhana</strong> — <em>tetapi</em> <strong>kurang</strong> <strong>efisien</strong> — <em>adalah</em> <strong>tanpa priority queue</strong> — <em>yaitu</em>: <em>menggunakan</em> <strong>array</strong> <em>dan</em> <strong>loop</strong> <em>untuk</em> <em>mencari</em> <strong>simpul</strong> <em>dengan</em> <strong>jarak</strong> <strong>terkecil</strong>. <em>Implementasinya</em>:</p>
+ <pre><code class="language-python">def dijkstra_simple(adj_list, start):
+    """
+    Dijkstra tanpa priority queue - O(V²) waktu.
+    Lebih sederhana - tetapi kurang efisien untuk graph besar.
+    """
+    # Inisialisasi
+    dist = {simpul: float('inf') for simpul in adj_list}
+    dist[start] = 0
+    visited = set()
+
+    while len(visited) &lt; len(adj_list):
+        # Cari simpul dengan jarak terkecil - yang belum dikunjungi
+        # Ini adalah O(V) - yang membuat total O(V²)
+        simpul = None
+        min_jarak = float('inf')
+
+        for s in adj_list:
+            if s not in visited and dist[s] &lt; min_jarak:
+                min_jarak = dist[s]
+                simpul = s
+
+        # Jika tidak ada simpul yang bisa dijangkau - selesai
+        if simpul is None:
+            break
+
+        visited.add(simpul)
+
+        # Periksa semua tetangga
+        for tetangga, bobot in adj_list.get(simpul, []):
+            if tetangga not in visited:
+                jarak_baru = dist[simpul] + bobot
+                if jarak_baru &lt; dist[tetangga]:
+                    dist[tetangga] = jarak_baru
+
+    return dist
+
+
+# Contoh - sama seperti sebelumnya
+adj_list = {
+    'A': [('B', 4), ('C', 1)],
+    'B': [('A', 4), ('C', 2), ('D', 5)],
+    'C': [('A', 1), ('B', 2), ('D', 8), ('E', 7)],
+    'D': [('B', 5), ('C', 8), ('E', 3)],
+    'E': [('C', 7), ('D', 3)]
+}
+
+print("Jarak dari A:", dijkstra_simple(adj_list, 'A'))
+# Output: {'A': 0, 'B': 3, 'C': 1, 'D': 8, 'E': 8}</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>versi</strong> <em>ini</em> <strong>memiliki</strong> <strong>kompleksitas</strong> <strong>$O(V^2)$</strong> — <em>karena</em> <em>setiap</em> <em>iterasi</em> — <em>kita</em> <em>harus</em> <em>mencari</em> <strong>simpul</strong> <em>dengan</em> <strong>jarak</strong> <strong>terkecil</strong> — <em>yaitu</em>: $O(V)$ — <em>dan</em> <em>ada</em> <strong>V</strong> <em>iterasi</em>. <em>Untuk</em> <strong>graph</strong> <em>yang</em> <strong>kecil</strong> — <em>yaitu</em>: <em>kurang</em> <em>dari</em> 1.000 <strong>simpul</strong> — <strong>versi</strong> <em>ini</em> <em>mungkin</em> <em>cukup</em> — <em>tetapi</em> <em>untuk</em> <strong>graph</strong> <em>yang</em> <strong>besar</strong> — <em>versi</em> <em>dengan</em> <strong>priority queue</strong> <em>jauh</em> <em>lebih</em> <strong>cepat</strong> — <em>terutama</em> <em>untuk</em> <strong>sparse</strong> <strong>graph</strong> — <em>yaitu</em>: <strong>graph</strong> <em>dengan</em> <em>sedikit</em> <strong>sisi</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Rekonstruksi Jalur</h3>
+ <p class="lesson-text"><strong>Algoritma Dijkstra</strong> <em>menghitung</em> <strong>jarak</strong> <em>terpendek</em> — <em>tetapi</em> <em>seringkali</em> <em>kita</em> <em>juga</em> <em>ingin</em> <em>tahu</em> <strong>jalur</strong> <em>yang</em> <em>menghasilkan</em> <strong>jarak</strong> <em>tersebut</em>. <em>Untuk</em> <strong>merekonstruksi</strong> <strong>jalur</strong> — <em>kita</em> <em>menyimpan</em> <strong>array</strong> <strong>prev</strong> — <em>yang</em> <em>menyimpan</em> <strong>simpul</strong> <em>sebelumnya</em> — <em>untuk</em> <em>setiap</em> <strong>simpul</strong> — <em>yaitu</em>: <strong>simpul</strong> <em>yang</em> <em>digunakan</em> <em>untuk</em> <em>mencapai</em> <strong>simpul</strong> <em>tersebut</em> — <em>dengan</em> <strong>jarak</strong> <em>terpendek</em>. <em>Setelah</em> <strong>Dijkstra</strong> <em>selesai</em> — <em>kita</em> <em>mulai</em> <em>dari</em> <strong>simpul</strong> <em>tujuan</em> — <em>dan</em> <em>mengikuti</em> <strong>prev</strong> — <em>mundur</em> <em>sampai</em> <strong>simpul</strong> <em>awal</em> — <em>kemudian</em> <em>membalik</em> <strong>jalur</strong> <em>tersebut</em>. <em>Implementasi</em> <code>dijkstra_with_path</code> <em>di</em> <em>atas</em> — <em>sudah</em> <em>menunjukkan</em> <em>cara</em> <strong>rekonstruksi</strong> <strong>jalur</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Kompleksitas Algoritma Dijkstra</h2>
+
+ <h3 class="lesson-subheading">A. Kompleksitas Waktu</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Implementasi</th>
+     <th>Kompleksitas Waktu</th>
+     <th>Kapan Digunakan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Dengan Binary Heap</strong></td>
+     <td>$O((V + E) \log V)$</td>
+     <td>Rekomendasi untuk sebagian besar kasus — terutama sparse graph</td>
+    </tr>
+    <tr>
+     <td><strong>Dengan Fibonacci Heap</strong></td>
+     <td>$O(E + V \log V)$</td>
+     <td>Untuk dense graph — <em>secara</em> <em>teoretis</em> <em>lebih</em> <em>cepat</em> — <em>tetapi</em> <em>kompleks</em> <em>diimplementasikan</em></td>
+    </tr>
+    <tr>
+     <td><strong>Tanpa Priority Queue</strong></td>
+     <td>$O(V^2)$</td>
+     <td>Untuk dense graph — <em>yaitu</em>: <em>ketika</em> $E \approx V^2$</td>
+    </tr>
+    <tr>
+     <td><strong>Dengan BFS</strong> — <em>jika</em> <em>semua</em> <em>bobot</em> 1</td>
+     <td>$O(V + E)$</td>
+     <td>Untuk unweighted graph — <em>yaitu</em>: <em>semua</em> <em>bobot</em> <em>sama</em></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>kompleksitas</strong> <em>algoritma</em> <strong>Dijkstra</strong> <em>bergantung</em> <em>pada</em> <strong>implementasi</strong> <strong>priority queue</strong> <em>yang</em> <em>digunakan</em>. <strong>Binary heap</strong> — <em>yang</em> <em>paling</em> <em>umum</em> <em>digunakan</em> — <em>memberikan</em> <strong>kompleksitas</strong> $O((V + E) \log V)$ — <em>yang</em> <em>sangat</em> <em>baik</em> — <em>untuk</em> <strong>sebagian</strong> <strong>besar</strong> <em>kasus</em>. <em>Untuk</em> <strong>sparse</strong> <strong>graph</strong> — <em>yaitu</em>: $E \approx V$ — <strong>kompleksitasnya</strong> <em>menjadi</em> $O(V \log V)$ — <em>yaitu</em>: <em>hampir</em> <strong>linear</strong>. <em>Untuk</em> <strong>dense</strong> <strong>graph</strong> — <em>yaitu</em>: $E \approx V^2$ — <strong>kompleksitasnya</strong> <em>menjadi</em> $O(V^2 \log V)$ — <em>yang</em> <em>bisa</em> <em>lebih</em> <strong>lambat</strong> <em>dari</em> <strong>versi</strong> <em>tanpa</em> <strong>priority queue</strong> — <em>yaitu</em>: $O(V^2)$ — <em>meskipun</em> <em>untuk</em> <strong>graph</strong> <em>yang</em> <strong>besar</strong> <em>dan</em> <strong>dense</strong> — <strong>versi</strong> <em>dengan</em> <strong>priority queue</strong> <em>tetap</em> <em>bisa</em> <em>lebih</em> <em>cepat</em> — <em>karena</em> <strong>konstanta</strong> <em>yang</em> <em>lebih</em> <em>kecil</em>.</p>
+
+ <h3 class="lesson-subheading">B. Kompleksitas Ruang</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Komponen</th>
+     <th>Ruang</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Array jarak</strong> — <code>dist</code></td>
+     <td>$O(V)$</td>
+    </tr>
+    <tr>
+     <td><strong>Array sebelumnya</strong> — <code>prev</code> — <em>untuk</em> <strong>rekonstruksi</strong> <strong>jalur</strong></td>
+     <td>$O(V)$</td>
+    </tr>
+    <tr>
+     <td><strong>Priority queue</strong></td>
+     <td>$O(V + E)$ — <em>dengan</em> <strong>lazy</strong> <strong>deletion</strong> — <em>atau</em> $O(V)$ <em>dengan</em> <strong>decrease-key</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Set visited</strong></td>
+     <td>$O(V)$</td>
+    </tr>
+    <tr>
+     <td><strong>Total</strong></td>
+     <td>$O(V + E)$ — <em>dominan</em> <em>oleh</em> <strong>priority queue</strong></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Perbandingan dengan Algoritma Lain</h2>
+
+ <h3 class="lesson-subheading">A. Dijkstra vs Bellman-Ford</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Dijkstra</th>
+     <th>Bellman-Ford</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Bobot negatif</strong></td>
+     <td>❌ Tidak bisa</td>
+     <td>✅ Bisa</td>
+    </tr>
+    <tr>
+     <td><strong>Deteksi cycle negatif</strong></td>
+     <td>❌ Tidak</td>
+     <td>✅ Bisa</td>
+    </tr>
+    <tr>
+     <td><strong>Kompleksitas</strong></td>
+     <td>$O((V + E) \log V)$ — <em>dengan</em> <strong>heap</strong></td>
+     <td>$O(V \cdot E)$</td>
+    </tr>
+    <tr>
+     <td><strong>Kecepatan</strong></td>
+     <td>Lebih cepat</td>
+     <td>Lebih lambat</td>
+    </tr>
+    <tr>
+     <td><strong>Kapan digunakan</strong></td>
+     <td>Graph berbobot non-negatif — <em>kasus</em> <em>umum</em></td>
+     <td>Graph dengan bobot negatif — <em>atau</em> <em>untuk</em> <strong>deteksi</strong> <strong>cycle</strong> <strong>negatif</strong></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Dijkstra vs BFS</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Dijkstra</th>
+     <th>BFS</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Jenis graph</strong></td>
+     <td>Weighted graph — <em>bobot</em> <em>berbeda-beda</em></td>
+     <td>Unweighted graph — <em>semua</em> <strong>bobot</strong> <em>sama</em></td>
+    </tr>
+    <tr>
+     <td><strong>Struktur data</strong></td>
+     <td>Priority queue — <em>heap</em></td>
+     <td>Queue — <em>antrean</em></td>
+    </tr>
+    <tr>
+     <td><strong>Kompleksitas</strong></td>
+     <td>$O((V + E) \log V)$</td>
+     <td>$O(V + E)$</td>
+    </tr>
+    <tr>
+     <td><strong>Shortest path</strong></td>
+     <td>Untuk weighted graph</td>
+     <td>Untuk unweighted graph</td>
+    </tr>
+    <tr>
+     <td><strong>Kapan digunakan</strong></td>
+     <td>Jika bobot sisi berbeda-beda</td>
+     <td>Jika semua sisi memiliki bobot sama — <em>yaitu</em>: <em>unweighted</em> <em>graph</em></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>BFS</strong> <em>adalah</em> <strong>kasus</strong> <strong>khusus</strong> <em>dari</em> <strong>algoritma Dijkstra</strong> — <em>yaitu</em>: <em>ketika</em> <em>semua</em> <strong>bobot</strong> <em>sama</em> — <em>yaitu</em>: 1. <em>Jika</em> <em>semua</em> <strong>bobot</strong> <em>sama</em> — <em>kita</em> <em>bisa</em> <em>menggunakan</em> <strong>BFS</strong> — <em>yang</em> <em>lebih</em> <strong>sederhana</strong> — <em>dan</em> <em>lebih</em> <em>cepat</em> — <em>yaitu</em>: $O(V + E)$ — <em>dibandingkan</em> <strong>Dijkstra</strong> — <em>yang</em> $O((V + E) \log V)$. <em>Jadi</em> — <em>jika</em> <strong>graph</strong> <em>adalah</em> <strong>unweighted</strong> — <em>gunakan</em> <strong>BFS</strong> — <em>bukan</em> <strong>Dijkstra</strong> — <em>karena</em> <strong>BFS</strong> <em>lebih</em> <strong>efisien</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Dijkstra vs Floyd-Warshall</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Dijkstra</th>
+     <th>Floyd-Warshall</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Jenis masalah</strong></td>
+     <td>Single-Source — <em>satu</em> <strong>simpul</strong> <em>awal</em> <em>ke</em> <em>semua</em></td>
+     <td>All-Pairs — <em>semua</em> <strong>pasangan</strong> <strong>simpul</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Kompleksitas</strong></td>
+     <td>$O((V + E) \log V)$ — <em>satu</em> <em>kali</em> <strong>running</strong></td>
+     <td>$O(V^3)$</td>
+    </tr>
+    <tr>
+     <td><strong>Bobot negatif</strong></td>
+     <td>❌ Tidak bisa</td>
+     <td>✅ Bisa — <em>jika</em> <strong>tidak</strong> <em>ada</em> <strong>cycle</strong> <em>negatif</em></td>
+    </tr>
+    <tr>
+     <td><strong>Untuk All-Pairs</strong></td>
+     <td>Jalankan <strong>Dijkstra</strong> <em>V kali</em> — <em>yaitu</em>: $O(V(V + E) \log V)$</td>
+     <td>$O(V^3)$</td>
+    </tr>
+    <tr>
+     <td><strong>Kapan digunakan</strong></td>
+     <td>Jika hanya perlu <strong>satu</strong> <strong>simpul</strong> <em>awal</em></td>
+     <td>Jika perlu <em>semua</em> <strong>pasangan</strong> — <em>terutama</em> <strong>graph</strong> <em>kecil</em></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Penerapan Algoritma Dijkstra</h2>
+
+ <h3 class="lesson-subheading">A. Bidang Penerapan</h3>
+ <p class="lesson-text">Algoritma <strong>Dijkstra</strong> <em>digunakan</em> <em>dalam</em> <strong>banyak</strong> <strong>bidang</strong> — <em>sejak</em> <em>ditemukan</em> <em>pada</em> <strong>tahun</strong> 1956:</p>
+
+ <h4 class="lesson-subheading">1. GPS dan Aplikasi Peta</h4>
+ <p class="lesson-text"><strong>GPS</strong> — <em>dan</em> <strong>aplikasi</strong> <strong>peta</strong> — <em>seperti</em> <strong>Google Maps</strong> — <strong>Waze</strong> — <em>dan</em> <strong>Apple Maps</strong> — <em>menggunakan</em> <strong>algoritma Dijkstra</strong> — <em>dan</em> <strong>variannya</strong> — <em>untuk</em> <em>menemukan</em> <strong>rute</strong> <strong>tercepat</strong> — <em>dari</em> <strong>lokasi</strong> <em>awal</em> <em>ke</em> <strong>tujuan</strong>. <em>Untuk</em> <strong>graph</strong> <em>yang</em> <strong>sangat</strong> <strong>besar</strong> — <em>yaitu</em>: <strong>jutaan</strong> <strong>simpul</strong> — <em>algoritma</em> <strong>A*</strong> — <em>yang</em> <em>adalah</em> <strong>pengembangan</strong> <em>dari</em> <strong>Dijkstra</strong> — <em>sering</em> <em>digunakan</em> — <em>yaitu</em>: <em>menambahkan</em> <strong>heuristic</strong> <em>untuk</em> <em>mempercepat</em> <em>pencarian</em>. <em>Tetapi</em> <strong>fondasi</strong>-nya <em>tetap</em> <strong>algoritma Dijkstra</strong>.</p>
+
+ <h4 class="lesson-subheading">2. Routing Jaringan — OSPF</h4>
+ <p class="lesson-text"><strong>OSPF</strong> — <em>atau</em> <strong>Open Shortest Path First</strong> — <em>adalah</em> <strong>protokol routing</strong> — <em>yang</em> <em>digunakan</em> <em>dalam</em> <strong>jaringan</strong> <strong>internet</strong> — <em>untuk</em> <em>menentukan</em> <strong>jalur</strong> <em>yang</em> <strong>paling</strong> <strong>efisien</strong> — <em>antara</em> <strong>router-router</strong>. <strong>OSPF</strong> <em>menggunakan</em> <strong>algoritma Dijkstra</strong> — <em>untuk</em> <em>menghitung</em> <strong>shortest path</strong> <em>dari</em> <em>setiap</em> <strong>router</strong> <em>ke</em> <em>semua</em> <strong>router</strong> <em>lainnya</em> — <em>berdasarkan</em> <strong>biaya</strong> <em>link</em> — <em>yang</em> <em>bisa</em> <em>berupa</em> <strong>bandwidth</strong> — <strong>delay</strong> — <em>atau</em> <strong>kombinasi</strong>. <em>Ini</em> <em>adalah</em> <strong>salah</strong> <em>satu</em> <strong>penerapan</strong> <strong>paling</strong> <strong>nyata</strong> <em>dari</em> <strong>algoritma Dijkstra</strong> — <em>yang</em> <em>berjalan</em> <em>di</em> <strong>jutaan</strong> <strong>router</strong> <em>di</em> <strong>seluruh</strong> <strong>dunia</strong>.</p>
+
+ <h4 class="lesson-subheading">3. Game AI — Pathfinding</h4>
+ <p class="lesson-text"><strong>Game</strong> — <em>seperti</em> <strong>RTS</strong> — <strong>RPG</strong> — <em>dan</em> <strong>simulasi</strong> — <em>menggunakan</em> <strong>algoritma Dijkstra</strong> — <em>dan</em> <strong>A*</strong> — <em>untuk</em> <em>menemukan</em> <strong>jalur</strong> <em>terpendek</em> — <em>bagi</em> <strong>NPC</strong> — <em>atau</em> <strong>unit</strong> <em>game</em>. <em>NPC</em> <em>harus</em> <em>bisa</em> <em>bergerak</em> <em>dari</em> <strong>satu</strong> <strong>titik</strong> <em>ke</em> <strong>titik</strong> <em>lain</em> — <em>melewati</em> <strong>berbagai</strong> <strong>rintangan</strong> — <em>dengan</em> <strong>jalur</strong> <em>yang</em> <strong>paling</strong> <strong>efisien</strong>. <em>Untuk</em> <strong>game</strong> <strong>dengan</strong> <strong>banyak</strong> <strong>unit</strong> — <em>yaitu</em>: <em>ratusan</em> <strong>unit</strong> — <em>algoritma</em> <strong>Dijkstra</strong> <em>bisa</em> <em>digunakan</em> <em>dengan</em> <strong>optimasi</strong> — <em>seperti</em> <strong>flow</strong> <strong>field</strong> <strong>pathfinding</strong> — <em>yang</em> <em>menghitung</em> <strong>jalur</strong> <em>untuk</em> <em>semua</em> <strong>unit</strong> <em>sekaligus</em>.</p>
+
+ <h4 class="lesson-subheading">4. Sosial Network — Degree of Separation</h4>
+ <p class="lesson-text"><strong>Algoritma Dijkstra</strong> — <em>atau</em> <strong>BFS</strong> <em>untuk</em> <strong>unweighted</strong> <strong>graph</strong> — <em>digunakan</em> <em>untuk</em> <em>menghitung</em> <strong>degree</strong> <em>of</em> <strong>separation</strong> — <em>yaitu</em>: <strong>jarak</strong> <em>sosial</em> <em>antara</em> <em>dua</em> <strong>orang</strong> — <em>di</em> <strong>media</strong> <strong>sosial</strong> — <em>seperti</em> <strong>Facebook</strong> — <strong>LinkedIn</strong> — <em>atau</em> <strong>Twitter</strong>. <em>Misalnya</em> — <em>"apakah</em> <em>Anda</em> <em>terhubung</em> <em>dengan</em> <strong>seseorang</strong> <em>dalam</em> <strong>3</strong> <em>langkah</em> <em>pertemanan</em>?" — <em>bisa</em> <em>dijawab</em> <em>dengan</em> <strong>BFS</strong> <em>atau</em> <strong>Dijkstra</strong> — <em>yaitu</em>: <em>jika</em> <em>bobot</em> <em>pertemanan</em> <em>berbeda-beda</em> — <em>seperti</em> <strong>kekuatan</strong> <em>hubungan</em>.</p>
+
+ <h4 class="lesson-subheading">5. Sistem Transportasi — Public Transit</h4>
+ <p class="lesson-text"><strong>Aplikasi</strong> <strong>transportasi</strong> — <em>seperti</em> <strong>Citymapper</strong> — <strong>Transit</strong> — <em>dan</em> <strong>Google</strong> <strong>Transit</strong> — <em>menggunakan</em> <strong>algoritma Dijkstra</strong> — <em>untuk</em> <em>menemukan</em> <strong>rute</strong> <strong>tercepat</strong> — <em>dengan</em> <strong>kombinasi</strong> <strong>transportasi</strong> — <em>seperti</em> <strong>bus</strong> — <strong>kereta</strong> — <strong>jalan</strong> <strong>kaki</strong>. <em>Graph</em> <em>mereka</em> <em>lebih</em> <strong>kompleks</strong> — <em>karena</em> <strong>bobot</strong> <em>sisi</em> <em>berubah</em> <em>tergantung</em> <strong>waktu</strong> — <em>yaitu</em>: <strong>jadwal</strong> <strong>bus</strong> — <em>dan</em> <em>ada</em> <strong>transfer</strong> <em>antar</em> <strong>moda</strong>. <em>Untuk</em> <strong>kasus</strong> <em>ini</em> — <strong>algoritma</strong> <strong>yang</em> <em>digunakan</em> <em>bisa</em> <strong>lebih</strong> <strong>kompleks</strong> — <em>tetapi</em> <strong>fondasinya</strong> <em>tetap</em> <strong>Dijkstra</strong>.</p>
+
+ <h4 class="lesson-subheading">6. Robotika — Motion Planning</h4>
+ <p class="lesson-text"><strong>Robot</strong> — <em>seperti</em> <strong>robot</strong> <strong>industri</strong> — <em>atau</em> <strong>robot</strong> <strong>mobile</strong> — <em>menggunakan</em> <strong>algoritma Dijkstra</strong> — <em>dan</em> <strong>variannya</strong> — <em>untuk</em> <em>merencanakan</em> <strong>jalur</strong> <em>gerak</em> — <em>dari</em> <strong>posisi</strong> <em>awal</em> <em>ke</em> <strong>posisi</strong> <em>tujuan</em> — <em>menghindari</em> <strong>rintangan</strong> — <em>dan</em> <strong>meminimalkan</strong> <strong>waktu</strong> <em>atau</em> <strong>energi</strong>. <em>Graph</em> <em>mereka</em> <em>adalah</em> <strong>grid</strong> — <em>yaitu</em>: <strong>grid</strong> <strong>2D</strong> — <strong>3D</strong> — <em>atau</em> <strong>configuration</strong> <strong>space</strong> — <em>yang</em> <em>merepresentasikan</em> <strong>semua</strong> <strong>kemungkinan</strong> <strong>posisi</strong> <strong>robot</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Tabel Ringkasan Penerapan</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Bidang</th>
+     <th>Penerapan</th>
+     <th>Keunggulan Dijkstra</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>GPS dan Peta</strong></td>
+     <td>Google Maps — Waze — Apple Maps</td>
+     <td>Rute tercepat — dengan memperhitungkan jarak — waktu — dan kondisi lalu lintas</td>
+    </tr>
+    <tr>
+     <td><strong>Routing Jaringan</strong></td>
+     <td>OSPF — IS-IS — BGP</td>
+     <td>Routing paket — dengan mempertimbangkan bandwidth — delay — dan biaya link</td>
+    </tr>
+    <tr>
+     <td><strong>Game AI</strong></td>
+     <td>Pathfinding NPC — unit game</td>
+     <td>Jalur efisien — menghindari rintangan — mencapai tujuan</td>
+    </tr>
+    <tr>
+     <td><strong>Social Network</strong></td>
+     <td>Degree of separation — rekomendasi teman</td>
+     <td>Jarak sosial — kekuatan hubungan — jalur pertemanan</td>
+    </tr>
+    <tr>
+     <td><strong>Transportasi</strong></td>
+     <td>Citymapper — Google Transit</td>
+     <td>Rute kombinasi transportasi — dengan jadwal — dan transfer</td>
+    </tr>
+    <tr>
+     <td><strong>Robotika</strong></td>
+     <td>Motion planning — autonomous vehicles</td>
+     <td>Jalur gerak optimal — menghindari rintangan — meminimalkan energi</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Varian dan Pengembangan Algoritma Dijkstra</h2>
+
+ <h3 class="lesson-subheading">A. A* — A-Star Algorithm</h3>
+ <p class="lesson-text"><strong>A*</strong> — <em>atau</em> <strong>A-Star</strong> — <em>adalah</em> <strong>pengembangan</strong> <em>dari</em> <strong>algoritma Dijkstra</strong> — <em>yang</em> <em>menambahkan</em> <strong>heuristic</strong> — <em>yaitu</em>: <strong>perkiraan</strong> <strong>jarak</strong> <em>ke</em> <strong>tujuan</strong> — <em>untuk</em> <em>mempercepat</em> <em>pencarian</em>. <strong>A*</strong> <em>memilih</em> <strong>simpul</strong> <em>berdasarkan</em> <strong>nilai</strong> $f(n) = g(n) + h(n)$ — <em>di</em> <em>mana</em> $g(n)$ <em>adalah</em> <strong>jarak</strong> <em>dari</em> <strong>simpul</strong> <em>awal</em> — <em>dan</em> $h(n)$ <em>adalah</em> <strong>perkiraan</strong> <strong>jarak</strong> <em>ke</em> <strong>tujuan</strong>. <em>Jika</em> <strong>heuristic</strong> <em>adalah</em> <strong>admissible</strong> — <em>yaitu</em>: <em>tidak</em> <em>pernah</em> <em>melebih-lebihkan</em> <strong>jarak</strong> <em>sebenarnya</em> — <strong>A*</strong> <em>menemukan</em> <strong>shortest path</strong> <em>yang</em> <strong>optimal</strong> — <em>dan</em> <em>lebih</em> <strong>cepat</strong> <em>dari</em> <strong>Dijkstra</strong> — <em>karena</em> <em>tidak</em> <em>menjelajahi</em> <strong>simpul-simpul</strong> <em>yang</em> <strong>jauh</strong> <em>dari</em> <strong>tujuan</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Bidirectional Dijkstra</h3>
+ <p class="lesson-text"><strong>Bidirectional Dijkstra</strong> <em>adalah</em> <strong>varian</strong> <em>yang</em> <em>menjalankan</em> <strong>dua</strong> <strong>pencarian</strong> <em>sekaligus</em> — <em>yaitu</em>: <em>satu</em> <em>dari</em> <strong>simpul</strong> <em>awal</em> — <em>dan</em> <em>satu</em> <em>dari</em> <strong>simpul</strong> <em>tujuan</em> — <em>yaitu</em>: <em>pada</em> <strong>reversed</strong> <strong>graph</strong>. <em>Pencarian</em> <em>berhenti</em> <em>ketika</em> <strong>kedua</strong> <strong>pencarian</strong> <em>bertemu</em>. <em>Teknik</em> <em>ini</em> <em>bisa</em> <em>mempercepat</em> <strong>pencarian</strong> <em>hingga</em> <strong>2</strong> <em>kali</em> — <em>karena</em> <strong>ruang</strong> <em>pencarian</em> <em>menjadi</em> <strong>lebih</strong> <em>kecil</em> — <em>yaitu</em>: <em>pencarian</em> <em>dari</em> <em>kedua</em> <em>sisi</em> — <em>bertemu</em> <em>di</em> <em>tengah</em>.</p>
+
+ <h3 class="lesson-subheading">C. Dijkstra dengan Multi-Source</h3>
+ <p class="lesson-text"><strong>Multi-Source Dijkstra</strong> <em>adalah</em> <strong>varian</strong> <em>di</em> <em>mana</em> <em>ada</em> <strong>beberapa</strong> <strong>simpul</strong> <em>awal</em> — <em>dan</em> <em>kita</em> <em>ingin</em> <em>menemukan</em> <strong>jarak</strong> <em>terpendek</em> <em>dari</em> <em>simpul</em> <strong>terdekat</strong> <em>di</em> <strong>antara</strong> <strong>mereka</strong>. <em>Implementasinya</em> <em>sederhana</em>: <strong>inisialisasi</strong> <strong>semua</strong> <strong>simpul</strong> <em>awal</em> <em>dengan</em> <strong>jarak</strong> 0 — <em>dan</em> <strong>masukkan</strong> <em>semuanya</em> <em>ke</em> <strong>priority queue</strong>. <em>Varian</em> <em>ini</em> <em>berguna</em> — <em>misalnya</em>: <em>untuk</em> <em>menemukan</em> <strong>rumah</strong> <strong>sakit</strong> <strong>terdekat</strong> — <em>atau</em> <strong>pusat</strong> <strong>layanan</strong> <strong>terdekat</strong> — <em>dari</em> <em>beberapa</em> <strong>lokasi</strong> <strong>sekaligus</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Menggunakan Dijkstra pada graph dengan bobot negatif.</strong> Ini adalah <strong>kesalahan paling umum</strong> — <em>dan</em> <strong>paling fatal</strong> — <em>dalam</em> <strong>algoritma Dijkstra</strong>. <strong>Algoritma Dijkstra</strong> <em>hanya</em> <em>bekerja</em> <em>dengan</em> <strong>benar</strong> — <em>jika</em> <strong>semua</strong> <strong>bobot</strong> <em>non-negatif</em>. <em>Jika</em> <em>ada</em> <strong>bobot</strong> <em>negatif</em> — <strong>algoritma</strong> <em>bisa</em> <em>menghasilkan</em> <strong>jarak</strong> <em>yang</em> <strong>salah</strong> — <em>atau</em> <em>tidak</em> <em>berhenti</em> — <em>jika</em> <em>ada</em> <strong>cycle</strong> <em>dengan</em> <strong>bobot</strong> <em>negatif</em>. <em>Untuk</em> <strong>graph</strong> <em>dengan</em> <strong>bobot</strong> <em>negatif</em> — <em>gunakan</em> <strong>algoritma Bellman-Ford</strong> — <em>yang</em> <em>memiliki</em> <strong>kompleksitas</strong> <em>yang</em> <strong>lebih</strong> <em>tinggi</em> — <em>tetapi</em> <em>menangani</em> <strong>bobot</strong> <em>negatif</em> <em>dengan</em> <strong>benar</strong>.</li>
+  <li><strong>Lupa menandai simpul yang sudah dikunjungi.</strong> <em>Pada</em> <strong>implementasi</strong> <strong>Dijkstra</strong> — <em>kita</em> <em>harus</em> <strong>melacak</strong> <strong>simpul</strong> <em>yang</em> <strong>sudah</strong> <em>dikunjungi</em> — <em>yaitu</em>: <strong>jaraknya</strong> <em>sudah</em> <strong>final</strong> — <em>dan</em> <em>tidak</em> <em>perlu</em> <em>diproses</em> <em>lagi</em>. <em>Jika</em> <em>tidak</em> — <em>kita</em> <em>bisa</em> <em>memproses</em> <strong>simpul</strong> <em>yang</em> <em>sama</em> <em>beberapa</em> <em>kali</em> — <em>yang</em> <em>tidak</em> <em>salah</em> — <em>tetapi</em> <em>tidak</em> <strong>efisien</strong> — <em>dan</em> <em>bisa</em> <em>menyebabkan</em> <strong>loop</strong> <em>yang</em> <em>tidak</em> <em>perlu</em>. <em>Selalu</em> <em>gunakan</em> <strong>visited</strong> <em>set</em> — <em>atau</em> <strong>array</strong> <strong>boolean</strong> — <em>untuk</em> <strong>melacak</strong> <strong>simpul</strong> <em>yang</em> <strong>sudah</strong> <em>diproses</em>.</li>
+  <li><strong>Mengira Dijkstra selalu menemukan jalur dengan jumlah sisi paling sedikit.</strong> <strong>Algoritma Dijkstra</strong> <em>menemukan</em> <strong>jalur</strong> <em>dengan</em> <strong>total bobot minimum</strong> — <em>bukan</em> <strong>jalur</strong> <em>dengan</em> <strong>jumlah</strong> <em>sisi</em> <strong>paling</strong> <strong>sedikit</strong>. <em>Jalur</em> <em>dengan</em> <strong>jumlah</strong> <em>sisi</em> <strong>paling</strong> <strong>sedikit</strong> — <em>adalah</em> <strong>shortest path</strong> — <em>hanya</em> <em>jika</em> <em>semua</em> <strong>bobot</strong> <em>sama</em> — <em>yaitu</em>: 1. <em>Jika</em> <strong>bobot</strong> <em>berbeda-beda</em> — <strong>jalur</strong> <em>dengan</em> <strong>banyak</strong> <em>sisi</em> <em>tetapi</em> <strong>bobot</strong> <em>kecil</em> — <em>bisa</em> <em>lebih</em> <strong>pendek</strong> — <em>dibandingkan</em> <strong>jalur</strong> <em>dengan</em> <strong>sedikit</strong> <em>sisi</em> <em>tetapi</em> <strong>bobot</strong> <em>besar</em>. <em>Jika</em> <em>kita</em> <em>ingin</em> <strong>jalur</strong> <em>dengan</em> <strong>jumlah</strong> <em>sisi</em> <strong>paling</strong> <strong>sedikit</strong> — <em>gunakan</em> <strong>BFS</strong> — <em>bukan</em> <strong>Dijkstra</strong>.</li>
+  <li><strong>Mengira Dijkstra selalu O((V + E) log V).</strong> <strong>Kompleksitas</strong> <strong>Dijkstra</strong> <em>bergantung</em> <em>pada</em> <strong>implementasi</strong> <strong>priority queue</strong>. <em>Dengan</em> <strong>binary heap</strong> — <em>kompleksitasnya</em> $O((V + E) \log V)$ — <em>dengan</em> <strong>Fibonacci heap</strong> — $O(E + V \log V)$ — <em>dan</em> <em>tanpa</em> <strong>priority queue</strong> — $O(V^2)$. <em>Untuk</em> <strong>graph</strong> <em>yang</em> <strong>dense</strong> — <em>yaitu</em>: <em>banyak</em> <strong>sisi</strong> — <strong>versi</strong> <em>tanpa</em> <strong>priority queue</strong> — <em>bisa</em> <em>lebih</em> <strong>cepat</strong> <em>dari</em> <strong>versi</strong> <em>dengan</em> <strong>binary</strong> <strong>heap</strong> — <em>karena</em> <strong>konstanta</strong> <em>yang</em> <em>lebih</em> <em>kecil</em>. <em>Jadi</em> — <em>jangan</em> <em>mengira</em> <em>bahwa</em> <strong>versi</strong> <em>dengan</em> <strong>heap</strong> <em>selalu</em> <em>lebih</em> <strong>cepat</strong> — <em>tergantung</em> <em>pada</em> <strong>karakteristik</strong> <strong>graph</strong>.</li>
+  <li><strong>Mengira Dijkstra hanya untuk graph berarah.</strong> <strong>Algoritma Dijkstra</strong> <em>bekerja</em> <em>untuk</em> <strong>graph</strong> <em>berarah</em> — <em>dan</em> <strong>tidak</strong> <em>berarah</em> — <em>yaitu</em>: <strong>undirected graph</strong>. <em>Untuk</em> <strong>undirected graph</strong> — <em>setiap</em> <strong>sisi</strong> <em>direpresentasikan</em> <em>sebagai</em> <strong>dua</strong> <strong>sisi</strong> <em>berarah</em> — <em>yaitu</em>: <em>satu</em> <em>dari</em> A <em>ke</em> B — <em>dan</em> <em>satu</em> <em>dari</em> B <em>ke</em> A — <em>dengan</em> <strong>bobot</strong> <em>yang</em> <strong>sama</strong>. <em>Algoritma</em> <strong>Dijkstra</strong> <em>tidak</em> <em>memerlukan</em> <strong>perubahan</strong> — <em>hanya</em> <strong>representasi</strong> <strong>graph</strong>-nya <em>yang</em> <em>berbeda</em>. <em>Jadi</em> — <strong>Dijkstra</strong> <em>berlaku</em> <em>untuk</em> <strong>kedua</strong> <em>jenis</em> <strong>graph</strong> — <em>selama</em> <strong>bobotnya</strong> <em>non-negatif</em>.</li>
+  <li><strong>Mengira Dijkstra hanya untuk mencari jarak.</strong> <strong>Algoritma Dijkstra</strong> <em>tidak</em> <em>hanya</em> <em>untuk</em> <em>mencari</em> <strong>jarak</strong> — <em>tetapi</em> <em>juga</em> <em>untuk</em> <strong>rekonstruksi</strong> <strong>jalur</strong> — <em>yaitu</em>: <em>dengan</em> <em>menyimpan</em> <strong>array</strong> <strong>prev</strong> — <em>yang</em> <em>menyimpan</em> <strong>simpul</strong> <em>sebelumnya</em> — <em>untuk</em> <em>setiap</em> <strong>simpul</strong>. <em>Dengan</em> <strong>prev</strong> — <em>kita</em> <em>bisa</em> <em>merekonstruksi</em> <strong>jalur</strong> <em>yang</em> <em>menghasilkan</em> <strong>jarak</strong> <em>terpendek</em> — <em>yaitu</em>: <em>mulai</em> <em>dari</em> <strong>simpul</strong> <em>tujuan</em> — <em>dan</em> <em>mengikuti</em> <strong>prev</strong> — <em>mundur</em> <em>sampai</em> <strong>simpul</strong> <em>awal</em>. <strong>Algoritma Dijkstra</strong> <em>juga</em> <em>bisa</em> <em>digunakan</em> <em>untuk</em> <em>menghitung</em> <strong>semua</strong> <strong>jalur</strong> <em>terpendek</em> — <em>yaitu</em>: <em>dengan</em> <em>menyimpan</em> <strong>beberapa</strong> <strong>prev</strong> — <em>jika</em> <em>ada</em> <strong>beberapa</strong> <strong>jalur</strong> <em>dengan</em> <strong>jarak</strong> <em>yang</em> <strong>sama</strong>.</li>
+  <li><strong>Mengira Dijkstra hanya bisa menemukan satu jalur terpendek.</strong> <strong>Algoritma Dijkstra</strong> <em>bisa</em> <em>dimodifikasi</em> — <em>untuk</em> <em>menemukan</em> <strong>semua</strong> <strong>jalur</strong> <em>terpendek</em> — <em>yaitu</em>: <em>jika</em> <em>ada</em> <strong>beberapa</strong> <strong>jalur</strong> <em>dengan</em> <strong>jarak</strong> <em>yang</em> <strong>sama</strong> — <em>kita</em> <em>bisa</em> <em>menyimpan</em> <strong>semua</strong> <strong>prev</strong> — <em>atau</em> <em>menggunakan</em> <strong>DAG</strong> <em>dari</em> <strong>jalur</strong> <em>terpendek</em>. <em>Namun</em> — <em>implementasi</em> <em>standar</em> <strong>Dijkstra</strong> — <em>hanya</em> <em>menyimpan</em> <strong>satu</strong> <strong>prev</strong> — <em>untuk</em> <em>setiap</em> <strong>simpul</strong> — <em>sehingga</em> <em>hanya</em> <em>menemukan</em> <strong>satu</strong> <strong>jalur</strong> <em>terpendek</em>. <em>Jika</em> <em>kita</em> <em>ingin</em> <strong>semua</strong> <strong>jalur</strong> <em>terpendek</em> — <em>perlu</em> <em>modifikasi</em> — <em>yaitu</em>: <em>menyimpan</em> <strong>semua</strong> <strong>prev</strong> — <em>yang</em> <em>menghasilkan</em> <strong>jarak</strong> <em>minimum</em>.</li>
+  <li><strong>Mengira Dijkstra selalu lebih cepat dari Bellman-Ford.</strong> <strong>Algoritma Dijkstra</strong> <em>memang</em> <strong>lebih</strong> <em>cepat</em> — <em>untuk</em> <strong>graph</strong> <em>yang</em> <strong>bobotnya</strong> <em>non-negatif</em> — <em>yaitu</em>: $O((V + E) \log V)$ <em>vs</em> $O(V \cdot E)$. <em>Tetapi</em> — <em>jika</em> <strong>graph</strong> <em>memiliki</em> <strong>bobot</strong> <em>negatif</em> — <strong>Dijkstra</strong> <em>tidak</em> <em>bisa</em> <em>digunakan</em> — <em>dan</em> <strong>Bellman-Ford</strong> <em>adalah</em> <strong>satu-satunya</strong> <em>pilihan</em>. <em>Untuk</em> <strong>graph</strong> <em>dengan</em> <strong>bobot</strong> <em>non-negatif</em> — <strong>Dijkstra</strong> <em>memang</em> <strong>lebih</strong> <em>cepat</em> — <em>dan</em> <em>lebih</em> <em>sering</em> <em>digunakan</em>. <em>Jadi</em> — <em>pilihan</em> <em>antara</em> <strong>Dijkstra</strong> <em>dan</em> <strong>Bellman-Ford</strong> — <em>bergantung</em> <em>pada</em> <strong>karakteristik</strong> <strong>graph</strong> — <em>bukan</em> <em>pada</em> <strong>kecepatan</strong> <em>semata</em>.</li>
+  <li><strong>Mengira Dijkstra harus selalu menggunakan priority queue.</strong> <strong>Algoritma Dijkstra</strong> <em>bisa</em> <em>diimplementasikan</em> <em>tanpa</em> <strong>priority queue</strong> — <em>yaitu</em>: <em>dengan</em> <strong>array</strong> <em>dan</em> <strong>loop</strong> — <em>yang</em> <em>memiliki</em> <strong>kompleksitas</strong> $O(V^2)$. <em>Untuk</em> <strong>graph</strong> <em>yang</em> <strong>kecil</strong> — <em>yaitu</em>: <em>kurang</em> <em>dari</em> 1.000 <strong>simpul</strong> — <strong>versi</strong> <em>ini</em> <em>mungkin</em> <em>cukup</em> — <em>dan</em> <em>lebih</em> <strong>sederhana</strong> <em>diimplementasikan</em>. <em>Untuk</em> <strong>graph</strong> <em>yang</em> <strong>besar</strong> — <em>versi</em> <em>dengan</em> <strong>priority</strong> <strong>queue</strong> <em>jauh</em> <em>lebih</em> <strong>efisien</strong>. <em>Pilihan</em> <em>implementasi</em> <strong>bergantung</strong> <em>pada</em> <strong>ukuran</strong> <strong>graph</strong> — <em>dan</em> <strong>kebutuhan</strong> <strong>kinerja</strong>.</li>
+  <li><strong>Mengira Dijkstra hanya untuk single-source.</strong> <strong>Algoritma Dijkstra</strong> <em>memang</em> <em>dirancang</em> <em>untuk</em> <strong>single-source</strong> <strong>shortest path</strong> — <em>yaitu</em>: <em>dari</em> <em>satu</em> <strong>simpul</strong> <em>awal</em> <em>ke</em> <em>semua</em> <strong>simpul</strong> <em>lainnya</em>. <em>Tetapi</em> — <strong>Dijkstra</strong> <em>bisa</em> <em>digunakan</em> <em>untuk</em> <strong>all-pairs</strong> <strong>shortest path</strong> — <em>yaitu</em>: <em>dengan</em> <em>menjalankannya</em> <strong>V kali</strong> — <em>satu</em> <em>kali</em> <em>untuk</em> <em>setiap</em> <strong>simpul</strong> <em>awal</em>. <em>Untuk</em> <strong>graph</strong> <em>yang</em> <strong>kecil</strong> — <em>yaitu</em>: <em>kurang</em> <em>dari</em> 100 <strong>simpul</strong> — <strong>pendekatan</strong> <em>ini</em> <em>mungkin</em> <em>cukup</em>. <em>Tetapi</em> — <em>untuk</em> <strong>graph</strong> <em>yang</em> <strong>besar</strong> — <em>algoritma</em> <strong>Floyd-Warshall</strong> — <em>atau</em> <strong>Johnson's</strong> <strong>algorithm</strong> — <em>lebih</em> <strong>efisien</strong>. <em>Jadi</em> — <strong>Dijkstra</strong> <em>bisa</em> <em>digunakan</em> <em>untuk</em> <strong>all-pairs</strong> — <em>tetapi</em> <em>bukan</em> <em>yang</em> <strong>paling</strong> <strong>efisien</strong>.</li>
+  <li><strong>Mengira Dijkstra memerlukan graph yang connected.</strong> <strong>Algoritma Dijkstra</strong> <em>bekerja</em> <em>pada</em> <strong>graph</strong> <em>yang</em> <strong>disconnected</strong> — <em>yaitu</em>: <em>tidak</em> <em>semua</em> <strong>simpul</strong> <em>terhubung</em>. <em>Untuk</em> <strong>simpul</strong> <em>yang</em> <strong>tidak</em> <em>terjangkau</em> — <em>yaitu</em>: <em>tidak</em> <em>ada</em> <strong>jalur</strong> <em>dari</em> <strong>simpul</strong> <em>awal</em> — <strong>jarak</strong> <em>tetap</em> $\infty$ — <em>yaitu</em>: <strong>tak</strong> <strong>hingga</strong>. <strong>Algoritma</strong> <em>tetap</em> <em>berjalan</em> <em>dengan</em> <strong>benar</strong> — <em>yaitu</em>: <em>hanya</em> <em>menemukan</em> <strong>jarak</strong> <em>ke</em> <strong>simpul</strong> <em>yang</em> <strong>terjangkau</strong>. <em>Untuk</em> <strong>simpul</strong> <em>yang</em> <em>tidak</em> <em>terjangkau</em> — <strong>jarak</strong> <em>tetap</em> $\infty$ — <em>dan</em> <strong>jalur</strong> <em>tidak</em> <em>ada</em>. <em>Jadi</em> — <strong>Dijkstra</strong> <em>tidak</em> <em>memerlukan</em> <strong>graph</strong> <em>yang</em> <strong>connected</strong> — <em>tetapi</em> <em>hanya</em> <em>menemukan</em> <strong>jarak</strong> <em>ke</em> <strong>simpul</strong> <em>yang</em> <strong>terjangkau</em>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Algoritma Dijkstra</strong> <em>adalah</em> <strong>algoritma</strong> <em>untuk</em> <strong>mencari jalur terpendek</strong> — <em>yaitu</em>: <strong>shortest path</strong> — <em>dari</em> <strong>satu simpul</strong> <em>awal</em> — <em>ke</em> <strong>semua simpul lainnya</strong> — <em>dalam</em> <strong>graph berbobot</strong> — <em>yang</em> <strong>bobotnya non-negatif</strong>.</li>
+  <li><strong>Syarat mutlak</strong>: <strong>semua bobot sisi harus non-negatif</strong>. <em>Jika</em> <em>ada</em> <strong>bobot</strong> <em>negatif</em> — <em>gunakan</em> <strong>algoritma Bellman-Ford</strong> — <em>yang</em> <em>memiliki</em> <strong>kompleksitas</strong> <em>yang</em> <strong>lebih</strong> <em>tinggi</em> — <em>tetapi</em> <em>menangani</em> <strong>bobot</strong> <em>negatif</em> <em>dengan</em> <strong>benar</strong>.</li>
+  <li><strong>Cara kerja</strong>: <em>algoritma</em> <strong>Dijkstra</strong> <em>menggunakan</em> <strong>pendekatan</strong> <strong>greedy</strong> — <em>yaitu</em>: <em>selalu</em> <em>memilih</em> <strong>simpul</strong> <em>dengan</em> <strong>jarak</strong> <strong>terkecil</strong> — <em>yang</em> <strong>belum</strong> <em>dikunjungi</em> — <em>dan</em> <strong>memperbarui</strong> <strong>jarak</strong> <em>ke</em> <strong>tetangga-tetangganya</strong>. <em>Proses</em> <em>ini</em> <em>diulang</em> — <em>sampai</em> <strong>semua</strong> <strong>simpul</strong> <em>dikunjungi</em>.</li>
+  <li><strong>Implementasi</strong>: <em>dengan</em> <strong>priority queue</strong> — <em>yaitu</em>: <strong>heap</strong> — <em>adalah</em> <strong>yang</strong> <strong>paling</strong> <strong>efisien</strong> — <em>dengan</em> <strong>kompleksitas</strong> $O((V + E) \log V)$ — <em>untuk</em> <strong>sparse</strong> <strong>graph</strong> — <em>dan</em> $O(V^2 \log V)$ <em>untuk</em> <strong>dense</strong> <strong>graph</strong>. <em>Tanpa</em> <strong>priority queue</strong> — <strong>kompleksitasnya</strong> $O(V^2)$ — <em>lebih</em> <strong>sederhana</strong> — <em>dan</em> <em>bisa</em> <em>lebih</em> <strong>cepat</strong> <em>untuk</em> <strong>dense</strong> <strong>graph</strong> — <em>tetapi</em> <em>lebih</em> <strong>lambat</strong> <em>untuk</em> <strong>sparse</strong> <strong>graph</strong>.</li>
+  <li><strong>Rekonstruksi jalur</strong> — <em>yaitu</em>: <strong>menampilkan</strong> <strong>jalur</strong> <em>yang</em> <em>menghasilkan</em> <strong>jarak</strong> <em>terpendek</em> — <em>dilakukan</em> <em>dengan</em> <strong>array</strong> <strong>prev</strong> — <em>yang</em> <em>menyimpan</em> <strong>simpul</strong> <em>sebelumnya</em> — <em>untuk</em> <em>setiap</em> <strong>simpul</strong>.</li>
+  <li><strong>Perbandingan</strong>: <strong>Dijkstra</strong> <em>vs</em> <strong>Bellman-Ford</strong> — <strong>Dijkstra</strong> <em>lebih</em> <em>cepat</em> — <em>tetapi</em> <em>tidak</em> <em>bisa</em> <em>menangani</em> <strong>bobot</strong> <em>negatif</em>. <strong>Dijkstra</strong> <em>vs</em> <strong>BFS</strong> — <strong>Dijkstra</strong> <em>untuk</em> <strong>weighted</strong> <strong>graph</strong> — <strong>BFS</strong> <em>untuk</em> <strong>unweighted</strong> <strong>graph</strong>. <strong>Dijkstra</strong> <em>vs</em> <strong>Floyd-Warshall</strong> — <strong>Dijkstra</strong> <em>untuk</em> <strong>single-source</strong> — <strong>Floyd-Warshall</strong> <em>untuk</em> <strong>all-pairs</strong>.</li>
+  <li><strong>Penerapan</strong>: <strong>GPS</strong> <em>dan</em> <strong>aplikasi</strong> <strong>peta</strong> — <strong>routing</strong> <strong>jaringan</strong> — <em>yaitu</em>: <strong>OSPF</strong> — <strong>game</strong> <strong>AI</strong> — <em>yaitu</em>: <strong>pathfinding</strong> — <strong>social</strong> <strong>network</strong> — <em>yaitu</em>: <strong>degree</strong> <em>of</em> <strong>separation</strong> — <strong>transportasi</strong> <strong>publik</strong> — <em>dan</em> <strong>robotika</strong> — <em>yaitu</em>: <strong>motion</strong> <strong>planning</strong>.</li>
+  <li><strong>Varian</strong>: <strong>A*</strong> — <em>dengan</em> <strong>heuristic</strong> — <strong>Bidirectional</strong> <strong>Dijkstra</strong> — <em>dengan</em> <strong>dua</strong> <strong>pencarian</strong> <em>dari</em> <em>kedua</em> <em>sisi</em> — <strong>Multi-Source</strong> <strong>Dijkstra</strong> — <em>dengan</em> <strong>beberapa</strong> <strong>simpul</strong> <em>awal</em>.</li>
+  <li><strong>Kesalahan umum</strong>: <em>menggunakan</em> <strong>Dijkstra</strong> <em>pada</em> <strong>graph</strong> <em>dengan</em> <strong>bobot</strong> <em>negatif</em> — <em>lupa</em> <strong>visited</strong> <em>set</em> — <em>mengira</em> <strong>Dijkstra</strong> <em>menemukan</em> <strong>jalur</strong> <em>dengan</em> <strong>jumlah</strong> <em>sisi</em> <strong>paling</strong> <strong>sedikit</strong> — <em>mengira</em> <strong>Dijkstra</strong> <em>selalu</em> $O((V + E) \log V)$ — <em>mengira</em> <strong>Dijkstra</strong> <em>hanya</em> <em>untuk</em> <strong>graph</strong> <em>berarah</em> — <em>mengira</em> <strong>Dijkstra</strong> <em>hanya</em> <em>untuk</em> <em>mencari</em> <strong>jarak</strong> — <em>mengira</em> <strong>Dijkstra</strong> <em>hanya</em> <em>menemukan</em> <strong>satu</strong> <strong>jalur</strong> — <em>mengira</em> <strong>Dijkstra</strong> <em>selalu</em> <em>lebih</em> <em>cepat</em> <em>dari</em> <strong>Bellman-Ford</strong> — <em>mengira</em> <strong>Dijkstra</strong> <em>harus</em> <em>menggunakan</em> <strong>priority</strong> <strong>queue</strong> — <em>mengira</em> <strong>Dijkstra</strong> <em>hanya</em> <em>untuk</em> <strong>single-source</strong> — <em>mengira</em> <strong>Dijkstra</strong> <em>memerlukan</em> <strong>graph</strong> <em>yang</em> <strong>connected</strong>.</li>
+  <li>Memahami <strong>algoritma Dijkstra</strong> adalah <strong>fondasi penting</strong> — karena <strong>algoritma</strong> <em>ini</em> <em>adalah</em> <strong>dasar</strong> <em>dari</em> <strong>banyak</strong> <strong>sistem</strong> <em>nyata</em> — <em>dari</em> <strong>GPS</strong> <em>hingga</em> <strong>routing</strong> <strong>internet</strong> — <em>dari</em> <strong>game</strong> <strong>AI</strong> <em>hingga</em> <strong>robotika</strong> — <em>dan</em> <em>menjadi</em> <strong>bekal</strong> <em>untuk</em> <strong>topik-topik</strong> <strong>lanjutan</strong> — <em>seperti</em> <strong>A*</strong> — <strong>Bellman-Ford</strong> — <strong>Floyd-Warshall</strong> — <strong>network</strong> <strong>flow</strong> — <em>dan</em> <strong>sistem</strong> <strong>terdistribusi</strong>.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

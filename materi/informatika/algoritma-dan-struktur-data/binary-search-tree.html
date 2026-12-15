@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Binary Search Tree</title>
+ <meta name="description" content="Panduan lengkap Binary Search Tree (BST): pengertian, konsep pohon dan pohon biner, properti BST, operasi-operasi dasar (search, insert, delete), tiga metode traversal (inorder, preorder, postorder), kompleksitas waktu, masalah pohon tidak seimbang, BST seimbang, implementasi dalam kode, serta kesalahan umum dalam memahami BST.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+ <script src="/assets/core/highlight.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Binary Search Tree</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda memiliki koleksi satu juta data yang harus <em>selalu terurut</em> — dan Anda perlu <em>menyisipkan</em> data baru, <em>menghapus</em> data lama, serta <em>mencari</em> data tertentu — semuanya dalam waktu yang <em>cepat</em>. Jika Anda menggunakan <em>array terurut</em> — pencarian dengan <em>binary search</em> memang $O(\log n)$ — tetapi <em>penyisipan</em> dan <em>penghapusan</em> memerlukan $O(n)$ karena harus menggeser elemen. Jika Anda menggunakan <em>hash table</em> — pencarian memang $O(1)$ — tetapi hash table <em>tidak menyimpan urutan</em> — sehingga tidak bisa digunakan untuk <em>range query</em> atau <em>traversal terurut</em>. Bagaimana jika ada struktur data yang mendukung <em>pencarian cepat</em> — <em>penyisipan cepat</em> — <em>penghapusan cepat</em> — <em>dan</em> tetap <em>terurut</em>? Jawabannya adalah <strong>Binary Search Tree</strong>.</p>
+ <p class="lesson-text"><strong>Binary Search Tree (BST)</strong> adalah <strong>struktur data pohon biner</strong> — yaitu: pohon di mana setiap simpul memiliki paling banyak dua anak — dengan <strong>properti khusus</strong>: untuk setiap simpul — semua nilai di <em>subtree kiri</em> lebih kecil dari nilai simpul — dan semua nilai di <em>subtree kanan</em> lebih besar dari nilai simpul. Properti inilah yang membuat BST menjadi struktur data yang <em>sangat efisien</em> — karena pencarian, penyisipan, dan penghapusan bisa dilakukan dalam waktu <strong>$O(\log n)$</strong> — untuk BST yang seimbang — <em>dan</em> BST menyimpan data dalam <strong>urutan terurut</strong> — yang memungkinkan <em>range query</em> dan <em>traversal terurut</em> — yang tidak bisa dilakukan oleh hash table.</p>
+ <p class="lesson-text">Halaman ini membahas Binary Search Tree secara lengkap: pengertian pohon dan pohon biner, properti BST, operasi-operasi dasar beserta kompleksitas waktunya, tiga metode <em>traversal</em> — inorder, preorder, postorder — masalah <em>pohon tidak seimbang</em> — dan bagaimana mengatasinya, implementasi dalam kode, serta kesalahan-kesalahan umum. Setelah memahami bagian ini, Anda akan bisa <em>merancang</em> BST sederhana — dan memahami <em>kapan</em> BST adalah struktur data yang tepat — dibandingkan dengan array, hash table, atau struktur data lain.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Konsep Pohon dan Pohon Biner</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian Pohon (Tree)</h3>
+ <p class="lesson-text"><strong>Pohon</strong> (<em>tree</em>) adalah <strong>struktur data non-linear</strong> yang merepresentasikan <em>hubungan hierarkis</em> — yaitu: hubungan <em>induk-anak</em> (<em>parent-child</em>) — antara elemen-elemen data. Berbeda dengan struktur data linear — seperti array, linked list, stack, dan queue — yang menyusun elemen dalam <em>satu urutan</em> — pohon menyusun elemen dalam <em>berbagai level</em> — yang <em>bercabang</em> — seperti <em>silsilah keluarga</em> atau <em>struktur organisasi</em>.</p>
+ <p class="lesson-text">Analogi sederhana: pohon seperti <strong>struktur direktori</strong> dalam sistem berkas. Direktori <em>root</em> — misalnya <code>/</code> — memiliki sub-direktori — seperti <code>/home</code>, <code>/usr</code>, <code>/var</code> — yang masing-masing bisa memiliki sub-direktori lagi — seperti <code>/home/user</code>, <code>/home/admin</code> — dan seterusnya. Struktur ini <em>hierarkis</em> — dan setiap direktori memiliki <em>satu</em> induk — kecuali <em>root</em> — yang tidak memiliki induk.</p>
+ <p class="lesson-text">Beberapa istilah penting dalam pohon:</p>
+ <ul>
+  <li><strong>Node</strong> — elemen dalam pohon — yang menyimpan data — dan mungkin memiliki <em>anak</em>.</li>
+  <li><strong>Root</strong> — simpul paling atas — yang tidak memiliki induk.</li>
+  <li><strong>Leaf</strong> — simpul yang tidak memiliki anak — atau disebut juga <em>simpul daun</em>.</li>
+  <li><strong>Parent</strong> — simpul yang memiliki anak.</li>
+  <li><strong>Child</strong> — simpul yang memiliki induk.</li>
+  <li><strong>Sibling</strong> — simpul-simpul yang memiliki induk yang sama.</li>
+  <li><strong>Subtree</strong> — bagian dari pohon — yaitu: simpul beserta semua keturunannya.</li>
+  <li><strong>Depth</strong> — jarak dari root ke simpul — yaitu: jumlah <em>edge</em> yang dilalui.</li>
+  <li><strong>Height</strong> — jarak dari simpul ke <em>leaf</em> terjauh — yaitu: jumlah <em>edge</em> terpanjang — dari simpul ke daun.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Pohon Biner (Binary Tree)</h3>
+ <p class="lesson-text"><strong>Pohon biner</strong> (<em>binary tree</em>) adalah <strong>pohon di mana setiap simpul memiliki <em>paling banyak dua anak</em></strong> — yaitu: anak <em>kiri</em> — dan anak <em>kanan</em>. Ini adalah jenis pohon yang paling umum digunakan dalam ilmu komputer — karena <em>sederhana</em> — dan <em>mudah</em> direpresentasikan — dan menjadi dasar bagi banyak struktur data lain — seperti <em>binary search tree</em>, <em>heap</em>, dan <em>balanced tree</em>.</p>
+ <p class="lesson-text">Pohon biner memiliki beberapa jenis — berdasarkan bentuknya:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis</th>
+     <th>Deskripsi</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Full Binary Tree</strong></td>
+     <td>Setiap simpul memiliki <em>nol</em> atau <em>dua</em> anak</td>
+     <td>Setiap simpul internal memiliki tepat dua anak</td>
+    </tr>
+    <tr>
+     <td><strong>Complete Binary Tree</strong></td>
+     <td>Semua level terisi <em>penuh</em> — kecuali level terakhir — yang terisi dari <em>kiri</em></td>
+     <td>Digunakan pada <em>heap</em></td>
+    </tr>
+    <tr>
+     <td><strong>Perfect Binary Tree</strong></td>
+     <td>Semua simpul internal memiliki dua anak — dan semua daun berada di <em>level yang sama</em></td>
+     <td>Jumlah simpul = $2^h - 1$</td>
+    </tr>
+    <tr>
+     <td><strong>Balanced Binary Tree</strong></td>
+     <td>Perbedaan tinggi antara <em>subtree kiri</em> dan <em>kanan</em> tidak lebih dari 1</td>
+     <td>Digunakan pada <em>AVL tree</em> — <em>red-black tree</em></td>
+    </tr>
+    <tr>
+     <td><strong>Skewed Binary Tree</strong></td>
+     <td>Semua simpul hanya memiliki satu anak — <em>kiri</em> — atau <em>kanan</em></td>
+     <td>Mirip linked list — tidak efisien</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Untuk BST — kita menginginkan pohon yang <strong>seimbang</strong> — yaitu: <em>balanced binary tree</em> — agar operasi-operasinya $O(\log n)$. Pohon yang <em>tidak seimbang</em> — terutama <em>skewed</em> — bisa membuat operasi BST menjadi $O(n)$ — yang akan dibahas lebih detail di bagian akhir.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Binary Search Tree — Definisi dan Properti</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian Binary Search Tree</h3>
+ <p class="lesson-text"><strong>Binary Search Tree (BST)</strong> adalah <strong>pohon biner</strong> — yaitu: pohon di mana setiap simpul memiliki paling banyak dua anak — dengan <strong>properti khusus</strong> yang disebut <strong>BST property</strong>: untuk setiap simpul $N$:</p>
+ <ul>
+  <li><strong>Semua nilai di subtree kiri</strong> $N$ — <strong>lebih kecil</strong> dari nilai $N$.</li>
+  <li><strong>Semua nilai di subtree kanan</strong> $N$ — <strong>lebih besar</strong> dari nilai $N$.</li>
+  <li><strong>Tidak ada nilai yang sama</strong> — dalam BST klasik — nilai-nilai harus <em>unik</em>. (Ada juga <em>duplicate-allowing BST</em> — tetapi biasanya dengan aturan tambahan — seperti <em>di kiri</em> — atau <em>di kanan</em>.)</li>
+ </ul>
+ <p class="lesson-text">Properti ini berlaku <strong>secara rekursif</strong> — yaitu: <em>subtree kiri</em> juga merupakan BST — dan <em>subtree kanan</em> juga merupakan BST. Inilah yang membuat BST <em>sangat alami</em> untuk operasi <em>pencarian</em> — karena setiap perbandingan <em>mengurangi</em> ruang pencarian menjadi <em>setengah</em> — mirip dengan <em>binary search</em> pada array terurut.</p>
+
+ <h3 class="lesson-subheading">B. Ilustrasi BST</h3>
+ <p class="lesson-text">Misalkan kita memiliki BST dengan nilai-nilai <code>[50, 30, 70, 20, 40, 60, 80]</code>. Berikut adalah ilustrasi visual dari BST tersebut:</p>
+ <pre><code>         50
+        /  \
+      30    70
+     /  \   /  \
+    20  40 60  80</code></pre>
+ <p class="lesson-text">Perhatikan bahwa:</p>
+ <ul>
+  <li><strong>Root</strong> adalah 50 — yang berada di puncak.</li>
+  <li><strong>Anak kiri</strong> dari 50 adalah 30 — yang lebih kecil dari 50.</li>
+  <li><strong>Anak kanan</strong> dari 50 adalah 70 — yang lebih besar dari 50.</li>
+  <li><strong>Anak kiri</strong> dari 30 adalah 20 — yang lebih kecil dari 30.</li>
+  <li><strong>Anak kanan</strong> dari 30 adalah 40 — yang lebih besar dari 30 — tetapi lebih kecil dari 50.</li>
+  <li><strong>Anak kiri</strong> dari 70 adalah 60 — yang lebih kecil dari 70 — tetapi lebih besar dari 50.</li>
+  <li><strong>Anak kanan</strong> dari 70 adalah 80 — yang lebih besar dari 70.</li>
+  <li><strong>Daun</strong> (<em>leaf</em>) adalah 20, 40, 60, 80 — yang tidak memiliki anak.</li>
+ </ul>
+ <p class="lesson-text">Perhatikan juga bahwa <strong>traversal inorder</strong> — yaitu: kiri — root — kanan — dari BST ini akan menghasilkan urutan <code>[20, 30, 40, 50, 60, 70, 80]</code> — yaitu: <em>terurut</em> secara menaik. Inilah salah satu keunggulan BST — <em>tidak seperti hash table</em> — BST bisa menampilkan elemen dalam urutan terurut — dengan traversal $O(n)$.</p>
+
+ <h3 class="lesson-subheading">C. Mengapa BST Berguna?</h3>
+ <p class="lesson-text">BST adalah struktur data yang <strong>sangat berguna</strong> karena memungkinkan:</p>
+ <ul>
+  <li><strong>Pencarian</strong> (<em>search</em>) — dalam $O(\log n)$ — untuk BST yang seimbang.</li>
+  <li><strong>Penyisipan</strong> (<em>insert</em>) — dalam $O(\log n)$ — sama cepat dengan pencarian.</li>
+  <li><strong>Penghapusan</strong> (<em>delete</em>) — dalam $O(\log n)$ — dengan <em>tiga kasus</em> yang perlu ditangani.</li>
+  <li><strong>Traversal terurut</strong> — dalam $O(n)$ — menampilkan semua elemen dalam urutan menaik.</li>
+  <li><strong>Range query</strong> — yaitu: mencari semua elemen dalam rentang nilai tertentu — dengan efisien — yang <em>tidak bisa</em> dilakukan oleh hash table.</li>
+  <li><strong>Predecessor dan successor</strong> — yaitu: mencari elemen terdekat — yang lebih kecil atau lebih besar — yang <em>tidak bisa</em> dilakukan oleh hash table.</li>
+  <li><strong>Min dan max</strong> — dalam $O(\log n)$ — dengan menyusuri subtree kiri atau kanan sampai daun.</li>
+ </ul>
+ <p class="lesson-text">Inilah yang membedakan BST dengan <strong>hash table</strong>. Hash table unggul dalam <em>pencarian cepat $O(1)$</em> — tetapi <em>tidak menyimpan urutan</em> — sehingga tidak bisa melakukan <em>range query</em> — atau <em>traversal terurut</em>. BST <em>menyimpan urutan</em> — sehingga bisa melakukan <em>range query</em> — <em>predecessor</em> — <em>successor</em> — dan <em>min/max</em> — dengan efisien. Untuk aplikasi yang memerlukan <em>keduanya</em> — yaitu: pencarian cepat <em>dan</em> operasi terurut — BST adalah pilihan yang tepat.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Operasi-Operasi Dasar pada BST</h2>
+
+ <h3 class="lesson-subheading">A. Search — Mencari Nilai</h3>
+ <p class="lesson-text">Operasi <strong>search</strong> — yaitu: mencari nilai tertentu dalam BST — menggunakan <strong>properti BST</strong> — untuk mengurangi ruang pencarian <em>setengahnya</em> pada setiap langkah. Algoritmanya:</p>
+ <ol>
+  <li>Mulai dari <em>root</em>.</li>
+  <li>Jika nilai yang dicari <em>sama</em> dengan nilai simpul — <strong>ditemukan</strong>.</li>
+  <li>Jika nilai yang dicari <em>lebih kecil</em> dari nilai simpul — <em>lanjut ke subtree kiri</em>.</li>
+  <li>Jika nilai yang dicari <em>lebih besar</em> dari nilai simpul — <em>lanjut ke subtree kanan</em>.</li>
+  <li>Jika mencapai <em>leaf</em> — dan nilai belum ditemukan — <strong>tidak ditemukan</strong>.</li>
+ </ol>
+ <p class="lesson-text">Kompleksitas search adalah <strong>$O(h)$</strong> — di mana $h$ adalah <em>tinggi pohon</em>. Untuk BST yang <em>seimbang</em> — $h = O(\log n)$ — sehingga search adalah $O(\log n)$. Untuk BST yang <em>skewed</em> — yaitu: pohon yang <em>mirip linked list</em> — $h = O(n)$ — sehingga search adalah $O(n)$.</p>
+
+ <h4 class="lesson-subheading">Implementasi Search dalam Python</h4>
+ <pre><code class="language-python">def search(self, nilai):
+    """Mencari nilai dalam BST - O(h)."""
+    current = self.root
+    while current is not None:
+        if nilai == current.data:
+            return True         # ditemukan
+        elif nilai &lt; current.data:
+            current = current.left    # cari di kiri
+        else:
+            current = current.right   # cari di kanan
+    return False   # tidak ditemukan</code></pre>
+ <p class="lesson-text">Versi <strong>iteratif</strong> — menggunakan <em>loop</em> — lebih efisien dalam praktik — karena tidak memerlukan <em>recursion stack</em>. Versi <strong>rekursif</strong> juga bisa — dan lebih <em>elegan</em> — tetapi memerlukan <em>stack frame</em> untuk setiap level rekursi:</p>
+ <pre><code class="language-python">def search_recursive(self, node, nilai):
+    """Mencari nilai dalam BST secara rekursif - O(h)."""
+    if node is None:
+        return False
+    if nilai == node.data:
+        return True
+    elif nilai &lt; node.data:
+        return self.search_recursive(node.left, nilai)
+    else:
+        return self.search_recursive(node.right, nilai)</code></pre>
+
+ <h3 class="lesson-subheading">B. Insert — Menyisipkan Nilai</h3>
+ <p class="lesson-text">Operasi <strong>insert</strong> — yaitu: menyisipkan nilai baru ke dalam BST — juga menggunakan <strong>properti BST</strong> — untuk menentukan <em>posisi</em> yang tepat. Algoritmanya:</p>
+ <ol>
+  <li>Mulai dari <em>root</em>.</li>
+  <li>Jika nilai yang disisipkan <em>lebih kecil</em> dari nilai simpul — <em>lanjut ke subtree kiri</em>.</li>
+  <li>Jika nilai yang disisipkan <em>lebih besar</em> dari nilai simpul — <em>lanjut ke subtree kanan</em>.</li>
+  <li>Jika subtree <em>null</em> — <strong>sisipkan simpul baru</strong> di posisi tersebut.</li>
+ </ol>
+ <p class="lesson-text">Perhatikan bahwa <strong>penyisipan</strong> selalu terjadi di <strong>leaf</strong> — yaitu: simpul baru selalu menjadi <em>daun</em> — tidak pernah di <em>tengah</em> pohon. Ini karena kita selalu menyusuri pohon sampai menemukan <em>null</em> — yang berarti posisi yang tepat — dan menyisipkan simpul baru di sana.</p>
+
+ <h4 class="lesson-subheading">Implementasi Insert dalam Python</h4>
+ <pre><code class="language-python">def insert(self, nilai):
+    """Menyisipkan nilai baru ke BST - O(h)."""
+    new_node = Node(nilai)
+
+    if self.root is None:
+        self.root = new_node
+        return
+
+    current = self.root
+    while True:
+        if nilai &lt; current.data:
+            if current.left is None:
+                current.left = new_node
+                return
+            current = current.left
+        else:    # nilai &gt; current.data — asumsi tidak ada duplikat
+            if current.right is None:
+                current.right = new_node
+                return
+            current = current.right</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>insert</strong> tidak mengubah <em>struktur</em> pohon yang sudah ada — kecuali menambahkan simpul baru di <em>posisi yang tepat</em>. Ini adalah sifat penting BST — <strong>penyisipan tidak memerlukan rotasi</strong> — atau <em>rebalancing</em> — seperti pada <em>AVL tree</em> atau <em>red-black tree</em>. Namun — konsekuensinya — BST bisa menjadi <em>tidak seimbang</em> — jika nilai-nilai disisipkan dalam <em>urutan yang terurut</em> — yang akan dibahas lebih lanjut.</p>
+
+ <h3 class="lesson-subheading">C. Delete — Menghapus Nilai</h3>
+ <p class="lesson-text">Operasi <strong>delete</strong> — yaitu: menghapus nilai tertentu dari BST — adalah operasi yang <strong>paling kompleks</strong> di antara ketiganya — karena ada <strong>tiga kasus</strong> yang perlu ditangani — tergantung pada <em>jumlah anak</em> dari simpul yang akan dihapus:</p>
+
+ <h4 class="lesson-subheading">Kasus 1: Simpul adalah Leaf (tidak punya anak)</h4>
+ <p class="lesson-text">Jika simpul yang akan dihapus adalah <strong>leaf</strong> — kita cukup <strong>menghapusnya</strong> — dan mengubah pointer <em>induknya</em> menjadi <code>null</code>. Ini adalah kasus yang <em>paling sederhana</em>.</p>
+ <pre><code>       50                50
+      /  \              /  \
+    30    70    →     30    70
+   /  \              /
+  20  40            20</code></pre>
+ <p class="lesson-text">Misalnya — untuk menghapus 40 — kita cukup menghapus simpul 40 — dan mengubah <code>left</code> dari 30 menjadi <code>null</code> (atau — jika 30 hanya punya anak kanan 40 — menjadi <code>null</code>).</p>
+
+ <h4 class="lesson-subheading">Kasus 2: Simpul punya Satu Anak</h4>
+ <p class="lesson-text">Jika simpul yang akan dihapus memiliki <strong>satu anak</strong> — kita <strong>mengganti</strong> simpul tersebut dengan <em>anaknya</em> — yaitu: mengubah pointer <em>induknya</em> — agar menunjuk ke <em>anak</em> dari simpul yang dihapus.</p>
+ <pre><code>       50                50
+      /  \              /  \
+    30    70    →     20    70
+   /                  /
+  20                  (null)</code></pre>
+ <p class="lesson-text">Misalnya — untuk menghapus 30 — yang memiliki satu anak (yaitu: 20) — kita mengganti 30 dengan 20 — yaitu: <code>left</code> dari 50 menjadi 20. Simpul 30 dihapus — dan pohon tetap valid.</p>
+
+ <h4 class="lesson-subheading">Kasus 3: Simpul punya Dua Anak</h4>
+ <p class="lesson-text">Jika simpul yang akan dihapus memiliki <strong>dua anak</strong> — kita <strong>tidak bisa</strong> langsung menghapusnya — karena akan <em>memutus</em> pohon. Solusinya: <strong>mengganti</strong> nilai simpul tersebut dengan <strong>nilai <em>successor</em></strong> — yaitu: simpul dengan nilai <em>terkecil</em> di <em>subtree kanan</em> — atau <strong>nilai <em>predecessor</em></strong> — yaitu: simpul dengan nilai <em>terbesar</em> di <em>subtree kiri</em>. Kemudian — <strong>menghapus</strong> simpul successor atau predecessor tersebut — yang <em>pasti</em> memiliki <em>paling banyak satu anak</em> — sehingga bisa ditangani dengan kasus 1 atau 2.</p>
+ <pre><code>       50                60
+      /  \              /  \
+    30    70    →     30    70
+   /  \   /          /  \    \
+  20  40 60         20  40    80
+          \
+           (80)</code></pre>
+ <p class="lesson-text">Misalnya — untuk menghapus 50 — yang memiliki <em>dua anak</em> (yaitu: 30 dan 70) — kita mencari <strong>successor</strong> — yaitu: nilai terkecil di subtree kanan — yaitu: 60. Kita <em>mengganti</em> nilai 50 dengan 60 — dan <em>menghapus</em> simpul 60 — yang <em>tidak memiliki anak</em> — atau — dalam contoh ini — <em>memiliki anak kanan</em> (yaitu: 80) — sehingga bisa ditangani dengan kasus 2. Hasilnya: 60 menjadi root — dengan anak kiri 30 — dan anak kanan 70 (dengan anak kanan 80).</p>
+
+ <h4 class="lesson-subheading">Implementasi Delete dalam Python</h4>
+ <pre><code class="language-python">def delete(self, nilai):
+    """Menghapus nilai dari BST - O(h)."""
+    self.root = self._delete_recursive(self.root, nilai)
+
+def _delete_recursive(self, node, nilai):
+    if node is None:
+        return None
+
+    # Cari simpul yang akan dihapus
+    if nilai &lt; node.data:
+        node.left = self._delete_recursive(node.left, nilai)
+    elif nilai &gt; node.data:
+        node.right = self._delete_recursive(node.right, nilai)
+    else:
+        # Simpul ditemukan - ada 3 kasus
+
+        # Kasus 1 & 2: Tidak punya anak - atau punya satu anak
+        if node.left is None:
+            return node.right
+        if node.right is None:
+            return node.left
+
+        # Kasus 3: Punya dua anak
+        # Cari successor - nilai terkecil di subtree kanan
+        successor = self._find_min(node.right)
+        node.data = successor.data       # ganti nilai
+        node.right = self._delete_recursive(node.right, successor.data)
+
+    return node
+
+def _find_min(self, node):
+    """Mencari nilai terkecil dalam subtree - O(h)."""
+    current = node
+    while current.left is not None:
+        current = current.left
+    return current</code></pre>
+ <p class="lesson-text">Perhatikan bahwa implementasi ini menggunakan <strong>rekursi</strong> — karena lebih <em>elegan</em> — dan lebih <em>mudah</em> dipahami — dibandingkan versi iteratif. Kompleksitas waktunya adalah $O(h)$ — yaitu: $O(\log n)$ untuk BST yang seimbang — dan $O(n)$ untuk BST yang <em>skewed</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Traversal — Menelusuri BST</h2>
+ <p class="lesson-text"><strong>Traversal</strong> adalah proses <strong>mengunjungi semua simpul</strong> dalam pohon — <em>tepat satu kali</em> — dalam urutan tertentu. Ada <strong>tiga metode traversal</strong> utama pada pohon biner — yang berbeda dalam <em>urutan</em> mengunjungi simpul:</p>
+
+ <h3 class="lesson-subheading">A. Inorder Traversal — Kiri, Root, Kanan</h3>
+ <p class="lesson-text"><strong>Inorder traversal</strong> mengunjungi simpul dalam urutan:</p>
+ <ol>
+  <li><strong>Subtree kiri</strong> — secara rekursif.</li>
+  <li><strong>Root</strong> — kunjungi simpul saat ini.</li>
+  <li><strong>Subtree kanan</strong> — secara rekursif.</li>
+ </ol>
+ <p class="lesson-text">Untuk BST — inorder traversal menghasilkan <strong>urutan yang terurut menaik</strong>. Inilah salah satu keunggulan BST — yaitu: <em>menampilkan elemen dalam urutan terurut</em> — dalam $O(n)$. Misalnya — untuk BST dengan nilai <code>[50, 30, 70, 20, 40, 60, 80]</code> — inorder traversal akan menghasilkan <code>[20, 30, 40, 50, 60, 70, 80]</code>.</p>
+ <pre><code class="language-python">def inorder(self, node):
+    """Inorder traversal - kiri, root, kanan - O(n)."""
+    if node is not None:
+        self.inorder(node.left)      # kunjungi subtree kiri
+        print(node.data, end=" ")    # kunjungi root
+        self.inorder(node.right)     # kunjungi subtree kanan</code></pre>
+
+ <h3 class="lesson-subheading">B. Preorder Traversal — Root, Kiri, Kanan</h3>
+ <p class="lesson-text"><strong>Preorder traversal</strong> mengunjungi simpul dalam urutan:</p>
+ <ol>
+  <li><strong>Root</strong> — kunjungi simpul saat ini.</li>
+  <li><strong>Subtree kiri</strong> — secara rekursif.</li>
+  <li><strong>Subtree kanan</strong> — secara rekursif.</li>
+ </ol>
+ <p class="lesson-text">Preorder traversal berguna untuk <strong>menyalin pohon</strong> — atau <strong>menyimpan pohon</strong> ke dalam bentuk yang bisa <em>direkonstruksi</em>. Misalnya — ketika Anda <em>menyimpan</em> pohon ke file — dan ingin <em>merekonstruksi</em>-nya — preorder traversal bisa digunakan — karena <em>root</em> selalu <em>dikunjungi lebih dulu</em> — sehingga kita tahu <em>akar</em> pohon — sebelum <em>anak-anaknya</em>. Untuk BST yang sama — preorder traversal akan menghasilkan <code>[50, 30, 20, 40, 70, 60, 80]</code>.</p>
+ <pre><code class="language-python">def preorder(self, node):
+    """Preorder traversal - root, kiri, kanan - O(n)."""
+    if node is not None:
+        print(node.data, end=" ")    # kunjungi root
+        self.preorder(node.left)     # kunjungi subtree kiri
+        self.preorder(node.right)    # kunjungi subtree kanan</code></pre>
+
+ <h3 class="lesson-subheading">C. Postorder Traversal — Kiri, Kanan, Root</h3>
+ <p class="lesson-text"><strong>Postorder traversal</strong> mengunjungi simpul dalam urutan:</p>
+ <ol>
+  <li><strong>Subtree kiri</strong> — secara rekursif.</li>
+  <li><strong>Subtree kanan</strong> — secara rekursif.</li>
+  <li><strong>Root</strong> — kunjungi simpul saat ini.</li>
+ </ol>
+ <p class="lesson-text">Postorder traversal berguna untuk <strong>menghapus pohon</strong> — yaitu: <em>menghapus</em> simpul <em>setelah</em> semua anaknya dihapus — yang <em>aman</em> — karena kita tidak <em>kehilangan</em> referensi ke anak-anak. Postorder juga berguna untuk <strong>evaluasi ekspresi</strong> — misalnya: dalam <em>expression tree</em> — di mana <em>operator</em> berada <em>setelah</em> <em>operand</em>. Untuk BST yang sama — postorder traversal akan menghasilkan <code>[20, 40, 30, 60, 80, 70, 50]</code>.</p>
+ <pre><code class="language-python">def postorder(self, node):
+    """Postorder traversal - kiri, kanan, root - O(n)."""
+    if node is not None:
+        self.postorder(node.left)     # kunjungi subtree kiri
+        self.postorder(node.right)    # kunjungi subtree kanan
+        print(node.data, end=" ")     # kunjungi root</code></pre>
+
+ <h3 class="lesson-subheading">D. Tabel Ringkasan Traversal</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Traversal</th>
+     <th>Urutan</th>
+     <th>Kegunaan</th>
+     <th>Hasil untuk BST Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Inorder</strong></td>
+     <td>Kiri — Root — Kanan</td>
+     <td>Menampilkan elemen terurut</td>
+     <td>20, 30, 40, 50, 60, 70, 80</td>
+    </tr>
+    <tr>
+     <td><strong>Preorder</strong></td>
+     <td>Root — Kiri — Kanan</td>
+     <td>Menyalin pohon — menyimpan pohon</td>
+     <td>50, 30, 20, 40, 70, 60, 80</td>
+    </tr>
+    <tr>
+     <td><strong>Postorder</strong></td>
+     <td>Kiri — Kanan — Root</td>
+     <td>Menghapus pohon — evaluasi ekspresi</td>
+     <td>20, 40, 30, 60, 80, 70, 50</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Semua metode traversal memiliki kompleksitas waktu <strong>$O(n)$</strong> — karena kita mengunjungi <em>setiap simpul</em> <em>tepat satu kali</em>. Perbedaan mereka bukan pada <em>kecepatan</em> — tetapi pada <em>urutan</em> — dan <em>kegunaan</em> masing-masing.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Kompleksitas dan Masalah Pohon Tidak Seimbang</h2>
+
+ <h3 class="lesson-subheading">A. Kompleksitas BST Seimbang</h3>
+ <p class="lesson-text">Untuk BST yang <strong>seimbang</strong> — yaitu: pohon di mana <em>tinggi</em> pohon adalah $O(\log n)$ — kompleksitas operasi-operasi dasar adalah:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Operasi</th>
+     <th>Rata-rata</th>
+     <th>Terburuk (Seimbang)</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Search</strong></td>
+     <td>$O(\log n)$</td>
+     <td>$O(\log n)$</td>
+    </tr>
+    <tr>
+     <td><strong>Insert</strong></td>
+     <td>$O(\log n)$</td>
+     <td>$O(\log n)$</td>
+    </tr>
+    <tr>
+     <td><strong>Delete</strong></td>
+     <td>$O(\log n)$</td>
+     <td>$O(\log n)$</td>
+    </tr>
+    <tr>
+     <td><strong>Min / Max</strong></td>
+     <td>$O(\log n)$</td>
+     <td>$O(\log n)$</td>
+    </tr>
+    <tr>
+     <td><strong>Traversal</strong></td>
+     <td>$O(n)$</td>
+     <td>$O(n)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Untuk BST yang <strong>seimbang</strong> — semua operasi dasar adalah $O(\log n)$ — yang <em>sangat efisien</em> — karena logaritma tumbuh <em>sangat lambat</em>. Untuk satu juta elemen — $\log_2(1.000.000) \approx 20$ — artinya: search, insert, dan delete hanya memerlukan sekitar <strong>20 langkah</strong> — untuk <em>satu juta</em> elemen.</p>
+
+ <h3 class="lesson-subheading">B. Masalah Pohon Tidak Seimbang</h3>
+ <p class="lesson-text">Namun — BST <strong>tidak selalu seimbang</strong>. Jika nilai-nilai disisipkan dalam <strong>urutan yang terurut</strong> — misalnya <code>10, 20, 30, 40, 50</code> — maka BST akan menjadi <strong>skewed</strong> — yaitu: <em>mirip linked list</em> — dengan <em>tinggi</em> $n$ — bukan $\log n$. Dalam kasus ini — operasi BST menjadi <strong>$O(n)$</strong> — bukan $O(\log n)$ — yang <em>menghilangkan</em> keunggulan BST.</p>
+ <p class="lesson-text">Ilustrasi BST skewed — dari penyisipan urutan <code>10, 20, 30, 40, 50</code>:</p>
+ <pre><code>10
+  \
+   20
+     \
+      30
+        \
+         40
+           \
+            50</code></pre>
+ <p class="lesson-text">Perhatikan bahwa pohon ini <em>tidak memiliki subtree kiri</em> — dan hanya <em>subtree kanan</em> — yang berbentuk <em>garis lurus</em>. Ini adalah <strong>kasus terburuk</strong> untuk BST — karena <em>tinggi</em> pohon adalah $n$ — bukan $\log n$. Untuk $n = 1.000.000$ — tinggi pohon adalah 1.000.000 — yang berarti operasi search bisa memerlukan <strong>satu juta langkah</strong> — bukan 20.</p>
+
+ <h3 class="lesson-subheading">C. Kapan BST Menjadi Tidak Seimbang?</h3>
+ <p class="lesson-text">BST menjadi <strong>tidak seimbang</strong> ketika:</p>
+ <ul>
+  <li><strong>Nilai disisipkan dalam urutan terurut</strong> — yaitu: <em>menaik</em> — atau <em>menurun</em> — yang menghasilkan pohon <em>skewed</em> — dengan tinggi $n$.</li>
+  <li><strong>Nilai disisipkan dalam pola tertentu</strong> — misalnya: <em>terurut</em> — atau <em>terurut dengan sedikit variasi</em> — yang <em>hampir</em> membuat pohon <em>skewed</em>.</li>
+  <li><strong>Data yang disisipkan memiliki <em>distribusi</em> yang <em>tidak acak</em></strong> — misalnya: data yang <em>sudah terurut</em> — atau data yang <em>berpola</em>.</li>
+ </ul>
+ <p class="lesson-text">Untuk mengatasi masalah ini — ada <strong>varian BST yang seimbang</strong> — yaitu: <strong>AVL tree</strong> — dan <strong>red-black tree</strong> — yang secara <em>otomatis</em> menjaga keseimbangan pohon — dengan <em>rotasi</em> — ketika penyisipan atau penghapusan membuat pohon <em>tidak seimbang</em>. AVL tree dan red-black tree menjamin bahwa tinggi pohon selalu $O(\log n)$ — sehingga operasi dasar selalu $O(\log n)$ — bahkan dalam kasus terburuk.</p>
+ <p class="lesson-text">Namun — AVL tree dan red-black tree <strong>lebih kompleks</strong> — dan memerlukan <em>rotasi</em> — yang menambah <em>overhead</em> — untuk setiap operasi. Untuk banyak aplikasi — BST biasa sudah cukup — <em>selama</em> data yang disisipkan <em>tidak terurut</em> — atau <em>terurut secara acak</em>. Namun — untuk aplikasi yang memerlukan <strong>jaminan</strong> kinerja $O(\log n)$ — AVL tree atau red-black tree adalah pilihan yang tepat.</p>
+
+ <h3 class="lesson-subheading">D. Mengapa BST Masih Berguna?</h3>
+ <p class="lesson-text">Meskipun BST memiliki masalah <em>tidak seimbang</em> — BST <strong>masih sangat berguna</strong> — karena:</p>
+ <ul>
+  <li><strong>Sederhana</strong> — implementasi BST <em>lebih sederhana</em> daripada AVL tree atau red-black tree — sehingga <em>lebih mudah</em> dipahami — dan <em>lebih cepat</em> diimplementasikan.</li>
+  <li><strong>Cukup untuk banyak aplikasi</strong> — untuk banyak aplikasi — data yang disisipkan <em>tidak terurut</em> — atau <em>terurut secara acak</em> — sehingga BST <em>cukup seimbang</em> — dan operasi dasar tetap $O(\log n)$ <em>secara rata-rata</em>.</li>
+  <li><strong>Rata-rata O(log n)</strong> — untuk data yang <em>acak</em> — tinggi BST <em>rata-rata</em> adalah $O(\log n)$ — sehingga operasi dasar tetap $O(\log n)$ — meskipun <em>kasus terburuk</em> adalah $O(n)$.</li>
+  <li><strong>Dasar bagi struktur data lain</strong> — BST adalah <em>dasar</em> bagi <em>AVL tree</em> — <em>red-black tree</em> — dan <em>tree map</em> — yang digunakan dalam <em>bahasa pemrograman</em> — dan <em>basis data</em> — seperti <em>Java TreeMap</em> — <em>C++ std::map</em> — dan <em>index database</em>.</li>
+ </ul>
+ <p class="lesson-text">Untuk aplikasi yang memerlukan <strong>jaminan</strong> $O(\log n)$ — gunakan <em>AVL tree</em> atau <em>red-black tree</em>. Untuk aplikasi yang memerlukan <strong>kesederhanaan</strong> — dan <em>data acak</em> — BST biasa <em>sudah cukup</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Implementasi Lengkap BST dalam Python</h2>
+ <p class="lesson-text">Berikut adalah implementasi lengkap BST — dengan semua operasi dasar — menggunakan Python:</p>
+ <pre><code class="language-python">class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+class BinarySearchTree:
+    def __init__(self):
+        self.root = None
+
+    # ============ INSERT ============
+    def insert(self, nilai):
+        """Menyisipkan nilai baru ke BST - O(h)."""
+        if self.root is None:
+            self.root = Node(nilai)
+        else:
+            self._insert_recursive(self.root, nilai)
+
+    def _insert_recursive(self, node, nilai):
+        if nilai &lt; node.data:
+            if node.left is None:
+                node.left = Node(nilai)
+            else:
+                self._insert_recursive(node.left, nilai)
+        else:
+            if node.right is None:
+                node.right = Node(nilai)
+            else:
+                self._insert_recursive(node.right, nilai)
+
+    # ============ SEARCH ============
+    def search(self, nilai):
+        """Mencari nilai dalam BST - O(h)."""
+        return self._search_recursive(self.root, nilai)
+
+    def _search_recursive(self, node, nilai):
+        if node is None:
+            return False
+        if nilai == node.data:
+            return True
+        elif nilai &lt; node.data:
+            return self._search_recursive(node.left, nilai)
+        else:
+            return self._search_recursive(node.right, nilai)
+
+    # ============ DELETE ============
+    def delete(self, nilai):
+        """Menghapus nilai dari BST - O(h)."""
+        self.root = self._delete_recursive(self.root, nilai)
+
+    def _delete_recursive(self, node, nilai):
+        if node is None:
+            return None
+
+        if nilai &lt; node.data:
+            node.left = self._delete_recursive(node.left, nilai)
+        elif nilai &gt; node.data:
+            node.right = self._delete_recursive(node.right, nilai)
+        else:
+            # Simpul ditemukan
+            if node.left is None:
+                return node.right
+            if node.right is None:
+                return node.left
+
+            # Dua anak - cari successor
+            successor = self._find_min(node.right)
+            node.data = successor.data
+            node.right = self._delete_recursive(node.right, successor.data)
+
+        return node
+
+    def _find_min(self, node):
+        """Mencari nilai terkecil dalam subtree."""
+        current = node
+        while current.left is not None:
+            current = current.left
+        return current
+
+    # ============ TRAVERSAL ============
+    def inorder(self, node):
+        """Inorder traversal - kiri, root, kanan - O(n)."""
+        if node is not None:
+            self.inorder(node.left)
+            print(node.data, end=" ")
+            self.inorder(node.right)
+
+    def preorder(self, node):
+        """Preorder traversal - root, kiri, kanan - O(n)."""
+        if node is not None:
+            print(node.data, end=" ")
+            self.preorder(node.left)
+            self.preorder(node.right)
+
+    def postorder(self, node):
+        """Postorder traversal - kiri, kanan, root - O(n)."""
+        if node is not None:
+            self.postorder(node.left)
+            self.postorder(node.right)
+            print(node.data, end=" ")
+
+    # ============ MIN / MAX ============
+    def find_min(self):
+        """Mencari nilai terkecil dalam BST - O(h)."""
+        if self.root is None:
+            return None
+        return self._find_min(self.root).data
+
+    def find_max(self):
+        """Mencari nilai terbesar dalam BST - O(h)."""
+        if self.root is None:
+            return None
+        current = self.root
+        while current.right is not None:
+            current = current.right
+        return current.data
+
+    # ============ HEIGHT ============
+    def height(self, node=None):
+        """Menghitung tinggi pohon - O(n)."""
+        if node is None:
+            node = self.root
+        if node is None:
+            return -1
+        return 1 + max(self.height(node.left), self.height(node.right))
+
+# ============ CONTOH PENGGUNAAN ============
+bst = BinarySearchTree()
+for nilai in [50, 30, 70, 20, 40, 60, 80]:
+    bst.insert(nilai)
+
+print("Inorder:", end=" ")
+bst.inorder(bst.root)      # 20 30 40 50 60 70 80
+print()
+
+print("Preorder:", end=" ")
+bst.preorder(bst.root)     # 50 30 20 40 70 60 80
+print()
+
+print("Postorder:", end=" ")
+bst.postorder(bst.root)    # 20 40 30 60 80 70 50
+print()
+
+print("Search 40:", bst.search(40))         # True
+print("Search 99:", bst.search(99))         # False
+print("Min:", bst.find_min())               # 20
+print("Max:", bst.find_max())               # 80
+print("Height:", bst.height())              # 2
+
+bst.delete(30)
+print("Inorder setelah delete 30:", end=" ")
+bst.inorder(bst.root)      # 20 40 50 60 70 80
+print()</code></pre>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Penerapan BST dalam Praktik</h2>
+
+ <h3 class="lesson-subheading">A. Tree Map — Associative Array Terurut</h3>
+ <p class="lesson-text">BST — atau variannya — digunakan dalam implementasi <strong>tree map</strong> — yaitu: <strong>associative array yang menyimpan <em>urutan</em></strong>. Berbeda dengan hash table — yang menyimpan <em>key-value</em> tanpa urutan — tree map menyimpan <em>key-value</em> <em>terurut</em> berdasarkan key. Ini memungkinkan <em>range query</em> — <em>predecessor</em> — <em>successor</em> — dan <em>traversal terurut</em>. Contoh: <code>std::map</code> di C++ — <code>TreeMap</code> di Java — dan <code>BTreeMap</code> di Rust — semuanya diimplementasikan dengan <em>balanced BST</em> — seperti <em>red-black tree</em>.</p>
+
+ <h3 class="lesson-subheading">B. Database Index — B-Tree dan B+ Tree</h3>
+ <p class="lesson-text">BST adalah <em>dasar</em> dari <strong>B-tree</strong> — dan <strong>B+ tree</strong> — yang merupakan struktur data <em>fundamental</em> dalam <strong>basis data</strong> — dan <strong>sistem berkas</strong>. B-tree adalah <em>generalisasi</em> dari BST — di mana setiap simpul bisa memiliki <em>lebih dari dua anak</em> — yang membuat B-tree <em>lebih efisien</em> untuk <em>penyimpanan disk</em> — karena <em>tinggi</em> pohon <em>lebih kecil</em> — sehingga <em>jumlah disk access</em> <em>lebih sedikit</em>. B-tree dan B+ tree akan dibahas lebih dalam di topik <em>Basis Data</em>.</p>
+
+ <h3 class="lesson-subheading">C. Sistem Berkas — File System Tree</h3>
+ <p class="lesson-text">Struktur <strong>direktori</strong> dalam sistem berkas — seperti <code>/home/user/documents</code> — adalah <strong>pohon</strong> — yang <em>mirip</em> dengan BST — tetapi bukan <em>binary search tree</em>. Setiap direktori bisa memiliki <em>banyak</em> sub-direktori — dan <em>urutan</em> direktori — biasanya <em>alfabetis</em> — yang <em>mirip</em> dengan <em>inorder traversal</em> BST. Namun — sistem berkas menggunakan <em>B-tree</em> — atau <em>B+ tree</em> — untuk <em>indeks</em> direktori — bukan BST — untuk efisiensi yang lebih baik.</p>
+
+ <h3 class="lesson-subheading">D. Ekspresi Matematika — Expression Tree</h3>
+ <p class="lesson-text">BST — atau <em>pohon biner</em> secara umum — digunakan untuk merepresentasikan <strong>ekspresi matematika</strong> — dalam bentuk <strong>expression tree</strong>. Dalam expression tree — <em>operator</em> adalah <em>simpul internal</em> — dan <em>operand</em> adalah <em>daun</em>. Misalnya — ekspresi <code>3 + 4 * 2</code> — bisa direpresentasikan sebagai:</p>
+ <pre><code>      +
+     / \
+    3   *
+       / \
+      4   2</code></pre>
+ <p class="lesson-text">Dengan <em>inorder traversal</em> — ekspresi menghasilkan <code>3 + 4 * 2</code> — dalam bentuk <em>infix</em>. Dengan <em>postorder traversal</em> — ekspresi menghasilkan <code>3 4 2 * +</code> — dalam bentuk <em>postfix</em> — yang bisa <em>dievaluasi</em> dengan mudah menggunakan <em>stack</em>. Dengan <em>preorder traversal</em> — ekspresi menghasilkan <code>+ 3 * 4 2</code> — dalam bentuk <em>prefix</em>.</p>
+
+ <h3 class="lesson-subheading">E. Game AI — Minimax Tree</h3>
+ <p class="lesson-text">BST — dan <em>pohon biner</em> — digunakan dalam <strong>game AI</strong> — misalnya dalam <em>minimax algorithm</em> — untuk <em>permainan</em> seperti <em>catur</em> — <em>tic-tac-toe</em> — dan <em>checkers</em>. Game tree adalah <em>pohon</em> yang merepresentasikan <em>semua kemungkinan langkah</em> — dan <em>minimax</em> adalah algoritma <em>pencarian</em> — yang <em>mengevaluasi</em> posisi — untuk <em>menentukan</em> langkah terbaik. Game tree <em>bukan BST</em> — karena tidak memiliki <em>properti BST</em> — tetapi <em>pohon biner</em> — yang menjadi <em>dasar</em> bagi banyak <em>algoritma AI</em>.</p>
+
+ <h3 class="lesson-subheading">F. Tabel Ringkasan Penerapan</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Penerapan</th>
+     <th>Struktur</th>
+     <th>Keunggulan BST</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Tree Map — associative array terurut</td>
+     <td>Balanced BST — red-black tree</td>
+     <td>Menyimpan urutan — range query — predecessor/successor</td>
+    </tr>
+    <tr>
+     <td>Database Index</td>
+     <td>B-tree — B+ tree</td>
+     <td>Generalisasi BST untuk efisiensi disk</td>
+    </tr>
+    <tr>
+     <td>File System Tree</td>
+     <td>Pohon direktori</td>
+     <td>Hierarki — pencarian berdasarkan path</td>
+    </tr>
+    <tr>
+     <td>Expression Tree</td>
+     <td>Pohon biner</td>
+     <td>Evaluasi ekspresi — konversi infix/postfix/prefix</td>
+    </tr>
+    <tr>
+     <td>Game AI — Minimax</td>
+     <td>Game tree</td>
+     <td>Pencarian langkah — evaluasi posisi</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira BST selalu O(log n).</strong> BST adalah $O(\log n)$ <strong>hanya jika pohon seimbang</strong>. Jika pohon <em>skewed</em> — yaitu: <em>mirip linked list</em> — operasi BST adalah $O(n)$. Kesalahan umum adalah mengira BST <em>selalu</em> cepat — padahal kenyataannya <em>bergantung</em> pada keseimbangan pohon. Untuk <em>jaminan</em> $O(\log n)$ — gunakan <em>AVL tree</em> atau <em>red-black tree</em>.</li>
+  <li><strong>Mengira BST dan binary tree adalah hal yang sama.</strong> <strong>Binary tree</strong> adalah pohon di mana setiap simpul memiliki <em>paling banyak dua anak</em> — <em>tanpa</em> syarat tentang <em>urutan</em> nilai. <strong>BST</strong> adalah binary tree <em>dengan properti khusus</em> — yaitu: <em>subtree kiri</em> lebih kecil — dan <em>subtree kanan</em> lebih besar. Setiap BST adalah binary tree — tetapi <em>tidak setiap</em> binary tree adalah BST.</li>
+  <li><strong>Mengira BST bisa menyimpan nilai duplikat dengan mudah.</strong> BST klasik <strong>tidak mengizinkan duplikat</strong> — karena properti BST — yaitu: <em>kiri lebih kecil</em> — <em>kanan lebih besar</em> — <em>tidak</em> mencakup kasus <em>sama dengan</em>. Untuk mengizinkan duplikat — kita perlu <em>aturan tambahan</em> — misalnya: <em>duplikat di kiri</em> — atau <em>di kanan</em> — atau <em>menyimpan counter</em> — yang <em>menambah kompleksitas</em> implementasi.</li>
+  <li><strong>Mengira inorder traversal BST selalu menghasilkan urutan terurut menaik.</strong> Inorder traversal BST <strong>menghasilkan urutan terurut menaik</strong> — <em>jika</em> properti BST <em>terpenuhi</em> — yaitu: <em>kiri lebih kecil</em> — dan <em>kanan lebih besar</em>. Jika properti BST <em>tidak terpenuhi</em> — misalnya karena <em>bug</em> dalam implementasi — inorder traversal <em>tidak akan</em> menghasilkan urutan terurut. Ini adalah <em>sifat</em> BST — <em>bukan</em> sifat <em>semua</em> binary tree.</li>
+  <li><strong>Mengira delete pada BST selalu O(log n).</strong> Delete pada BST adalah $O(h)$ — di mana $h$ adalah <em>tinggi pohon</em> — <em>bukan</em> selalu $O(\log n)$. Untuk BST yang <em>seimbang</em> — delete adalah $O(\log n)$ — tetapi untuk BST yang <em>skewed</em> — delete adalah $O(n)$. Selain itu — delete pada BST memiliki <em>tiga kasus</em> — yang <em>kompleks</em> — dan <em>sering</em> menjadi <em>sumber bug</em> — terutama pada kasus <em>dua anak</em> — yang memerlukan <em>pencarian successor</em>.</li>
+  <li><strong>Mengira BST lebih cepat dari hash table.</strong> Hash table — untuk <em>pencarian</em> — adalah $O(1)$ <strong>rata-rata</strong> — yang <em>lebih cepat</em> daripada BST — yang $O(\log n)$. Namun — BST memiliki keunggulan — yaitu: <em>menyimpan urutan</em> — <em>range query</em> — <em>predecessor/successor</em> — yang <em>tidak bisa</em> dilakukan oleh hash table. Pilihan yang tepat bergantung pada <em>kebutuhan</em> — bukan pada "mana yang lebih cepat".</li>
+  <li><strong>Mengira BST hanya untuk "angka".</strong> BST bisa menyimpan <strong>tipe data apa pun</strong> — asalkan bisa <em>dibandingkan</em> — yaitu: memiliki <em>urutan</em> — seperti <em>angka</em> — <em>string</em> — <em>tanggal</em> — atau <em>objek</em> — yang <em>memiliki</em> <em>key</em> yang <em>bisa dibandingkan</em>. Yang penting adalah: <strong>operasi perbandingan</strong> — $<$ dan $>$ — harus <em>terdefinisi</em> — untuk tipe data tersebut.</li>
+  <li><strong>Mengira BST adalah satu-satunya pohon pencarian.</strong> BST bukanlah satu-satunya <em>pohon pencarian</em>. Ada <strong>AVL tree</strong> — <strong>red-black tree</strong> — <strong>B-tree</strong> — <strong>B+ tree</strong> — <strong>trie</strong> — dan banyak lagi. Masing-masing memiliki <em>kelebihan</em> dan <em>kekurangan</em> — dan <em>cocok</em> untuk <em>aplikasi yang berbeda</em>. BST adalah <em>dasar</em> — tetapi <em>bukan</em> satu-satunya <em>pilihan</em>.</li>
+  <li><strong>Mengira BST tidak memerlukan memori tambahan.</strong> BST memerlukan <strong>memori tambahan</strong> — untuk <em>pointer</em> — yaitu: <code>left</code> dan <code>right</code> — untuk setiap simpul. Untuk data yang <em>besar</em> — overhead ini bisa <em>signifikan</em>. Misalnya — untuk menyimpan satu juta integer — array memerlukan sekitar 4 MB — sedangkan BST memerlukan sekitar <em>lebih banyak</em> — karena pointer — yang pada sistem 64-bit adalah 8 byte per pointer — dan setiap simpul memiliki <em>dua</em> pointer — sehingga <em>overhead</em>-nya sekitar <em>16 byte</em> per simpul.</li>
+  <li><strong>Mengira BST selalu lebih baik dari array terurut.</strong> Array terurut — dengan <em>binary search</em> — adalah $O(\log n)$ untuk <em>pencarian</em> — <em>sama</em> dengan BST yang <em>seimbang</em>. Namun — array terurut <strong>tidak mendukung</strong> <em>penyisipan</em> — dan <em>penghapusan</em> — dalam $O(\log n)$ — karena harus <em>menggeser</em> elemen — yang $O(n)$. BST — <em>di sisi lain</em> — mendukung <em>penyisipan</em> dan <em>penghapusan</em> dalam $O(\log n)$ — untuk pohon yang <em>seimbang</em>. Untuk aplikasi yang memerlukan <em>penyisipan</em> dan <em>penghapusan</em> yang <em>sering</em> — BST <em>lebih baik</em> daripada array terurut. Untuk aplikasi yang <em>hanya</em> memerlukan <em>pencarian</em> — array terurut <em>sama baiknya</em> — dan <em>lebih sederhana</em>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Pohon</strong> adalah struktur data <em>non-linear</em> — dengan hubungan <em>hierarkis</em> — antara elemen-elemen data.</li>
+  <li><strong>Pohon biner</strong> adalah pohon di mana setiap simpul memiliki <em>paling banyak dua anak</em> — yaitu: anak <em>kiri</em> dan anak <em>kanan</em>.</li>
+  <li><strong>Binary Search Tree (BST)</strong> adalah pohon biner dengan <strong>properti BST</strong>: untuk setiap simpul — semua nilai di <em>subtree kiri</em> lebih kecil — dan semua nilai di <em>subtree kanan</em> lebih besar.</li>
+  <li><strong>Operasi dasar BST</strong>: <em>search</em> — <em>insert</em> — dan <em>delete</em> — semuanya $O(h)$ — di mana $h$ adalah <em>tinggi pohon</em> — yaitu: $O(\log n)$ untuk pohon <em>seimbang</em> — dan $O(n)$ untuk pohon <em>skewed</em>.</li>
+  <li><strong>Delete</strong> pada BST memiliki <strong>tiga kasus</strong>: simpul adalah <em>leaf</em> — simpul punya <em>satu anak</em> — dan simpul punya <em>dua anak</em>. Untuk kasus <em>dua anak</em> — kita perlu mencari <em>successor</em> — yaitu: simpul terkecil di <em>subtree kanan</em> — atau <em>predecessor</em> — yaitu: simpul terbesar di <em>subtree kiri</em>.</li>
+  <li><strong>Traversal</strong> BST: <strong>inorder</strong> — kiri, root, kanan — menghasilkan urutan terurut menaik; <strong>preorder</strong> — root, kiri, kanan — berguna untuk menyalin pohon; <strong>postorder</strong> — kiri, kanan, root — berguna untuk menghapus pohon dan evaluasi ekspresi. Semuanya $O(n)$.</li>
+  <li><strong>BST skewed</strong> — yaitu: pohon yang <em>mirip linked list</em> — terjadi ketika nilai disisipkan dalam <em>urutan terurut</em> — atau <em>pola tertentu</em> — yang menyebabkan tinggi pohon $n$ — bukan $\log n$ — dan operasi BST menjadi $O(n)$.</li>
+  <li><strong>Varian BST yang seimbang</strong> — seperti <em>AVL tree</em> — dan <em>red-black tree</em> — secara <em>otomatis</em> menjaga keseimbangan pohon — sehingga tinggi pohon <em>selalu</em> $O(\log n)$ — dan operasi dasar <em>selalu</em> $O(\log n)$.</li>
+  <li><strong>BST vs hash table</strong>: hash table — untuk pencarian $O(1)$ — tetapi <em>tidak menyimpan urutan</em>. BST — untuk pencarian $O(\log n)$ — tetapi <em>menyimpan urutan</em> — memungkinkan <em>range query</em> — <em>predecessor/successor</em> — dan <em>traversal terurut</em>.</li>
+  <li><strong>Penerapan BST</strong>: tree map — database index (B-tree) — file system tree — expression tree — dan game AI (minimax).</li>
+  <li><strong>Kesalahan umum</strong>: mengira BST selalu $O(\log n)$ — mengira BST dan binary tree sama — mengira BST bisa menyimpan duplikat — mengira delete selalu $O(\log n)$ — mengira BST lebih cepat dari hash table — mengira BST hanya untuk angka — dan mengira BST selalu lebih baik dari array terurut.</li>
+  <li>Memahami BST adalah <strong>fondasi penting</strong> — karena BST adalah <em>dasar</em> bagi banyak struktur data lain — seperti AVL tree, red-black tree, dan B-tree — dan menjadi <em>bekal</em> untuk topik-topik lanjutan seperti heap, graph, dan database.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

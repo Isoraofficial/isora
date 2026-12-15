@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Binary Search</title>
+ <meta name="description" content="Panduan lengkap Binary Search: pengertian, syarat array terurut, cara kerja dengan ilustrasi, kompleksitas waktu O(log n), implementasi iteratif dan rekursif, variasi lower bound dan upper bound, binary search on answer, kesalahan umum seperti overflow dan infinite loop, perbandingan dengan linear search, serta penerapan nyata.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+ <script src="/assets/core/highlight.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Binary Search</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda harus mencari <strong>satu nama</strong> dalam <strong>buku telepon</strong> berisi <em>satu juta</em> nama — atau <strong>satu angka</strong> dalam <em>array terurut</em> berisi <em>satu juta</em> angka. Jika Anda menggunakan <strong>linear search</strong> — <em>yaitu</em>: <em>memeriksa</em> <em>satu</em> <em>per</em> <em>satu</em> <em>dari</em> <em>awal</em> — <em>Anda</em> <em>mungkin</em> <em>harus</em> <em>memeriksa</em> <em>satu</em> <em>juta</em> <em>elemen</em> — <em>sebelum</em> <em>menemukan</em> <em>yang</em> <em>dicari</em>. Tetapi jika Anda menggunakan <strong>binary search</strong> — <em>yaitu</em>: <em>membuka</em> <em>buku</em> <em>di</em> <em>tengah</em> — <em>melihat</em> <em>apakah</em> <em>nama</em> <em>yang</em> <em>dicari</em> <em>ada</em> <em>di</em> <em>sebelum</em> <em>atau</em> <em>sesudah</em> <em>halaman</em> <em>tersebut</em> — <em>lalu</em> <em>mengulangi</em> <em>pada</em> <em>setengah</em> <em>yang</em> <em>tepat</em> — <em>Anda</em> <em>hanya</em> <em>memerlukan</em> <strong>sekitar 20 langkah</strong> — <em>untuk</em> <em>menemukan</em> <em>satu</em> <em>nama</em> — <em>di</em> <em>antara</em> <em>satu</em> <em>juta</em> <em>nama</em>!</p>
+ <p class="lesson-text"><strong>Binary search</strong> — <em>atau</em> <strong>pencarian biner</strong> — adalah <strong>algoritma pencarian</strong> <em>yang</em> <strong>sangat efisien</strong> — <em>dengan</em> <strong>kompleksitas waktu</strong> <strong>$O(\log n)$</strong> — <em>yaitu</em>: <em>jauh</em> <em>lebih</em> <em>cepat</em> <em>dibandingkan</em> <strong>linear search</strong> — <em>yang</em> $O(n)$. <em>Algoritma</em> <em>ini</em> <em>bekerja</em> <em>dengan</em> <strong>memecah ruang pencarian menjadi dua</strong> — <em>di</em> <em>setiap</em> <em>langkah</em> — <em>yaitu</em>: <em>membandingkan</em> <em>elemen</em> <em>yang</em> <em>dicari</em> — <em>dengan</em> <strong>elemen tengah</strong> — <em>dan</em> <em>menentukan</em> — <em>apakah</em> <em>elemen</em> <em>yang</em> <em>dicari</em> — <em>berada</em> <em>di</em> <em>bagian</em> <strong>kiri</strong> — <em>atau</em> <em>di</em> <em>bagian</em> <strong>kanan</strong>. <em>Binary</em> <em>search</em> <em>adalah</em> <em>contoh</em> <em>klasik</em> — <em>dari</em> <strong>paradigma divide and conquer</strong> — <em>dan</em> <em>salah</em> <em>satu</em> <em>algoritma</em> <em>paling</em> <em>fundamental</em> — <em>dalam</em> <em>ilmu</em> <em>komputer</em>.</p>
+ <p class="lesson-text">Halaman ini membahas binary search secara lengkap: pengertian dan <strong>syarat</strong> yang harus dipenuhi — <em>yaitu</em>: <em>data</em> <em>harus</em> <strong>terurut</strong>, cara kerja dengan <em>ilustrasi</em> langkah demi langkah, <strong>kompleksitas waktu</strong> dan <strong>ruang</strong>, implementasi <strong>iteratif</strong> dan <strong>rekursif</strong>, variasi <strong>lower bound</strong> dan <strong>upper bound</strong> — <em>yaitu</em>: <em>mencari</em> <em>posisi</em> <em>penyisipan</em> — <strong>binary search on answer</strong> — <em>yaitu</em>: <em>mencari</em> <em>nilai</em> <em>optimal</em> — <em>dengan</em> <em>memanfaatkan</em> <em>sifat</em> <strong>monoton</strong>, <strong>kesalahan-kesalahan umum</strong> — <em>seperti</em> <strong>overflow</strong> — <strong>infinite loop</strong> — <em>dan</em> <strong>off-by-one error</strong>, perbandingan dengan <strong>linear search</strong>, serta <strong>penerapan</strong> <em>nyata</em> <em>dalam</em> <em>pemrograman</em>. Setelah memahami bagian ini, Anda akan bisa <em>mengimplementasikan</em> <em>binary</em> <em>search</em> <em>dengan</em> <strong>benar</strong> — <em>dan</em> <em>memanfaatkannya</em> — <em>untuk</em> <em>berbagai</em> <em>masalah</em> — <em>yang</em> <em>lebih</em> <em>luas</em> — <em>dari</em> <em>sekadar</em> <em>pencarian</em> <em>dalam</em> <em>array</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Konsep Dasar Binary Search</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian Binary Search</h3>
+ <p class="lesson-text"><strong>Binary search</strong> adalah <strong>algoritma pencarian</strong> <em>yang</em> <em>bekerja</em> <em>pada</em> <strong>array yang sudah terurut</strong> — <em>dengan</em> <strong>cara</strong> <strong>membandingkan</strong> <em>elemen</em> <em>yang</em> <em>dicari</em> — <em>dengan</em> <strong>elemen tengah</strong> — <em>dari</em> <em>ruang</em> <em>pencarian</em> <em>yang</em> <em>sedang</em> <em>diperiksa</em>. <em>Jika</em> <em>elemen</em> <em>yang</em> <em>dicari</em> <strong>sama</strong> <em>dengan</em> <em>elemen</em> <em>tengah</em> — <em>maka</em> <strong>ditemukan</strong>. <em>Jika</em> <em>elemen</em> <em>yang</em> <em>dicari</em> <strong>lebih kecil</strong> — <em>maka</em> <em>pencarian</em> <em>dilanjutkan</em> <em>di</em> <strong>setengah kiri</strong>. <em>Jika</em> <em>elemen</em> <em>yang</em> <em>dicari</em> <strong>lebih besar</strong> — <em>maka</em> <em>pencarian</em> <em>dilanjutkan</em> <em>di</em> <strong>setengah kanan</strong>. <em>Proses</em> <em>ini</em> <em>diulang</em> — <em>sampai</em> <em>elemen</em> <em>ditemukan</em> — <em>atau</em> <em>sampai</em> <em>ruang</em> <em>pencarian</em> <em>habis</em> — <em>yaitu</em>: <em>elemen</em> <em>tidak</em> <em>ditemukan</em>.</p>
+ <p class="lesson-text">Analogi sederhana: binary search seperti <strong>mencari kata dalam kamus</strong> — <em>atau</em> <strong>buku telepon</strong> — <em>atau</em> <strong>ensiklopedia</strong>. <em>Anda</em> <em>tidak</em> <em>membuka</em> <em>halaman</em> <em>satu</em> <em>per</em> <em>satu</em> — <em>tetapi</em> <em>membuka</em> <em>di</em> <em>tengah</em> — <em>memeriksa</em> <em>apakah</em> <em>kata</em> <em>yang</em> <em>dicari</em> <em>ada</em> <em>di</em> <em>sebelum</em> — <em>atau</em> <em>sesudah</em> — <em>halaman</em> <em>tersebut</em> — <em>lalu</em> <em>mengulangi</em> <em>pada</em> <em>setengah</em> <em>yang</em> <em>tepat</em>. <em>Setiap</em> <em>langkah</em> — <em>ruang</em> <em>pencarian</em> <em>menjadi</em> <strong>setengahnya</strong> — <em>yang</em> <em>membuat</em> <em>pencarian</em> <em>menjadi</em> <strong>sangat cepat</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Syarat Mutlak — Array Harus Terurut</h3>
+ <p class="lesson-text"><strong>Syarat mutlak</strong> <em>binary</em> <em>search</em> — <em>yang</em> <em>harus</em> <em>dipenuhi</em> — <em>adalah</em>: <strong>array harus sudah terurut</strong>. <em>Jika</em> <em>array</em> <em>tidak</em> <em>terurut</em> — <strong>binary search tidak akan bekerja dengan benar</strong> — <em>yaitu</em>: <em>bisa</em> <em>menghasilkan</em> <em>hasil</em> <em>yang</em> <strong>salah</strong> — <em>yaitu</em>: <em>mengatakan</em> <em>elemen</em> <em>tidak</em> <em>ditemukan</em> — <em>padahal</em> <em>sebenarnya</em> <em>ada</em> — <em>atau</em> <em>menemukan</em> <em>elemen</em> <em>yang</em> <em>salah</em>. <em>Ini</em> <em>adalah</em> <strong>kesalahan umum</strong> — <em>yang</em> <em>sering</em> <em>dilakukan</em> — <em>oleh</em> <em>pemula</em> — <em>yang</em> <em>lupa</em> <em>untuk</em> <em>memastikan</em> <em>bahwa</em> <em>array</em> <em>sudah</em> <em>terurut</em>.</p>
+ <p class="lesson-text">Karena itu — jika data <strong>belum terurut</strong> — <em>dan</em> <em>kita</em> <em>perlu</em> <em>melakukan</em> <strong>pencarian</strong> <em>berkali-kali</em> — <em>maka</em> <strong>mengurutkan</strong> <em>data</em> <em>terlebih</em> <em>dahulu</em> — <em>dengan</em> <em>kompleksitas</em> $O(n \log n)$ — <em>dan</em> <em>kemudian</em> <em>menggunakan</em> <strong>binary search</strong> — <em>dengan</em> $O(\log n)$ <em>per</em> <em>pencarian</em> — <em>bisa</em> <em>menjadi</em> <em>lebih</em> <em>efisien</em> <em>daripada</em> <strong>linear search</strong> <em>berulang</em> — <em>yang</em> $O(n)$ <em>per</em> <em>pencarian</em>. <em>Tetapi</em> — <em>jika</em> <em>pencarian</em> <em>hanya</em> <em>dilakukan</em> <strong>satu</strong> <em>kali</em> — <em>pada</em> <em>data</em> <em>yang</em> <em>belum</em> <em>terurut</em> — <strong>linear search</strong> <em>lebih</em> <em>efisien</em> — <em>karena</em> <em>tidak</em> <em>memerlukan</em> <strong>pengurutan</strong> <em>awal</em> — <em>yang</em> <em>biayanya</em> $O(n \log n)$.</p>
+
+ <h3 class="lesson-subheading">C. Divide and Conquer</h3>
+ <p class="lesson-text"><strong>Binary search</strong> <em>adalah</em> <strong>contoh klasik</strong> <em>dari</em> <strong>paradigma divide and conquer</strong> — <em>yang</em> <em>sudah</em> <em>dibahas</em> <em>di</em> <em>topik</em> <strong>Divide and Conquer</strong>. <em>Algoritmanya</em>:</p>
+ <ul>
+  <li><strong>Divide</strong> — <em>bagi</em> <em>ruang</em> <em>pencarian</em> <em>menjadi</em> <strong>dua</strong> <em>bagian</em> — <em>di</em> <em>sekitar</em> <em>elemen</em> <strong>tengah</strong>.</li>
+  <li><strong>Conquer</strong> — <em>tentukan</em> <em>apakah</em> <em>elemen</em> <em>yang</em> <em>dicari</em> <em>ada</em> <em>di</em> <em>tengah</em> — <em>di</em> <strong>kiri</strong> — <em>atau</em> <em>di</em> <strong>kanan</strong> — <em>dan</em> <em>ulangi</em> <em>pada</em> <em>bagian</em> <em>yang</em> <em>tepat</em>.</li>
+  <li><strong>Combine</strong> — <em>tidak</em> <em>memerlukan</em> <em>langkah</em> <em>combine</em> — <em>karena</em> <em>hasil</em> <em>langsung</em> <em>dikembalikan</em> — <em>dari</em> <em>salah</em> <em>satu</em> <em>submasalah</em>.</li>
+ </ul>
+ <p class="lesson-text">Perhatikan bahwa <strong>binary search</strong> <em>hanya</em> <em>menyelesaikan</em> <strong>satu</strong> <em>submasalah</em> — <em>bukan</em> <strong>keduanya</strong> — <em>seperti</em> <strong>merge sort</strong>. <em>Ini</em> <em>disebut</em> <strong>decrease and conquer</strong> — <em>yaitu</em>: <strong>varian</strong> <em>dari</em> <strong>divide</strong> <em>and</em> <em>conquer</em> — <em>yang</em> <em>hanya</em> <em>menyelesaikan</em> <em>satu</em> <em>submasalah</em> — <em>yang</em> <em>membuat</em> <em>kompleksitasnya</em> <em>menjadi</em> <strong>logaritmik</strong> — <em>yaitu</em>: $O(\log n)$ — <em>lebih</em> <em>baik</em> <em>dari</em> <em>pada</em> <strong>merge sort</strong> — <em>yang</em> $O(n \log n)$.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Cara Kerja Binary Search</h2>
+
+ <h3 class="lesson-subheading">A. Ilustrasi Langkah demi Langkah</h3>
+ <p class="lesson-text">Misalkan kita memiliki array terurut <code>[2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91]</code> — <em>dengan</em> 11 elemen — <em>dan</em> <em>kita</em> <em>ingin</em> <em>mencari</em> <strong>23</strong>. <em>Berikut</em> <em>langkah-langkah</em> <strong>binary search</strong>:</p>
+
+ <p class="lesson-text"><strong>Langkah 1</strong> — <em>tentukan</em> <em>ruang</em> <em>pencarian</em>: <code>low = 0</code> — <code>high = 10</code>.</p>
+ <p class="lesson-text"><strong>Langkah 2</strong> — <em>hitung</em> <strong>tengah</strong>: <code>mid = (0 + 10) // 2 = 5</code> — <em>nilai</em> <em>di</em> <em>indeks</em> 5 <em>adalah</em> <strong>23</strong>. <em>Bandingkan</em> <em>dengan</em> <em>target</em>: <strong>23 == 23</strong> — <strong>DITEMUKAN</strong> — <em>di</em> <em>indeks</em> 5. <em>Selesai!</em></p>
+
+ <p class="lesson-text">Sekarang — <em>misalkan</em> <em>kita</em> <em>mencari</em> <strong>45</strong> — <em>yang</em> <em>berada</em> <em>di</em> <em>indeks</em> 7:</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Langkah</th>
+     <th>low</th>
+     <th>high</th>
+     <th>mid</th>
+     <th>arr[mid]</th>
+     <th>Perbandingan</th>
+     <th>Aksi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>1</td>
+     <td>0</td>
+     <td>10</td>
+     <td>5</td>
+     <td>23</td>
+     <td>45 &gt; 23</td>
+     <td>Cari di <strong>kanan</strong> — low = 6</td>
+    </tr>
+    <tr>
+     <td>2</td>
+     <td>6</td>
+     <td>10</td>
+     <td>8</td>
+     <td>56</td>
+     <td>45 &lt; 56</td>
+     <td>Cari di <strong>kiri</strong> — high = 7</td>
+    </tr>
+    <tr>
+     <td>3</td>
+     <td>6</td>
+     <td>7</td>
+     <td>6</td>
+     <td>38</td>
+     <td>45 &gt; 38</td>
+     <td>Cari di <strong>kanan</strong> — low = 7</td>
+    </tr>
+    <tr>
+     <td>4</td>
+     <td>7</td>
+     <td>7</td>
+     <td>7</td>
+     <td>45</td>
+     <td>45 == 45</td>
+     <td><strong>DITEMUKAN!</strong> — indeks 7</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Perhatikan bahwa <strong>setiap langkah</strong> — <em>ruang</em> <em>pencarian</em> <strong>berkurang menjadi setengahnya</strong>. <em>Ruang</em> <em>pencarian</em> <em>awal</em> <em>adalah</em> 11 <em>elemen</em> — <em>kemudian</em> 5 <em>elemen</em> — <em>kemudian</em> 2 <em>elemen</em> — <em>kemudian</em> 1 <em>elemen</em>. <em>Total</em> <strong>4</strong> <em>langkah</em> — <em>untuk</em> <em>mencari</em> <em>dalam</em> 11 <em>elemen</em>. <em>Untuk</em> <em>satu</em> <em>juta</em> <em>elemen</em> — <em>hanya</em> <em>sekitar</em> <strong>20</strong> <em>langkah</em> — <em>yaitu</em>: $\log_2(1.000.000) \approx 20$.</p>
+
+ <h3 class="lesson-subheading">B. Kasus Elemen Tidak Ditemukan</h3>
+ <p class="lesson-text">Sekarang — <em>misalkan</em> <em>kita</em> <em>mencari</em> <strong>100</strong> — <em>yang</em> <em>tidak</em> <em>ada</em> <em>dalam</em> <em>array</em>:</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Langkah</th>
+     <th>low</th>
+     <th>high</th>
+     <th>mid</th>
+     <th>arr[mid]</th>
+     <th>Perbandingan</th>
+     <th>Aksi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>1</td>
+     <td>0</td>
+     <td>10</td>
+     <td>5</td>
+     <td>23</td>
+     <td>100 &gt; 23</td>
+     <td>low = 6</td>
+    </tr>
+    <tr>
+     <td>2</td>
+     <td>6</td>
+     <td>10</td>
+     <td>8</td>
+     <td>56</td>
+     <td>100 &gt; 56</td>
+     <td>low = 9</td>
+    </tr>
+    <tr>
+     <td>3</td>
+     <td>9</td>
+     <td>10</td>
+     <td>9</td>
+     <td>72</td>
+     <td>100 &gt; 72</td>
+     <td>low = 10</td>
+    </tr>
+    <tr>
+     <td>4</td>
+     <td>10</td>
+     <td>10</td>
+     <td>10</td>
+     <td>91</td>
+     <td>100 &gt; 91</td>
+     <td>low = 11</td>
+    </tr>
+    <tr>
+     <td>5</td>
+     <td>11</td>
+     <td>10</td>
+     <td>—</td>
+     <td>—</td>
+     <td>low &gt; high</td>
+     <td><strong>TIDAK DITEMUKAN</strong></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Perhatikan bahwa <strong>loop berhenti</strong> — <em>ketika</em> <code>low &gt; high</code> — <em>yang</em> <em>berarti</em> <em>ruang</em> <em>pencarian</em> <em>sudah</em> <strong>kosong</strong> — <em>yaitu</em>: <em>tidak</em> <em>ada</em> <em>elemen</em> <em>yang</em> <em>perlu</em> <em>diperiksa</em> — <em>dan</em> <em>elemen</em> <em>yang</em> <em>dicari</em> <strong>tidak ditemukan</strong>. <em>Kondisi</em> <code>low &gt; high</code> — <em>atau</em> <code>low &lt;= high</code> <em>sebagai</em> <em>kondisi</em> <em>loop</em> — <em>adalah</em> <strong>kondisi</strong> <em>fundamental</em> — <em>yang</em> <em>harus</em> <em>dipahami</em> <em>dengan</em> <em>benar</em>.</p>
+
+ <h3 class="lesson-subheading">C. Rumus Mid — Perhatikan Overflow</h3>
+ <p class="lesson-text">Salah satu <strong>detail penting</strong> — <em>yang</em> <em>sering</em> <em>menjadi</em> <em>sumber</em> <strong>bug</strong> — <em>adalah</em> <strong>cara menghitung mid</strong>. <em>Cara</em> <em>yang</em> <em>paling</em> <em>umum</em>:</p>
+ <pre><code class="language-python">mid = (low + high) // 2</code></pre>
+ <p class="lesson-text">Namun — <em>untuk</em> <em>array</em> <em>yang</em> <em>sangat</em> <em>besar</em> — <em>yaitu</em>: <em>lebih</em> <em>dari</em> <em>sekitar</em> $2^{30}$ <em>elemen</em> — <code>low + high</code> <em>bisa</em> <strong>overflow</strong> — <em>yaitu</em>: <em>melebihi</em> <em>batas</em> <em>integer</em> — <em>yang</em> <em>menyebabkan</em> <em>nilai</em> <em>negatif</em> — <em>dan</em> <strong>bug</strong>. <em>Cara</em> <em>yang</em> <strong>lebih aman</strong>:</p>
+ <pre><code class="language-python">mid = low + (high - low) // 2</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <code>low + (high - low) // 2</code> <strong>setara</strong> <em>dengan</em> <code>(low + high) // 2</code> — <em>secara</em> <em>matematis</em> — <em>tetapi</em> <em>tidak</em> <em>pernah</em> <strong>overflow</strong> — <em>karena</em> <code>high - low</code> <em>selalu</em> <em>lebih</em> <em>kecil</em> <em>dari</em> <em>ukuran</em> <em>array</em>. <em>Ini</em> <em>adalah</em> <strong>praktik</strong> <em>yang</em> <em>baik</em> — <em>yang</em> <em>sering</em> <em>dilupakan</em> <em>oleh</em> <em>pemrogram</em> — <em>meskipun</em> <em>di</em> <em>Python</em> — <em>yang</em> <em>memiliki</em> <em>integer</em> <em>presisi</em> <em>arbitrer</em> — <em>overflow</em> <em>tidak</em> <em>terjadi</em> — <em>tetapi</em> <em>di</em> <em>bahasa</em> <em>lain</em> — <em>seperti</em> <strong>Java</strong> — <strong>C</strong> — <strong>C++</strong> — <strong>JavaScript</strong> — <strong>overflow</strong> <em>bisa</em> <em>terjadi</em> — <em>untuk</em> <em>array</em> <em>yang</em> <em>sangat</em> <em>besar</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Implementasi Binary Search</h2>
+
+ <h3 class="lesson-subheading">A. Implementasi Iteratif</h3>
+ <p class="lesson-text"><strong>Implementasi iteratif</strong> <em>adalah</em> <strong>bentuk</strong> <em>yang</em> <em>paling</em> <em>umum</em> — <em>dan</em> <em>paling</em> <em>efisien</em> — <em>karena</em> <em>tidak</em> <em>memerlukan</em> <strong>stack</strong> <em>rekursi</em>:</p>
+ <pre><code class="language-python">def binary_search(arr, target):
+    """
+    Binary search - O(log n) waktu, O(1) ruang.
+    Mengembalikan indeks target - atau -1 jika tidak ditemukan.
+    Array HARUS sudah terurut.
+    """
+    low = 0
+    high = len(arr) - 1
+
+    while low &lt;= high:
+        mid = low + (high - low) // 2    # aman dari overflow
+
+        if arr[mid] == target:
+            return mid                    # ditemukan
+        elif arr[mid] &lt; target:
+            low = mid + 1                 # cari di kanan
+        else:
+            high = mid - 1                # cari di kiri
+
+    return -1    # tidak ditemukan
+
+# Contoh
+arr = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91]
+print(binary_search(arr, 23))    # 5
+print(binary_search(arr, 45))    # 7
+print(binary_search(arr, 100))   # -1 - tidak ditemukan
+print(binary_search(arr, 2))     # 0
+print(binary_search(arr, 91))    # 10</code></pre>
+ <p class="lesson-text">Perhatikan <strong>tiga</strong> <em>kasus</em> <em>dalam</em> <em>loop</em>:</p>
+ <ul>
+  <li><code>arr[mid] == target</code> — <strong>ditemukan</strong> — <em>kembalikan</em> <code>mid</code>.</li>
+  <li><code>arr[mid] &lt; target</code> — <em>target</em> <em>lebih</em> <em>besar</em> — <em>cari</em> <em>di</em> <strong>kanan</strong> — <em>yaitu</em>: <code>low = mid + 1</code>.</li>
+  <li><code>arr[mid] &gt; target</code> — <em>target</em> <em>lebih</em> <em>kecil</em> — <em>cari</em> <em>di</em> <strong>kiri</strong> — <em>yaitu</em>: <code>high = mid - 1</code>.</li>
+ </ul>
+ <p class="lesson-text">Perhatikan bahwa <strong>pada</strong> <em>kasus</em> <em>kedua</em> <em>dan</em> <em>ketiga</em> — <em>kita</em> <strong>tidak</strong> <em>menyertakan</em> <code>mid</code> <em>dalam</em> <em>ruang</em> <em>pencarian</em> <em>berikutnya</em> — <em>yaitu</em>: <code>low = mid + 1</code> — <em>bukan</em> <code>low = mid</code> — <em>dan</em> <code>high = mid - 1</code> — <em>bukan</em> <code>high = mid</code>. <em>Ini</em> <strong>penting</strong> — <em>karena</em> <em>kita</em> <em>sudah</em> <em>memeriksa</em> <code>arr[mid]</code> — <em>dan</em> <em>tahu</em> <em>bahwa</em> <em>itu</em> <strong>bukan</strong> <em>target</em> — <em>jadi</em> <em>kita</em> <em>bisa</em> <em>mengeluarkannya</em> <em>dari</em> <em>ruang</em> <em>pencarian</em> <em>berikutnya</em>. <em>Jika</em> <em>kita</em> <em>tidak</em> <em>melakukan</em> <em>ini</em> — <strong>loop</strong> <em>bisa</em> <em>menjadi</em> <strong>infinite</strong> — <em>yaitu</em>: <em>tidak</em> <em>pernah</em> <em>berhenti</em> — <em>karena</em> <code>low</code> <em>dan</em> <code>high</code> <em>tidak</em> <em>pernah</em> <em>berubah</em>.</p>
+
+ <h3 class="lesson-subheading">B. Implementasi Rekursif</h3>
+ <p class="lesson-text"><strong>Implementasi rekursif</strong> <em>lebih</em> <em>elegan</em> — <em>tetapi</em> <em>memerlukan</em> <strong>stack</strong> <em>rekursi</em> — <em>yaitu</em>: <em>ruang</em> $O(\log n)$:</p>
+ <pre><code class="language-python">def binary_search_recursive(arr, target, low, high):
+    """
+    Binary search rekursif - O(log n) waktu, O(log n) ruang.
+    """
+    if low &gt; high:
+        return -1    # tidak ditemukan
+
+    mid = low + (high - low) // 2
+
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] &lt; target:
+        return binary_search_recursive(arr, target, mid + 1, high)
+    else:
+        return binary_search_recursive(arr, target, low, mid - 1)
+
+# Contoh
+arr = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91]
+print(binary_search_recursive(arr, 23, 0, len(arr) - 1))    # 5
+print(binary_search_recursive(arr, 100, 0, len(arr) - 1))   # -1</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>versi rekursif</strong> <em>memiliki</em> <strong>kompleksitas ruang</strong> $O(\log n)$ — <em>karena</em> <em>setiap</em> <em>pemanggilan</em> <em>rekursif</em> <em>menambah</em> <strong>stack frame</strong> — <em>yang</em> <em>kedalamannya</em> <em>adalah</em> $\log n$ — <em>sedangkan</em> <strong>versi iteratif</strong> <em>memiliki</em> <strong>kompleksitas ruang</strong> $O(1)$ — <em>karena</em> <em>hanya</em> <em>menggunakan</em> <em>variabel</em> <em>lokal</em> — <em>yaitu</em>: <code>low</code> — <code>high</code> — <code>mid</code>. <em>Karena</em> <em>itu</em> — <strong>versi iteratif</strong> <em>lebih</em> <em>disukai</em> — <em>dalam</em> <em>praktik</em> — <em>kecuali</em> <em>jika</em> <em>ada</em> <em>alasan</em> <em>khusus</em> — <em>untuk</em> <em>menggunakan</em> <strong>versi rekursif</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Implementasi Bawaan — <code>bisect</code> di Python</h3>
+ <p class="lesson-text">Python memiliki modul <strong><code>bisect</code></strong> — <em>yang</em> <em>menyediakan</em> <em>implementasi</em> <strong>binary search</strong> — <em>yang</em> <strong>sudah</strong> <em>dioptimalkan</em> — <em>dalam</em> <strong>bahasa C</strong> — <em>dan</em> <strong>lebih cepat</strong> <em>dari</em> <em>implementasi</em> <em>Python</em> <em>sendiri</em>:</p>
+ <pre><code class="language-python">import bisect
+
+arr = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91]
+
+# Mencari posisi penyisipan - bukan mencari nilai
+print(bisect.bisect_left(arr, 23))     # 5 - indeks pertama &gt;= 23
+print(bisect.bisect_right(arr, 23))    # 6 - indeks pertama &gt; 23
+
+# Mencari apakah elemen ada - dengan bisect_left
+def bisect_search(arr, target):
+    """Binary search menggunakan bisect - O(log n)."""
+    idx = bisect.bisect_left(arr, target)
+    if idx &lt; len(arr) and arr[idx] == target:
+        return idx
+    return -1
+
+print(bisect_search(arr, 23))    # 5
+print(bisect_search(arr, 100))   # -1</code></pre>
+ <p class="lesson-text">Untuk <strong>aplikasi</strong> <em>yang</em> <strong>memerlukan</strong> <strong>binary search</strong> — <em>di</em> <strong>Python</strong> — <em>gunakan</em> <code>bisect</code> — <em>daripada</em> <em>mengimplementasikan</em> <em>sendiri</em> — <em>karena</em> <strong>lebih cepat</strong> — <em>dan</em> <strong>teruji</strong>. <em>Untuk</em> <em>bahasa</em> <em>lain</em> — <strong>Java</strong> <em>memiliki</em> <code>Arrays.binarySearch</code> — <strong>C++</strong> <em>memiliki</em> <code>std::binary_search</code> — <strong>JavaScript</strong> — <em>tidak</em> <em>memiliki</em> <strong>binary search</strong> <em>bawaan</em> — <em>sehingga</em> <em>harus</em> <em>diimplementasikan</em> <em>sendiri</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Kompleksitas Binary Search</h2>
+
+ <h3 class="lesson-subheading">A. Kompleksitas Waktu</h3>
+ <p class="lesson-text"><strong>Kompleksitas waktu</strong> <strong>binary search</strong> <em>adalah</em> <strong>$O(\log n)$</strong> — <em>di</em> <em>mana</em> $n$ <em>adalah</em> <em>ukuran</em> <em>array</em>. <em>Alasannya</em>: <em>setiap</em> <em>langkah</em> — <em>ruang</em> <em>pencarian</em> <strong>berkurang menjadi setengahnya</strong> — <em>yaitu</em>: $n \to n/2 \to n/4 \to n/8 \to \dots$ — <em>sampai</em> <em>ruang</em> <em>pencarian</em> <em>habis</em> — <em>yaitu</em>: <em>setelah</em> $\log_2 n$ <em>langkah</em>. <em>Jadi</em> — <em>jumlah</em> <em>langkah</em> <em>maksimum</em> <em>adalah</em> $\lfloor \log_2 n \rfloor + 1$ — <em>yaitu</em>: $O(\log n)$.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Ukuran Array ($n$)</th>
+     <th>$\log_2 n$</th>
+     <th>Perkiraan Langkah</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>10</td>
+     <td>3,3</td>
+     <td>4</td>
+    </tr>
+    <tr>
+     <td>100</td>
+     <td>6,6</td>
+     <td>7</td>
+    </tr>
+    <tr>
+     <td>1.000</td>
+     <td>10</td>
+     <td>10</td>
+    </tr>
+    <tr>
+     <td>10.000</td>
+     <td>13,3</td>
+     <td>14</td>
+    </tr>
+    <tr>
+     <td>100.000</td>
+     <td>16,6</td>
+     <td>17</td>
+    </tr>
+    <tr>
+     <td>1.000.000</td>
+     <td>19,9</td>
+     <td>20</td>
+    </tr>
+    <tr>
+     <td>1.000.000.000</td>
+     <td>29,9</td>
+     <td>30</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>pertumbuhan logaritmik</strong> <em>sangat</em> <strong>lambat</strong> — <em>yaitu</em>: <em>untuk</em> <em>menggandakan</em> <em>ukuran</em> <em>array</em> — <em>kita</em> <em>hanya</em> <em>menambah</em> <strong>satu</strong> <em>langkah</em>. <em>Untuk</em> <em>satu</em> <em>miliar</em> <em>elemen</em> — <strong>binary search</strong> <em>hanya</em> <em>memerlukan</em> <strong>30</strong> <em>langkah</em> — <em>sedangkan</em> <strong>linear search</strong> <em>memerlukan</em> <strong>satu</strong> <em>miliar</em> <em>langkah</em> — <em>dalam</em> <em>kasus</em> <em>terburuk</em>. <em>Perbedaannya</em> <em>sangat</em> <strong>dramatis</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Kompleksitas Ruang</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Versi</th>
+     <th>Kompleksitas Ruang</th>
+     <th>Alasan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Iteratif</strong></td>
+     <td>$O(1)$</td>
+     <td>Hanya variabel lokal — low, high, mid</td>
+    </tr>
+    <tr>
+     <td><strong>Rekursif</strong></td>
+     <td>$O(\log n)$</td>
+     <td>Stack frame rekursi — kedalaman $\log n$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">C. Perbandingan dengan Linear Search</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Linear Search</th>
+     <th>Binary Search</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Waktu</strong></td>
+     <td>$O(n)$</td>
+     <td>$O(\log n)$</td>
+    </tr>
+    <tr>
+     <td><strong>Syarat</strong></td>
+     <td>Data tidak harus terurut</td>
+     <td>Data <strong>harus</strong> terurut</td>
+    </tr>
+    <tr>
+     <td><strong>Ruang</strong></td>
+     <td>$O(1)$</td>
+     <td>$O(1)$ iteratif — $O(\log n)$ rekursif</td>
+    </tr>
+    <tr>
+     <td><strong>Pencarian 1.000.000 elemen</strong></td>
+     <td>~500.000 langkah rata-rata</td>
+     <td>~20 langkah</td>
+    </tr>
+    <tr>
+     <td><strong>Kapan digunakan</strong></td>
+     <td>Data kecil — tidak terurut — pencarian sekali</td>
+     <td>Data besar — terurut — pencarian berulang</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>binary search</strong> <em>jauh</em> <strong>lebih cepat</strong> — <em>untuk</em> <em>data</em> <em>yang</em> <em>besar</em> — <em>tetapi</em> <em>memerlukan</em> <strong>data</strong> <em>yang</em> <em>sudah</em> <em>terurut</em>. <em>Jika</em> <em>data</em> <em>belum</em> <em>terurut</em> — <em>dan</em> <em>pencarian</em> <em>hanya</em> <em>dilakukan</em> <strong>satu</strong> <em>kali</em> — <strong>linear search</strong> <em>lebih</em> <em>efisien</em> — <em>karena</em> <em>tidak</em> <em>memerlukan</em> <em>pengurutan</em> — <em>yaitu</em>: $O(n \log n)$ <em>untuk</em> <em>pengurutan</em>. <em>Tetapi</em> — <em>jika</em> <em>pencarian</em> <em>dilakukan</em> <strong>berkali-kali</strong> — <em>atau</em> <em>jika</em> <em>data</em> <em>sudah</em> <em>terurut</em> — <strong>binary search</strong> <em>adalah</em> <em>pilihan</em> <em>yang</em> <strong>jauh lebih baik</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Variasi Binary Search</h2>
+
+ <h3 class="lesson-subheading">A. Lower Bound — Elemen Pertama yang &ge; Target</h3>
+ <p class="lesson-text"><strong>Lower bound</strong> <em>adalah</em> <strong>variasi</strong> <em>binary</em> <em>search</em> — <em>yang</em> <em>mencari</em> <strong>indeks pertama</strong> — <em>di</em> <em>mana</em> <em>elemen</em> <em>yang</em> <strong>lebih besar atau sama dengan</strong> <em>target</em> — <em>yaitu</em>: <em>indeks</em> <em>penyisipan</em> <em>yang</em> <em>tepat</em> — <em>jika</em> <em>kita</em> <em>ingin</em> <em>menyisipkan</em> <em>target</em> — <em>sambil</em> <em>mempertahankan</em> <em>urutan</em>. <em>Algoritmanya</em> <em>mirip</em> <em>dengan</em> <strong>binary search</strong> — <em>tetapi</em> <em>tidak</em> <em>berhenti</em> <em>ketika</em> <em>menemukan</em> <em>target</em> — <em>melainkan</em> <em>mencari</em> <em>indeks</em> <strong>pertama</strong> — <em>yang</em> <em>memenuhi</em> <em>kondisi</em>.</p>
+ <pre><code class="language-python">def lower_bound(arr, target):
+    """
+    Lower bound - indeks pertama di mana arr[i] &gt;= target - O(log n).
+    Jika tidak ada - mengembalikan len(arr).
+    """
+    low = 0
+    high = len(arr)
+
+    while low &lt; high:
+        mid = low + (high - low) // 2
+        if arr[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid
+
+    return low
+
+# Contoh
+arr = [2, 5, 5, 5, 8, 12, 16]
+print(lower_bound(arr, 5))     # 1 - indeks pertama yang nilainya &gt;= 5
+print(lower_bound(arr, 8))     # 4
+print(lower_bound(arr, 20))    # 7 - len(arr) - tidak ada yang &gt;= 20</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>lower bound</strong> <em>menggunakan</em> <code>low &lt; high</code> — <em>bukan</em> <code>low &lt;= high</code> — <em>dan</em> <code>high = len(arr)</code> — <em>bukan</em> <code>len(arr) - 1</code>. <em>Ini</em> <em>adalah</em> <strong>pola</strong> <em>yang</em> <em>berbeda</em> — <em>yang</em> <em>sering</em> <em>disebut</em> <strong>"template"</strong> <em>binary</em> <em>search</em> <em>untuk</em> <em>mencari</em> <em>batas</em>. <em>Template</em> <em>ini</em> <em>lebih</em> <em>umum</em> — <em>dan</em> <em>lebih</em> <em>berguna</em> — <em>untuk</em> <em>berbagai</em> <em>masalah</em> — <em>yang</em> <em>melibatkan</em> <strong>pencarian</strong> <em>berdasarkan</em> <strong>predikat</strong> <strong>monoton</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Upper Bound — Elemen Pertama yang &gt; Target</h3>
+ <p class="lesson-text"><strong>Upper bound</strong> <em>adalah</em> <strong>variasi</strong> <em>lain</em> — <em>yang</em> <em>mencari</em> <strong>indeks pertama</strong> — <em>di</em> <em>mana</em> <em>elemen</em> <em>yang</em> <strong>lebih besar dari</strong> <em>target</em> — <em>yaitu</em>: <em>indeks</em> <em>penyisipan</em> <em>yang</em> <strong>tepat</em> — <em>jika</em> <em>kita</em> <em>ingin</em> <em>menyisipkan</em> <em>target</em> — <em>setelah</em> <em>semua</em> <em>kemunculan</em> <em>target</em> <em>yang</em> <em>ada</em>.</p>
+ <pre><code class="language-python">def upper_bound(arr, target):
+    """
+    Upper bound - indeks pertama di mana arr[i] &gt; target - O(log n).
+    Jika tidak ada - mengembalikan len(arr).
+    """
+    low = 0
+    high = len(arr)
+
+    while low &lt; high:
+        mid = low + (high - low) // 2
+        if arr[mid] &lt;= target:
+            low = mid + 1
+        else:
+            high = mid
+
+    return low
+
+# Contoh
+arr = [2, 5, 5, 5, 8, 12, 16]
+print(upper_bound(arr, 5))     # 4 - indeks pertama yang nilainya &gt; 5
+print(upper_bound(arr, 8))     # 5
+print(upper_bound(arr, 2))     # 1</code></pre>
+ <p class="lesson-text">Perbedaan <strong>lower bound</strong> <em>dan</em> <strong>upper bound</strong> — <em>hanya</em> <em>pada</em> <em>satu</em> <em>tanda</em>: <code>&lt;</code> <em>vs</em> <code>&lt;=</code>. <em>Perbedaan</em> <em>kecil</em> <em>ini</em> — <em>menghasilkan</em> <em>perilaku</em> <em>yang</em> <em>berbeda</em> — <em>terutama</em> <em>untuk</em> <em>array</em> <em>yang</em> <em>memiliki</em> <strong>duplikat</strong>. <em>Dengan</em> <strong>kombinasi</strong> <strong>lower bound</strong> <em>dan</em> <strong>upper bound</strong> — <em>kita</em> <em>bisa</em> <em>menghitung</em> <strong>frekuensi</strong> <em>kemunculan</em> <em>suatu</em> <em>elemen</em> — <em>dalam</em> <em>array</em> <em>terurut</em> — <em>dengan</em> $O(\log n)$ — <em>yaitu</em>: <code>upper_bound - lower_bound</code>.</p>
+
+ <h3 class="lesson-subheading">C. Mencari Elemen Pertama atau Terakhir yang Sama</h3>
+ <p class="lesson-text">Untuk <strong>array</strong> <em>yang</em> <em>memiliki</em> <strong>duplikat</strong> — <em>kadang</em> <em>kita</em> <em>ingin</em> <em>menemukan</em> <strong>kemunculan pertama</strong> — <em>atau</em> <strong>kemunculan terakhir</strong> — <em>dari</em> <em>target</em>. <em>Implementasinya</em>:</p>
+ <pre><code class="language-python">def find_first(arr, target):
+    """Mencari kemunculan pertama target - O(log n)."""
+    idx = lower_bound(arr, target)
+    if idx &lt; len(arr) and arr[idx] == target:
+        return idx
+    return -1
+
+def find_last(arr, target):
+    """Mencari kemunculan terakhir target - O(log n)."""
+    idx = upper_bound(arr, target) - 1
+    if idx &gt;= 0 and arr[idx] == target:
+        return idx
+    return -1
+
+# Contoh
+arr = [2, 5, 5, 5, 8, 12, 16]
+print(find_first(arr, 5))    # 1 - kemunculan pertama
+print(find_last(arr, 5))     # 3 - kemunculan terakhir</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>binary search</strong> <em>biasa</em> — <em>yang</em> <em>langsung</em> <em>berhenti</em> <em>ketika</em> <em>menemukan</em> <em>target</em> — <strong>tidak</strong> <em>dijamin</em> <em>mengembalikan</em> <strong>kemunculan pertama</strong> — <em>atau</em> <strong>terakhir</strong>. <em>Untuk</em> <em>itu</em> — <em>perlu</em> <em>menggunakan</em> <strong>lower bound</strong> <em>atau</em> <strong>upper bound</strong> — <em>yang</em> <em>tidak</em> <em>berhenti</em> <em>ketika</em> <em>menemukan</em> <em>target</em> — <em>melainkan</em> <em>mencari</em> <em>batas</em> <em>yang</em> <em>tepat</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Binary Search on Answer</h2>
+
+ <h3 class="lesson-subheading">A. Konsep Dasar</h3>
+ <p class="lesson-text"><strong>Binary search on answer</strong> — <em>atau</em> <strong>binary search pada ruang jawaban</strong> — adalah <strong>teknik</strong> <em>yang</em> <em>memperluas</em> <em>konsep</em> <strong>binary search</strong> — <em>dari</em> <em>sekadar</em> <em>mencari</em> <em>elemen</em> <em>dalam</em> <em>array</em> — <em>menjadi</em> <strong>mencari</strong> <strong>nilai</strong> <em>yang</em> <em>optimal</em> — <em>di</em> <em>dalam</em> <strong>ruang jawaban</strong> — <em>yang</em> <em>bersifat</em> <strong>monoton</strong> — <em>yaitu</em>: <em>ada</em> <strong>titik</strong> <em>di</em> <em>mana</em> <em>kondisi</em> <em>berubah</em> <em>dari</em> <strong>salah</strong> <em>ke</em> <strong>benar</strong> — <em>atau</em> <em>sebaliknya</em>. <em>Teknik</em> <em>ini</em> <strong>sangat</strong> <strong>kuat</strong> — <em>dan</em> <em>bisa</em> <em>digunakan</em> <em>untuk</em> <em>banyak</em> <em>masalah</em> — <em>yang</em> <em>pada</em> <em>awalnya</em> <em>tampak</em> <em>tidak</em> <em>terkait</em> <em>dengan</em> <strong>binary search</strong>.</p>
+ <p class="lesson-text"><strong>Ide</strong> <em>dasarnya</em>: jika kita memiliki <strong>predikat</strong> — <em>yaitu</em>: <em>fungsi</em> <em>yang</em> <em>mengembalikan</em> <strong>true</strong> <em>atau</em> <strong>false</strong> — <em>yang</em> <strong>monoton</strong> — <em>yaitu</em>: <em>jika</em> <em>nilai</em> <em>tertentu</em> <em>menghasilkan</em> <strong>true</strong> — <em>maka</em> <em>nilai</em> <em>yang</em> <em>lebih</em> <em>besar</em> <em>juga</em> <em>menghasilkan</em> <strong>true</strong> — <em>maka</em> <em>kita</em> <em>bisa</em> <em>menggunakan</em> <strong>binary search</strong> — <em>untuk</em> <em>mencari</em> <strong>nilai</strong> <em>terkecil</em> — <em>yang</em> <em>menghasilkan</em> <strong>true</strong>. <em>Atau</em> <em>sebaliknya</em> — <em>jika</em> <em>predikat</em> <strong>monoton</strong> <em>menurun</em> — <em>kita</em> <em>bisa</em> <em>mencari</em> <strong>nilai</strong> <em>terbesar</em> — <em>yang</em> <em>menghasilkan</em> <strong>true</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Contoh — Mencari Akar Kuadrat</h3>
+ <p class="lesson-text">Misalkan kita ingin <strong>mencari akar kuadrat</strong> <em>dari</em> <em>sebuah</em> <em>bilangan</em> $x$ — <em>yaitu</em>: <em>nilai</em> $y$ <em>terbesar</em> — <em>sehingga</em> $y^2 \leq x$. <em>Predikat</em> <strong>monoton</strong>-nya: <em>"apakah</em> $y^2 \leq x$<em>?"</em> — <em>yang</em> <strong>true</strong> <em>untuk</em> $y$ <em>yang</em> <em>kecil</em> — <em>dan</em> <strong>false</strong> <em>untuk</em> $y$ <em>yang</em> <em>besar</em>. <em>Dengan</em> <strong>binary search</strong> — <em>kita</em> <em>bisa</em> <em>mencari</em> <em>nilai</em> <em>terbesar</em> — <em>yang</em> <em>menghasilkan</em> <strong>true</strong>:</p>
+ <pre><code class="language-python">def sqrt_binary_search(x):
+    """Mencari akar kuadrat dari x - O(log x)."""
+    if x &lt; 2:
+        return x
+
+    low, high = 1, x // 2
+
+    while low &lt;= high:
+        mid = low + (high - low) // 2
+
+        if mid * mid == x:
+            return mid
+        elif mid * mid &lt; x:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return high    # nilai terbesar yang memenuhi mid² &lt;= x
+
+# Contoh
+print(sqrt_binary_search(16))    # 4
+print(sqrt_binary_search(25))    # 5
+print(sqrt_binary_search(10))    # 3 - karena 3² = 9 &lt;= 10 &lt; 4² = 16</code></pre>
+
+ <h3 class="lesson-subheading">C. Contoh — Koko Eating Bananas</h3>
+ <p class="lesson-text">Salah satu <strong>contoh klasik</strong> <strong>binary search on answer</strong> — <em>yang</em> <em>sering</em> <em>muncul</em> <em>dalam</em> <em>wawancara</em> <em>kerja</em> — <em>adalah</em> <strong>Koko Eating Bananas</strong>. <em>Koko</em> <em>memiliki</em> <em>beberapa</em> <em>tumpukan</em> <em>pisang</em> — <em>dengan</em> <em>jumlah</em> <em>yang</em> <em>berbeda-beda</em> — <em>dan</em> <em>waktu</em> $h$ <em>jam</em> — <em>untuk</em> <em>memakan</em> <em>semua</em> <em>pisang</em>. <em>Setiap</em> <em>jam</em> — <em>Koko</em> <em>bisa</em> <em>memilih</em> <em>satu</em> <em>tumpukan</em> — <em>dan</em> <em>makan</em> <em>sebanyak</em> $k$ <em>pisang</em> — <em>dari</em> <em>tumpukan</em> <em>itu</em> — <em>yaitu</em>: <em>jika</em> <em>tumpukan</em> <em>berisi</em> <em>kurang</em> <em>dari</em> $k$ — <em>Koko</em> <em>makan</em> <em>semua</em> <em>yang</em> <em>tersisa</em> — <em>dan</em> <em>tidak</em> <em>bisa</em> <em>makan</em> <em>tumpukan</em> <em>lain</em> — <em>di</em> <em>jam</em> <em>itu</em>. <em>Kita</em> <em>ingin</em> <strong>nilai</strong> $k$ <em>terkecil</em> — <em>sehingga</em> <em>Koko</em> <em>bisa</em> <em>menghabiskan</em> <em>semua</em> <em>pisang</em> — <em>dalam</em> <em>waktu</em> $h$ <em>jam</em>.</p>
+ <pre><code class="language-python">def min_eating_speed(piles, h):
+    """
+    Koko eating bananas - binary search on answer - O(n log m).
+    piles = list jumlah pisang di setiap tumpukan
+    h = waktu yang tersedia (jam)
+    """
+    def bisa_selesai(k):
+        """Apakah Koko bisa selesai dalam h jam dengan kecepatan k?"""
+        total_jam = 0
+        for pile in piles:
+            total_jam += (pile + k - 1) // k    # ceil(pile / k)
+        return total_jam &lt;= h
+
+    # Binary search pada kecepatan k
+    low, high = 1, max(piles)
+
+    while low &lt; high:
+        mid = low + (high - low) // 2
+        if bisa_selesai(mid):
+            high = mid    # coba kecepatan lebih kecil
+        else:
+            low = mid + 1    # perlu kecepatan lebih besar
+
+    return low
+
+# Contoh
+print(min_eating_speed([3, 6, 7, 11], 8))    # 4
+print(min_eating_speed([30, 11, 23, 4, 20], 5))  # 30</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>predikat</strong> <code>bisa_selesai(k)</code> <strong>monoton</strong> — <em>yaitu</em>: <em>jika</em> <em>kecepatan</em> $k$ <em>cukup</em> — <em>maka</em> <em>kecepatan</em> <em>yang</em> <em>lebih</em> <em>besar</em> <em>juga</em> <em>cukup</em>. <em>Karena</em> <em>itu</em> — <strong>binary search</strong> <em>bisa</em> <em>digunakan</em> — <em>untuk</em> <em>mencari</em> <strong>kecepatan</strong> <em>terkecil</em> — <em>yang</em> <em>menghasilkan</em> <strong>true</strong>. <em>Ini</em> <em>adalah</em> <strong>contoh</strong> <em>yang</em> <strong>sangat baik</strong> — <em>tentang</em> <em>kekuatan</em> <strong>binary search on answer</strong> — <em>yaitu</em>: <em>masalah</em> <em>yang</em> <em>tampaknya</em> <em>tidak</em> <em>terkait</em> <em>dengan</em> <strong>binary search</strong> — <em>tetapi</em> <em>bisa</em> <em>diselesaikan</em> <em>dengan</em> <em>teknik</em> <em>ini</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Penerapan Binary Search</h2>
+
+ <h3 class="lesson-subheading">A. Bidang Penerapan Binary Search</h3>
+ <p class="lesson-text">Binary search — <em>dan</em> <strong>variasinya</strong> — <em>digunakan</em> <em>dalam</em> <strong>banyak</strong> <em>bidang</em>:</p>
+
+ <h4 class="lesson-subheading">1. Pencarian dalam Array Terurut</h4>
+ <p class="lesson-text">Ini adalah <strong>penerapan langsung</strong> — <em>yaitu</em>: <em>mencari</em> <em>elemen</em> <em>dalam</em> <em>array</em> <em>terurut</em> — <em>dengan</em> <strong>kompleksitas</strong> $O(\log n)$. <em>Ini</em> <em>adalah</em> <strong>penerapan</strong> <em>yang</em> <em>paling</em> <em>umum</em> — <em>dan</em> <em>paling</em> <em>sering</em> <em>diajarkan</em> <em>pertama</em> <em>kali</em>.</p>
+
+ <h4 class="lesson-subheading">2. Basis Data — Indeks B-Tree</h4>
+ <p class="lesson-text"><strong>Basis data</strong> <em>menggunakan</em> <strong>struktur data</strong> <em>seperti</em> <strong>B-tree</strong> — <em>yang</em> <em>merupakan</em> <strong>generalisasi</strong> <em>dari</em> <strong>binary search</strong> — <em>untuk</em> <em>mencari</em> <em>data</em> <em>dengan</em> <em>cepat</em>. <em>Setiap</em> <em>query</em> — <em>seperti</em> <code>SELECT * FROM users WHERE id = 12345</code> — <em>menggunakan</em> <strong>binary search</strong> <em>atau</em> <strong>B-tree search</strong> — <em>untuk</em> <em>menemukan</em> <em>data</em> — <em>dalam</em> <strong>waktu</strong> <em>logaritmik</em>. <em>Ini</em> <em>adalah</em> <em>alasan</em> <em>mengapa</em> <strong>basis data</strong> <em>bisa</em> <em>mencari</em> <em>data</em> — <em>dalam</em> <strong>jutaan</strong> <em>baris</em> — <em>dalam</em> <strong>milidetik</strong>.</p>
+
+ <h4 class="lesson-subheading">3. Version Control — Git Bisect</h4>
+ <p class="lesson-text"><strong>Git</strong> <em>memiliki</em> <em>perintah</em> <strong><code>git bisect</code></strong> — <em>yang</em> <em>menggunakan</em> <strong>binary search</strong> — <em>untuk</em> <em>menemukan</em> <strong>commit</strong> <em>yang</em> <em>memperkenalkan</em> <strong>bug</strong>. <em>Jika</em> <em>kita</em> <em>tahu</em> <em>bahwa</em> <em>commit</em> <em>tertentu</em> <em>masih</em> <em>baik</em> — <em>dan</em> <em>commit</em> <em>lain</em> <em>sudah</em> <em>rusak</em> — <strong>git bisect</strong> <em>akan</em> <strong>memeriksa</strong> <em>commit</em> <em>di</em> <em>tengah</em> — <em>dan</em> <em>bertanya</em> <em>apakah</em> <em>commit</em> <em>itu</em> <em>sudah</em> <em>rusak</em> — <em>atau</em> <em>belum</em>. <em>Dengan</em> <em>cara</em> <em>ini</em> — <strong>ribuan</strong> <em>commit</em> — <em>bisa</em> <em>diperiksa</em> — <em>dalam</em> <strong>logaritmik</strong> <em>langkah</em> — <em>yaitu</em>: <em>jauh</em> <em>lebih</em> <em>cepat</em> <em>dari</em> <strong>linear</strong>.</p>
+
+ <h4 class="lesson-subheading">4. Optimasi — Binary Search on Answer</h4>
+ <p class="lesson-text"><strong>Binary search on answer</strong> — <em>yang</em> <em>sudah</em> <em>dibahas</em> — <em>digunakan</em> <em>dalam</em> <strong>banyak</strong> <em>masalah</em> <em>optimasi</em> — <em>seperti</em>: <strong>minimum</strong> <em>kecepatan</em> — <strong>minimum</strong> <em>waktu</em> — <strong>minimum</strong> <em>biaya</em> — <em>yang</em> <em>memiliki</em> <strong>predikat</strong> <strong>monoton</strong>. <em>Ini</em> <em>adalah</em> <strong>teknik</strong> <em>yang</em> <strong>sangat kuat</strong> — <em>yang</em> <em>sering</em> <em>digunakan</em> <em>dalam</em> <strong>competitive</strong> <strong>programming</strong> — <em>dan</em> <em>wawancara</em> <em>kerja</em>.</p>
+
+ <h4 class="lesson-subheading">5. Algoritma Numerik — Newton-Raphson</h4>
+ <p class="lesson-text"><strong>Algoritma</strong> <em>seperti</em> <strong>Newton-Raphson</strong> — <em>untuk</em> <em>mencari</em> <em>akar</em> <em>fungsi</em> — <em>juga</em> <em>menggunakan</em> <strong>prinsip</strong> <em>yang</em> <em>mirip</em> <strong>binary search</strong> — <em>yaitu</em>: <strong>mempersempit</strong> <em>ruang</em> <em>pencarian</em> — <em>berdasarkan</em> <em>informasi</em> <em>yang</em> <em>diperoleh</em> — <em>di</em> <em>setiap</em> <em>langkah</em>. <em>Ini</em> <em>adalah</em> <em>dasar</em> <em>dari</em> <strong>banyak</strong> <em>algoritma</em> <em>numerik</em> — <em>yang</em> <em>digunakan</em> <em>dalam</em> <strong>kalkulus</strong> — <strong>fisika</strong> — <em>dan</em> <strong>engineering</strong>.</p>
+
+ <h4 class="lesson-subheading">6. Game — Mencari Nilai Optimal</h4>
+ <p class="lesson-text"><strong>Binary search</strong> <em>juga</em> <em>digunakan</em> <em>dalam</em> <strong>game</strong> <em>development</em> — <em>misalnya</em>: <em>untuk</em> <em>menemukan</em> <strong>sudut tembak</strong> <em>yang</em> <em>tepat</em> — <strong>kecepatan</strong> <em>awal</em> <em>yang</em> <em>optimal</em> — <em>atau</em> <strong>nilai</strong> <em>tertentu</em> — <em>dalam</em> <em>simulasi</em>. <em>Ketika</em> <em>predikatnya</em> <strong>monoton</strong> — <strong>binary search</strong> <em>bisa</em> <em>menemukan</em> <em>nilai</em> <em>yang</em> <em>tepat</em> — <em>dalam</em> <em>waktu</em> <em>logaritmik</em> — <em>yaitu</em>: <em>jauh</em> <em>lebih</em> <em>cepat</em> <em>dari</em> <strong>iterasi</strong> <em>biasa</em>.</p>
+
+ <h3 class="lesson-subheading">B. Tabel Ringkasan Penerapan</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Bidang</th>
+     <th>Penerapan</th>
+     <th>Keunggulan Binary Search</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Pencarian Array</strong></td>
+     <td>Mencari elemen dalam array terurut</td>
+     <td>$O(\log n)$ — jauh lebih cepat dari $O(n)$</td>
+    </tr>
+    <tr>
+     <td><strong>Basis Data</strong></td>
+     <td>Index B-tree — query pencarian</td>
+     <td>Pencarian dalam jutaan baris — dalam milidetik</td>
+    </tr>
+    <tr>
+     <td><strong>Version Control</strong></td>
+     <td>Git bisect — mencari commit yang bug</td>
+     <td>Ribuan commit — dalam logaritmik langkah</td>
+    </tr>
+    <tr>
+     <td><strong>Optimasi</strong></td>
+     <td>Binary search on answer</td>
+     <td>Menemukan nilai optimal — dengan predikat monoton</td>
+    </tr>
+    <tr>
+     <td><strong>Numerik</strong></td>
+     <td>Newton-Raphson — mencari akar</td>
+     <td>Konvergensi cepat — logaritmik langkah</td>
+    </tr>
+    <tr>
+     <td><strong>Game Development</strong></td>
+     <td>Mencari sudut — kecepatan — nilai optimal</td>
+     <td>Simulasi cepat — tanpa iterasi</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Lupa bahwa array harus terurut.</strong> Ini adalah <strong>kesalahan paling umum</strong> — <em>dan</em> <em>paling</em> <strong>fatal</strong> — <em>dalam</em> <strong>binary search</strong>. <strong>Binary search</strong> <em>hanya</em> <em>bekerja</em> <em>dengan</em> <em>benar</em> — <em>jika</em> <em>array</em> <em>sudah</em> <strong>terurut</strong>. <em>Jika</em> <em>array</em> <em>tidak</em> <em>terurut</em> — <strong>binary search</strong> <em>bisa</em> <em>menghasilkan</em> <em>hasil</em> <em>yang</em> <strong>salah</strong> — <em>yaitu</em>: <em>mengatakan</em> <em>elemen</em> <em>tidak</em> <em>ditemukan</em> — <em>padahal</em> <em>sebenarnya</em> <em>ada</em>. <em>Selalu</em> <em>pastikan</em> <em>bahwa</em> <em>array</em> <em>sudah</em> <em>terurut</em> — <em>atau</em> <em>urutkan</em> <em>terlebih</em> <em>dahulu</em>.</li>
+  <li><strong>Off-by-one error pada batas.</strong> <strong>Binary search</strong> <em>memiliki</em> <strong>banyak</strong> <em>detail</em> <em>batas</em> — <em>yang</em> <em>sering</em> <em>menjadi</em> <em>sumber</em> <strong>bug</strong>. <em>Kesalahan</em> <em>umum</em>: <code>low = mid</code> — <em>bukan</em> <code>low = mid + 1</code> — <em>atau</em> <code>high = mid</code> — <em>bukan</em> <code>high = mid - 1</code>. <em>Jika</em> <em>salah</em> — <strong>loop</strong> <em>bisa</em> <em>menjadi</em> <strong>infinite</strong> — <em>karena</em> <code>low</code> <em>dan</em> <code>high</code> <em>tidak</em> <em>pernah</em> <em>berubah</em>. <em>Perhatikan</em> <em>bahwa</em> <em>kita</em> <em>sudah</em> <em>memeriksa</em> <code>arr[mid]</code> — <em>dan</em> <em>tahu</em> <em>bahwa</em> <em>itu</em> <strong>bukan</strong> <em>target</em> — <em>jadi</em> <em>kita</em> <em>bisa</em> <em>mengeluarkannya</em> <em>dari</em> <em>ruang</em> <em>pencarian</em> <em>berikutnya</em> — <em>yaitu</em>: <code>low = mid + 1</code> — <em>atau</em> <code>high = mid - 1</code>.</li>
+  <li><strong>Overflow pada perhitungan mid.</strong> Pada <strong>bahasa</strong> <em>dengan</em> <em>integer</em> <em>terbatas</em> — <em>seperti</em> <strong>Java</strong> — <strong>C</strong> — <strong>C++</strong> — <strong>JavaScript</strong> — <em>perhitungan</em> <code>(low + high) // 2</code> <em>bisa</em> <strong>overflow</strong> — <em>untuk</em> <em>array</em> <em>yang</em> <em>sangat</em> <em>besar</em> — <em>yaitu</em>: <em>lebih</em> <em>dari</em> <em>sekitar</em> $2^{30}$ <em>elemen</em>. <em>Gunakan</em> <code>low + (high - low) // 2</code> — <em>yang</em> <strong>aman</strong> — <em>karena</em> <code>high - low</code> <em>selalu</em> <em>lebih</em> <em>kecil</em> <em>dari</em> <em>ukuran</em> <em>array</em>. <em>Ini</em> <em>adalah</em> <strong>praktik</strong> <em>yang</em> <em>baik</em> — <em>yang</em> <em>sering</em> <em>dilupakan</em> — <em>meskipun</em> <em>di</em> <strong>Python</strong> — <em>overflow</em> <em>tidak</em> <em>terjadi</em> — <em>karena</em> <strong>integer</strong> <em>presisi</em> <em>arbitrer</em>.</li>
+  <li><strong>Infinite loop.</strong> <strong>Infinite loop</strong> <em>terjadi</em> — <em>ketika</em> <code>low</code> <em>dan</em> <code>high</code> <em>tidak</em> <em>pernah</em> <em>berubah</em> — <em>yaitu</em>: <em>jika</em> <em>kita</em> <em>menulis</em> <code>low = mid</code> — <em>atau</em> <code>high = mid</code> — <em>tanpa</em> <em>pengurangan</em> — <em>atau</em> <em>penambahan</em>. <em>Ini</em> <em>adalah</em> <strong>kesalahan</strong> <em>yang</em> <em>sering</em> <em>terjadi</em> — <em>ketika</em> <em>seseorang</em> <em>menulis</em> <strong>binary search</strong> — <em>tanpa</em> <em>berpikir</em> <em>tentang</em> <strong>batas</strong>. <em>Solusi</em>: <em>selalu</em> <em>pastikan</em> <em>bahwa</em> <em>setiap</em> <em>iterasi</em> — <strong>ruang</strong> <em>pencarian</em> <strong>berkurang</strong> — <em>yaitu</em>: <code>low</code> <em>bertambah</em> — <em>atau</em> <code>high</code> <em>berkurang</em>. <em>Dengan</em> <em>begitu</em> — <strong>loop</strong> <em>pasti</em> <em>berhenti</em> — <em>dalam</em> <em>waktu</em> <em>yang</em> <em>terbatas</em>.</li>
+  <li><strong>Mengira binary search hanya untuk mencari nilai.</strong> <strong>Binary search</strong> <em>bukan</em> <em>hanya</em> <em>untuk</em> <em>mencari</em> <strong>nilai</strong> <em>yang</em> <em>tepat</em> — <em>tetapi</em> <em>juga</em> <em>untuk</em> <strong>lower bound</strong> — <strong>upper bound</strong> — <em>mencari</em> <strong>kemunculan</strong> <strong>pertama</strong> <em>atau</em> <strong>terakhir</strong> — <em>dan</em> <strong>binary search on answer</strong>. <em>Variasinya</em> <em>sangat</em> <em>banyak</em> — <em>dan</em> <em>seringkali</em> <em>lebih</em> <em>berguna</em> — <em>daripada</em> <strong>binary search</strong> <em>standar</em>. <em>Jangan</em> <em>mengira</em> <em>bahwa</em> <strong>binary search</strong> <em>hanya</em> <em>untuk</em> <strong>pencarian</strong> <strong>exact</strong> — <em>yaitu</em>: <em>mencari</em> <em>nilai</em> <em>yang</em> <em>tepat</em> <em>sama</em>. <em>Variasinya</em> <em>jauh</em> <em>lebih</em> <em>luas</em>.</li>
+  <li><strong>Mengira binary search selalu O(log n).</strong> <strong>Binary search</strong> <em>adalah</em> $O(\log n)$ — <em>tetapi</em> <strong>hanya</strong> <em>jika</em> <strong>setiap</strong> <em>langkah</em> <em>bisa</em> <em>dilakukan</em> <em>dalam</em> <em>waktu</em> <strong>$O(1)$</strong> — <em>yaitu</em>: <em>akses</em> <em>elemen</em> <em>di</em> <em>indeks</em> <em>tertentu</em> — <em>memerlukan</em> <em>waktu</em> <em>konstan</em>. <em>Jika</em> <em>array</em> <em>diimplementasikan</em> <em>dengan</em> <strong>linked list</strong> — <em>yaitu</em>: <em>akses</em> <em>elemen</em> <em>memerlukan</em> <em>waktu</em> $O(n)$ — <strong>binary search</strong> <em>tidak</em> <em>berguna</em> — <em>karena</em> <em>setiap</em> <em>langkah</em> <em>memerlukan</em> $O(n)$ — <em>yang</em> <em>membuat</em> <em>kompleksitasnya</em> <em>menjadi</em> $O(n \log n)$ — <em>lebih</em> <em>buruk</em> <em>dari</em> <strong>linear search</strong>. <em>Binary search</em> <em>memerlukan</em> <strong>akses acak</strong> — <em>yang</em> <em>hanya</em> <em>dimiliki</em> <em>oleh</em> <strong>array</strong> — <em>bukan</em> <strong>linked list</strong>.</li>
+  <li><strong>Mengira binary search selalu lebih baik dari linear search.</strong> <strong>Binary search</strong> <em>lebih</em> <em>cepat</em> — <em>tetapi</em> <strong>hanya</strong> <em>jika</em> <em>data</em> <em>sudah</em> <em>terurut</em>. <em>Jika</em> <em>data</em> <em>belum</em> <em>terurut</em> — <em>dan</em> <em>pencarian</em> <em>hanya</em> <em>dilakukan</em> <strong>satu</strong> <em>kali</em> — <strong>linear search</strong> <em>lebih</em> <em>efisien</em> — <em>karena</em> <em>tidak</em> <em>memerlukan</em> <strong>pengurutan</strong> — <em>yang</em> <em>memerlukan</em> $O(n \log n)$ <em>waktu</em>. <em>Jika</em> <em>pencarian</em> <em>dilakukan</em> <strong>berkali-kali</strong> — <em>atau</em> <em>data</em> <em>sudah</em> <em>terurut</em> — <strong>binary search</strong> <em>jauh</em> <em>lebih</em> <em>cepat</em>. <em>Jadi</em> — <em>pilihan</em> <em>antara</em> <strong>linear</strong> <em>dan</em> <strong>binary search</strong> — <em>bergantung</em> <em>pada</em> <strong>situasi</strong>.</li>
+  <li><strong>Mengira binary search hanya untuk array.</strong> <strong>Binary search</strong> <em>tidak</em> <em>hanya</em> <em>untuk</em> <strong>array</strong> — <em>tetapi</em> <em>juga</em> <em>untuk</em> <strong>ruang</strong> <em>pencarian</em> <em>lainnya</em> — <em>yang</em> <em>memiliki</em> <strong>sifat</strong> <strong>monoton</strong>. <em>Contoh</em>: <strong>binary search on answer</strong> — <em>yang</em> <em>mencari</em> <em>nilai</em> <em>optimal</em> — <em>di</em> <em>dalam</em> <strong>ruang</strong> <em>jawaban</em> — <em>yang</em> <strong>tidak</strong> <em>harus</em> <em>berupa</em> <strong>array</strong> — <em>tetapi</em> <em>bisa</em> <em>berupa</em> <strong>rentang</strong> <em>nilai</em> — <em>seperti</em> $[1, 10^9]$. <em>Teknik</em> <em>ini</em> <em>sangat</em> <em>kuat</em> — <em>dan</em> <em>bisa</em> <em>digunakan</em> <em>untuk</em> <strong>banyak</strong> <em>masalah</em> — <em>yang</em> <em>tampaknya</em> <em>tidak</em> <em>terkait</em> <em>dengan</em> <strong>binary search</strong>.</li>
+  <li><strong>Mengira binary search hanya untuk pencarian statis.</strong> <strong>Binary search</strong> <em>juga</em> <em>digunakan</em> <em>dalam</em> <strong>algoritma</strong> <em>yang</em> <em>lebih</em> <em>kompleks</em> — <em>seperti</em> <strong>merge sort</strong> — <em>di</em> <em>mana</em> <strong>binary search</strong> <em>digunakan</em> <em>untuk</em> <em>mencari</em> <em>posisi</em> <em>yang</em> <em>tepat</em> — <em>dalam</em> <strong>insertion sort</strong> — <em>yaitu</em>: <em>mencari</em> <em>posisi</em> <em>penyisipan</em> <em>yang</em> <em>tepat</em>. <strong>Binary search</strong> <em>juga</em> <em>digunakan</em> <em>dalam</em> <strong>pencarian</strong> <em>dalam</em> <strong>B-tree</strong> — <em>yang</em> <em>merupakan</em> <strong>struktur</strong> <em>data</em> <em>yang</em> <em>digunakan</em> <em>dalam</em> <strong>basis data</strong> — <em>dan</em> <strong>sistem</strong> <em>berkas</em>.</li>
+  <li><strong>Mengira binary search selalu lebih cepat dari solusi lain.</strong> <strong>Binary search</strong> <em>adalah</em> $O(\log n)$ — <em>yang</em> <em>sangat</em> <em>cepat</em> — <em>tetapi</em> <strong>tidak</strong> <em>selalu</em> <em>yang</em> <em>tercepat</em>. <em>Untuk</em> <strong>pencarian</strong> <em>dalam</em> <strong>array</strong> <em>yang</em> <em>tidak</em> <em>terurut</em> — <strong>hash table</strong> <em>adalah</em> <strong>$O(1)$</strong> <em>rata-rata</em> — <em>yang</em> <em>lebih</em> <em>cepat</em> <em>dari</em> <strong>binary search</strong>. <em>Untuk</em> <strong>pencarian</strong> <em>dalam</em> <strong>ruang</strong> <em>yang</em> <em>tidak</em> <em>monoton</em> — <strong>binary search</strong> <em>tidak</em> <em>bisa</em> <em>digunakan</em>. <strong>Binary search</strong> <em>adalah</em> <strong>alat</strong> <em>yang</em> <strong>kuat</strong> — <em>tetapi</em> <em>hanya</em> <em>untuk</em> <strong>masalah</strong> <em>yang</em> <em>memiliki</em> <strong>struktur</strong> <strong>monoton</strong>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Binary search</strong> adalah <strong>algoritma pencarian</strong> <em>yang</em> <strong>sangat efisien</strong> — <em>dengan</em> <strong>kompleksitas waktu</strong> <strong>$O(\log n)$</strong> — <em>yang</em> <em>bekerja</em> <em>dengan</em> <strong>memecah ruang pencarian menjadi dua</strong> — <em>di</em> <em>setiap</em> <em>langkah</em>.</li>
+  <li><strong>Syarat mutlak</strong>: <strong>array harus sudah terurut</strong>. <em>Jika</em> <em>array</em> <em>tidak</em> <em>terurut</em> — <strong>binary search</strong> <em>bisa</em> <em>menghasilkan</em> <em>hasil</em> <em>yang</em> <em>salah</em>.</li>
+  <li><strong>Cara kerja</strong>: <em>bandingkan</em> <em>target</em> <em>dengan</em> <em>elemen</em> <strong>tengah</strong> — <em>jika</em> <em>sama</em> → <strong>ditemukan</strong>; <em>jika</em> <em>target</em> <em>lebih</em> <em>kecil</em> → <em>cari</em> <em>di</em> <strong>kiri</strong>; <em>jika</em> <em>target</em> <em>lebih</em> <em>besar</em> → <em>cari</em> <em>di</em> <strong>kanan</strong>. <em>Ulangi</em> — <em>sampai</em> <em>ditemukan</em> — <em>atau</em> <em>ruang</em> <em>pencarian</em> <em>habis</em>.</li>
+  <li><strong>Rumus mid yang aman</strong>: <code>mid = low + (high - low) // 2</code> — <em>aman</em> <em>dari</em> <strong>overflow</strong> — <em>tidak</em> <em>seperti</em> <code>(low + high) // 2</code> — <em>yang</em> <em>bisa</em> <strong>overflow</strong> — <em>untuk</em> <strong>array</strong> <em>yang</em> <em>sangat</em> <em>besar</em>.</li>
+  <li><strong>Implementasi iteratif</strong> — $O(\log n)$ <em>waktu</em> — $O(1)$ <em>ruang</em> — <em>lebih</em> <em>disukai</em> <em>dalam</em> <em>praktik</em>. <strong>Implementasi rekursif</strong> — $O(\log n)$ <em>waktu</em> — $O(\log n)$ <em>ruang</em> — <em>lebih</em> <em>elegan</em> — <em>tetapi</em> <em>kurang</em> <em>efisien</em> <em>dalam</em> <em>ruang</em>.</li>
+  <li><strong>Kompleksitas waktu</strong>: $O(\log n)$ — <em>yaitu</em>: <em>sekitar</em> 20 <em>langkah</em> <em>untuk</em> 1.000.000 <em>elemen</em> — <em>sekitar</em> 30 <em>langkah</em> <em>untuk</em> 1.000.000.000 <em>elemen</em>. <strong>Kompleksitas ruang</strong>: $O(1)$ <em>untuk</em> <em>iteratif</em> — $O(\log n)$ <em>untuk</em> <em>rekursif</em>.</li>
+  <li><strong>Perbandingan dengan linear search</strong>: <strong>binary search</strong> $O(\log n)$ <em>vs</em> <strong>linear search</strong> $O(n)$ — <em>tetapi</em> <strong>binary search</strong> <em>memerlukan</em> <strong>data</strong> <em>yang</em> <em>terurut</em> — <em>yang</em> <em>biayanya</em> $O(n \log n)$ <em>untuk</em> <strong>pengurutan</strong> <em>awal</em>.</li>
+  <li><strong>Variasi</strong>: <strong>lower bound</strong> — <em>indeks</em> <em>pertama</em> <em>yang</em> &ge; target; <strong>upper bound</strong> — <em>indeks</em> <em>pertama</em> <em>yang</em> &gt; target; <strong>find first</strong> — <em>kemunculan</em> <em>pertama</em>; <strong>find last</strong> — <em>kemunculan</em> <em>terakhir</em>.</li>
+  <li><strong>Binary search on answer</strong> — <em>yaitu</em>: <strong>mencari</strong> <em>nilai</em> <em>optimal</em> — <em>di</em> <strong>ruang</strong> <em>jawaban</em> — <em>yang</em> <em>memiliki</em> <strong>predikat</strong> <strong>monoton</strong>. <em>Teknik</em> <em>ini</em> <strong>sangat</strong> <em>kuat</em> — <em>dan</em> <em>bisa</em> <em>digunakan</em> <em>untuk</em> <strong>banyak</strong> <em>masalah</em> <em>optimasi</em> — <em>seperti</em> <strong>Koko Eating Bananas</strong> — <strong>mencari</strong> <em>akar</em> — <em>dan</em> <strong>masalah</strong> <em>lainnya</em>.</li>
+  <li><strong>Penerapan</strong>: <em>pencarian</em> <em>dalam</em> <em>array</em> <em>terurut</em> — <em>basis</em> <em>data</em> — <strong>git bisect</strong> — <strong>optimasi</strong> — <em>algoritma</em> <em>numerik</em> — <em>dan</em> <strong>game</strong> <em>development</em>.</li>
+  <li><strong>Kesalahan umum</strong>: <em>lupa</em> <em>bahwa</em> <em>array</em> <em>harus</em> <em>terurut</em> — <strong>off-by-one</strong> <em>error</em> — <strong>overflow</strong> <em>pada</em> <em>perhitungan</em> <em>mid</em> — <strong>infinite</strong> <em>loop</em> — <em>mengira</em> <strong>binary</strong> <em>search</em> <em>hanya</em> <em>untuk</em> <em>mencari</em> <em>nilai</em> — <em>mengira</em> <strong>binary</strong> <em>search</em> <em>selalu</em> <em>lebih</em> <em>baik</em> <em>dari</em> <strong>linear</strong> <em>search</em> — <em>mengira</em> <strong>binary</strong> <em>search</em> <em>hanya</em> <em>untuk</em> <strong>array</strong> — <em>mengira</em> <strong>binary</strong> <em>search</em> <em>selalu</em> <em>lebih</em> <em>cepat</em> <em>dari</em> <em>solusi</em> <em>lain</em>.</li>
+  <li>Memahami <strong>binary search</strong> adalah <strong>fondasi penting</strong> — karena <strong>binary search</strong> <em>adalah</em> <em>dasar</em> bagi banyak <strong>algoritma</strong> <em>penting</em> — <em>dari</em> <strong>basis data</strong> — <em>hingga</em> <strong>version control</strong> — <em>dari</em> <strong>optimasi</strong> — <em>hingga</em> <strong>algoritma numerik</strong> — <em>dan</em> <strong>teknik</strong> <strong>binary search on answer</strong> <em>adalah</em> <strong>alat</strong> <em>yang</em> <strong>sangat</strong> <strong>kuat</strong> — <em>untuk</em> <em>menyelesaikan</em> <strong>banyak</strong> <em>masalah</em> <em>optimasi</em>.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

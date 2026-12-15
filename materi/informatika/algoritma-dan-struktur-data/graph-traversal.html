@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Graph: Representasi dan Traversal</title>
+ <meta name="description" content="Panduan lengkap Graph: pengertian, terminologi (vertex, edge, directed, undirected, weighted, degree, path, cycle), representasi graph (adjacency list, adjacency matrix, edge list) beserta perbandingannya, traversal graph dengan BFS (Breadth-First Search) dan DFS (Depth-First Search), perbedaan keduanya, kompleksitas waktu, penerapan nyata seperti shortest path, connected components, cycle detection, topological sorting, serta kesalahan umum.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+ <script src="/assets/core/highlight.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Graph: Representasi dan Traversal</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda memiliki <strong>peta jalan</strong> yang menghubungkan <strong>berbagai kota</strong> — atau <strong>jaringan pertemanan</strong> di media sosial — atau <strong>jaringan komputer</strong> yang saling terhubung — atau <strong>jaringan listrik</strong> di sebuah kota. Semua ini adalah contoh dari <strong>graph</strong> — <em>yaitu</em>: <strong>struktur data non-linear</strong> — <em>yang</em> <strong>merepresentasikan</strong> <strong>hubungan</strong> — <em>antara</em> <strong>objek-objek</strong> — <em>yang</em> <strong>disebut</strong> <em>simpul</em> — <em>yaitu</em>: <strong>vertex</strong> — <em>atau</em> <strong>node</strong>. <em>Graph</em> <em>adalah</em> <strong>struktur data yang paling umum</strong> — <em>dan</em> <strong>paling ekspresif</strong> — <em>untuk</em> <strong>merepresentasikan</strong> <strong>hubungan</strong> — <em>yang</em> <strong>kompleks</strong> — <em>dan</em> <strong>tidak</strong> <em>hierarkis</em> — <em>tidak</em> <em>seperti</em> <strong>tree</strong> — <em>yang</em> <em>hanya</em> <em>memiliki</em> <em>satu</em> <strong>induk</strong> — <em>untuk</em> <em>setiap</em> <em>simpul</em>.</p>
+ <p class="lesson-text"><strong>Graph traversal</strong> — <em>atau</em> <strong>penelusuran graph</strong> — adalah <strong>proses</strong> <em>yang</em> <strong>mengunjungi</strong> <strong>semua simpul</strong> — <em>dalam</em> <em>sebuah</em> <strong>graph</strong> — <em>dengan</em> <strong>urutan</strong> <em>tertentu</em> — <em>dimulai</em> <em>dari</em> <em>satu</em> <strong>simpul</strong> <em>awal</em> — <em>dan</em> <strong>mengikuti</strong> <strong>sisi-sisi</strong> — <em>yang</em> <strong>menghubungkan</strong> <em>simpul-simpul</em> <em>tersebut</em>. Ada <strong>dua</strong> <em>algoritma</em> <em>traversal</em> <em>yang</em> <strong>fundamental</strong> — <em>yaitu</em>: <strong>BFS</strong> (<em>Breadth-First Search</em>) — <em>yang</em> <strong>menjelajahi</strong> <em>per</em> <strong>level</strong> — <em>dan</em> <strong>DFS</strong> (<em>Depth-First Search</em>) — <em>yang</em> <strong>menjelajahi</strong> <em>sedalam</em> <strong>mungkin</strong> — <em>sebelum</em> <strong>kembali</strong> <em>ke</em> <em>belakang</em> — <em>yaitu</em>: <strong>backtrack</strong>. <em>Kedua</em> <em>algoritma</em> <em>ini</em> <em>adalah</em> <strong>fondasi</strong> — <em>untuk</em> <strong>banyak</strong> <strong>algoritma</strong> <em>graph</em> <em>yang</em> <strong>lebih</strong> <strong>kompleks</strong> — <em>seperti</em> <strong>shortest path</strong> — <strong>topological sorting</strong> — <strong>cycle detection</strong> — <strong>connected components</strong> — <em>dan</em> <strong>minimum spanning tree</strong>.</p>
+ <p class="lesson-text">Halaman ini membahas graph secara lengkap: pengertian dan <strong>terminologi</strong> — <em>seperti</em> <strong>vertex</strong> — <strong>edge</strong> — <strong>directed</strong> — <strong>undirected</strong> — <strong>weighted</strong> — <strong>degree</strong> — <strong>path</strong> — <strong>cycle</strong>, <strong>representasi graph</strong> — <em>yaitu</em>: <strong>adjacency list</strong> — <strong>adjacency matrix</strong> — <em>dan</em> <strong>edge list</strong> — <em>beserta</em> <strong>perbandingan</strong> <em>kompleksitasnya</em>, <strong>traversal graph</strong> — <em>yaitu</em>: <strong>BFS</strong> <em>dan</em> <strong>DFS</strong> — <em>beserta</em> <strong>implementasi</strong> — <strong>kompleksitas</strong> — <em>dan</em> <strong>perbandingannya</strong>, <strong>penerapan</strong> <em>nyata</em> — <em>seperti</em> <strong>shortest path</strong> — <strong>connected components</strong> — <strong>cycle detection</strong> — <strong>topological sorting</strong> — <em>dan</em> <strong>bipartite checking</strong>, serta <strong>kesalahan-kesalahan umum</strong>. Setelah memahami bagian ini, Anda akan bisa <em>merepresentasikan</em> <strong>graph</strong> <em>dengan</em> <strong>tepat</strong> — <em>dan</em> <em>menelusurinya</em> — <em>dengan</em> <strong>algoritma</strong> <em>yang</em> <strong>sesuai</strong> — <em>untuk</em> <strong>kebutuhan</strong> <em>aplikasi</em> <em>yang</em> <em>sedang</em> <em>dikembangkan</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Konsep Dasar Graph</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian Graph</h3>
+ <p class="lesson-text"><strong>Graph</strong> — <em>dalam</em> <em>bahasa</em> <em>Indonesia</em> <em>disebut</em> <strong>graf</strong> — adalah <strong>struktur data non-linear</strong> — <em>yang</em> <strong>terdiri</strong> <em>dari</em> <strong>dua</strong> <em>komponen</em> <em>utama</em>: <strong>simpul</strong> — <em>yaitu</em>: <strong>vertex</strong> — <em>atau</em> <strong>node</strong> — <em>dan</em> <strong>sisi</strong> — <em>yaitu</em>: <strong>edge</strong> — <em>yang</em> <strong>menghubungkan</strong> <em>dua</em> <strong>simpul</strong>. <em>Secara</em> <em>formal</em> — <strong>graph</strong> $G$ <em>didefinisikan</em> <em>sebagai</em> <strong>pasangan</strong> $(V, E)$ — <em>di</em> <em>mana</em> $V$ <em>adalah</em> <strong>himpunan</strong> <em>simpul</em> — <em>dan</em> $E$ <em>adalah</em> <strong>himpunan</strong> <em>sisi</em> — <em>yaitu</em>: <strong>pasangan</strong> <em>simpul-simpul</em> <em>yang</em> <strong>terhubung</strong>.</p>
+ <p class="lesson-text">Analogi sederhana: <strong>graph</strong> seperti <strong>peta jalan</strong>. <em>Kota-kota</em> <em>adalah</em> <strong>simpul</strong> — <em>yaitu</em>: <strong>vertex</strong> — <em>dan</em> <strong>jalan</strong> <em>yang</em> <strong>menghubungkan</strong> <em>kota-kota</em> <em>adalah</em> <strong>sisi</strong> — <em>yaitu</em>: <strong>edge</strong>. <em>Jika</em> <strong>jalan</strong> <em>bisa</em> <em>dilewati</em> <strong>dua</strong> <em>arah</em> — <strong>graph</strong> <em>adalah</em> <strong>undirected</strong>. <em>Jika</em> <strong>jalan</strong> <em>hanya</em> <em>bisa</em> <em>dilewati</em> <strong>satu</strong> <em>arah</em> — <em>seperti</em> <strong>jalan</strong> <em>satu</em> <em>arah</em> — <strong>graph</strong> <em>adalah</em> <strong>directed</strong>. <em>Jika</em> <strong>jalan</strong> <em>memiliki</em> <strong>panjang</strong> <em>atau</em> <strong>biaya</strong> — <em>seperti</em> <strong>jarak</strong> <em>dalam</em> <strong>kilometer</strong> — <strong>graph</strong> <em>adalah</em> <strong>weighted</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Terminologi Graph</h3>
+ <p class="lesson-text">Sebelum membahas <strong>traversal</strong> — <em>ada</em> <strong>beberapa</strong> <em>istilah</em> <em>penting</em> — <em>yang</em> <em>perlu</em> <em>dipahami</em>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Istilah</th>
+     <th>Definisi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Vertex (V)</strong></td>
+     <td>Simpul — <em>yaitu</em>: <strong>node</strong> — <em>dalam</em> <strong>graph</strong>. <em>Merepresentasikan</em> <em>objek</em> — <em>seperti</em> <em>kota</em> — <em>orang</em> — <em>atau</em> <em>komputer</em>.</td>
+    </tr>
+    <tr>
+     <td><strong>Edge (E)</strong></td>
+     <td>Sisi — <em>yaitu</em>: <strong>hubungan</strong> — <em>antara</em> <em>dua</em> <strong>simpul</strong>. <em>Merepresentasikan</em> <em>hubungan</em> — <em>seperti</em> <em>jalan</em> — <em>pertemanan</em> — <em>atau</em> <em>koneksi</em>.</td>
+    </tr>
+    <tr>
+     <td><strong>Undirected Graph</strong></td>
+     <td><strong>Graph</strong> <em>yang</em> <strong>sisinya</strong> <em>tidak</em> <em>memiliki</em> <strong>arah</strong> — <em>yaitu</em>: <em>jika</em> <em>ada</em> <em>sisi</em> <em>antara</em> A <em>dan</em> B — <em>maka</em> <em>bisa</em> <em>dilalui</em> <em>dari</em> A <em>ke</em> B — <em>dan</em> <em>dari</em> B <em>ke</em> A.</td>
+    </tr>
+    <tr>
+     <td><strong>Directed Graph (Digraph)</strong></td>
+     <td><strong>Graph</strong> <em>yang</em> <strong>sisinya</strong> <em>memiliki</em> <strong>arah</strong> — <em>yaitu</em>: <em>sisi</em> <em>dari</em> A <em>ke</em> B — <em>tidak</em> <em>berarti</em> <em>ada</em> <em>sisi</em> <em>dari</em> B <em>ke</em> A.</td>
+    </tr>
+    <tr>
+     <td><strong>Weighted Graph</strong></td>
+     <td><strong>Graph</strong> <em>yang</em> <strong>sisinya</strong> <em>memiliki</em> <strong>bobot</strong> — <em>yaitu</em>: <strong>nilai</strong> — <em>seperti</em> <strong>jarak</strong> — <strong>biaya</strong> — <em>atau</em> <strong>waktu</strong>.</td>
+    </tr>
+    <tr>
+     <td><strong>Degree</strong></td>
+     <td><strong>Jumlah</strong> <em>sisi</em> <em>yang</em> <strong>terhubung</strong> <em>dengan</em> <em>sebuah</em> <strong>simpul</strong>. <em>Untuk</em> <strong>directed</strong> <em>graph</em> — <em>ada</em> <strong>in-degree</strong> — <em>yaitu</em>: <em>jumlah</em> <em>sisi</em> <em>masuk</em> — <em>dan</em> <strong>out-degree</strong> — <em>yaitu</em>: <em>jumlah</em> <em>sisi</em> <em>keluar</em>.</td>
+    </tr>
+    <tr>
+     <td><strong>Path</strong></td>
+     <td><strong>Urutan</strong> <em>simpul</em> — <em>yang</em> <em>terhubung</em> <em>oleh</em> <strong>sisi</strong> — <em>yaitu</em>: <em>rute</em> <em>dari</em> <em>satu</em> <strong>simpul</strong> <em>ke</em> <strong>simpul</strong> <em>lain</em>.</td>
+    </tr>
+    <tr>
+     <td><strong>Cycle</strong></td>
+     <td><strong>Path</strong> <em>yang</em> <em>dimulai</em> <em>dan</em> <em>berakhir</em> <em>di</em> <strong>simpul</strong> <em>yang</em> <em>sama</em> — <em>yaitu</em>: <strong>loop</strong> — <em>dan</em> <em>tidak</em> <em>ada</em> <strong>simpul</strong> <em>yang</em> <em>dikunjungi</em> <strong>dua</em> <em>kali</em> — <em>selain</em> <em>simpul</em> <em>awal</em>.</td>
+    </tr>
+    <tr>
+     <td><strong>Connected Graph</strong></td>
+     <td><strong>Graph</strong> <em>yang</em> <strong>semua</strong> <em>simpulnya</em> <em>terhubung</em> — <em>yaitu</em>: <em>ada</em> <strong>path</strong> <em>antara</em> <em>setiap</em> <strong>pasangan</strong> <em>simpul</em>.</td>
+    </tr>
+    <tr>
+     <td><strong>Acyclic Graph</strong></td>
+     <td><strong>Graph</strong> <em>yang</em> <strong>tidak</strong> <em>memiliki</em> <strong>cycle</strong>. <strong>Directed Acyclic Graph</strong> (<strong>DAG</strong>) — <em>yaitu</em>: <strong>directed</strong> <em>graph</em> <em>yang</em> <strong>tidak</strong> <em>memiliki</em> <strong>cycle</strong> — <em>sering</em> <em>digunakan</em> <em>dalam</em> <strong>dependency</strong> <em>resolution</em>.</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">C. Jenis-Jenis Graph</h3>
+ <p class="lesson-text">Graph bisa <strong>diklasifikasikan</strong> — <em>berdasarkan</em> <strong>beberapa</strong> <em>kriteria</em>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis</th>
+     <th>Ciri</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Undirected Graph</strong></td>
+     <td>Sisi tidak memiliki arah</td>
+     <td>Jaringan pertemanan — <em>Facebook</em> <em>friendship</em></td>
+    </tr>
+    <tr>
+     <td><strong>Directed Graph</strong></td>
+     <td>Sisi memiliki arah</td>
+     <td>Follower di Twitter — <em>web</em> <em>links</em></td>
+    </tr>
+    <tr>
+     <td><strong>Weighted Graph</strong></td>
+     <td>Sisi memiliki bobot</td>
+     <td>Peta jalan — <em>dengan</em> <strong>jarak</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Unweighted Graph</strong></td>
+     <td>Sisi tidak memiliki bobot</td>
+     <td>Jaringan sosial — <em>tanpa</em> <strong>bobot</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Connected Graph</strong></td>
+     <td>Semua simpul terhubung</td>
+     <td>Jaringan komputer — <em>yang</em> <em>lengkap</em></td>
+    </tr>
+    <tr>
+     <td><strong>Disconnected Graph</strong></td>
+     <td>Ada simpul yang tidak terhubung</td>
+     <td>Beberapa <em>jaringan</em> <em>terpisah</em></td>
+    </tr>
+    <tr>
+     <td><strong>DAG (Directed Acyclic Graph)</strong></td>
+     <td>Directed graph tanpa cycle</td>
+     <td>Dependency graph — <em>build</em> <em>system</em></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Representasi Graph</h2>
+ <p class="lesson-text">Ada <strong>tiga</strong> <em>cara</em> <em>utama</em> — <em>untuk</em> <strong>merepresentasikan</strong> <strong>graph</strong> — <em>dalam</em> <em>kode</em> — <em>yaitu</em>: <strong>adjacency list</strong> — <strong>adjacency matrix</strong> — <em>dan</em> <strong>edge list</strong>. <em>Masing-masing</em> <em>memiliki</em> <strong>kelebihan</strong> — <em>dan</em> <strong>kekurangan</strong> — <em>dan</em> <strong>cocok</strong> <em>untuk</em> <strong>kasus</strong> <em>yang</em> <strong>berbeda</strong>.</p>
+
+ <h3 class="lesson-subheading">A. Adjacency List</h3>
+ <p class="lesson-text"><strong>Adjacency list</strong> — <em>atau</em> <strong>daftar</strong> <strong>ketetanggaan</strong> — adalah <strong>representasi</strong> <em>di</em> <em>mana</em> <strong>setiap simpul</strong> — <em>memiliki</em> <strong>daftar</strong> <em>dari</em> <strong>simpul-simpul</strong> <em>yang</em> <strong>terhubung</strong> <em>dengannya</em>. <em>Biasanya</em> <em>diimplementasikan</em> <em>dengan</em> <strong>array</strong> <em>dari</em> <strong>list</strong> — <em>atau</em> <strong>hash</strong> <em>table</em> — <em>di</em> <em>mana</em> <em>setiap</em> <em>entri</em> <em>adalah</em> <strong>daftar</strong> <em>tetangga</em> <em>dari</em> <em>simpul</em> <em>tersebut</em>.</p>
+ <pre><code class="language-python"># Contoh adjacency list untuk undirected graph
+# Graph: 0—1, 0—2, 1—2, 2—3, 3—4
+
+adj_list = {
+    0: [1, 2],
+    1: [0, 2],
+    2: [0, 1, 3],
+    3: [2, 4],
+    4: [3]
+}
+
+# Untuk directed graph - hanya tambahkan satu arah
+# Graph: 0→1, 0→2, 1→2, 2→3, 3→4
+adj_list_directed = {
+    0: [1, 2],
+    1: [2],
+    2: [3],
+    3: [4],
+    4: []
+}
+
+# Untuk weighted graph - simpan (tetangga, bobot)
+adj_list_weighted = {
+    0: [(1, 5), (2, 3)],
+    1: [(2, 2)],
+    2: [(3, 7)],
+    3: []
+}</code></pre>
+ <p class="lesson-text"><strong>Kompleksitas</strong> <em>adjacency</em> <em>list</em>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Operasi</th>
+     <th>Kompleksitas</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Ruang</strong></td>
+     <td>$O(V + E)$ — <em>proporsional</em> <em>dengan</em> <em>jumlah</em> <em>simpul</em> <em>dan</em> <em>sisi</em></td>
+    </tr>
+    <tr>
+     <td><strong>Cek apakah ada edge (u, v)</strong></td>
+     <td>$O(\text{degree}(u))$ — <em>harus</em> <em>scan</em> <em>daftar</em> <em>tetangga</em> $u$</td>
+    </tr>
+    <tr>
+     <td><strong>Iterasi semua tetangga u</strong></td>
+     <td>$O(\text{degree}(u))$ — <em>langsung</em> <em>iterasi</em> <em>daftar</em></td>
+    </tr>
+    <tr>
+     <td><strong>Menambah edge (u, v)</strong></td>
+     <td>$O(1)$ — <em>append</em> <em>ke</em> <em>daftar</em> <em>tetangga</em></td>
+    </tr>
+    <tr>
+     <td><strong>Menghapus edge (u, v)</strong></td>
+     <td>$O(\text{degree}(u))$ — <em>harus</em> <em>cari</em> <em>dan</em> <em>hapus</em></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text"><strong>Kelebihan</strong>: <em>hemat</em> <em>memori</em> — <em>untuk</em> <strong>sparse graph</strong> — <em>yaitu</em>: <strong>graph</strong> <em>dengan</em> <em>sedikit</em> <em>sisi</em>. <strong>Kekurangan</strong>: <em>tidak</em> <em>efisien</em> — <em>untuk</em> <em>mengecek</em> <em>apakah</em> <em>ada</em> <em>sisi</em> <em>antara</em> <em>dua</em> <strong>simpul</strong> — <em>harus</em> <em>scan</em> <em>daftar</em>.</p>
+
+ <h3 class="lesson-subheading">B. Adjacency Matrix</h3>
+ <p class="lesson-text"><strong>Adjacency matrix</strong> — <em>atau</em> <strong>matriks</strong> <strong>ketetanggaan</strong> — adalah <strong>representasi</strong> <em>di</em> <em>mana</em> <strong>graph</strong> <em>direpresentasikan</em> <em>sebagai</em> <strong>matriks</strong> <em>berukuran</em> $V \times V$ — <em>di</em> <em>mana</em> <strong>elemen</strong> $(i, j)$ <em>adalah</em> <strong>1</strong> — <em>jika</em> <em>ada</em> <strong>sisi</strong> <em>dari</em> <strong>simpul</strong> $i$ <em>ke</em> <strong>simpul</strong> $j$ — <em>dan</em> <strong>0</strong> — <em>jika</em> <strong>tidak</strong> <em>ada</em>. <em>Untuk</em> <strong>weighted</strong> <em>graph</em> — <em>elemennya</em> <em>adalah</em> <strong>bobot</strong> <em>dari</em> <strong>sisi</strong> — <em>atau</em> $\infty$ — <em>jika</em> <strong>tidak</strong> <em>ada</em> <strong>sisi</strong>.</p>
+ <pre><code class="language-python"># Contoh adjacency matrix untuk undirected graph
+# Graph: 0—1, 0—2, 1—2, 2—3, 3—4
+
+adj_matrix = [
+    [0, 1, 1, 0, 0],    # simpul 0
+    [1, 0, 1, 0, 0],    # simpul 1
+    [1, 1, 0, 1, 0],    # simpul 2
+    [0, 0, 1, 0, 1],    # simpul 3
+    [0, 0, 0, 1, 0]     # simpul 4
+]
+
+# Untuk directed graph - matriks tidak simetris
+# Graph: 0→1, 0→2, 1→2, 2→3, 3→4
+adj_matrix_directed = [
+    [0, 1, 1, 0, 0],    # simpul 0 - sisi keluar ke 1 dan 2
+    [0, 0, 1, 0, 0],    # simpul 1 - sisi keluar ke 2
+    [0, 0, 0, 1, 0],    # simpul 2 - sisi keluar ke 3
+    [0, 0, 0, 0, 1],    # simpul 3 - sisi keluar ke 4
+    [0, 0, 0, 0, 0]     # simpul 4 - tidak ada sisi keluar
+]
+
+# Untuk weighted graph - bobot di setiap sel
+INF = float('inf')
+adj_matrix_weighted = [
+    [0, 5, 3, INF, INF],  # simpul 0
+    [5, 0, 2, INF, INF],  # simpul 1
+    [3, 2, 0, 7, INF],    # simpul 2
+    [INF, INF, 7, 0, INF],# simpul 3
+    [INF, INF, INF, INF, 0] # simpul 4
+]</code></pre>
+ <p class="lesson-text"><strong>Kompleksitas</strong> <em>adjacency</em> <em>matrix</em>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Operasi</th>
+     <th>Kompleksitas</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Ruang</strong></td>
+     <td>$O(V^2)$ — <em>proporsional</em> <em>dengan</em> <em>kuadrat</em> <em>jumlah</em> <em>simpul</em></td>
+    </tr>
+    <tr>
+     <td><strong>Cek apakah ada edge (u, v)</strong></td>
+     <td>$O(1)$ — <em>akses</em> <em>langsung</em> <em>matriks</em></td>
+    </tr>
+    <tr>
+     <td><strong>Iterasi semua tetangga u</strong></td>
+     <td>$O(V)$ — <em>harus</em> <em>scan</em> <em>seluruh</em> <em>baris</em></td>
+    </tr>
+    <tr>
+     <td><strong>Menambah edge (u, v)</strong></td>
+     <td>$O(1)$ — <em>set</em> <em>matriks</em> <em>ke</em> <strong>1</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Menghapus edge (u, v)</strong></td>
+     <td>$O(1)$ — <em>set</em> <em>matriks</em> <em>ke</em> <strong>0</strong></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text"><strong>Kelebihan</strong>: <em>cepat</em> — <em>untuk</em> <em>mengecek</em> <em>apakah</em> <em>ada</em> <strong>sisi</strong> <em>antara</em> <em>dua</em> <strong>simpul</strong> — <strong>$O(1)$</strong>. <strong>Kekurangan</strong>: <em>memerlukan</em> <em>memori</em> <strong>$O(V^2)$</strong> — <em>yang</em> <em>sangat</em> <em>besar</em> — <em>untuk</em> <strong>sparse graph</strong> — <em>yaitu</em>: <strong>graph</strong> <em>dengan</em> <em>sedikit</em> <em>sisi</em>. <em>Sebagai</em> <em>contoh</em> — <em>untuk</em> <strong>graph</strong> <em>dengan</em> 1.000 <strong>simpul</strong> — <em>tetapi</em> <em>hanya</em> 5.000 <strong>sisi</strong> — <strong>adjacency</strong> <em>matrix</em> <em>memerlukan</em> 1.000.000 <em>sel</em> — <em>di</em> <em>mana</em> <em>hanya</em> 10.000 <em>yang</em> <em>terisi</em> — <em>yang</em> <em>berarti</em> 99% <em>memori</em> <em>terbuang</em>.</p>
+
+ <h3 class="lesson-subheading">C. Edge List</h3>
+ <p class="lesson-text"><strong>Edge list</strong> — <em>atau</em> <strong>daftar</strong> <strong>sisi</strong> — adalah <strong>representasi</strong> <em>di</em> <em>mana</em> <strong>graph</strong> <em>direpresentasikan</em> <em>sebagai</em> <strong>daftar</strong> <em>dari</em> <strong>sisi-sisi</strong> — <em>yaitu</em>: <strong>pasangan</strong> <em>simpul</em> $(u, v)$ — <em>yang</em> <strong>terhubung</strong>. <em>Untuk</em> <strong>weighted</strong> <em>graph</em> — <em>setiap</em> <em>sisi</em> <em>juga</em> <em>menyimpan</em> <strong>bobot</strong> — <em>yaitu</em>: $(u, v, w)$.</p>
+ <pre><code class="language-python"># Contoh edge list untuk undirected graph
+# Graph: 0—1, 0—2, 1—2, 2—3, 3—4
+
+edge_list = [
+    (0, 1),
+    (0, 2),
+    (1, 2),
+    (2, 3),
+    (3, 4)
+]
+
+# Untuk weighted graph
+edge_list_weighted = [
+    (0, 1, 5),
+    (0, 2, 3),
+    (1, 2, 2),
+    (2, 3, 7)
+]</code></pre>
+ <p class="lesson-text"><strong>Edge list</strong> <em>sangat</em> <em>berguna</em> — <em>untuk</em> <strong>algoritma</strong> <em>yang</em> <em>memproses</em> <strong>sisi</strong> <em>satu</em> <em>per</em> <em>satu</em> — <em>seperti</em> <strong>Kruskal's algorithm</strong> — <em>untuk</em> <strong>minimum spanning tree</strong>. <em>Namun</em> — <em>kurang</em> <em>efisien</em> — <em>untuk</em> <strong>traversal</strong> — <em>karena</em> <em>harus</em> <em>scan</em> <em>seluruh</em> <em>daftar</em> — <em>untuk</em> <em>menemukan</em> <strong>tetangga</strong> <em>dari</em> <em>sebuah</em> <strong>simpul</strong>.</p>
+
+ <h3 class="lesson-subheading">D. Perbandingan Representasi Graph</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Adjacency List</th>
+     <th>Adjacency Matrix</th>
+     <th>Edge List</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Ruang</strong></td>
+     <td>$O(V + E)$</td>
+     <td>$O(V^2)$</td>
+     <td>$O(E)$</td>
+    </tr>
+    <tr>
+     <td><strong>Cek edge (u, v)</strong></td>
+     <td>$O(\text{degree}(u))$</td>
+     <td>$O(1)$</td>
+     <td>$O(E)$</td>
+    </tr>
+    <tr>
+     <td><strong>Iterasi tetangga</strong></td>
+     <td>$O(\text{degree}(u))$</td>
+     <td>$O(V)$</td>
+     <td>$O(E)$</td>
+    </tr>
+    <tr>
+     <td><strong>Tambah edge</strong></td>
+     <td>$O(1)$</td>
+     <td>$O(1)$</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>Hapus edge</strong></td>
+     <td>$O(\text{degree}(u))$</td>
+     <td>$O(1)$</td>
+     <td>$O(E)$</td>
+    </tr>
+    <tr>
+     <td><strong>Cocok untuk</strong></td>
+     <td>Sparse graph — traversal — BFS/DFS</td>
+     <td>Dense graph — cek edge cepat</td>
+     <td>Kruskal — edge-centric algorithms</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text"><strong>Rekomendasi</strong>: untuk <strong>sebagian besar</strong> <em>aplikasi</em> — <strong>adjacency list</strong> <em>adalah</em> <strong>pilihan</strong> <em>yang</em> <strong>terbaik</strong> — <em>karena</em> <em>hemat</em> <em>memori</em> — <em>dan</em> <em>efisien</em> <em>untuk</em> <strong>traversal</strong>. <em>Gunakan</em> <strong>adjacency</strong> <em>matrix</em> — <em>hanya</em> <em>jika</em> <strong>graph</strong> <em>adalah</em> <strong>dense</strong> — <em>yaitu</em>: <em>banyak</em> <em>sisi</em> — <em>atau</em> <em>jika</em> <em>kita</em> <em>sering</em> <em>perlu</em> <em>mengecek</em> <em>apakah</em> <em>ada</em> <strong>edge</strong> <em>antara</em> <em>dua</em> <strong>simpul</strong> — <em>dengan</em> <strong>cepat</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. BFS — Breadth-First Search</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian BFS</h3>
+ <p class="lesson-text"><strong>BFS</strong> — <em>atau</em> <strong>Breadth-First Search</strong> — <em>atau</em> <strong>pencarian</strong> <strong>melebar</strong> — adalah <strong>algoritma traversal</strong> <em>yang</em> <strong>menjelajahi</strong> <strong>graph</strong> — <em>per</em> <strong>level</strong> — <em>yaitu</em>: <em>mulai</em> <em>dari</em> <em>satu</em> <strong>simpul</strong> <em>awal</em> — <strong>kunjungi</strong> <em>semua</em> <strong>tetangga</strong> <em>langsungnya</em> <em>terlebih</em> <em>dahulu</em> — <em>kemudian</em> <strong>kunjungi</strong> <em>semua</em> <strong>tetangga</strong> <em>dari</em> <strong>tetangga</strong> — <em>dan</em> <em>seterusnya</em>. <strong>BFS</strong> <em>menggunakan</em> <strong>struktur</strong> <strong>data</strong> <strong>queue</strong> — <em>yaitu</em>: <strong>antrean</strong> — <em>untuk</em> <strong>melacak</strong> <em>simpul-simpul</em> <em>yang</em> <strong>perlu</strong> <em>dikunjungi</em> <em>berikutnya</em> — <em>dengan</em> <strong>urutan</strong> <strong>FIFO</strong> — <em>yaitu</em>: <strong>First In, First Out</em>.</p>
+ <p class="lesson-text">Analogi sederhana: <strong>BFS</strong> seperti <strong>menjelajahi</strong> <em>sebuah</em> <strong>gedung</strong> — <em>lantai</em> <em>per</em> <strong>lantai</strong>. <em>Mulai</em> <em>dari</em> <strong>lantai</strong> <em>dasar</em> — <em>kunjungi</em> <em>semua</em> <strong>ruangan</strong> <em>di</em> <strong>lantai</strong> <em>dasar</em> — <em>kemudian</em> <em>naik</em> <em>ke</em> <strong>lantai</strong> <em>berikutnya</em> — <em>kunjungi</em> <em>semua</em> <strong>ruangan</strong> <em>di</em> <strong>lantai</strong> <em>tersebut</em> — <em>dan</em> <em>seterusnya</em>. <em>Ini</em> <em>berbeda</em> <em>dengan</em> <strong>DFS</strong> — <em>yang</em> <strong>menjelajahi</strong> <em>sedalam</em> <strong>mungkin</strong> — <em>seperti</em> <em>menelusuri</em> <strong>lorong</strong> <em>sampai</em> <em>ujung</em> — <em>sebelum</em> <strong>kembali</em> <em>ke</em> <em>belakang</em>.</p>
+
+ <h3 class="lesson-subheading">B. Cara Kerja BFS</h3>
+ <p class="lesson-text">Algoritma <strong>BFS</strong> bekerja sebagai berikut:</p>
+ <ol>
+  <li><strong>Mulai</strong> dari <strong>simpul</strong> <em>awal</em> — <em>tandai</em> <em>sebagai</em> <strong>sudah</strong> <em>dikunjungi</em> — <em>dan</em> <strong>masukkan</strong> <em>ke</em> <strong>queue</strong>.</li>
+  <li><strong>Selama</strong> <strong>queue</strong> <em>tidak</em> <strong>kosong</strong>:
+   <ul>
+    <li><strong>Ambil</strong> <strong>simpul</strong> <em>dari</em> <strong>depan</strong> <em>queue</em> — <em>yaitu</em>: <strong>dequeue</strong>.</li>
+    <li><strong>Untuk</strong> <em>setiap</em> <strong>tetangga</strong> <em>dari</em> <strong>simpul</strong> <em>tersebut</em> — <em>yang</em> <strong>belum</strong> <em>dikunjungi</em>:
+     <ul>
+      <li><strong>Tandai</strong> <em>sebagai</em> <strong>sudah</strong> <em>dikunjungi</em>.</li>
+      <li><strong>Masukkan</strong> <em>ke</em> <strong>queue</strong> — <em>yaitu</em>: <strong>enqueue</strong>.</li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+ </ol>
+
+ <h4 class="lesson-subheading">Ilustrasi BFS</h4>
+ <p class="lesson-text">Misalkan kita memiliki graph berikut:</p>
+ <pre><code>    0
+   / \
+  1   2
+ / \   \
+3   4   5
+        |
+        6</code></pre>
+ <p class="lesson-text"><strong>BFS</strong> <em>dimulai</em> <em>dari</em> <em>simpul</em> 0 — <em>akan</em> <em>mengunjungi</em> <em>simpul</em> <em>dalam</em> <strong>urutan</strong>: 0 — 1 — 2 — 3 — 4 — 5 — 6.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Langkah</th>
+     <th>Queue</th>
+     <th>Dikunjungi</th>
+     <th>Penjelasan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Mulai</td>
+     <td>[0]</td>
+     <td>{0}</td>
+     <td>Masukkan simpul awal ke queue</td>
+    </tr>
+    <tr>
+     <td>1</td>
+     <td>[1, 2]</td>
+     <td>{0, 1, 2}</td>
+     <td>Dequeue 0 — tetangga: 1, 2. Enqueue keduanya</td>
+    </tr>
+    <tr>
+     <td>2</td>
+     <td>[2, 3, 4]</td>
+     <td>{0, 1, 2, 3, 4}</td>
+     <td>Dequeue 1 — tetangga: 3, 4. Enqueue keduanya</td>
+    </tr>
+    <tr>
+     <td>3</td>
+     <td>[3, 4, 5]</td>
+     <td>{0, 1, 2, 3, 4, 5}</td>
+     <td>Dequeue 2 — tetangga: 5. Enqueue</td>
+    </tr>
+    <tr>
+     <td>4</td>
+     <td>[4, 5]</td>
+     <td>{0, 1, 2, 3, 4, 5}</td>
+     <td>Dequeue 3 — tidak ada tetangga baru</td>
+    </tr>
+    <tr>
+     <td>5</td>
+     <td>[5]</td>
+     <td>{0, 1, 2, 3, 4, 5}</td>
+     <td>Dequeue 4 — tidak ada tetangga baru</td>
+    </tr>
+    <tr>
+     <td>6</td>
+     <td>[6]</td>
+     <td>{0, 1, 2, 3, 4, 5, 6}</td>
+     <td>Dequeue 5 — tetangga: 6. Enqueue</td>
+    </tr>
+    <tr>
+     <td>7</td>
+     <td>[]</td>
+     <td>{0, 1, 2, 3, 4, 5, 6}</td>
+     <td>Dequeue 6 — tidak ada tetangga baru. Selesai</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">C. Implementasi BFS</h3>
+ <pre><code class="language-python">from collections import deque
+
+def bfs(adj_list, start):
+    """
+    BFS traversal - O(V + E) waktu, O(V) ruang.
+    adj_list = adjacency list graph
+    start = simpul awal
+    Mengembalikan list simpul dalam urutan BFS.
+    """
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+    result = []
+
+    while queue:
+        simpul = queue.popleft()
+        result.append(simpul)
+
+        # Kunjungi semua tetangga yang belum dikunjungi
+        for tetangga in adj_list.get(simpul, []):
+            if tetangga not in visited:
+                visited.add(tetangga)
+                queue.append(tetangga)
+
+    return result
+
+
+def bfs_shortest_path(adj_list, start, end):
+    """
+    BFS untuk mencari shortest path - O(V + E).
+    Mengembalikan list simpul dalam jalur terpendek.
+    """
+    if start == end:
+        return [start]
+
+    visited = set([start])
+    queue = deque([(start, [start])])    # (simpul, jalur)
+
+    while queue:
+        simpul, jalur = queue.popleft()
+
+        for tetangga in adj_list.get(simpul, []):
+            if tetangga == end:
+                return jalur + [tetangga]
+            if tetangga not in visited:
+                visited.add(tetangga)
+                queue.append((tetangga, jalur + [tetangga]))
+
+    return None    # tidak ada jalur
+
+
+# Contoh
+adj_list = {
+    0: [1, 2],
+    1: [0, 3, 4],
+    2: [0, 5],
+    3: [1],
+    4: [1],
+    5: [2, 6],
+    6: [5]
+}
+
+print("BFS dari 0:", bfs(adj_list, 0))
+# Output: [0, 1, 2, 3, 4, 5, 6]
+
+print("Shortest path 0 ke 6:", bfs_shortest_path(adj_list, 0, 6))
+# Output: [0, 2, 5, 6]</code></pre>
+
+ <h3 class="lesson-subheading">D. Kompleksitas BFS</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Nilai</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Waktu</strong></td>
+     <td>$O(V + E)$ — <em>setiap</em> <em>simpul</em> <em>dikunjungi</em> <em>sekali</em> — <em>setiap</em> <em>sisi</em> <em>diperiksa</em> <em>sekali</em></td>
+    </tr>
+    <tr>
+     <td><strong>Ruang</strong></td>
+     <td>$O(V)$ — <em>untuk</em> <strong>queue</strong> — <em>visited</em> <em>set</em> — <em>dan</em> <em>hasil</em></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text"><strong>Kelebihan</strong> <strong>BFS</strong>: <em>menemukan</em> <strong>shortest path</strong> — <em>yaitu</em>: <strong>jalur</strong> <em>terpendek</em> — <em>dalam</em> <strong>unweighted graph</strong> — <em>yaitu</em>: <strong>graph</strong> <em>tanpa</em> <strong>bobot</strong>. <strong>Kekurangan</strong>: <em>memerlukan</em> <em>lebih</em> <em>banyak</em> <strong>memori</strong> — <em>dibandingkan</em> <strong>DFS</strong> — <em>karena</em> <em>harus</em> <em>menyimpan</em> <em>semua</em> <strong>simpul</strong> <em>di</em> <em>level</em> <em>saat</em> <em>ini</em> — <em>dalam</em> <strong>queue</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. DFS — Depth-First Search</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian DFS</h3>
+ <p class="lesson-text"><strong>DFS</strong> — <em>atau</em> <strong>Depth-First Search</strong> — <em>atau</em> <strong>pencarian</strong> <strong>mendalam</strong> — adalah <strong>algoritma traversal</strong> <em>yang</em> <strong>menjelajahi</strong> <strong>graph</strong> — <em>dengan</em> <strong>menelusuri</strong> <em>sedalam</em> <strong>mungkin</strong> — <em>sebelum</em> <strong>kembali</strong> <em>ke</em> <em>belakang</em> — <em>yaitu</em>: <strong>backtrack</strong> — <em>dan</em> <strong>mencoba</strong> <em>jalur</em> <em>lain</em>. <strong>DFS</strong> <em>menggunakan</em> <strong>struktur</strong> <strong>data</strong> <strong>stack</strong> — <em>atau</em> <strong>rekursi</strong> — <em>yaitu</em>: <strong>call</strong> <strong>stack</strong> — <em>untuk</em> <strong>melacak</strong> <em>simpul-simpul</em> <em>yang</em> <strong>perlu</strong> <em>dikunjungi</em> <em>berikutnya</em> — <em>dengan</em> <strong>urutan</strong> <strong>LIFO</strong> — <em>yaitu</em>: <strong>Last In, First Out</em>.</p>
+ <p class="lesson-text">Analogi sederhana: <strong>DFS</strong> seperti <strong>menjelajahi</strong> <strong>labirin</strong>. <em>Anda</em> <em>memilih</em> <em>satu</em> <strong>jalur</strong> — <em>dan</em> <em>mengikutinya</em> <em>sampai</em> <strong>ujung</strong> — <em>jika</em> <em>menemukan</em> <strong>jalan</strong> <em>buntu</em> — <em>Anda</em> <strong>kembali</strong> <em>ke</em> <strong>persimpangan</strong> <em>sebelumnya</em> — <em>dan</em> <em>mencoba</em> <strong>jalur</strong> <em>lain</em>. <em>Ini</em> <em>berbeda</em> <em>dengan</em> <strong>BFS</strong> — <em>yang</em> <strong>menjelajahi</strong> <em>semua</em> <strong>tetangga</strong> <em>terlebih</em> <em>dahulu</em> — <em>sebelum</em> <em>masuk</em> <em>lebih</em> <em>dalam</em>.</p>
+
+ <h3 class="lesson-subheading">B. Cara Kerja DFS</h3>
+ <p class="lesson-text">Algoritma <strong>DFS</strong> bekerja sebagai berikut — <em>versi</em> <strong>rekursif</strong>:</p>
+ <ol>
+  <li><strong>Kunjungi</strong> <strong>simpul</strong> <em>saat</em> <em>ini</em> — <em>tandai</em> <em>sebagai</em> <strong>sudah</strong> <em>dikunjungi</em>.</li>
+  <li><strong>Untuk</strong> <em>setiap</em> <strong>tetangga</strong> <em>dari</em> <strong>simpul</strong> <em>saat</em> <em>ini</em> — <em>yang</em> <strong>belum</strong> <em>dikunjungi</em>:
+   <ul>
+    <li><strong>Rekursif</strong> — <em>lakukan</em> <strong>DFS</strong> <em>pada</em> <strong>tetangga</strong> <em>tersebut</em>.</li>
+   </ul>
+  </li>
+ </ol>
+
+ <h4 class="lesson-subheading">Ilustrasi DFS</h4>
+ <p class="lesson-text">Dengan graph yang sama seperti pada BFS:</p>
+ <pre><code>    0
+   / \
+  1   2
+ / \   \
+3   4   5
+        |
+        6</code></pre>
+ <p class="lesson-text"><strong>DFS</strong> <em>dimulai</em> <em>dari</em> <em>simpul</em> 0 — <em>dengan</em> <em>urutan</em> <em>tetangga</em> <em>kiri</em> <em>dulu</em> — <em>akan</em> <em>mengunjungi</em> <em>simpul</em> <em>dalam</em> <strong>urutan</strong>: 0 — 1 — 3 — 4 — 2 — 5 — 6.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Langkah</th>
+     <th>Simpul</th>
+     <th>Aksi</th>
+     <th>Dikunjungi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>1</td>
+     <td>0</td>
+     <td>Kunjungi 0 — tetangga 1 belum dikunjungi → recurse</td>
+     <td>{0}</td>
+    </tr>
+    <tr>
+     <td>2</td>
+     <td>1</td>
+     <td>Kunjungi 1 — tetangga 3 belum dikunjungi → recurse</td>
+     <td>{0, 1}</td>
+    </tr>
+    <tr>
+     <td>3</td>
+     <td>3</td>
+     <td>Kunjungi 3 — tidak ada tetangga baru → backtrack ke 1</td>
+     <td>{0, 1, 3}</td>
+    </tr>
+    <tr>
+     <td>4</td>
+     <td>1</td>
+     <td>Kembali ke 1 — tetangga 4 belum dikunjungi → recurse</td>
+     <td>{0, 1, 3}</td>
+    </tr>
+    <tr>
+     <td>5</td>
+     <td>4</td>
+     <td>Kunjungi 4 — tidak ada tetangga baru → backtrack ke 1 → 0</td>
+     <td>{0, 1, 3, 4}</td>
+    </tr>
+    <tr>
+     <td>6</td>
+     <td>0</td>
+     <td>Kembali ke 0 — tetangga 2 belum dikunjungi → recurse</td>
+     <td>{0, 1, 3, 4}</td>
+    </tr>
+    <tr>
+     <td>7</td>
+     <td>2</td>
+     <td>Kunjungi 2 — tetangga 5 belum dikunjungi → recurse</td>
+     <td>{0, 1, 3, 4, 2}</td>
+    </tr>
+    <tr>
+     <td>8</td>
+     <td>5</td>
+     <td>Kunjungi 5 — tetangga 6 belum dikunjungi → recurse</td>
+     <td>{0, 1, 3, 4, 2, 5}</td>
+    </tr>
+    <tr>
+     <td>9</td>
+     <td>6</td>
+     <td>Kunjungi 6 — tidak ada tetangga baru → backtrack</td>
+     <td>{0, 1, 3, 4, 2, 5, 6}</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">C. Implementasi DFS</h3>
+ <pre><code class="language-python">def dfs_recursive(adj_list, start, visited=None):
+    """
+    DFS traversal rekursif - O(V + E) waktu, O(V) ruang.
+    """
+    if visited is None:
+        visited = set()
+
+    visited.add(start)
+    result = [start]
+
+    for tetangga in adj_list.get(start, []):
+        if tetangga not in visited:
+            result.extend(dfs_recursive(adj_list, tetangga, visited))
+
+    return result
+
+
+def dfs_iterative(adj_list, start):
+    """
+    DFS traversal iteratif dengan stack - O(V + E) waktu, O(V) ruang.
+    """
+    visited = set()
+    stack = [start]
+    result = []
+
+    while stack:
+        simpul = stack.pop()
+
+        if simpul not in visited:
+            visited.add(simpul)
+            result.append(simpul)
+
+            # Tambahkan tetangga ke stack - urutan terbalik untuk hasil yang sama
+            for tetangga in reversed(adj_list.get(simpul, [])):
+                if tetangga not in visited:
+                    stack.append(tetangga)
+
+    return result
+
+
+# Contoh
+adj_list = {
+    0: [1, 2],
+    1: [0, 3, 4],
+    2: [0, 5],
+    3: [1],
+    4: [1],
+    5: [2, 6],
+    6: [5]
+}
+
+print("DFS rekursif dari 0:", dfs_recursive(adj_list, 0))
+# Output: [0, 1, 3, 4, 2, 5, 6]
+
+print("DFS iteratif dari 0:", dfs_iterative(adj_list, 0))
+# Output: [0, 1, 3, 4, 2, 5, 6]</code></pre>
+
+ <h3 class="lesson-subheading">D. Kompleksitas DFS</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Nilai</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Waktu</strong></td>
+     <td>$O(V + E)$ — <em>setiap</em> <em>simpul</em> <em>dikunjungi</em> <em>sekali</em> — <em>setiap</em> <em>sisi</em> <em>diperiksa</em> <em>sekali</em></td>
+    </tr>
+    <tr>
+     <td><strong>Ruang</strong></td>
+     <td>$O(V)$ — <em>untuk</em> <strong>stack</strong> — <em>visited</em> <em>set</em> — <em>dan</em> <em>hasil</em></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text"><strong>Kelebihan</strong> <strong>DFS</strong>: <em>memerlukan</em> <em>lebih</em> <em>sedikit</em> <strong>memori</strong> — <em>dibandingkan</em> <strong>BFS</strong> — <em>terutama</em> <em>untuk</em> <strong>graph</strong> <em>yang</em> <strong>lebar</strong> — <em>yaitu</em>: <em>banyak</em> <strong>simpul</strong> <em>per</em> <strong>level</em>. <strong>Kekurangan</strong>: <em>tidak</em> <em>menemukan</em> <strong>shortest path</strong> — <em>dalam</em> <strong>unweighted graph</strong> — <em>yaitu</em>: <em>jalur</em> <em>yang</em> <em>ditemukan</em> — <em>belum</em> <em>tentu</em> <em>yang</em> <strong>terpendek</strong>. <em>Untuk</em> <strong>shortest</strong> <em>path</em> <em>dalam</em> <strong>unweighted</strong> <em>graph</em> — <em>gunakan</em> <strong>BFS</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Perbandingan BFS dan DFS</h2>
+
+ <h3 class="lesson-subheading">A. Tabel Perbandingan</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>BFS</th>
+     <th>DFS</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Struktur data</strong></td>
+     <td><strong>Queue</strong> — FIFO</td>
+     <td><strong>Stack</strong> — LIFO — <em>atau</em> <strong>rekursi</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Urutan penjelajahan</strong></td>
+     <td>Per level — <em>melebar</em></td>
+     <td>Sedalam mungkin — <em>mendalam</em></td>
+    </tr>
+    <tr>
+     <td><strong>Kompleksitas waktu</strong></td>
+     <td>$O(V + E)$</td>
+     <td>$O(V + E)$</td>
+    </tr>
+    <tr>
+     <td><strong>Kompleksitas ruang</strong></td>
+     <td>$O(V)$ — <em>untuk</em> <strong>queue</strong></td>
+     <td>$O(V)$ — <em>untuk</em> <strong>stack</strong> <em>atau</em> <strong>rekursi</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Shortest path</strong></td>
+     <td>✅ — <em>dalam</em> <strong>unweighted graph</strong></td>
+     <td>❌ — <em>tidak</em> <em>menjamin</em> <strong>shortest path</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Memori — graph lebar</strong></td>
+     <td>❌ — <em>banyak</em> <strong>simpul</strong> <em>di</em> <strong>queue</strong></td>
+     <td>✅ — <em>hanya</em> <em>satu</em> <strong>jalur</strong> <em>di</em> <strong>stack</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Memori — graph dalam</strong></td>
+     <td>✅ — <em>relatif</em> <em>kecil</em></td>
+     <td>❌ — <em>kedalaman</em> <strong>rekursi</strong> <em>bisa</em> <strong>besar</strong></td>
+    </tr>
+    <tr>
+     <td><strong>Penerapan utama</strong></td>
+     <td>Shortest path — level-order traversal — connected components</td>
+     <td>Cycle detection — topological sorting — maze solving — connected components</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Kapan Menggunakan BFS — Kapan Menggunakan DFS?</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Gunakan BFS ketika…</th>
+     <th>Gunakan DFS ketika…</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Mencari <strong>shortest path</strong> — <em>dalam</em> <strong>unweighted graph</strong></td>
+     <td>Mencari <strong>semua path</strong> — <em>atau</em> <strong>semua</strong> <strong>connected components</strong></td>
+    </tr>
+    <tr>
+     <td>Menjelajahi <strong>level</strong> <em>per</em> <strong>level</strong> — <em>seperti</em> <strong>tree traversal</strong> <em>per</em> <strong>level</strong></td>
+     <td>Mendeteksi <strong>cycle</strong> — <em>dalam</em> <strong>graph</strong></td>
+    </tr>
+    <tr>
+     <td>Mencari <strong>simpul</strong> <em>terdekat</em> — <em>dari</em> <em>simpul</em> <em>awal</em></td>
+     <td>Melakukan <strong>topological sorting</strong> — <em>pada</em> <strong>DAG</strong></td>
+    </tr>
+    <tr>
+     <td>Menyelesaikan <strong>puzzle</strong> — <em>seperti</em> <strong>8-puzzle</strong> — <em>dengan</em> <strong>jalur</strong> <em>terpendek</em></td>
+     <td>Menjelajahi <strong>labirin</strong> — <em>dan</em> <strong>maze solving</strong></td>
+    </tr>
+    <tr>
+     <td>Mencari <strong>connected components</strong> — <em>dengan</em> <strong>urutan</strong> <em>tertentu</em></td>
+     <td>Mencari <strong>bipartite graph</strong> — <em>yaitu</em>: <strong>graph</strong> <em>yang</em> <em>bisa</em> <em>diwarnai</em> <em>dengan</em> <strong>dua</strong> <em>warna</em></td>
+    </tr>
+    <tr>
+     <td>Mencari <strong>jalur</strong> <em>dengan</em> <strong>jumlah</strong> <em>langkah</em> <strong>minimum</strong></td>
+     <td>Menelusuri <strong>tree</strong> — <em>dengan</em> <strong>inorder</strong> — <strong>preorder</strong> — <strong>postorder</strong></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Penerapan Graph Traversal</h2>
+
+ <h3 class="lesson-subheading">A. Connected Components — Komponen Terhubung</h3>
+ <p class="lesson-text"><strong>Connected components</strong> — <em>atau</em> <strong>komponen</strong> <strong>terhubung</strong> — adalah <strong>subgraph</strong> <em>di</em> <em>mana</em> <em>semua</em> <strong>simpul</strong> <em>saling</em> <strong>terhubung</strong> — <em>dan</em> <em>tidak</em> <em>ada</em> <strong>sisi</strong> <em>ke</em> <strong>simpul</strong> <em>di</em> <em>luar</em> <strong>subgraph</strong> <em>tersebut</em>. <em>Untuk</em> <em>menemukan</em> <strong>connected components</strong> — <em>kita</em> <em>bisa</em> <em>menggunakan</em> <strong>BFS</strong> <em>atau</em> <strong>DFS</strong> — <em>yaitu</em>: <strong>lakukan</strong> <em>traversal</em> <em>dari</em> <em>setiap</em> <strong>simpul</strong> <em>yang</em> <strong>belum</strong> <em>dikunjungi</em> — <em>dan</em> <strong>tandai</strong> <em>semua</em> <strong>simpul</strong> <em>yang</em> <em>bisa</em> <em>dicapai</em> — <em>sebagai</em> <em>satu</em> <strong>komponen</strong>.</p>
+ <pre><code class="language-python">def connected_components(adj_list):
+    """
+    Menemukan semua connected components - O(V + E).
+    Mengembalikan list dari komponen (setiap komponen adalah list simpul).
+    """
+    visited = set()
+    components = []
+
+    for simpul in adj_list:
+        if simpul not in visited:
+            # BFS dari simpul yang belum dikunjungi
+            queue = deque([simpul])
+            visited.add(simpul)
+            komponen = []
+
+            while queue:
+                s = queue.popleft()
+                komponen.append(s)
+
+                for tetangga in adj_list.get(s, []):
+                    if tetangga not in visited:
+                        visited.add(tetangga)
+                        queue.append(tetangga)
+
+            components.append(komponen)
+
+    return components
+
+
+# Contoh - graph dengan dua komponen
+# Komponen 1: 0—1—2
+# Komponen 2: 3—4
+adj_list = {
+    0: [1],
+    1: [0, 2],
+    2: [1],
+    3: [4],
+    4: [3]
+}
+
+print("Connected components:", connected_components(adj_list))
+# Output: [[0, 1, 2], [3, 4]]</code></pre>
+
+ <h3 class="lesson-subheading">B. Cycle Detection — Deteksi Siklus</h3>
+ <p class="lesson-text"><strong>Cycle detection</strong> — <em>atau</em> <strong>deteksi</strong> <strong>siklus</strong> — adalah <strong>masalah</strong> <em>untuk</em> <em>menentukan</em> <em>apakah</em> <strong>graph</strong> <em>memiliki</em> <strong>cycle</strong> — <em>yaitu</em>: <strong>jalur</strong> <em>yang</em> <em>dimulai</em> <em>dan</em> <em>berakhir</em> <em>di</em> <strong>simpul</strong> <em>yang</em> <em>sama</em>. <strong>DFS</strong> <em>sering</em> <em>digunakan</em> <em>untuk</em> <strong>cycle detection</strong> — <em>yaitu</em>: <em>jika</em> <em>selama</em> <strong>DFS</strong> — <em>kita</em> <em>menemukan</em> <strong>tetangga</strong> <em>yang</em> <strong>sudah</strong> <em>dikunjungi</em> — <em>dan</em> <strong>bukan</strong> <em>induk</em> <em>dari</em> <strong>simpul</strong> <em>saat</em> <em>ini</em> — <em>maka</em> <em>ada</em> <strong>cycle</strong>.</p>
+ <pre><code class="language-python">def has_cycle_undirected(adj_list):
+    """
+    Mendeteksi cycle dalam undirected graph - O(V + E).
+    """
+    visited = set()
+
+    def dfs(simpul, parent):
+        visited.add(simpul)
+
+        for tetangga in adj_list.get(simpul, []):
+            if tetangga not in visited:
+                if dfs(tetangga, simpul):
+                    return True
+            elif tetangga != parent:
+                # Tetangga sudah dikunjungi dan bukan parent - ada cycle
+                return True
+
+        return False
+
+    for simpul in adj_list:
+        if simpul not in visited:
+            if dfs(simpul, None):
+                return True
+
+    return False
+
+
+def has_cycle_directed(adj_list):
+    """
+    Mendeteksi cycle dalam directed graph - O(V + E).
+    Menggunakan tiga warna:
+    - WHITE (0): belum dikunjungi
+    - GRAY (1): sedang dikunjungi - ada di stack rekursi
+    - BLACK (2): sudah selesai dikunjungi
+    """
+    WHITE, GRAY, BLACK = 0, 1, 2
+    color = {simpul: WHITE for simpul in adj_list}
+
+    def dfs(simpul):
+        color[simpul] = GRAY
+
+        for tetangga in adj_list.get(simpul, []):
+            if color.get(tetangga, WHITE) == GRAY:
+                return True    # back edge - ada cycle
+            if color.get(tetangga, WHITE) == WHITE:
+                if dfs(tetangga):
+                    return True
+
+        color[simpul] = BLACK
+        return False
+
+    for simpul in adj_list:
+        if color[simpul] == WHITE:
+            if dfs(simpul):
+                return True
+
+    return False
+
+
+# Contoh
+# Undirected graph dengan cycle: 0—1—2—0
+adj_list_cycle = {
+    0: [1, 2],
+    1: [0, 2],
+    2: [0, 1]
+}
+print("Undirected cycle:", has_cycle_undirected(adj_list_cycle))    # True
+
+# Directed graph dengan cycle: 0→1→2→0
+adj_list_directed_cycle = {
+    0: [1],
+    1: [2],
+    2: [0]
+}
+print("Directed cycle:", has_cycle_directed(adj_list_directed_cycle))    # True</code></pre>
+
+ <h3 class="lesson-subheading">C. Topological Sorting — Pengurutan Topologis</h3>
+ <p class="lesson-text"><strong>Topological sorting</strong> — <em>atau</em> <strong>pengurutan</strong> <strong>topologis</strong> — adalah <strong>pengurutan</strong> <em>simpul-simpul</em> <em>dalam</em> <strong>DAG</strong> — <em>yaitu</em>: <strong>Directed</strong> <strong>Acyclic</strong> <strong>Graph</strong> — <em>sehingga</em> <em>untuk</em> <em>setiap</em> <strong>sisi</strong> — <em>yaitu</em>: $u \to v$ — <strong>simpul</strong> $u$ <em>selalu</em> <em>muncul</em> <strong>sebelum</strong> <em>simpul</em> $v$ — <em>dalam</em> <strong>urutan</strong>. <strong>Topological</strong> <strong>sorting</strong> <em>sangat</em> <em>berguna</em> — <em>untuk</em> <strong>dependency</strong> <strong>resolution</strong> — <em>seperti</em> <em>menentukan</em> <strong>urutan</strong> <em>build</em> <strong>project</strong> — <em>atau</em> <strong>urutan</strong> <em>pelajaran</em> <em>prasyarat</em>. <em>Algoritmanya</em> <em>menggunakan</em> <strong>DFS</strong> <em>atau</em> <strong>Kahn's</strong> <strong>algorithm</strong> — <em>yang</em> <em>menggunakan</em> <strong>BFS</strong> <em>dengan</em> <strong>in-degree</strong>.</p>
+ <pre><code class="language-python">def topological_sort_dfs(adj_list):
+    """
+    Topological sorting dengan DFS - O(V + E).
+    DAG HARUS tidak memiliki cycle.
+    """
+    visited = set()
+    stack = []
+
+    def dfs(simpul):
+        visited.add(simpul)
+
+        for tetangga in adj_list.get(simpul, []):
+            if tetangga not in visited:
+                dfs(tetangga)
+
+        stack.append(simpul)
+
+    for simpul in adj_list:
+        if simpul not in visited:
+            dfs(simpul)
+
+    return stack[::-1]    # reverse untuk urutan topological
+
+
+def topological_sort_kahn(adj_list):
+    """
+    Topological sorting dengan Kahn's algorithm (BFS) - O(V + E).
+    """
+    # Hitung in-degree setiap simpul
+    in_degree = {simpul: 0 for simpul in adj_list}
+    for simpul in adj_list:
+        for tetangga in adj_list.get(simpul, []):
+            in_degree[tetangga] = in_degree.get(tetangga, 0) + 1
+
+    # Queue berisi simpul dengan in-degree 0
+    queue = deque([s for s in in_degree if in_degree[s] == 0])
+    result = []
+
+    while queue:
+        simpul = queue.popleft()
+        result.append(simpul)
+
+        for tetangga in adj_list.get(simpul, []):
+            in_degree[tetangga] -= 1
+            if in_degree[tetangga] == 0:
+                queue.append(tetangga)
+
+    # Jika result tidak berisi semua simpul - ada cycle
+    if len(result) != len(adj_list):
+        return None
+
+    return result
+
+
+# Contoh - DAG
+# 0→1, 0→2, 1→3, 2→3
+dag = {
+    0: [1, 2],
+    1: [3],
+    2: [3],
+    3: []
+}
+
+print("Topological sort DFS:", topological_sort_dfs(dag))
+print("Topological sort Kahn:", topological_sort_kahn(dag))
+# Output bisa: [0, 1, 2, 3] atau [0, 2, 1, 3] - keduanya valid</code></pre>
+
+ <h3 class="lesson-subheading">D. Bipartite Checking — Pengecekan Graf Bipartit</h3>
+ <p class="lesson-text"><strong>Bipartite graph</strong> — <em>atau</em> <strong>graf</strong> <strong>bipartit</strong> — adalah <strong>graph</strong> <em>yang</em> <em>simpul-simpulnya</em> <em>bisa</em> <em>dibagi</em> <em>menjadi</em> <strong>dua</strong> <strong>himpunan</strong> — <em>yaitu</em>: <strong>merah</strong> <em>dan</em> <strong>biru</strong> — <em>sehingga</em> <strong>tidak</strong> <em>ada</em> <strong>sisi</strong> <em>yang</em> <em>menghubungkan</em> <em>dua</em> <strong>simpul</strong> <em>dari</em> <strong>himpunan</strong> <em>yang</em> <em>sama</em>. <em>Untuk</em> <em>mengecek</em> <strong>apakah</strong> <em>sebuah</em> <strong>graph</strong> <em>adalah</em> <strong>bipartite</strong> — <em>kita</em> <em>bisa</em> <em>menggunakan</em> <strong>BFS</strong> <em>atau</em> <strong>DFS</strong> — <em>dengan</em> <strong>mewarnai</strong> <em>simpul</em> — <em>dua</em> <em>warna</em> — <em>dan</em> <em>memastikan</em> <em>bahwa</em> <em>tidak</em> <em>ada</em> <strong>tetangga</strong> <em>yang</em> <em>memiliki</em> <strong>warna</strong> <em>yang</em> <em>sama</em>.</p>
+ <pre><code class="language-python">def is_bipartite(adj_list):
+    """
+    Mengecek apakah graph adalah bipartite - O(V + E).
+    """
+    color = {}    # 0 = merah, 1 = biru
+
+    for simpul in adj_list:
+        if simpul not in color:
+            # BFS dari simpul ini
+            queue = deque([simpul])
+            color[simpul] = 0
+
+            while queue:
+                s = queue.popleft()
+
+                for tetangga in adj_list.get(s, []):
+                    if tetangga not in color:
+                        color[tetangga] = 1 - color[s]
+                        queue.append(tetangga)
+                    elif color[tetangga] == color[s]:
+                        # Dua simpul bertetangga dengan warna sama - bukan bipartite
+                        return False
+
+    return True
+
+
+# Contoh
+# Bipartite: 0—1, 1—2, 2—3, 3—0 - seperti persegi
+adj_bipartite = {
+    0: [1, 3],
+    1: [0, 2],
+    2: [1, 3],
+    3: [2, 0]
+}
+print("Bipartite?", is_bipartite(adj_bipartite))    # True
+
+# Tidak bipartite: segitiga (triangle) - 0—1, 1—2, 2—0
+adj_triangle = {
+    0: [1, 2],
+    1: [0, 2],
+    2: [0, 1]
+}
+print("Bipartite?", is_bipartite(adj_triangle))    # False</code></pre>
+
+ <h3 class="lesson-subheading">E. Penerapan Lainnya</h3>
+ <p class="lesson-text">Selain yang sudah dibahas — <strong>graph traversal</strong> <em>juga</em> <em>digunakan</em> <em>dalam</em> <strong>banyak</strong> <em>aplikasi</em> <em>lain</em>:</p>
+ <ul>
+  <li><strong>Shortest Path</strong> — <strong>BFS</strong> <em>untuk</em> <strong>unweighted graph</strong> — <strong>Dijkstra</strong> <em>untuk</em> <strong>weighted graph</strong> <em>dengan</em> <strong>bobot</strong> <em>non-negatif</em> — <em>dan</em> <strong>Bellman-Ford</strong> <em>untuk</em> <strong>weighted graph</strong> <em>dengan</em> <strong>bobot</strong> <em>negatif</em>.</li>
+  <li><strong>Web Crawling</strong> — <strong>BFS</strong> <em>digunakan</em> <em>oleh</em> <strong>search engine</strong> — <em>untuk</em> <em>menjelajahi</em> <strong>halaman web</strong> — <em>dimulai</em> <em>dari</em> <strong>halaman</strong> <em>awal</em> — <em>dan</em> <em>mengikuti</em> <strong>link</strong> <em>yang</em> <em>ditemukan</em>.</li>
+  <li><strong>Social Network Analysis</strong> — <strong>BFS</strong> <em>untuk</em> <strong>menemukan</strong> <em>teman</em> <em>dari</em> <em>teman</em> — <em>yaitu</em>: <strong>jarak</strong> <em>dalam</em> <strong>social graph</strong> — <em>dan</em> <strong>degree</strong> <em>of</em> <strong>separation</strong>.</li>
+  <li><strong>Maze Solving</strong> — <strong>DFS</strong> <em>digunakan</em> <em>untuk</em> <em>menemukan</em> <strong>jalur</strong> <em>keluar</em> <em>dari</em> <strong>labirin</strong> — <em>dengan</em> <strong>backtracking</strong>.</li>
+  <li><strong>Game AI</strong> — <strong>BFS</strong> <em>dan</em> <strong>DFS</strong> <em>digunakan</em> <em>dalam</em> <strong>game</strong> <em>seperti</em> <strong>puzzle</strong> — <strong>maze</strong> — <em>dan</em> <strong>path finding</strong> — <em>untuk</em> <strong>musuh</strong> <em>atau</em> <strong>NPC</strong>.</li>
+  <li><strong>Compiler</strong> — <strong>DFS</strong> <em>digunakan</em> <em>dalam</em> <strong>compiler</strong> — <em>untuk</em> <strong>analisis</strong> <strong>dependency</strong> — <em>dan</em> <strong>topological</strong> <strong>sorting</strong> — <em>untuk</em> <strong>menentukan</strong> <strong>urutan</strong> <em>kompilasi</em>.</li>
+  <li><strong>Deteksi Deadlock</strong> — <strong>DFS</strong> <em>digunakan</em> <em>untuk</em> <strong>mendeteksi</strong> <strong>cycle</strong> <em>dalam</em> <strong>wait-for graph</strong> — <em>yaitu</em>: <strong>graph</strong> <em>yang</em> <em>merepresentasikan</em> <strong>proses</strong> <em>yang</em> <em>saling</em> <em>menunggu</em>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Lupa menandai simpul yang sudah dikunjungi.</strong> Ini adalah <strong>kesalahan paling umum</strong> — <em>dan</em> <strong>paling fatal</strong> — <em>dalam</em> <strong>graph traversal</strong>. <em>Tanpa</em> <strong>visited</strong> <em>set</em> — <strong>traversal</strong> <em>akan</em> <strong>berulang</strong> <em>tanpa</em> <strong>akhir</strong> — <em>yaitu</em>: <strong>infinite loop</strong> — <em>atau</em> <strong>infinite recursion</strong> — <em>karena</em> <strong>graph</strong> <em>memiliki</em> <strong>cycle</strong>. <em>Selalu</em> <em>gunakan</em> <strong>visited</strong> <em>set</em> — <em>atau</em> <strong>array</strong> <strong>boolean</strong> — <em>untuk</em> <strong>melacak</strong> <em>simpul</em> <em>yang</em> <strong>sudah</strong> <em>dikunjungi</em>.</li>
+  <li><strong>Mengira BFS dan DFS selalu menghasilkan urutan yang sama.</strong> <strong>BFS</strong> <em>dan</em> <strong>DFS</strong> <em>memiliki</em> <strong>urutan</strong> <em>penjelajahan</em> <em>yang</em> <strong>berbeda</strong> — <em>yaitu</em>: <strong>BFS</strong> <em>per</em> <strong>level</strong> — <strong>DFS</strong> <em>sedalam</em> <strong>mungkin</strong>. <em>Untuk</em> <strong>graph</strong> <em>yang</em> <em>sama</em> — <strong>BFS</strong> <em>dan</em> <strong>DFS</strong> <em>akan</em> <em>menghasilkan</em> <strong>urutan</strong> <em>yang</em> <strong>berbeda</strong> — <em>meskipun</em> <em>keduanya</em> <em>mengunjungi</em> <strong>semua</strong> <strong>simpul</strong>. <em>Urutan</em> <em>yang</em> <em>dihasilkan</em> <em>juga</em> <em>bergantung</em> <em>pada</em> <strong>urutan</strong> <em>tetangga</em> — <em>yang</em> <em>ditentukan</em> <em>oleh</em> <strong>representasi</strong> <strong>graph</strong>.</li>
+  <li><strong>Mengira DFS selalu menemukan shortest path.</strong> <strong>DFS</strong> <strong>tidak</strong> <em>menjamin</em> <strong>shortest path</strong> — <em>yaitu</em>: <em>jalur</em> <em>yang</em> <em>ditemukan</em> — <em>belum</em> <em>tentu</em> <em>yang</em> <strong>terpendek</strong>. <em>Untuk</em> <strong>shortest path</strong> <em>dalam</em> <strong>unweighted graph</strong> — <em>gunakan</em> <strong>BFS</strong> — <em>yang</em> <em>menjelajahi</em> <em>per</em> <strong>level</strong> — <em>sehingga</em> <em>simpul</em> <em>yang</em> <em>dikunjungi</em> <em>lebih</em> <em>dulu</em> — <em>adalah</em> <em>simpul</em> <em>yang</em> <em>lebih</em> <em>dekat</em> <em>dari</em> <strong>simpul</strong> <em>awal</em>. <em>Untuk</em> <strong>weighted graph</strong> — <em>gunakan</em> <strong>Dijkstra</strong>.</li>
+  <li><strong>Mengira adjacency matrix selalu lebih baik.</strong> <strong>Adjacency matrix</strong> <em>memang</em> <strong>cepat</strong> <em>untuk</em> <em>mengecek</em> <strong>apakah</strong> <em>ada</em> <strong>edge</strong> — <em>yaitu</em>: $O(1)$ — <em>tetapi</em> <strong>memerlukan</em> <strong>memori</strong> $O(V^2)$ — <em>yang</em> <em>sangat</em> <strong>besar</strong> <em>untuk</em> <strong>graph</strong> <em>yang</em> <strong>besar</strong>. <em>Untuk</em> <strong>graph</strong> <em>dengan</em> 1.000.000 <strong>simpul</strong> — <strong>adjacency</strong> <strong>matrix</strong> <em>memerlukan</em> $10^{12}$ <em>sel</em> — <em>yaitu</em>: <strong>satu</strong> <strong>triliun</strong> <em>sel</em> — <em>yang</em> <em>jauh</em> <em>melebihi</em> <em>memori</em> <em>komputer</em> <em>mana</em> <em>pun</em>. <em>Untuk</em> <strong>sebagian</strong> <strong>besar</strong> <em>aplikasi</em> — <strong>adjacency</strong> <strong>list</strong> <em>adalah</em> <strong>pilihan</strong> <em>yang</em> <strong>lebih</strong> <em>baik</em>.</li>
+  <li><strong>Mengira graph adalah tree.</strong> <strong>Graph</strong> <em>dan</em> <strong>tree</strong> <em>berbeda</em> — <em>yaitu</em>: <strong>tree</strong> <em>adalah</em> <strong>graph</strong> <em>yang</em> <strong>terhubung</strong> — <em>dan</em> <strong>tidak</strong> <em>memiliki</em> <strong>cycle</strong> — <em>yaitu</em>: <strong>acyclic</strong> — <em>dengan</em> <strong>tepat</strong> <strong>satu</strong> <strong>jalur</strong> <em>antara</em> <em>setiap</em> <strong>pasangan</strong> <em>simpul</em>. <strong>Graph</strong> <em>yang</em> <em>umum</em> — <em>bisa</em> <em>memiliki</em> <strong>cycle</strong> — <strong>tidak</strong> <em>terhubung</em> — <em>dan</em> <strong>simpul</strong> <em>dengan</em> <strong>derajat</strong> <em>yang</em> <strong>berbeda-beda</strong>. <strong>Traversal</strong> <em>pada</em> <strong>tree</strong> <em>lebih</em> <strong>sederhana</strong> — <em>karena</em> <em>tidak</em> <em>ada</em> <strong>cycle</strong> — <em>tetapi</em> <strong>traversal</strong> <em>pada</em> <strong>graph</strong> <em>memerlukan</em> <strong>visited</strong> <em>set</em> — <em>untuk</em> <em>menghindari</em> <strong>infinite</strong> <strong>loop</strong>.</li>
+  <li><strong>Mengira BFS selalu memerlukan queue.</strong> <strong>BFS</strong> <em>memang</em> <em>menggunakan</em> <strong>queue</strong> — <em>yaitu</em>: <strong>FIFO</strong> — <em>untuk</em> <em>menyimpan</em> <strong>simpul</strong> <em>yang</em> <em>perlu</em> <em>dikunjungi</em>. <em>Tetapi</em> — <strong>queue</strong> <em>bisa</em> <em>diimplementasikan</em> <em>dengan</em> <strong>berbagai</strong> <em>cara</em> — <strong>array</strong> — <strong>linked list</strong> — <em>atau</em> <strong>deque</strong>. <em>Yang</em> <em>penting</em> <em>adalah</em> <strong>urutan</strong> <strong>FIFO</strong> — <em>bukan</em> <strong>implementasi</strong> <em>spesifik</em> <em>dari</em> <strong>queue</strong>. <em>Demikian</em> <em>juga</em> — <strong>DFS</strong> <em>menggunakan</em> <strong>stack</strong> — <em>yaitu</em>: <strong>LIFO</strong> — <em>yang</em> <em>bisa</em> <em>diimplementasikan</em> <em>dengan</em> <strong>array</strong> — <strong>linked list</strong> — <em>atau</em> <strong>rekursi</strong>.</li>
+  <li><strong>Mengira semua graph adalah connected.</strong> <strong>Tidak</strong> <em>semua</em> <strong>graph</strong> <em>adalah</em> <strong>connected</strong> — <em>yaitu</em>: <em>semua</em> <strong>simpul</strong> <em>terhubung</em>. <strong>Graph</strong> <em>bisa</em> <strong>disconnected</strong> — <em>yaitu</em>: <em>ada</em> <strong>komponen</strong> <em>yang</em> <em>terpisah</em> — <em>seperti</em> <strong>beberapa</strong> <strong>pulau</strong> <em>yang</em> <em>tidak</em> <em>terhubung</em>. <em>Untuk</em> <em>menelusuri</em> <strong>graph</strong> <em>yang</em> <strong>disconnected</strong> — <em>kita</em> <em>perlu</em> <em>memulai</em> <strong>traversal</strong> <em>dari</em> <strong>setiap</strong> <strong>simpul</strong> <em>yang</em> <strong>belum</strong> <em>dikunjungi</em> — <em>yaitu</em>: <strong>loop</strong> <em>yang</em> <em>memanggil</em> <strong>BFS</strong> <em>atau</em> <strong>DFS</strong> — <em>dari</em> <strong>setiap</strong> <strong>simpul</strong> <em>yang</em> <strong>belum</strong> <em>dikunjungi</em>.</li>
+  <li><strong>Mengira directed graph bisa diperlakukan seperti undirected graph.</strong> <strong>Directed graph</strong> <em>dan</em> <strong>undirected graph</strong> <em>berbeda</em> — <em>yaitu</em>: <em>pada</em> <strong>directed graph</strong> — <strong>sisi</strong> <em>memiliki</em> <strong>arah</strong> — <em>yaitu</em>: <em>sisi</em> <em>dari</em> A <em>ke</em> B — <em>tidak</em> <em>berarti</em> <em>ada</em> <em>sisi</em> <em>dari</em> B <em>ke</em> A. <strong>Traversal</strong> <em>pada</em> <strong>directed graph</strong> — <em>hanya</em> <em>mengikuti</em> <strong>arah</strong> <em>sisi</em> — <em>yaitu</em>: <em>dari</em> $u$ <em>hanya</em> <em>bisa</em> <em>ke</em> $v$ — <em>jika</em> <em>ada</em> <strong>sisi</strong> $u \to v$. <em>Untuk</em> <strong>undirected graph</strong> — <strong>sisi</strong> <em>bisa</em> <em>dilalui</em> <strong>dua</strong> <em>arah</em>. <em>Jadi</em> — <strong>traversal</strong> <em>pada</em> <strong>directed graph</strong> <em>tidak</em> <em>akan</em> <em>menemukan</em> <strong>semua</strong> <strong>simpul</strong> — <em>jika</em> <em>hanya</em> <em>memulai</em> <em>dari</em> <em>satu</em> <strong>simpul</strong> — <em>karena</em> <em>mungkin</em> <em>ada</em> <strong>simpul</strong> <em>yang</em> <em>tidak</em> <em>terjangkau</em> — <em>yaitu</em>: <strong>tidak</strong> <em>ada</em> <strong>jalur</strong> <em>dari</em> <strong>simpul</strong> <em>awal</em> <em>ke</em> <strong>simpul</strong> <em>tersebut</em>.</li>
+  <li><strong>Mengira BFS dan DFS hanya untuk graph.</strong> <strong>BFS</strong> <em>dan</em> <strong>DFS</strong> <em>juga</em> <em>digunakan</em> <em>pada</em> <strong>tree</strong> — <em>yang</em> <em>merupakan</em> <strong>graph</strong> <em>khusus</em> — <em>dan</em> <strong>struktur</strong> <em>data</em> <em>lain</em> — <em>seperti</em> <strong>state</strong> <strong>space</strong> — <em>dalam</em> <strong>puzzle</strong> <strong>solving</strong> — <em>seperti</em> <strong>8-puzzle</strong> — <strong>Rubik's</strong> <strong>cube</strong> — <em>dan</em> <strong>game</strong> <strong>AI</strong>. <em>State</em> <em>space</em> <em>adalah</em> <strong>graph</strong> — <em>di</em> <em>mana</em> <strong>simpul</strong> <em>adalah</em> <strong>state</strong> — <em>dan</em> <strong>sisi</strong> <em>adalah</em> <strong>transisi</strong> — <em>dan</em> <strong>BFS</strong> <em>atau</em> <strong>DFS</strong> <em>bisa</em> <em>digunakan</em> <em>untuk</em> <em>mencari</em> <strong>solusi</strong>. <em>Jadi</em> — <strong>BFS</strong> <em>dan</em> <strong>DFS</strong> <em>adalah</em> <strong>algoritma</strong> <em>umum</em> — <em>yang</em> <em>berlaku</em> <em>untuk</em> <strong>graph</strong> <em>dalam</em> <strong>pengertian</strong> <em>yang</em> <strong>luas</strong>.</li>
+  <li><strong>Mengira BFS dan DFS selalu O(V + E).</strong> <strong>BFS</strong> <em>dan</em> <strong>DFS</strong> <em>memiliki</em> <strong>kompleksitas</strong> $O(V + E)$ — <em>jika</em> <strong>graph</strong> <em>direpresentasikan</em> <em>dengan</em> <strong>adjacency</strong> <strong>list</strong>. <em>Jika</em> <strong>graph</strong> <em>direpresentasikan</em> <em>dengan</em> <strong>adjacency</strong> <strong>matrix</strong> — <strong>kompleksitasnya</strong> <em>menjadi</em> <strong>$O(V^2)$</strong> — <em>karena</em> <em>untuk</em> <em>setiap</em> <strong>simpul</strong> — <em>kita</em> <em>harus</em> <em>scan</em> <strong>seluruh</strong> <em>baris</em> <em>matriks</em> — <em>untuk</em> <em>menemukan</em> <strong>tetangga</strong>. <em>Jadi</em> — <strong>kompleksitas</strong> <em>traversal</em> <em>bergantung</em> <em>pada</em> <strong>representasi</strong> <strong>graph</strong> <em>yang</em> <em>digunakan</em>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Graph</strong> adalah <strong>struktur data non-linear</strong> — <em>yang</em> <strong>terdiri</strong> <em>dari</em> <strong>simpul</strong> (<em>vertex</em>) — <em>dan</em> <strong>sisi</strong> (<em>edge</em>) — <em>yang</em> <strong>menghubungkan</strong> <em>simpul-simpul</em> <em>tersebut</em>.</li>
+  <li><strong>Terminologi</strong>: <strong>vertex</strong> — <em>simpul</em>; <strong>edge</strong> — <em>sisi</em>; <strong>directed</strong> — <em>berarah</em>; <strong>undirected</strong> — <em>tidak</em> <em>berarah</em>; <strong>weighted</strong> — <em>berbobot</em>; <strong>degree</strong> — <em>jumlah</em> <em>sisi</em> <em>yang</em> <em>terhubung</em>; <strong>path</strong> — <em>jalur</em>; <strong>cycle</strong> — <em>siklus</em>; <strong>connected</strong> — <em>terhubung</em>; <strong>DAG</strong> — <strong>directed</strong> <em>acyclic</em> <strong>graph</strong>.</li>
+  <li><strong>Representasi graph</strong>:
+   <ul>
+    <li><strong>Adjacency list</strong> — $O(V + E)$ <em>ruang</em> — <em>cocok</em> <em>untuk</em> <strong>sparse</strong> <strong>graph</strong> — <em>dan</em> <strong>traversal</strong>.</li>
+    <li><strong>Adjacency matrix</strong> — $O(V^2)$ <em>ruang</em> — <em>cocok</em> <em>untuk</em> <strong>dense</strong> <strong>graph</strong> — <em>dan</em> <strong>cek</strong> <strong>edge</strong> <em>cepat</em>.</li>
+    <li><strong>Edge list</strong> — $O(E)$ <em>ruang</em> — <em>cocok</em> <em>untuk</em> <strong>Kruskal</strong> — <em>dan</em> <strong>algoritma</strong> <em>edge-centric</em>.</li>
+   </ul>
+  </li>
+  <li><strong>BFS</strong> (<em>Breadth-First Search</em>) — <em>menjelajahi</em> <strong>graph</strong> <strong>per</strong> <strong>level</strong> — <em>menggunakan</em> <strong>queue</strong> — <strong>$O(V + E)$</strong> <em>waktu</em> — $O(V)$ <em>ruang</em> — <strong>menemukan</strong> <strong>shortest path</strong> <em>dalam</em> <strong>unweighted graph</strong>.</li>
+  <li><strong>DFS</strong> (<em>Depth-First Search</em>) — <em>menjelajahi</em> <strong>graph</strong> <em>sedalam</em> <strong>mungkin</strong> — <em>menggunakan</em> <strong>stack</strong> <em>atau</em> <strong>rekursi</strong> — <strong>$O(V + E)$</strong> <em>waktu</em> — $O(V)$ <em>ruang</em> — <em>cocok</em> <em>untuk</em> <strong>cycle</strong> <strong>detection</strong> — <strong>topological</strong> <strong>sorting</strong> — <em>dan</em> <strong>maze</strong> <strong>solving</strong>.</li>
+  <li><strong>Perbandingan BFS vs DFS</strong>: <strong>BFS</strong> — <em>melebar</em> — <strong>queue</strong> — <strong>shortest</strong> <strong>path</strong>. <strong>DFS</strong> — <em>mendalam</em> — <strong>stack</strong> — <strong>cycle</strong> <strong>detection</strong> — <strong>topological</strong> <strong>sorting</strong>.</li>
+  <li><strong>Penerapan</strong>: <strong>connected</strong> <strong>components</strong> — <strong>cycle</strong> <strong>detection</strong> — <strong>topological</strong> <strong>sorting</strong> — <strong>bipartite</strong> <strong>checking</strong> — <strong>shortest</strong> <strong>path</strong> — <strong>web</strong> <strong>crawling</strong> — <strong>social</strong> <strong>network</strong> <strong>analysis</strong> — <strong>maze</strong> <strong>solving</strong> — <strong>game</strong> <strong>AI</strong> — <strong>compiler</strong> — <strong>deadlock</strong> <strong>detection</strong>.</li>
+  <li><strong>Kesalahan umum</strong>: <em>lupa</em> <strong>visited</strong> <em>set</em> — <em>mengira</em> <strong>BFS</strong> <em>dan</em> <strong>DFS</strong> <em>sama</em> — <em>mengira</em> <strong>DFS</strong> <em>menemukan</em> <strong>shortest</strong> <strong>path</strong> — <em>mengira</em> <strong>adjacency</strong> <strong>matrix</strong> <em>selalu</em> <em>lebih</em> <em>baik</em> — <em>mengira</em> <strong>graph</strong> <em>adalah</em> <strong>tree</strong> — <em>mengira</em> <strong>semua</strong> <strong>graph</strong> <em>adalah</em> <strong>connected</strong> — <em>mengira</em> <strong>BFS</strong> <em>dan</em> <strong>DFS</strong> <em>selalu</em> $O(V + E)$.</li>
+  <li>Memahami <strong>graph</strong> — <em>yaitu</em>: <strong>representasi</strong> <em>dan</em> <strong>traversal</strong> — adalah <strong>fondasi penting</strong> — karena <strong>banyak</strong> <strong>algoritma</strong> <em>penting</em> — <em>seperti</em> <strong>Dijkstra</strong> — <strong>Bellman-Ford</strong> — <strong>Prim</strong> — <strong>Kruskal</strong> — <strong>Floyd-Warshall</strong> — <em>dan</em> <strong>banyak</strong> <strong>lagi</strong> — <em>yang</em> <strong>dibangun</strong> <em>di</em> <em>atas</em> <strong>graph</strong> <em>dan</em> <strong>traversal</strong> — <em>dan</em> <em>menjadi</em> <strong>bekal</strong> <em>untuk</em> <strong>topik-topik</strong> <strong>lanjutan</strong> — <em>seperti</em> <strong>shortest</strong> <strong>path</strong> — <strong>minimum</strong> <strong>spanning</strong> <strong>tree</strong> — <strong>network</strong> <strong>flow</strong> — <strong>AI</strong> — <strong>data</strong> <strong>science</strong> — <em>dan</em> <strong>sistem</strong> <strong>terdistribusi</strong>.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

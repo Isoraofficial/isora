@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Rekursi</title>
+ <meta name="description" content="Panduan lengkap Rekursi: pengertian, konsep base case dan recursive case, cara kerja call stack, contoh-contoh rekursi klasik (faktorial, Fibonacci, Tower of Hanoi), jenis-jenis rekursi (tail, head, direct, indirect, mutual), perbandingan rekursi dengan iterasi, penerapan dalam pemrograman (traversal tree, divide and conquer, backtracking), serta kesalahan umum dalam memahami rekursi.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+ <script src="/assets/core/highlight.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Rekursi</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda berdiri di antara dua cermin yang saling berhadapan — dan melihat pantulan cermin di dalam cermin — yang berulang terus-menerus — semakin kecil — semakin dalam. Atau bayangkan Anda menerima <strong>boneka Rusia</strong> (<em>matryoshka</em>) — boneka yang berisi boneka yang berisi boneka — dan untuk membuka boneka paling dalam — Anda harus membuka boneka paling luar — lalu membuka boneka berikutnya — dan seterusnya — sampai mencapai boneka paling dalam. Dua analogi ini menggambarkan konsep <strong>rekursi</strong> — yaitu: <strong>sesuatu yang merujuk pada dirinya sendiri</strong> — atau dalam pemrograman — <strong>fungsi yang memanggil dirinya sendiri</strong>.</p>
+ <p class="lesson-text"><strong>Rekursi</strong> adalah salah satu teknik paling <em>elegan</em> — dan <em>kuat</em> — dalam pemrograman — yang memungkinkan kita menyelesaikan masalah kompleks dengan <strong>memecahnya menjadi submasalah yang lebih sederhana</strong> — yang <em>serupa</em> — tetapi <em>lebih kecil</em>. Alih-alih menulis <em>loop</em> yang berulang-ulang — kita menulis fungsi yang <em>memanggil dirinya sendiri</em> — dengan <em>masukan yang lebih kecil</em> — sampai mencapai <strong>kasus dasar</strong> — yang <em>tidak</em> memerlukan rekursi lagi. Teknik ini adalah fondasi bagi banyak algoritma penting — seperti <em>divide and conquer</em> — <em>dynamic programming</em> — <em>backtracking</em> — dan <em>tree traversal</em> — yang akan dipelajari di topik-topik selanjutnya.</p>
+ <p class="lesson-text">Halaman ini membahas rekursi secara lengkap: pengertian dan konsep dasar, <strong>base case</strong> dan <strong>recursive case</strong> — dua komponen penting rekursi, cara kerja rekursi melalui <strong>call stack</strong>, contoh-contoh rekursi klasik — seperti <em>faktorial</em>, <em>Fibonacci</em>, dan <em>Tower of Hanoi</em>, jenis-jenis rekursi — seperti <em>tail recursion</em> dan <em>mutual recursion</em>, perbandingan rekursi dengan <em>iterasi</em>, penerapan rekursi dalam pemrograman, serta kesalahan-kesalahan umum. Setelah memahami bagian ini, Anda akan bisa <em>berpikir secara rekursif</em> — dan <em>mengenali</em> kapan rekursi adalah pendekatan yang tepat.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Pengertian Rekursi</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Rekursi</h3>
+ <p class="lesson-text">Secara umum — <strong>rekursi</strong> adalah <strong>proses di mana sesuatu didefinisikan dalam istilah dirinya sendiri</strong>. Dalam matematika — misalnya — <em>faktorial</em> didefinisikan secara rekursif: $n! = n \times (n-1)!$ — dengan $0! = 1$ — yaitu: faktorial dari $n$ adalah $n$ dikali faktorial dari $n-1$ — dengan $0! = 1$ sebagai <em>kasus dasar</em>. Dalam pemrograman — <strong>rekursi</strong> adalah <strong>teknik di mana sebuah fungsi memanggil dirinya sendiri</strong> — dengan <em>masukan yang lebih kecil</em> — sampai mencapai <strong>kasus dasar</strong> — yang <em>tidak</em> memerlukan pemanggilan rekursif lagi.</p>
+ <p class="lesson-text">Analogi sederhana: rekursi seperti <strong>menghitung mundur</strong> — dari 10 ke 1. Anda bisa melakukannya dengan <em>loop</em> — atau dengan <em>rekursi</em>: "jika saya di angka 1 — berhenti. Jika tidak — cetak angka sekarang — lalu hitung mundur dari angka sebelumnya." Perhatikan bahwa <em>definisi</em> "menghitung mundur" <em>merujuk</em> pada "menghitung mundur" itu sendiri — tetapi dengan <em>masukan yang lebih kecil</em> — yaitu: $n-1$ — bukan $n$. Inilah hakikat rekursi: <em>merujuk pada diri sendiri</em> — tetapi <em>bergerak menuju</em> <em>kasus dasar</em> — sehingga <em>tidak</em> <em>berulang tanpa akhir</em>.</p>
+
+ <h3 class="lesson-subheading">B. Rekursi dalam Kehidupan Sehari-hari</h3>
+ <p class="lesson-text">Rekursi bukan hanya konsep pemrograman — tetapi juga muncul dalam banyak situasi sehari-hari:</p>
+ <ul>
+  <li><strong>Boneka Rusia</strong> (<em>matryoshka</em>) — boneka yang berisi boneka yang berisi boneka — dan seterusnya. Untuk membuka boneka paling dalam — Anda membuka boneka paling luar — lalu membuka boneka berikutnya — yang <em>juga</em> berisi boneka — dan seterusnya. Ini adalah <em>rekursi</em> — karena <em>struktur</em> boneka <em>sama</em> di setiap level — hanya <em>ukurannya</em> yang berbeda.</li>
+  <li><strong>Struktur direktori</strong> — dalam sistem berkas — direktori bisa berisi <em>sub-direktori</em> — yang bisa berisi <em>sub-sub-direktori</em> — dan seterusnya. Untuk <em>mencari</em> file — Anda bisa <em>mencari</em> di direktori saat ini — lalu <em>mencari</em> di setiap sub-direktori — <em>secara rekursif</em> — sampai menemukan file — atau sampai semua direktori diperiksa. Ini adalah <em>rekursi</em> — karena <em>pencarian</em> di sub-direktori <em>sama</em> dengan <em>pencarian</em> di direktori utama.</li>
+  <li><strong>Pohon keluarga</strong> — silsilah keluarga adalah <em>struktur rekursif</em> — karena <em>orang tua</em> dari seseorang <em>juga</em> memiliki <em>orang tua</em> — yang <em>juga</em> memiliki <em>orang tua</em> — dan seterusnya — sampai <em>nenek moyang</em> yang <em>tidak</em> diketahui.</li>
+  <li><strong>Fraktal</strong> — dalam matematika dan seni — fraktal adalah <em>pola</em> yang <em>berulang</em> di <em>skala yang berbeda</em> — seperti <em>segitiga Sierpinski</em> — yang <em>terdiri</em> dari <em>tiga</em> segitiga yang <em>lebih kecil</em> — yang masing-masing <em>terdiri</em> dari <em>tiga</em> segitiga yang <em>lebih kecil</em> lagi — dan seterusnya. Ini adalah <em>rekursi</em> — karena <em>pola</em> yang <em>sama</em> <em>muncul</em> di <em>setiap</em> <em>level</em>.</li>
+  <li><strong>Resep masakan</strong> — beberapa resep <em>merujuk</em> pada <em>resep lain</em> — misalnya: "buat <em>saus béchamel</em> — lalu <em>campurkan</em> dengan <em>pasta</em> yang sudah <em>dimasak</em> — dan <em>panggang</em>". Resep <em>saus béchamel</em> sendiri <em>merujuk</em> pada <em>resep</em> <em>roux</em> — yang <em>merujuk</em> pada <em>resep</em> <em>mentega</em> <em>leleh</em>. Ini adalah <em>rekursi</em> — dalam bentuk <em>resep</em> yang <em>merujuk</em> pada <em>resep</em> <em>lain</em>.</li>
+ </ul>
+ <p class="lesson-text">Yang <strong>penting</strong> dari semua analogi ini adalah: rekursi selalu memiliki <strong>titik berhenti</strong> — <em>kasus dasar</em> — yang <em>tidak</em> <em>berulang</em> — seperti <em>boneka terkecil</em> yang <em>tidak</em> berisi boneka — atau <em>direktori</em> yang <em>tidak</em> memiliki <em>sub-direktori</em> — atau <em>nenek moyang</em> yang <em>tidak</em> diketahui. <strong>Tanpa kasus dasar</strong> — rekursi akan <em>berulang tanpa akhir</em> — yang disebut <strong>infinite recursion</strong> — dan <em>menyebabkan</em> <strong>stack overflow</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Komponen Rekursi</h2>
+
+ <h3 class="lesson-subheading">A. Base Case — Kasus Dasar</h3>
+ <p class="lesson-text"><strong>Base case</strong> — atau <strong>kasus dasar</strong> — adalah <strong>kondisi yang <em>menghentikan</em> rekursi</strong> — yaitu: <em>kondisi</em> di mana fungsi <strong>tidak</strong> memanggil dirinya sendiri lagi — tetapi <em>langsung</em> mengembalikan <em>hasil</em>. Base case adalah <strong>fondasi</strong> dari rekursi — tanpa base case — rekursi akan <em>terus-menerus</em> memanggil dirinya sendiri — sampai <em>stack</em> penuh — dan <em>menyebabkan</em> <strong>stack overflow</strong>.</p>
+ <p class="lesson-text">Dalam <em>faktorial</em> — misalnya — base case-nya adalah $0! = 1$ — yaitu: jika $n = 0$ — kembalikan 1 — <em>tanpa</em> memanggil rekursi lagi. Dalam <em>Fibonacci</em> — base case-nya adalah $F(0) = 0$ dan $F(1) = 1$ — yaitu: jika $n = 0$ — kembalikan 0; jika $n = 1$ — kembalikan 1. Dalam <em>pencarian</em> dalam <em>array</em> — base case-nya adalah <em>array kosong</em> — atau <em>indeks</em> yang <em>di luar</em> <em>batas</em> — yaitu: <em>tidak ada</em> elemen yang <em>bisa</em> dicari — kembalikan <em>tidak ditemukan</em>.</p>
+
+ <h3 class="lesson-subheading">B. Recursive Case — Kasus Rekursif</h3>
+ <p class="lesson-text"><strong>Recursive case</strong> — atau <strong>kasus rekursif</strong> — adalah <strong>kondisi di mana fungsi <em>memanggil dirinya sendiri</em></strong> — dengan <strong>masukan yang <em>lebih kecil</em></strong> — atau <em>lebih sederhana</em> — yang <strong>mendekati base case</strong>. Recursive case adalah <strong>inti</strong> dari rekursi — di sinilah <em>pemecahan masalah</em> menjadi <em>submasalah yang lebih kecil</em> terjadi.</p>
+ <p class="lesson-text">Kunci dari recursive case adalah: <strong>masukan harus <em>bergerak</em> menuju base case</strong> — yaitu: harus <em>ada</em> <em>perubahan</em> — yang <em>membuat</em> masalah <em>lebih kecil</em> — <em>atau</em> <em>lebih sederhana</em> — sehingga <em>pada akhirnya</em> mencapai base case. Jika tidak — rekursi akan <em>berulang tanpa akhir</em> — yang <em>menyebabkan</em> stack overflow. Dalam <em>faktorial</em> — recursive case-nya adalah $n! = n \times (n-1)!$ — yaitu: <em>masukan</em> $n$ <em>berkurang</em> menjadi $n-1$ — yang <em>bergerak</em> menuju $0$ — yang <em>merupakan</em> base case.</p>
+
+ <h3 class="lesson-subheading">C. Struktur Umum Fungsi Rekursif</h3>
+ <p class="lesson-text">Fungsi rekursif — secara umum — memiliki <strong>struktur</strong> berikut:</p>
+ <pre><code class="language-python">def fungsi_rekursif(masukan):
+    # 1. Base case - kondisi yang menghentikan rekursi
+    if kondisi_base(masukan):
+        return hasil_base(masukan)
+
+    # 2. Recursive case - panggil diri sendiri dengan masukan lebih kecil
+    hasil_submasalah = fungsi_rekursif(masukan_yang_lebih_kecil)
+    return kombinasi(masukan, hasil_submasalah)</code></pre>
+ <p class="lesson-text">Perhatikan bahwa setiap fungsi rekursif harus memiliki:</p>
+ <ul>
+  <li><strong>Base case</strong> — yang <em>menghentikan</em> rekursi — dan <em>mengembalikan</em> hasil <em>langsung</em>.</li>
+  <li><strong>Recursive case</strong> — yang <em>memanggil</em> fungsi <em>dengan masukan lebih kecil</em> — yang <em>bergerak</em> menuju base case.</li>
+  <li><strong>Kombinasi</strong> — cara <em>menggabungkan</em> hasil submasalah — dengan <em>masukan saat ini</em> — untuk <em>menghasilkan</em> hasil akhir.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Contoh: Faktorial</h3>
+ <p class="lesson-text">Mari kita lihat <strong>faktorial</strong> — sebagai contoh pertama — yang merupakan <em>contoh klasik</em> rekursi:</p>
+ <pre><code class="language-python">def faktorial(n):
+    """Menghitung n! secara rekursif."""
+    # Base case: 0! = 1 - atau 1! = 1
+    if n == 0 or n == 1:
+        return 1
+
+    # Recursive case: n! = n * (n-1)!
+    return n * faktorial(n - 1)
+
+# Contoh penggunaan
+print(faktorial(5))    # 120
+print(faktorial(0))    # 1
+print(faktorial(1))    # 1</code></pre>
+ <p class="lesson-text">Perhatikan komponen rekursi dalam fungsi ini:</p>
+ <ul>
+  <li><strong>Base case</strong> — yaitu: <code>if n == 0 or n == 1</code> — yang <em>mengembalikan</em> 1 — <em>tanpa</em> memanggil rekursi lagi.</li>
+  <li><strong>Recursive case</strong> — yaitu: <code>return n * faktorial(n - 1)</code> — yang <em>memanggil</em> <code>faktorial</code> <em>dengan</em> $n-1$ — yang <em>lebih kecil</em> — dan <em>bergerak</em> menuju base case.</li>
+  <li><strong>Kombinasi</strong> — yaitu: <em>mengalikan</em> $n$ dengan hasil <code>faktorial(n-1)</code>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Cara Kerja Rekursi — Call Stack</h2>
+
+ <h3 class="lesson-subheading">A. Call Stack — Stack Pemanggilan Fungsi</h3>
+ <p class="lesson-text">Untuk memahami cara kerja rekursi — kita perlu memahami <strong>call stack</strong> — yaitu: <strong>stack</strong> yang dikelola oleh runtime — untuk <em>melacak</em> <em>pemanggilan fungsi</em>. Setiap kali fungsi dipanggil — runtime <strong><em>push</em></strong> <em>stack frame</em> — yaitu: <em>blok</em> yang menyimpan informasi tentang pemanggilan — seperti <em>parameter</em> — <em>variabel lokal</em> — dan <em>alamat kembali</em> — ke <strong>call stack</strong>. Ketika fungsi selesai — runtime <strong><em>pop</em></strong> <em>stack frame</em> — dan <em>kembali</em> ke fungsi <em>pemanggil</em>.</p>
+ <p class="lesson-text">Pada fungsi rekursif — <strong>setiap pemanggilan rekursif</strong> — <em>menambah</em> <em>stack frame</em> baru — <strong>di atas</strong> stack frame <em>pemanggil</em>. Ini berarti: <em>semakin dalam</em> rekursi — <em>semakin banyak</em> stack frame — <em>semakin banyak</em> memori yang digunakan — untuk <em>call stack</em>. Jika rekursi <em>terlalu dalam</em> — <em>melebihi</em> kapasitas <em>call stack</em> — maka terjadi <strong>stack overflow</strong> — yang <em>menyebabkan</em> program <em>crash</em>.</p>
+
+ <h3 class="lesson-subheading">B. Ilustrasi Call Stack — Faktorial(4)</h3>
+ <p class="lesson-text">Mari kita lihat bagaimana <code>faktorial(4)</code> bekerja — dengan <em>melacak</em> <strong>call stack</strong>:</p>
+ <pre><code>faktorial(4)
+  → faktorial(3)
+      → faktorial(2)
+          → faktorial(1)
+              → base case: return 1
+          ← mengembalikan 1 * 1 = 2
+      ← mengembalikan 2 * 2 = 6
+  ← mengembalikan 3 * 6 = 24
+← mengembalikan 4 * 24 = 96? -- TIDAK! 4 * 24 = 96 salah
+Tunggu - faktorial(4) = 4 * faktorial(3) = 4 * 6 = 24</code></pre>
+ <p class="lesson-text">Mari kita <em>perbaiki</em> ilustrasi — dengan <em>urutan</em> yang <em>benar</em>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Langkah</th>
+     <th>Pemanggilan</th>
+     <th>Nilai $n$</th>
+     <th>Status</th>
+     <th>Hasil</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>1</td>
+     <td><code>faktorial(4)</code></td>
+     <td>4</td>
+     <td>memanggil <code>faktorial(3)</code></td>
+     <td>menunggu</td>
+    </tr>
+    <tr>
+     <td>2</td>
+     <td><code>faktorial(3)</code></td>
+     <td>3</td>
+     <td>memanggil <code>faktorial(2)</code></td>
+     <td>menunggu</td>
+    </tr>
+    <tr>
+     <td>3</td>
+     <td><code>faktorial(2)</code></td>
+     <td>2</td>
+     <td>memanggil <code>faktorial(1)</code></td>
+     <td>menunggu</td>
+    </tr>
+    <tr>
+     <td>4</td>
+     <td><code>faktorial(1)</code></td>
+     <td>1</td>
+     <td>base case — return 1</td>
+     <td>1</td>
+    </tr>
+    <tr>
+     <td>5</td>
+     <td><code>faktorial(2)</code></td>
+     <td>2</td>
+     <td>return 2 * 1</td>
+     <td>2</td>
+    </tr>
+    <tr>
+     <td>6</td>
+     <td><code>faktorial(3)</code></td>
+     <td>3</td>
+     <td>return 3 * 2</td>
+     <td>6</td>
+    </tr>
+    <tr>
+     <td>7</td>
+     <td><code>faktorial(4)</code></td>
+     <td>4</td>
+     <td>return 4 * 6</td>
+     <td>24</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>setiap pemanggilan</strong> — <em>menunggu</em> <strong>hasil dari pemanggilan yang lebih dalam</strong> — sebelum <em>mengembalikan</em> hasilnya sendiri. Ini adalah sifat <strong>recursive</strong> — yang <em>bersifat</em> <strong>LIFO</strong> — yaitu: <em>pemanggilan yang <em>terakhir</em></em> — <em>adalah</em> <em>yang</em> <strong>pertama</strong> <em>selesai</em> — sesuai dengan <em>aturan</em> <strong>stack</strong> — yang sudah dipelajari di topik <em>Stack dan Queue</em>.</p>
+
+ <h3 class="lesson-subheading">C. Ilustrasi Stack Frame</h3>
+ <p class="lesson-text">Berikut adalah ilustrasi <strong>call stack</strong> — pada saat <code>faktorial(1)</code> — <em>sebelum</em> <em>base case</em> <em>dieksekusi</em>:</p>
+ <pre><code>┌─────────────────────┐
+│  faktorial(1)       │  ← top of stack
+│  n = 1              │
+├─────────────────────┤
+│  faktorial(2)       │
+│  n = 2              │
+├─────────────────────┤
+│  faktorial(3)       │
+│  n = 3              │
+├─────────────────────┤
+│  faktorial(4)       │
+│  n = 4              │
+├─────────────────────┤
+│  main()             │  ← bottom of stack
+└─────────────────────┘</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>setiap pemanggilan</strong> — <em>menyimpan</em> <em>informasi</em> <em>sendiri</em> — yaitu: nilai $n$ — yang <em>berbeda</em> — untuk <em>setiap</em> <em>level</em> rekursi. Ketika <code>faktorial(1)</code> selesai — <em>stack frame</em>-nya <em>di-pop</em> — dan <em>kembali</em> ke <code>faktorial(2)</code> — yang <em>kemudian</em> <em>mengembalikan</em> hasilnya — dan <em>seterusnya</em>.</p>
+
+ <h3 class="lesson-subheading">D. Stack Overflow — Bahaya Rekursi Terlalu Dalam</h3>
+ <p class="lesson-text"><strong>Stack overflow</strong> terjadi ketika <strong>call stack penuh</strong> — yaitu: ketika <em>jumlah</em> <em>pemanggilan</em> rekursif — <em>melebihi</em> <em>kapasitas</em> <em>call stack</em>. Kapasitas call stack <strong>bervariasi</strong> — tergantung pada <em>bahasa pemrograman</em> — <em>sistem operasi</em> — dan <em>konfigurasi</em>. Biasanya — kapasitas call stack adalah <em>beberapa</em> <em>ribu</em> hingga <em>beberapa</em> <em>juta</em> <em>pemanggilan</em> — tergantung pada <em>ukuran</em> <em>stack frame</em> — yang <em>bergantung</em> pada <em>variabel lokal</em> — dan <em>parameter</em> — yang <em>disimpan</em>.</p>
+ <p class="lesson-text">Karena itu — rekursi yang <strong>terlalu dalam</strong> — misalnya: <code>faktorial(1000000)</code> — bisa <em>menyebabkan</em> <strong>stack overflow</strong> — dan <em>membuat</em> program <em>crash</em>. Untuk menghindari ini — ada beberapa pendekatan:</p>
+ <ul>
+  <li><strong>Gunakan iterasi</strong> — <em>bukan</em> rekursi — untuk masalah yang <em>bisa</em> diselesaikan secara iteratif. Iterasi <em>tidak</em> menggunakan call stack — sehingga <em>tidak</em> ada risiko stack overflow.</li>
+  <li><strong>Gunakan tail recursion</strong> — yaitu: rekursi di mana <em>pemanggilan rekursif</em> adalah <em>operasi terakhir</em> — yang <em>bisa</em> <em>dioptimalkan</em> oleh <em>compiler</em> — menjadi <em>iterasi</em> — yang <em>tidak</em> menambah <em>stack frame</em>. Ini akan dibahas lebih lanjut di bagian <em>Jenis-Jenis Rekursi</em>.</li>
+  <li><strong>Batasi kedalaman rekursi</strong> — dengan <em>memeriksa</em> kedalaman rekursi — dan <em>menggunakan</em> <em>iterasi</em> — ketika kedalaman <em>melebihi</em> <em>batas</em> tertentu.</li>
+  <li><strong>Perbesar kapasitas stack</strong> — jika <em>memungkinkan</em> — dan <em>diperlukan</em>. Namun — ini <em>tidak</em> <em>portabel</em> — dan <em>tidak</em> <em>dianjurkan</em> — untuk <em>kode</em> <em>umum</em>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Contoh-Contoh Rekursi Klasik</h2>
+
+ <h3 class="lesson-subheading">A. Faktorial</h3>
+ <p class="lesson-text"><strong>Faktorial</strong> — $n!$ — adalah <em>contoh</em> <em>paling</em> <em>sederhana</em> — dan <em>paling</em> <em>klasik</em> — dari rekursi. Definisi rekursif:</p>
+ <ul>
+  <li><strong>Base case</strong>: $0! = 1$ — atau $1! = 1$.</li>
+  <li><strong>Recursive case</strong>: $n! = n \times (n-1)!$ — untuk $n > 1$.</li>
+ </ul>
+ <pre><code class="language-python">def faktorial(n):
+    """Menghitung n! secara rekursif - O(n)."""
+    if n &lt;= 1:
+        return 1
+    return n * faktorial(n - 1)</code></pre>
+ <p class="lesson-text"><strong>Kompleksitas</strong>: $O(n)$ — karena <em>jumlah</em> <em>pemanggilan</em> rekursif adalah $n$ — dan <em>setiap</em> <em>pemanggilan</em> melakukan <em>operasi</em> <em>konstan</em>. <strong>Ruang</strong>: $O(n)$ — karena <em>call stack</em> <em>menyimpan</em> $n$ <em>stack frame</em>.</p>
+
+ <h3 class="lesson-subheading">B. Fibonacci</h3>
+ <p class="lesson-text"><strong>Fibonacci</strong> — yaitu: <em>barisan</em> <em>bilangan</em> — yang <em>setiap</em> <em>sukunya</em> adalah <em>jumlah</em> <em>dua</em> <em>suku</em> <em>sebelumnya</em> — $F(0) = 0$, $F(1) = 1$, $F(n) = F(n-1) + F(n-2)$ — adalah <em>contoh</em> <em>klasik</em> <em>lainnya</em> — yang <em>menunjukkan</em> <em>kelemahan</em> <em>rekursi</em> <em>naif</em>:</p>
+ <pre><code class="language-python">def fibonacci_naif(n):
+    """Fibonacci rekursif naif - O(2^n) - TIDAK EFISIEN."""
+    if n &lt;= 1:
+        return n
+    return fibonacci_naif(n - 1) + fibonacci_naif(n - 2)</code></pre>
+ <p class="lesson-text">Masalah dengan implementasi <strong>naif</strong> ini adalah: <strong>komputasi berulang</strong> — yaitu: <em>nilai</em> <em>yang</em> <em>sama</em> — <em>dihitung</em> <em>berkali-kali</em>. Misalnya — untuk <code>fibonacci_naif(5)</code> — <em>nilai</em> $F(3)$ <em>dihitung</em> <em>dua</em> <em>kali</em> — <em>nilai</em> $F(2)$ <em>dihitung</em> <em>tiga</em> <em>kali</em> — dan <em>seterusnya</em>. Akibatnya — kompleksitasnya adalah <strong>$O(2^n)$</strong> — yang <em>sangat</em> <em>tidak</em> <em>efisien</em> — untuk $n$ yang <em>cukup</em> <em>besar</em>.</p>
+ <p class="lesson-text">Solusinya adalah <strong>memoization</strong> — yaitu: <em>menyimpan</em> <em>hasil</em> <em>yang</em> <em>sudah</em> <em>dihitung</em> — dalam <em>hash table</em> — atau <em>array</em> — untuk <em>menghindari</em> <em>komputasi</em> <em>ulang</em>. Ini adalah <em>dasar</em> dari <em>dynamic programming</em>:</p>
+ <pre><code class="language-python">def fibonacci_memo(n, memo=None):
+    """Fibonacci rekursif dengan memoization - O(n)."""
+    if memo is None:
+        memo = {}
+    if n in memo:
+        return memo[n]
+    if n &lt;= 1:
+        return n
+    memo[n] = fibonacci_memo(n - 1, memo) + fibonacci_memo(n - 2, memo)
+    return memo[n]</code></pre>
+ <p class="lesson-text">Dengan <strong>memoization</strong> — kompleksitasnya menjadi $O(n)$ — karena <em>setiap</em> <em>nilai</em> — <em>hanya</em> <em>dihitung</em> <em>sekali</em>. Ini menunjukkan bahwa <strong>rekursi</strong> — <em>dengan</em> <em>teknik</em> <em>yang</em> <em>tepat</em> — <em>bisa</em> <em>sangat</em> <em>efisien</em> — <em>bukan</em> <em>hanya</em> <em>sederhana</em>.</p>
+
+ <h3 class="lesson-subheading">C. Tower of Hanoi</h3>
+ <p class="lesson-text"><strong>Tower of Hanoi</strong> — yaitu: <em>permainan</em> <em>klasik</em> — yang <em>melibatkan</em> <em>tiga</em> <em>tiang</em> — dan <em>sejumlah</em> <em>cakram</em> — yang <em>berbeda</em> <em>ukuran</em> — yang <em>harus</em> <em>dipindahkan</em> dari <em>tiang</em> <em>pertama</em> ke <em>tiang</em> <em>ketiga</em> — <em>dengan</em> <em>aturan</em>: <em>hanya</em> <em>satu</em> <em>cakram</em> <em>yang</em> <em>bisa</em> <em>dipindahkan</em> <em>setiap</em> <em>langkah</em> — <em>dan</em> <em>cakram</em> <em>yang</em> <em>lebih</em> <em>besar</em> <em>tidak</em> <em>boleh</em> <em>diletakkan</em> <em>di</em> <em>atas</em> <em>cakram</em> <em>yang</em> <em>lebih</em> <em>kecil</em> — adalah <em>contoh</em> <em>sempurna</em> <em>rekursi</em>:</p>
+ <pre><code class="language-python">def tower_of_hanoi(n, asal, tujuan, bantu):
+    """Menyelesaikan Tower of Hanoi dengan n cakram - O(2^n)."""
+    if n == 1:
+        # Base case: satu cakram - pindahkan langsung
+        print(f"Pindahkan cakram 1 dari {asal} ke {tujuan}")
+        return
+
+    # Recursive case:
+    # 1. Pindahkan n-1 cakram dari asal ke bantu
+    tower_of_hanoi(n - 1, asal, bantu, tujuan)
+    # 2. Pindahkan cakram terbesar (n) dari asal ke tujuan
+    print(f"Pindahkan cakram {n} dari {asal} ke {tujuan}")
+    # 3. Pindahkan n-1 cakram dari bantu ke tujuan
+    tower_of_hanoi(n - 1, bantu, tujuan, asal)
+
+# Contoh untuk 3 cakram
+tower_of_hanoi(3, 'A', 'C', 'B')</code></pre>
+ <p class="lesson-text">Kompleksitas Tower of Hanoi adalah <strong>$O(2^n)$</strong> — yaitu: <em>jumlah</em> <em>langkah</em> <em>minimal</em> adalah $2^n - 1$. Ini adalah <strong>batas bawah</strong> — <em>tidak</em> <em>ada</em> <em>algoritma</em> <em>yang</em> <em>bisa</em> <em>menyelesaikan</em> Tower of Hanoi — <em>dengan</em> <em>lebih</em> <em>sedikit</em> <em>langkah</em>. Untuk $n = 20$ — <em>jumlah</em> <em>langkah</em> adalah <em>sekitar</em> <em>satu</em> <em>juta</em> — <em>untuk</em> $n = 64$ — <em>jumlah</em> <em>langkah</em> adalah <em>sekitar</em> $1{,}8 \times 10^{19}$ — <em>yang</em> <em>jauh</em> <em>lebih</em> <em>lama</em> <em>dari</em> <em>usia</em> <em>alam</em> <em>semesta</em> — <em>bahkan</em> <em>jika</em> <em>setiap</em> <em>langkah</em> <em>hanya</em> <em>memerlukan</em> <em>satu</em> <em>detik</em>.</p>
+
+ <h3 class="lesson-subheading">D. Mencari Nilai Maksimum dalam Array</h3>
+ <p class="lesson-text">Rekursi juga bisa digunakan untuk <strong>mencari nilai maksimum</strong> dalam <em>array</em> — <em>meskipun</em> <em>iterasi</em> <em>lebih</em> <em>sederhana</em>:</p>
+ <pre><code class="language-python">def cari_maksimum(arr, n=None):
+    """Mencari nilai maksimum secara rekursif - O(n)."""
+    if n is None:
+        n = len(arr)
+
+    # Base case: array kosong
+    if n == 0:
+        return None
+
+    # Base case: satu elemen
+    if n == 1:
+        return arr[0]
+
+    # Recursive case: maksimum dari n elemen adalah
+    # maksimum antara elemen terakhir dan maksimum n-1 elemen pertama
+    maks_sisa = cari_maksimum(arr, n - 1)
+    return arr[n - 1] if arr[n - 1] > maks_sisa else maks_sisa
+
+# Contoh
+print(cari_maksimum([3, 7, 2, 9, 1, 8]))   # 9</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>rekursi</strong> <em>di</em> <em>sini</em> <em>memecah</em> <em>masalah</em> menjadi <em>dua</em> <em>bagian</em>: <em>elemen</em> <em>terakhir</em> — dan <em>maksimum</em> <em>dari</em> <em>sisa</em> <em>elemen</em>. Ini adalah <strong>pola rekursif</strong> yang <em>umum</em> — yaitu: <em>menyelesaikan</em> <em>masalah</em> <em>untuk</em> <em>n</em> <em>elemen</em> — <em>dengan</em> <em>menggunakan</em> <em>solusi</em> <em>untuk</em> <em>n-1</em> <em>elemen</em> — yang <em>sudah</em> <em>dihitung</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Jenis-Jenis Rekursi</h2>
+
+ <h3 class="lesson-subheading">A. Tail Recursion</h3>
+ <p class="lesson-text"><strong>Tail recursion</strong> adalah <strong>bentuk rekursi</strong> di mana <strong>pemanggilan rekursif adalah <em>operasi terakhir</em></strong> — dalam fungsi — yaitu: <em>tidak ada</em> <em>operasi</em> <em>yang</em> <em>dilakukan</em> <em>setelah</em> <em>pemanggilan</em> <em>rekursif</em> — yang <em>mengembalikan</em> <em>hasilnya</em>.</p>
+ <p class="lesson-text">Contoh <strong>tail recursion</strong>:</p>
+ <pre><code class="language-python">def faktorial_tail(n, akumulator=1):
+    """Faktorial dengan tail recursion."""
+    if n &lt;= 1:
+        return akumulator
+    return faktorial_tail(n - 1, n * akumulator)</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <code>faktorial_tail(n - 1, n * akumulator)</code> adalah <strong>operasi terakhir</strong> — <em>tidak</em> <em>ada</em> <em>perkalian</em> <em>lain</em> — yang <em>dilakukan</em> <em>setelah</em> <em>pemanggilan</em> <em>rekursif</em> — seperti pada <code>n * faktorial(n - 1)</code> — yang <em>bukan</em> tail recursion. Pada tail recursion — <em>hasil</em> <em>dari</em> <em>pemanggilan</em> <em>rekursif</em> <em>langsung</em> <em>dikembalikan</em> — <em>tanpa</em> <em>diproses</em> <em>lebih</em> <em>lanjut</em>.</p>
+ <p class="lesson-text"><strong>Keunggulan</strong> tail recursion adalah: <em>banyak</em> <em>compiler</em> — <em>bahasa</em> <em>pemrograman</em> <em>fungsional</em> — seperti <em>Haskell</em> — <em>Scheme</em> — <em>dan</em> <em>beberapa</em> <em>bahasa</em> <em>lain</em> — <em>melakukan</em> <strong>tail call optimization</strong> — yaitu: <em>mengubah</em> <em>tail recursion</em> <em>menjadi</em> <em>iterasi</em> — <em>secara</em> <em>otomatis</em> — <em>di</em> <em>belakang</em> <em>layar</em> — <em>sehingga</em> <em>tidak</em> <em>menambah</em> <em>stack frame</em>. Akibatnya: <em>tail recursion</em> — <em>yang</em> <em>dioptimalkan</em> — <em>tidak</em> <em>menyebabkan</em> <em>stack overflow</em> — <em>bahkan</em> <em>untuk</em> <em>kedalaman</em> <em>yang</em> <em>sangat</em> <em>besar</em>. Namun — <em>tidak</em> <em>semua</em> <em>bahasa</em> — <em>melakukan</em> <em>optimasi</em> <em>ini</em> — <em>Python</em> — <em>misalnya</em> — <em>tidak</em> <em>melakukan</em> <em>tail call optimization</em>.</p>
+
+ <h3 class="lesson-subheading">B. Head Recursion</h3>
+ <p class="lesson-text"><strong>Head recursion</strong> adalah <strong>bentuk rekursi</strong> di mana <strong>pemanggilan rekursif adalah <em>operasi <em>pertama</em></em></strong> — dalam fungsi — yaitu: <em>sebelum</em> <em>operasi</em> <em>lain</em> — <em>yang</em> <em>dilakukan</em>. Ini adalah <em>kebalikan</em> dari tail recursion.</p>
+ <pre><code class="language-python">def faktorial_head(n):
+    """Faktorial dengan head recursion."""
+    if n &lt;= 1:
+        return 1
+    # Pemanggilan rekursif adalah operasi pertama
+    hasil = faktorial_head(n - 1)
+    # Baru kemudian operasi lain
+    return n * hasil</code></pre>
+ <p class="lesson-text">Perhatikan bahwa pada <strong>head recursion</strong> — <em>operasi</em> <em>perkalian</em> <em>dilakukan</em> <em>setelah</em> <em>pemanggilan</em> <em>rekursif</em> <em>selesai</em> — <em>yang</em> <em>berarti</em> <em>hasil</em> <em>pemanggilan</em> <em>rekursif</em> <em>harus</em> <em>disimpan</em> — <em>dan</em> <em>baru</em> <em>kemudian</em> <em>dikalikan</em> <em>dengan</em> $n$. Ini <em>berbeda</em> <em>dengan</em> <em>tail recursion</em> — <em>di</em> <em>mana</em> <em>hasil</em> <em>pemanggilan</em> <em>rekursif</em> <em>langsung</em> <em>dikembalikan</em> — <em>tanpa</em> <em>diproses</em> <em>lebih</em> <em>lanjut</em>.</p>
+ <p class="lesson-text">Head recursion <strong>tidak bisa</strong> <em>dioptimalkan</em> <em>secara</em> <em>otomatis</em> — <em>karena</em> <em>hasil</em> <em>pemanggilan</em> <em>rekursif</em> <em>masih</em> <em>diperlukan</em> — <em>untuk</em> <em>operasi</em> <em>selanjutnya</em>. Akibatnya — head recursion <strong>selalu</strong> <em>menambah</em> <em>stack frame</em> — <em>dan</em> <em>bisa</em> <em>menyebabkan</em> <em>stack overflow</em> — <em>jika</em> <em>terlalu</em> <em>dalam</em>.</p>
+
+ <h3 class="lesson-subheading">C. Direct Recursion</h3>
+ <p class="lesson-text"><strong>Direct recursion</strong> adalah <strong>bentuk rekursi</strong> di mana fungsi <strong>memanggil dirinya sendiri</strong> — <em>secara</em> <em>langsung</em> — <em>dalam</em> <em>badan</em> <em>fungsinya</em>. Ini adalah <em>bentuk</em> <em>rekursi</em> <em>yang</em> <em>paling</em> <em>umum</em> — <em>yang</em> <em>sudah</em> <em>kita</em> <em>lihat</em> <em>pada</em> <em>contoh-contoh</em> <em>sebelumnya</em> — <em>seperti</em> <em>faktorial</em> — <em>Fibonacci</em> — <em>dan</em> <em>Tower</em> <em>of</em> <em>Hanoi</em>.</p>
+ <pre><code class="language-python">def fungsi_direct(n):
+    if n &lt;= 1:
+        return 1
+    return n * fungsi_direct(n - 1)    # memanggil diri sendiri langsung</code></pre>
+
+ <h3 class="lesson-subheading">D. Indirect Recursion</h3>
+ <p class="lesson-text"><strong>Indirect recursion</strong> — atau <strong>mutual recursion</strong> — adalah <strong>bentuk rekursi</strong> di mana <strong>fungsi A memanggil fungsi B</strong> — <strong>yang kemudian memanggil fungsi A</strong> — <em>secara</em> <em>tidak</em> <em>langsung</em>. Ini adalah <em>bentuk</em> <em>rekursi</em> <em>yang</em> <em>lebih</em> <em>kompleks</em> — <em>tetapi</em> <em>berguna</em> <em>untuk</em> <em>beberapa</em> <em>masalah</em>.</p>
+ <pre><code class="language-python">def fungsi_a(n):
+    """Fungsi A - memanggil fungsi B."""
+    if n &lt;= 0:
+        return 0
+    return n + fungsi_b(n - 1)
+
+def fungsi_b(n):
+    """Fungsi B - memanggil fungsi A."""
+    if n &lt;= 0:
+        return 0
+    return fungsi_a(n - 1)</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>fungsi A</strong> memanggil <strong>fungsi B</strong> — dan <strong>fungsi B</strong> memanggil <strong>fungsi A</strong>. Ini adalah <em>rekursi</em> <em>tidak</em> <em>langsung</em> — <em>karena</em> <em>fungsi A</em> <em>tidak</em> <em>memanggil</em> <em>dirinya</em> <em>sendiri</em> — <em>tetapi</em> <em>memanggil</em> <em>fungsi B</em> — <em>yang</em> <em>kemudian</em> <em>memanggil</em> <em>fungsi A</em>.</p>
+ <p class="lesson-text">Contoh klasik <strong>indirect recursion</strong> adalah <strong>menentukan apakah sebuah bilangan genap atau ganjil</strong> — <em>tanpa</em> <em>menggunakan</em> <em>operasi</em> <em>modulo</em> — <em>yaitu</em>: bilangan $n$ <em>genap</em> <em>jika</em> $n-1$ <em>ganjil</em> — <em>dan</em> $n$ <em>ganjil</em> <em>jika</em> $n-1$ <em>genap</em>:</p>
+ <pre><code class="language-python">def is_even(n):
+    if n == 0:
+        return True
+    return is_odd(n - 1)
+
+def is_odd(n):
+    if n == 0:
+        return False
+    return is_even(n - 1)</code></pre>
+
+ <h3 class="lesson-subheading">E. Tabel Ringkasan Jenis Rekursi</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis</th>
+     <th>Ciri</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Tail Recursion</strong></td>
+     <td>Pemanggilan rekursif adalah operasi terakhir</td>
+     <td><code>return faktorial_tail(n - 1, n * acc)</code></td>
+    </tr>
+    <tr>
+     <td><strong>Head Recursion</strong></td>
+     <td>Pemanggilan rekursif adalah operasi pertama</td>
+     <td><code>hasil = faktorial_head(n - 1)</code></td>
+    </tr>
+    <tr>
+     <td><strong>Direct Recursion</strong></td>
+     <td>Fungsi memanggil dirinya sendiri langsung</td>
+     <td><code>n * faktorial(n - 1)</code></td>
+    </tr>
+    <tr>
+     <td><strong>Indirect (Mutual) Recursion</strong></td>
+     <td>Fungsi A memanggil B — B memanggil A</td>
+     <td><code>is_even</code> ↔ <code>is_odd</code></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Rekursi vs Iterasi</h2>
+
+ <h3 class="lesson-subheading">A. Perbandingan Dasar</h3>
+ <p class="lesson-text">Rekursi dan iterasi — yaitu: <em>loop</em> — adalah <strong>dua pendekatan</strong> — yang <em>sama-sama</em> <em>digunakan</em> — untuk <em>mengulang</em> <em>operasi</em> — <em>dan</em> <em>keduanya</em> <em>memiliki</em> <em>kelebihan</em> — <em>dan</em> <em>kekurangan</em> <em>masing-masing</em>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Rekursi</th>
+     <th>Iterasi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Definisi</strong></td>
+     <td>Fungsi memanggil dirinya sendiri</td>
+     <td>Loop — <code>for</code> / <code>while</code></td>
+    </tr>
+    <tr>
+     <td><strong>Memori</strong></td>
+     <td>Menggunakan call stack — <em>lebih banyak</em> memori</td>
+     <td>Minimal — hanya variabel loop</td>
+    </tr>
+    <tr>
+     <td><strong>Kecepatan</strong></td>
+     <td>Lebih lambat — karena overhead pemanggilan fungsi</td>
+     <td>Lebih cepat — karena tidak ada overhead</td>
+    </tr>
+    <tr>
+     <td><strong>Keterbacaan</strong></td>
+     <td>Lebih elegan — untuk masalah yang bersifat rekursif</td>
+     <td>Lebih sederhana — untuk masalah yang bersifat iteratif</td>
+    </tr>
+    <tr>
+     <td><strong>Risiko</strong></td>
+     <td>Stack overflow — jika terlalu dalam</td>
+     <td>Tidak ada stack overflow</td>
+    </tr>
+    <tr>
+     <td><strong>Kapan dipilih</strong></td>
+     <td>Untuk masalah yang <em>alami</em> rekursif — seperti tree traversal — divide and conquer — backtracking</td>
+     <td>Untuk masalah yang <em>alami</em> iteratif — seperti loop sederhana — array traversal</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Contoh Perbandingan: Faktorial</h3>
+ <p class="lesson-text">Berikut adalah <strong>dua implementasi</strong> — <em>faktorial</em> — <em>yang</em> <em>sama</em> — <em>tetapi</em> <em>dengan</em> <em>pendekatan</em> <em>yang</em> <em>berbeda</em>:</p>
+ <pre><code class="language-python"># Versi rekursif - O(n) waktu, O(n) ruang
+def faktorial_rekursif(n):
+    if n &lt;= 1:
+        return 1
+    return n * faktorial_rekursif(n - 1)
+
+# Versi iteratif - O(n) waktu, O(1) ruang
+def faktorial_iteratif(n):
+    hasil = 1
+    for i in range(2, n + 1):
+        hasil *= i
+    return hasil</code></pre>
+ <p class="lesson-text">Perhatikan bahwa kedua <strong>versi</strong> — <em>sama-sama</em> $O(n)$ <em>waktu</em> — <em>tetapi</em> <em>berbeda</em> <em>dalam</em> <em>ruang</em>: versi rekursif menggunakan $O(n)$ <em>ruang</em> — <em>karena</em> <em>call</em> <em>stack</em> — <em>sedangkan</em> <em>versi</em> <em>iteratif</em> <em>menggunakan</em> $O(1)$ <em>ruang</em> — <em>hanya</em> <em>variabel</em> <em>hasil</em> — <em>dan</em> <em>indeks</em> <em>loop</em>. Untuk <em>n</em> yang <em>besar</em> — versi iteratif <strong>lebih efisien</strong> — <em>dalam</em> <em>hal</em> <em>ruang</em> — <em>dan</em> <em>lebih</em> <em>cepat</em> — <em>karena</em> <em>tidak</em> <em>ada</em> <em>overhead</em> <em>pemanggilan</em> <em>fungsi</em>.</p>
+
+ <h3 class="lesson-subheading">C. Kapan Rekursi Lebih Tepat?</h3>
+ <p class="lesson-text">Meskipun iterasi <em>lebih efisien</em> — dalam <em>hal</em> <em>memori</em> <em>dan</em> <em>kecepatan</em> — <strong>rekursi</strong> <em>lebih</em> <em>tepat</em> — <em>untuk</em> <em>beberapa</em> <em>kasus</em>:</p>
+ <ul>
+  <li><strong>Tree traversal</strong> — yaitu: <em>menelusuri</em> <em>pohon</em> — <em>seperti</em> <em>BST</em> — <em>yang</em> <em>akan</em> <em>dibahas</em> <em>di</em> <em>topik</em> <em>Binary</em> <em>Search</em> <em>Tree</em>. Rekursi <em>sangat</em> <em>alami</em> — <em>karena</em> <em>pohon</em> <em>adalah</em> <em>struktur</em> <em>rekursif</em> — <em>yaitu</em>: <em>subtree</em> <em>adalah</em> <em>pohon</em> <em>juga</em>.</li>
+  <li><strong>Divide and conquer</strong> — yaitu: <em>paradigma</em> <em>algoritma</em> — <em>yang</em> <em>memecah</em> <em>masalah</em> <em>menjadi</em> <em>submasalah</em> <em>yang</em> <em>lebih</em> <em>kecil</em> — <em>seperti</em> <em>merge</em> <em>sort</em> — <em>quick</em> <em>sort</em> — <em>dan</em> <em>binary</em> <em>search</em>. Rekursi <em>adalah</em> <em>implementasi</em> <em>alami</em> <em>dari</em> <em>paradigma</em> <em>ini</em>.</li>
+  <li><strong>Backtracking</strong> — yaitu: <em>teknik</em> <em>pencarian</em> <em>solusi</em> — <em>yang</em> <em>mencoba</em> <em>berbagai</em> <em>kemungkinan</em> — <em>dan</em> <em>kembali</em> <em>ke</em> <em>langkah</em> <em>sebelumnya</em> — <em>ketika</em> <em>mencapai</em> <em>jalan</em> <em>buntu</em> — <em>seperti</em> <em>N-Queens</em> — <em>Sudoku</em> — <em>dan</em> <em>maze</em> <em>solving</em>. Rekursi <em>adalah</em> <em>cara</em> <em>alami</em> <em>untuk</em> <em>mengimplementasikan</em> <em>backtracking</em>.</li>
+  <li><strong>Dynamic programming rekursif</strong> — yaitu: <em>dynamic</em> <em>programming</em> <em>dengan</em> <em>memoization</em> — <em>yang</em> <em>menggunakan</em> <em>rekursi</em> — <em>dengan</em> <em>menyimpan</em> <em>hasil</em> <em>submasalah</em> — <em>dalam</em> <em>hash</em> <em>table</em> — <em>atau</em> <em>array</em>. Ini <em>lebih</em> <em>mudah</em> <em>dipahami</em> — <em>daripada</em> <em>versi</em> <em>iteratif</em> — <em>yang</em> <em>menggunakan</em> <em>tabel</em> <em>2D</em>.</li>
+  <li><strong>Permasalahan matematis yang bersifat rekursif</strong> — <em>seperti</em> <em>faktorial</em> — <em>Fibonacci</em> — <em>dan</em> <em>Tower</em> <em>of</em> <em>Hanoi</em> — <em>yang</em> <em>definisi</em> <em>matematisnya</em> <em>bersifat</em> <em>rekursif</em>. Rekursi <em>membuat</em> <em>kode</em> <em>lebih</em> <em>mudah</em> <em>dibaca</em> — <em>dan</em> <em>lebih</em> <em>sesuai</em> <em>dengan</em> <em>definisi</em> <em>matematisnya</em>.</li>
+  <li><strong>Struktur data rekursif</strong> — <em>seperti</em> <em>tree</em> — <em>linked</em> <em>list</em> — <em>dan</em> <em>graph</em> — <em>yang</em> <em>secara</em> <em>alami</em> <em>bersifat</em> <em>rekursif</em> — <em>yaitu</em>: <em>substruktur</em> <em>adalah</em> <em>struktur</em> <em>yang</em> <em>sama</em> — <em>dengan</em> <em>ukuran</em> <em>lebih</em> <em>kecil</em>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Kapan Iterasi Lebih Tepat?</h3>
+ <p class="lesson-text">Sebaliknya — <strong>iterasi</strong> <em>lebih</em> <em>tepat</em> — <em>untuk</em> <em>kasus-kasus</em> <em>berikut</em>:</p>
+ <ul>
+  <li><strong>Loop sederhana</strong> — <em>seperti</em> <em>menghitung</em> <em>jumlah</em> <em>elemen</em> — <em>atau</em> <em>mencetak</em> <em>angka</em> <em>1</em> <em>sampai</em> <em>10</em> — <em>yang</em> <em>tidak</em> <em>memiliki</em> <em>struktur</em> <em>rekursif</em>. Iterasi <em>lebih</em> <em>sederhana</em> — <em>dan</em> <em>lebih</em> <em>efisien</em>.</li>
+  <li><strong>Traversal array</strong> — <em>seperti</em> <em>mencari</em> <em>nilai</em> <em>dalam</em> <em>array</em> — <em>menghitung</em> <em>rata-rata</em> — <em>dan</em> <em>mengurutkan</em> <em>array</em>. Iterasi <em>lebih</em> <em>efisien</em> — <em>dalam</em> <em>hal</em> <em>memori</em> — <em>dan</em> <em>kecepatan</em>.</li>
+  <li><strong>Rekursi yang <em>terlalu</em> <em>dalam</em></strong> — <em>yang</em> <em>bisa</em> <em>menyebabkan</em> <em>stack</em> <em>overflow</em>. Untuk <em>kasus</em> <em>seperti</em> <em>ini</em> — <em>iterasi</em> <em>lebih</em> <em>aman</em>.</li>
+  <li><strong>Rekursi yang <em>tidak</em> <em>perlu</em></strong> — <em>seperti</em> <em>menghitung</em> <em>faktorial</em> — <em>yang</em> <em>bisa</em> <em>dilakukan</em> <em>dengan</em> <em>loop</em> <em>sederhana</em>. Iterasi <em>lebih</em> <em>efisien</em> — <em>dan</em> <em>lebih</em> <em>mudah</em> <em>dipahami</em> <em>oleh</em> <em>pemula</em>.</li>
+  <li><strong>Kinerja <em>yang</em> <em>kritis</em></strong> — <em>yaitu</em>: <em>ketika</em> <em>kecepatan</em> <em>sangat</em> <em>penting</em> — <em>dan</em> <em>overhead</em> <em>pemanggilan</em> <em>fungsi</em> <em>tidak</em> <em>bisa</em> <em>ditoleransi</em>. Iterasi <em>lebih</em> <em>cepat</em> — <em>karena</em> <em>tidak</em> <em>ada</em> <em>overhead</em> <em>pemanggilan</em> <em>fungsi</em>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">E. Mengubah Rekursi menjadi Iterasi</h3>
+ <p class="lesson-text">Banyak fungsi rekursif <strong>bisa diubah</strong> menjadi <em>versi</em> <em>iteratif</em> — <em>dengan</em> <em>menggunakan</em> <strong>stack</strong> — <em>secara</em> <em>eksplisit</em> — <em>untuk</em> <em>menyimpan</em> <em>state</em> — <em>yang</em> <em>sebelumnya</em> <em>disimpan</em> <em>oleh</em> <em>call</em> <em>stack</em>. Misalnya — <em>traversal</em> <em>tree</em> <em>inorder</em> — <em>yang</em> <em>secara</em> <em>alami</em> <em>rekursif</em> — <em>bisa</em> <em>diimplementasikan</em> <em>secara</em> <em>iteratif</em> — <em>dengan</em> <em>menggunakan</em> <em>stack</em> <em>eksplisit</em>:</p>
+ <pre><code class="language-python"># Versi rekursif
+def inorder_rekursif(node):
+    if node:
+        inorder_rekursif(node.left)
+        print(node.data)
+        inorder_rekursif(node.right)
+
+# Versi iteratif dengan stack eksplisit
+def inorder_iteratif(root):
+    stack = []
+    current = root
+    while current or stack:
+        while current:
+            stack.append(current)
+            current = current.left
+        current = stack.pop()
+        print(current.data)
+        current = current.right</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <strong>versi iteratif</strong> <em>lebih</em> <em>kompleks</em> — <em>tetapi</em> <em>lebih</em> <em>efisien</em> — <em>dalam</em> <em>hal</em> <em>memori</em> — <em>karena</em> <em>stack</em> <em>eksplisit</em> <em>bisa</em> <em>dibatasi</em> — <em>dan</em> <em>tidak</em> <em>ada</em> <em>overhead</em> <em>pemanggilan</em> <em>fungsi</em>. Namun — <em>versi</em> <em>rekursif</em> <em>lebih</em> <em>mudah</em> <em>dibaca</em> — <em>dan</em> <em>lebih</em> <em>sesuai</em> <em>dengan</em> <em>sifat</em> <em>alami</em> <em>tree</em> — <em>yang</em> <em>bersifat</em> <em>rekursif</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Penerapan Rekursi dalam Pemrograman</h2>
+
+ <h3 class="lesson-subheading">A. Tree Traversal</h3>
+ <p class="lesson-text">Rekursi adalah cara <strong>paling alami</strong> — <em>untuk</em> <em>menelusuri</em> <em>pohon</em> — <em>seperti</em> <em>BST</em> — <em>karena</em> <em>pohon</em> <em>adalah</em> <em>struktur</em> <em>rekursif</em> — <em>yaitu</em>: <em>subtree</em> <em>adalah</em> <em>pohon</em> <em>juga</em>. Tiga metode traversal — <em>inorder</em> — <em>preorder</em> — <em>postorder</em> — semuanya <em>bisa</em> <em>diimplementasikan</em> <em>dengan</em> <em>rekursi</em> — <em>yang</em> <em>sangat</em> <em>sederhana</em> — <em>dan</em> <em>elegan</em>. Traversal tree <em>ini</em> <em>akan</em> <em>dibahas</em> <em>lebih</em> <em>detail</em> <em>di</em> <em>topik</em> <em>Binary</em> <em>Search</em> <em>Tree</em>.</p>
+
+ <h3 class="lesson-subheading">B. Divide and Conquer</h3>
+ <p class="lesson-text"><strong>Divide and conquer</strong> adalah <strong>paradigma algoritma</strong> — <em>yang</em> <em>memecah</em> <em>masalah</em> <em>menjadi</em> <em>submasalah</em> <em>yang</em> <em>lebih</em> <em>kecil</em> — <em>menyelesaikan</em> <em>masing-masing</em> <em>submasalah</em> <em>secara</em> <em>rekursif</em> — <em>dan</em> <em>menggabungkan</em> <em>hasilnya</em>. Contoh: <em>merge</em> <em>sort</em> — <em>quick</em> <em>sort</em> — <em>binary</em> <em>search</em> — <em>dan</em> <em>matrix</em> <em>multiplication</em> <em>Strassen</em>. Rekursi <em>adalah</em> <em>implementasi</em> <em>alami</em> <em>dari</em> <em>paradigma</em> <em>ini</em>. <em>Divide</em> <em>and</em> <em>conquer</em> <em>akan</em> <em>dibahas</em> <em>lebih</em> <em>detail</em> <em>di</em> <em>topik</em> <em>Divide</em> <em>and</em> <em>Conquer</em>.</p>
+
+ <h3 class="lesson-subheading">C. Backtracking</h3>
+ <p class="lesson-text"><strong>Backtracking</strong> adalah <strong>teknik pencarian solusi</strong> — <em>yang</em> <em>mencoba</em> <em>berbagai</em> <em>kemungkinan</em> — <em>dan</em> <em>kembali</em> <em>ke</em> <em>langkah</em> <em>sebelumnya</em> — <em>ketika</em> <em>mencapai</em> <em>jalan</em> <em>buntu</em>. Rekursi <em>adalah</em> <em>cara</em> <em>alami</em> <em>untuk</em> <em>mengimplementasikan</em> <em>backtracking</em> — <em>karena</em> <em>setiap</em> <em>langkah</em> <em>rekursif</em> — <em>secara</em> <em>otomatis</em> — <em>"kembali"</em> — <em>ke</em> <em>langkah</em> <em>sebelumnya</em> — <em>ketika</em> <em>pemanggilan</em> <em>rekursif</em> <em>selesai</em>. Contoh: <em>N-Queens</em> — <em>Sudoku</em> <em>solver</em> — <em>maze</em> <em>solving</em> — <em>dan</em> <em>permutation</em> <em>generation</em>.</p>
+
+ <h3 class="lesson-subheading">D. Dynamic Programming Rekursif</h3>
+ <p class="lesson-text"><strong>Dynamic programming</strong> — <em>dengan</em> <em>memoization</em> — <em>menggunakan</em> <em>rekursi</em> — <em>dengan</em> <em>menyimpan</em> <em>hasil</em> <em>submasalah</em> — <em>yang</em> <em>sudah</em> <em>pernah</em> <em>dihitung</em>. Ini <em>adalah</em> <em>pendekatan</em> <em>top-down</em> — <em>yang</em> <em>mulai</em> <em>dari</em> <em>masalah</em> <em>besar</em> — <em>dan</em> <em>memecah</em> <em>menjadi</em> <em>submasalah</em> — <em>yang</em> <em>lebih</em> <em>kecil</em>. Ini <em>berbeda</em> <em>dengan</em> <em>pendekatan</em> <em>bottom-up</em> — <em>yang</em> <em>menggunakan</em> <em>tabel</em> <em>iteratif</em>. Dynamic programming <em>akan</em> <em>dibahas</em> <em>lebih</em> <em>detail</em> <em>di</em> <em>topik</em> <em>Dynamic</em> <em>Programming</em>.</p>
+
+ <h3 class="lesson-subheading">E. Parsing — Recursive Descent Parser</h3>
+ <p class="lesson-text"><strong>Recursive descent parser</strong> adalah <strong>parser</strong> — <em>yaitu</em>: <em>komponen</em> <em>compiler</em> — <em>yang</em> <em>mengurai</em> <em>kode</em> <em>sumber</em> — <em>menjadi</em> <em>struktur</em> <em>yang</em> <em>lebih</em> <em>bermakna</em> — <em>seperti</em> <em>abstract</em> <em>syntax</em> <em>tree</em>. Parser <em>ini</em> <em>bekerja</em> <em>dengan</em> <em>cara</em> <em>rekursif</em> — <em>yaitu</em>: <em>setiap</em> <em>aturan</em> <em>grammar</em> — <em>diimplementasikan</em> <em>sebagai</em> <em>fungsi</em> — <em>yang</em> <em>memanggil</em> <em>fungsi</em> <em>lain</em> — <em>sesuai</em> <em>dengan</em> <em>aturan</em> <em>grammar</em>. Ini <em>adalah</em> <em>contoh</em> <em>nyata</em> <em>dari</em> <em>indirect</em> <em>recursion</em> — <em>dalam</em> <em>pemrograman</em> <em>nyata</em>.</p>
+
+ <h3 class="lesson-subheading">F. File System Traversal</h3>
+ <p class="lesson-text"><strong>File system traversal</strong> — <em>yaitu</em>: <em>menelusuri</em> <em>struktur</em> <em>direktori</em> — <em>untuk</em> <em>mencari</em> <em>file</em> <em>tertentu</em> — <em>atau</em> <em>menghitung</em> <em>ukuran</em> <em>total</em> — <em>adalah</em> <em>contoh</em> <em>nyata</em> <em>dari</em> <em>rekursi</em>. Setiap direktori <em>bisa</em> <em>berisi</em> <em>sub-direktori</em> — <em>yang</em> <em>juga</em> <em>bisa</em> <em>berisi</em> <em>sub-direktori</em> <em>lagi</em>. Untuk <em>menelusuri</em> <em>semua</em> — kita <em>perlu</em> <em>rekursi</em> — <em>yang</em> <em>secara</em> <em>alami</em> <em>mengikuti</em> <em>struktur</em> <em>direktori</em> <em>yang</em> <em>hierarkis</em>.</p>
+
+ <h3 class="lesson-subheading">G. Tabel Ringkasan Penerapan</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Penerapan</th>
+     <th>Struktur Rekursif</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Tree Traversal</strong></td>
+     <td>Subtree adalah tree</td>
+     <td>Inorder, preorder, postorder</td>
+    </tr>
+    <tr>
+     <td><strong>Divide and Conquer</strong></td>
+     <td>Subproblem lebih kecil</td>
+     <td>Merge sort, quick sort, binary search</td>
+    </tr>
+    <tr>
+     <td><strong>Backtracking</strong></td>
+     <td>Langkah sebelumnya = state sebelumnya</td>
+     <td>N-Queens, Sudoku, maze solving</td>
+    </tr>
+    <tr>
+     <td><strong>Dynamic Programming</strong></td>
+     <td>Subproblem yang lebih kecil</td>
+     <td>Fibonacci dengan memoization</td>
+    </tr>
+    <tr>
+     <td><strong>Parsing</strong></td>
+     <td>Grammar rule memanggil rule lain</td>
+     <td>Recursive descent parser</td>
+    </tr>
+    <tr>
+     <td><strong>File System Traversal</strong></td>
+     <td>Direktori berisi sub-direktori</td>
+     <td>Mencari file, menghitung ukuran</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Lupa base case.</strong> Ini adalah <strong>kesalahan paling umum</strong> — <em>dan</em> <em>paling</em> <em>fatal</em> — dalam rekursi. Tanpa base case — fungsi akan <em>terus-menerus</em> memanggil dirinya sendiri — <em>sampai</em> <em>call</em> <em>stack</em> <em>penuh</em> — <em>dan</em> <em>menyebabkan</em> <strong>stack overflow</strong>. Selalu pastikan bahwa fungsi rekursif <em>memiliki</em> base case — <em>dan</em> <em>bahwa</em> <em>base</em> <em>case</em> <em>tercapai</em> — <em>pada</em> <em>akhirnya</em>.</li>
+  <li><strong>Base case tidak tercapai.</strong> Ini adalah <strong>kesalahan halus</strong> — <em>yang</em> <em>sering</em> <em>tidak</em> <em>disadari</em>. Fungsi <em>memiliki</em> base case — <em>tetapi</em> <em>masukan</em> <em>tidak</em> <em>pernah</em> <em>mencapainya</em> — <em>karena</em> <em>recursive</em> <em>case</em> <em>tidak</em> <em>bergerak</em> <em>menuju</em> <em>base</em> <em>case</em>. Misalnya: <code>faktorial(n)</code> <em>yang</em> <em>memanggil</em> <code>faktorial(n)</code> — <em>bukan</em> <code>faktorial(n-1)</code> — <em>tidak</em> <em>akan</em> <em>pernah</em> <em>mencapai</em> <em>base</em> <em>case</em> — <em>karena</em> $n$ <em>tidak</em> <em>pernah</em> <em>berkurang</em>. Selalu pastikan bahwa <strong>setiap pemanggilan rekursif</strong> <em>bergerak</em> <em>menuju</em> <em>base</em> <em>case</em>.</li>
+  <li><strong>Mengira rekursi selalu lambat.</strong> Rekursi <strong>tidak selalu</strong> lambat — <em>tetapi</em> <em>memiliki</em> <em>overhead</em> — <em>yaitu</em>: <em>pemanggilan</em> <em>fungsi</em> — <em>dan</em> <em>alokasi</em> <em>stack</em> <em>frame</em>. Untuk <em>masalah</em> <em>yang</em> <em>sifatnya</em> <em>rekursif</em> — <em>seperti</em> <em>tree</em> <em>traversal</em> — <em>rekursi</em> <em>bisa</em> <em>sama</em> <em>cepatnya</em> — <em>atau</em> <em>lebih</em> <em>cepat</em> — <em>daripada</em> <em>iterasi</em> — <em>karena</em> <em>kode</em> <em>yang</em> <em>lebih</em> <em>sederhana</em> — <em>dan</em> <em>lebih</em> <em>mudah</em> <em>dioptimalkan</em> <em>oleh</em> <em>compiler</em>. Yang <em>penting</em> adalah: <em>pahami</em> <em>kompleksitas</em> <em>waktu</em> <em>dan</em> <em>ruang</em> <em>dari</em> <em>fungsi</em> <em>rekursif</em> — <em>dan</em> <em>pilih</em> <em>pendekatan</em> <em>yang</em> <em>tepat</em>.</li>
+  <li><strong>Mengira semua rekursi bisa dioptimalkan menjadi iterasi.</strong> Tidak semua rekursi <strong>bisa</strong> — <em>atau</em> <em>mudah</em> — <em>diubah</em> <em>menjadi</em> <em>iterasi</em>. Rekursi <em>yang</em> <em>menggunakan</em> <em>call</em> <em>stack</em> <em>secara</em> <em>implisit</em> — <em>untuk</em> <em>menyimpan</em> <em>state</em> — <em>seperti</em> <em>backtracking</em> — <em>dan</em> <em>tree</em> <em>traversal</em> — <em>mungkin</em> <em>memerlukan</em> <em>stack</em> <em>eksplisit</em> — <em>yang</em> <em>lebih</em> <em>kompleks</em>. Selain itu — <em>kode</em> <em>rekursif</em> — <em>seringkali</em> <em>lebih</em> <em>mudah</em> <em>dibaca</em> — <em>dan</em> <em>lebih</em> <em>sesuai</em> <em>dengan</em> <em>sifat</em> <em>alami</em> <em>dari</em> <em>masalah</em> — <em>sehingga</em> <em>lebih</em> <em>baik</em> — <em>meskipun</em> <em>ada</em> <em>overhead</em>.</li>
+  <li><strong>Mengira rekursi hanya untuk matematika.</strong> Rekursi <strong>bukan hanya</strong> untuk <em>masalah</em> <em>matematis</em> — <em>seperti</em> <em>faktorial</em> — <em>dan</em> <em>Fibonacci</em>. Rekursi <em>digunakan</em> <em>dalam</em> <em>banyak</em> <em>bidang</em> — <em>seperti</em>: <em>tree</em> <em>traversal</em> — <em>divide</em> <em>and</em> <em>conquer</em> — <em>backtracking</em> — <em>dynamic</em> <em>programming</em> — <em>parsing</em> — <em>file</em> <em>system</em> <em>traversal</em> — <em>dan</em> <em>banyak</em> <em>lagi</em>. Rekursi <em>adalah</em> <strong>teknik umum</strong> — <em>yang</em> <em>berlaku</em> <em>untuk</em> <em>banyak</em> <em>masalah</em> — <em>bukan</em> <em>hanya</em> <em>untuk</em> <em>matematika</em>.</li>
+  <li><strong>Mengira rekursi dan iterasi selalu bisa saling menggantikan.</strong> Rekursi dan iterasi <strong>memiliki kekuatan yang setara</strong> — <em>dalam</em> <em>pengertian</em> <em>komputabilitas</em> — <em>yaitu</em>: <em>apapun</em> <em>yang</em> <em>bisa</em> <em>dihitung</em> <em>dengan</em> <em>rekursi</em> — <em>bisa</em> <em>dihitung</em> <em>dengan</em> <em>iterasi</em> — <em>dan</em> <em>sebaliknya</em>. Namun — <em>dalam</em> <em>praktik</em> — <em>keduanya</em> <em>memiliki</em> <em>kelebihan</em> — <em>dan</em> <em>kekurangan</em> — <em>masing-masing</em> — <em>dan</em> <em>tidak</em> <em>selalu</em> <em>mudah</em> <em>untuk</em> <em>mengubah</em> <em>yang</em> <em>satu</em> <em>menjadi</em> <em>yang</em> <em>lain</em>. Untuk <em>masalah</em> <em>yang</em> <em>alami</em> <em>rekursif</em> — <em>rekursi</em> <em>lebih</em> <em>tepat</em>. Untuk <em>masalah</em> <em>yang</em> <em>alami</em> <em>iteratif</em> — <em>iterasi</em> <em>lebih</em> <em>tepat</em>.</li>
+  <li><strong>Mengira tail recursion selalu dioptimalkan.</strong> <strong>Tail call optimization</strong> — <em>yaitu</em>: <em>mengubah</em> <em>tail</em> <em>recursion</em> <em>menjadi</em> <em>iterasi</em> — <strong>tidak selalu</strong> <em>dilakukan</em> <em>oleh</em> <em>compiler</em>. Beberapa <em>bahasa</em> — <em>seperti</em> <em>Haskell</em> — <em>Scheme</em> — <em>dan</em> <em>beberapa</em> <em>bahasa</em> <em>lain</em> — <em>melakukan</em> <em>optimasi</em> <em>ini</em> — <em>tetapi</em> <em>Python</em> — <em>Java</em> — <em>dan</em> <em>C++</em> — <em>tidak</em> <em>melakukan</em> <em>secara</em> <em>default</em>. <em>Jadi</em> — <em>tail</em> <em>recursion</em> — <em>di</em> <em>Python</em> — <em>misalnya</em> — <em>tetap</em> <em>menambah</em> <em>stack</em> <em>frame</em> — <em>dan</em> <em>tetap</em> <em>bisa</em> <em>menyebabkan</em> <em>stack</em> <em>overflow</em>. Jangan <em>mengandalkan</em> <em>tail</em> <em>call</em> <em>optimization</em> — <em>kecuali</em> <em>Anda</em> <em>tahu</em> <em>bahwa</em> <em>bahasa</em> <em>yang</em> <em>digunakan</em> — <em>memang</em> <em>melakukan</em> <em>optimasi</em> <em>ini</em>.</li>
+  <li><strong>Mengira rekursi selalu lebih elegan.</strong> Rekursi memang <em>elegan</em> — <em>untuk</em> <em>masalah</em> <em>yang</em> <em>sifatnya</em> <em>rekursif</em> — <em>tetapi</em> <em>tidak</em> <em>selalu</em> <em>lebih</em> <em>elegan</em> — <em>daripada</em> <em>iterasi</em>. Untuk <em>loop</em> <em>sederhana</em> — <em>seperti</em> <em>menghitung</em> <em>jumlah</em> <em>elemen</em> — <em>iterasi</em> <em>lebih</em> <em>sederhana</em> — <em>dan</em> <em>lebih</em> <em>mudah</em> <em>dipahami</em>. Rekursi <em>yang</em> <em>dipaksakan</em> — <em>untuk</em> <em>masalah</em> <em>yang</em> <em>tidak</em> <em>rekursif</em> — <em>bisa</em> <em>menjadi</em> <em>lebih</em> <em>rumit</em> — <em>dan</em> <em>lebih</em> <em>lambat</em> — <em>daripada</em> <em>iterasi</em> <em>yang</em> <em>sederhana</em>. Pilih <em>pendekatan</em> <em>yang</em> <em>paling</em> <em>sesuai</em> — <em>bukan</em> <em>yang</em> <em>paling</em> <em>elegan</em> <em>secara</em> <em>teori</em>.</li>
+  <li><strong>Mengira rekursi selalu memerlukan fungsi.</strong> Rekursi <strong>memang</strong> <em>memerlukan</em> <em>fungsi</em> — <em>dalam</em> <em>pengertian</em> <em>pemrograman</em> — <em>yaitu</em>: <em>fungsi</em> <em>yang</em> <em>memanggil</em> <em>dirinya</em> <em>sendiri</em>. Namun — <em>konsep</em> <em>rekursi</em> — <em>sebagai</em> <em>cara</em> <em>berpikir</em> — <em>tidak</em> <em>terbatas</em> <em>pada</em> <em>fungsi</em>. Rekursi <em>adalah</em> <em>pola</em> <em>pemikiran</em> — <em>yang</em> <em>bisa</em> <em>diterapkan</em> <em>pada</em> <em>berbagai</em> <em>bidang</em> — <em>termasuk</em> <em>matematika</em> — <em>musik</em> — <em>seni</em> — <em>dan</em> <em>filsafat</em>. Namun — <em>dalam</em> <em>pemrograman</em> — <em>rekursi</em> <em>diimplementasikan</em> <em>dengan</em> <em>fungsi</em> — <em>yang</em> <em>memanggil</em> <em>dirinya</em> <em>sendiri</em>.</li>
+  <li><strong>Mengira rekursi hanya untuk "pemula".</strong> Rekursi <strong>bukan</strong> <em>topik</em> <em>untuk</em> <em>pemula</em> — <em>yang</em> <em>bisa</em> <em>dilewati</em> <em>setelah</em> <em>belajar</em> <em>loop</em>. Rekursi <em>adalah</em> <strong>topik fundamental</strong> — <em>yang</em> <em>digunakan</em> <em>dalam</em> <em>banyak</em> <em>algoritma</em> <em>penting</em> — <em>seperti</em> <em>tree</em> <em>traversal</em> — <em>divide</em> <em>and</em> <em>conquer</em> — <em>backtracking</em> — <em>dynamic</em> <em>programming</em> — <em>dan</em> <em>parsing</em>. Tanpa <em>memahami</em> <em>rekursi</em> — <em>sulit</em> <em>untuk</em> <em>memahami</em> <em>algoritma-algoritma</em> <em>ini</em> — <em>dan</em> <em>sulit</em> <em>untuk</em> <em>menjadi</em> <em>programmer</em> <em>yang</em> <em>baik</em>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Rekursi</strong> adalah <strong>teknik pemrograman</strong> di mana <em>fungsi</em> <em>memanggil</em> <em>dirinya</em> <em>sendiri</em> — <em>dengan</em> <em>masukan</em> <em>yang</em> <em>lebih</em> <em>kecil</em> — <em>sampai</em> <em>mencapai</em> <strong>base case</strong> — <em>yaitu</em>: <em>kondisi</em> <em>yang</em> <em>menghentikan</em> <em>rekursi</em>.</li>
+  <li><strong>Dua komponen penting rekursi</strong>: <strong>base case</strong> — <em>kondisi</em> <em>yang</em> <em>menghentikan</em> <em>rekursi</em> — dan <strong>recursive case</strong> — <em>kondisi</em> <em>yang</em> <em>memanggil</em> <em>fungsi</em> <em>dengan</em> <em>masukan</em> <em>lebih</em> <em>kecil</em> — <em>yang</em> <em>bergerak</em> <em>menuju</em> <em>base</em> <em>case</em>.</li>
+  <li><strong>Call stack</strong> adalah <em>stack</em> <em>yang</em> <em>digunakan</em> — <em>untuk</em> <em>melacak</em> <em>pemanggilan</em> <em>fungsi</em> — <em>termasuk</em> <em>pemanggilan</em> <em>rekursif</em>. <strong>Stack overflow</strong> terjadi ketika <em>call</em> <em>stack</em> <em>penuh</em> — <em>karena</em> <em>rekursi</em> <em>terlalu</em> <em>dalam</em>.</li>
+  <li><strong>Contoh rekursi klasik</strong>: <em>faktorial</em> — $O(n)$; <em>Fibonacci naif</em> — $O(2^n)$ — <em>tidak</em> <em>efisien</em> — <em>dan</em> <em>Fibonacci</em> <em>dengan</em> <em>memoization</em> — $O(n)$; <em>Tower</em> <em>of</em> <em>Hanoi</em> — $O(2^n)$ — <em>yaitu</em>: <em>batas</em> <em>bawah</em>; <em>mencari</em> <em>maksimum</em> <em>dalam</em> <em>array</em> — $O(n)$.</li>
+  <li><strong>Jenis-jenis rekursi</strong>: <strong>tail recursion</strong> — pemanggilan rekursif adalah operasi terakhir; <strong>head recursion</strong> — pemanggilan rekursif adalah operasi pertama; <strong>direct recursion</strong> — fungsi memanggil dirinya sendiri; <strong>indirect (mutual) recursion</strong> — fungsi A memanggil B, B memanggil A.</li>
+  <li><strong>Rekursi vs iterasi</strong>: keduanya <em>memiliki</em> <em>kekuatan</em> <em>yang</em> <em>setara</em> — <em>tetapi</em> <em>berbeda</em> <em>dalam</em> <em>efisiensi</em> — <em>keterbacaan</em> — <em>dan</em> <em>risiko</em>. Rekursi <em>menggunakan</em> <em>lebih</em> <em>banyak</em> <em>memori</em> — <em>untuk</em> <em>call</em> <em>stack</em> — <em>dan</em> <em>lebih</em> <em>lambat</em> — <em>karena</em> <em>overhead</em> <em>pemanggilan</em> <em>fungsi</em>. Iterasi <em>lebih</em> <em>efisien</em> — <em>tetapi</em> <em>kurang</em> <em>elegan</em> — <em>untuk</em> <em>masalah</em> <em>yang</em> <em>sifatnya</em> <em>rekursif</em>.</li>
+  <li><strong>Kapan rekursi lebih tepat</strong>: <em>tree</em> <em>traversal</em> — <em>divide</em> <em>and</em> <em>conquer</em> — <em>backtracking</em> — <em>dynamic</em> <em>programming</em> <em>rekursif</em> — <em>parsing</em> — <em>file</em> <em>system</em> <em>traversal</em> — <em>dan</em> <em>masalah</em> <em>matematis</em> <em>yang</em> <em>bersifat</em> <em>rekursif</em>.</li>
+  <li><strong>Kapan iterasi lebih tepat</strong>: <em>loop</em> <em>sederhana</em> — <em>traversal</em> <em>array</em> — <em>rekursi</em> <em>yang</em> <em>terlalu</em> <em>dalam</em> — <em>rekursi</em> <em>yang</em> <em>tidak</em> <em>perlu</em> — <em>dan</em> <em>kinerja</em> <em>yang</em> <em>kritis</em>.</li>
+  <li><strong>Penerapan rekursi</strong>: <em>tree</em> <em>traversal</em> — <em>divide</em> <em>and</em> <em>conquer</em> — <em>backtracking</em> — <em>dynamic</em> <em>programming</em> — <em>parsing</em> — <em>recursive</em> <em>descent</em> <em>parser</em> — <em>file</em> <em>system</em> <em>traversal</em>.</li>
+  <li><strong>Kesalahan umum</strong>: <em>lupa</em> <em>base</em> <em>case</em> — <em>base</em> <em>case</em> <em>tidak</em> <em>tercapai</em> — <em>mengira</em> <em>rekursi</em> <em>selalu</em> <em>lambat</em> — <em>mengira</em> <em>semua</em> <em>rekursi</em> <em>bisa</em> <em>diubah</em> <em>menjadi</em> <em>iterasi</em> — <em>mengira</em> <em>rekursi</em> <em>hanya</em> <em>untuk</em> <em>matematika</em> — <em>mengira</em> <em>rekursi</em> <em>dan</em> <em>iterasi</em> <em>selalu</em> <em>bisa</em> <em>saling</em> <em>menggantikan</em> — <em>mengira</em> <em>tail</em> <em>recursion</em> <em>selalu</em> <em>dioptimalkan</em> — <em>dan</em> <em>mengira</em> <em>rekursi</em> <em>selalu</em> <em>lebih</em> <em>elegan</em>.</li>
+  <li>Memahami rekursi adalah <strong>fondasi penting</strong> — karena rekursi <em>adalah</em> <em>dasar</em> bagi banyak <em>algoritma</em> <em>penting</em> — <em>seperti</em> <em>divide</em> <em>and</em> <em>conquer</em> — <em>dynamic</em> <em>programming</em> — <em>backtracking</em> — <em>dan</em> <em>tree</em> <em>traversal</em> — dan menjadi <em>bekal</em> untuk topik-topik lanjutan seperti <em>graph</em> — <em>AI</em> — dan <em>compiler</em>.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
