@@ -24,8 +24,8 @@
    { "title": "SAK EMKM", "desc": "standar akuntansi sederhana untuk usaha mikro, kecil, dan menengah", "tag": ["Standar Akuntansi"], "url": "sak-emkm" },
    { "title": "Standar Akuntansi Pemerintahan", "desc": "pedoman akuntansi untuk entitas pemerintah dan sektor publik", "tag": ["Standar Akuntansi"], "url": "sap" },
    { "title": "SAK Syariah", "desc": "standar akuntansi untuk transaksi berbasis prinsip syariah dan lembaga keuangan Islam", "tag": ["Standar Akuntansi"], "url": "sak-syariah" }
-]
-},
+  ]
+  },
   { "title": "Rumus", "url": "rumus", "icon": "rumus", "desc": "Kumpulan rumus akuntansi", "children": [] },
   { "title": "Simbol & Istilah", "url": "simbol-dan-istilah", "icon": "simbol-dan-istilah", "desc": "Istilah keuangan", "children": [] },
   { "title": "Penerapan", "url": "penerapan", "icon": "penerapan", "desc": "Akuntansi di dunia nyata", "children": [] },
