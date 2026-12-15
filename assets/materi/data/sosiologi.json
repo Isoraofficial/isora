@@ -6,9 +6,12 @@
  "base_url": "/sosiologi",
  "data": [
   { "title": "Kajian", "url": "kajian", "icon": "kajian", "desc": "Bacaan konsep & topik", "children": [] },
-  { "title": "Teori Sosiologi", "url": "teori-sosiologi", "icon": "teori-sosiologi", "desc": "Teori-teori sosial", "children": [] },
-  { "title": "Metode Penelitian", "url": "metode-penelitian", "icon": "metode-penelitian", "desc": "Cara meneliti masyarakat", "children": [] },
-  { "title": "Fenomena Sosial", "url": "fenomena-sosial", "icon": "fenomena-sosial", "desc": "Gejala & masalah sosial", "children": [] },
+  { "title": "Metode Penelitian", "url": "metode-penelitian", "icon": "metode-penelitian", "desc": "Cara meneliti masyarakat", "children": [
+   { "title": "Penelitian Kuantitatif", "desc": "survei, kuesioner, dan analisis statistik untuk mengukur pola sosial secara luas", "tag": ["Metode Penelitian"], "url": "penelitian-kuantitatif" },
+   { "title": "Penelitian Kualitatif", "desc": "wawancara mendalam dan studi kasus untuk memahami makna sosial dari sudut pandang subjek", "tag": ["Metode Penelitian"], "url": "penelitian-kualitatif" },
+   { "title": "Etnografi", "desc": "tinggal dan terlibat dalam komunitas untuk memahami praktik sosial dari dalam", "tag": ["Metode Penelitian"], "url": "etnografi" },
+   { "title": "Grounded Theory", "desc": "teori dibangun dari data lapangan, bukan diuji dari hipotesis", "tag": ["Metode Penelitian"], "url": "grounded-theory" }
+] },
   { "title": "Tabel", "url": "tabel", "icon": "tabel", "desc": "Referensi data sosiologi", "children": [
    { "title": "Paradigma Sosiologi", "url": "paradigma-sosiologi", "icon": "placeholder" },
    { "title": "Tahapan Sosialisasi", "url": "tahapan-sosialisasi", "icon": "placeholder" },
