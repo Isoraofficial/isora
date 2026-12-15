@@ -61,7 +61,6 @@
    { "title": "Jenis Serangan Siber", "url": "jenis-serangan-siber", "icon": "placeholder" },
    { "title": "Algoritma Enkripsi", "url": "algoritma-enkripsi", "icon": "placeholder" }
   ]},
-  { "title": "Projek & Eksperimen", "url": "projek-dan-eksperimen", "icon": "projek-dan-eksperimen", "desc": "Praktik pembuatan projek", "children": [] },
   { "title": "Penemuan", "url": "penemuan", "icon": "penemuan", "desc": "Sejarah penemuan teknologi", "children": [] },
   { "title": "Penerapan", "url": "penerapan", "icon": "penerapan", "desc": "Informatika di dunia nyata", "children": [] },
   { "title": "Glossarium", "url": "glossarium", "icon": "glossarium", "desc": "Istilah & definisi", "children": [] }
