@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Mesin Turing</title>
+ <meta name="description" content="Panduan lengkap Mesin Turing: pengertian, komponen (7-tuple dengan tape dan head), cara kerja langkah demi langkah, contoh komputasi (bahasa a^n b^n, penjumlahan unary), varian (multi-tape, nondeterministic), Mesin Turing Universal, batas komputasi (decidability, recognizability, pengantar Halting Problem), posisi dalam Hierarki Chomsky, dan warisannya bagi ilmu komputer modern.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Mesin Turing</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan sebuah mesin yang memiliki <strong>pita kertas panjang yang tak terbatas</strong> — terbagi menjadi kotak-kotak kecil — dan sebuah <strong>kepala baca-tulis</strong> yang bisa bergerak ke kiri atau ke kanan di sepanjang pita. Setiap kotak bisa berisi satu simbol dari alfabet terbatas — misalnya 0, 1, dan simbol kosong. Mesin ini juga memiliki <strong>sejumlah keadaan terbatas</strong> — dan aturan-aturan sederhana yang menentukan apa yang harus dilakukan berdasarkan keadaan saat ini dan simbol yang sedang dibaca di pita: tulis simbol baru, gerakkan kepala, dan pindah ke keadaan lain.</p>
+ <p class="lesson-text">Kedengarannya sangat sederhana — nyaris seperti mainan anak-anak. Namun mesin inilah — yang dirancang oleh <strong>Alan Turing</strong> pada 1936 — yang menjadi <strong>model komputasi paling fundamental</strong> dalam ilmu komputer. Meskipun kesederhanaannya, mesin ini bisa melakukan <em>apa saja</em> yang bisa dilakukan oleh komputer modern — dari menghitung penjumlahan hingga menjalankan sistem operasi. Dan lebih dari itu: mesin ini menjadi alat untuk membuktikan <em>apa yang secara fundamental tidak bisa dihitung</em> — sesuatu yang tidak bisa dibuktikan dengan komputer fisik mana pun.</p>
+ <p class="lesson-text">Halaman ini membahas Mesin Turing secara lengkap: pengertian dan komponen-komponennya, cara kerjanya langkah demi langkah, contoh-contoh komputasi sederhana, varian-variannya, konsep <strong>Mesin Turing Universal</strong> — yang menjadi dasar dari komputer modern — serta perannya dalam membuktikan batas-batas fundamental komputasi. Setelah memahami bagian ini, Anda akan melihat Mesin Turing bukan sekadar konsep teoretis — melainkan fondasi yang memungkinkan kita memahami <em>apa artinya "bisa dihitung"</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Pengertian dan Komponen</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Dasar</h3>
+ <p class="lesson-text"><strong>Mesin Turing</strong> (<em>Turing Machine</em>) adalah <strong>model komputasi abstrak</strong> yang terdiri dari: sebuah <strong>pita</strong> (<em>tape</em>) tak terbatas yang terbagi menjadi sel-sel, sebuah <strong>kepala baca-tulis</strong> (<em>head</em>) yang bergerak di sepanjang pita, sejumlah <strong>keadaan</strong> (<em>state</em>) yang terbatas, dan <strong>aturan transisi</strong> yang menentukan langkah komputasi berdasarkan keadaan saat ini dan simbol yang sedang dibaca di pita.</p>
+ <p class="lesson-text">Mesin Turing adalah <strong>model komputasi paling kuat</strong> dalam kerangka yang "wajar" — yaitu, tidak ada model komputasi lain yang secara fundamental lebih kuat daripada Mesin Turing (menurut Tesis Church-Turing, yang akan dibahas tersendiri). Dengan kata lain: jika sebuah masalah bisa diselesaikan oleh komputer — dalam pengertian apa pun yang wajar — maka masalah itu juga bisa diselesaikan oleh Mesin Turing. Inilah sebabnya Mesin Turing menjadi acuan standar dalam Teori Komputasi.</p>
+ <p class="lesson-text">Yang membedakan Mesin Turing dari finite automaton dan pushdown automaton adalah <strong>pita yang tak terbatas dan bisa diakses di posisi mana pun</strong>. Finite automaton hanya punya state; pushdown automaton punya state plus stack yang hanya bisa diakses dari atas; Mesin Turing punya state plus pita yang bisa dibaca dan ditulis di posisi mana pun — kapan pun. Inilah yang memberi Mesin Turing kekuatan komputasi "universal".</p>
+
+ <h3 class="lesson-subheading">B. Komponen-Komponen Mesin Turing</h3>
+ <p class="lesson-text">Secara formal, Mesin Turing didefinisikan sebagai <strong>7-tuple</strong>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Komponen</th>
+     <th>Notasi</th>
+     <th>Makna</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Himpunan state</strong></td>
+     <td>$Q$</td>
+     <td>Himpunan semua keadaan yang dimiliki mesin — berhingga. Termasuk di dalamnya state awal dan state penerima/penolak.</td>
+    </tr>
+    <tr>
+     <td><strong>Alfabet input</strong></td>
+     <td>$\Sigma$</td>
+     <td>Himpunan simbol input yang bisa muncul di pita — tidak termasuk simbol kosong ($\sqcup$).</td>
+    </tr>
+    <tr>
+     <td><strong>Alfabet pita</strong></td>
+     <td>$\Gamma$</td>
+     <td>Himpunan semua simbol yang bisa muncul di pita — termasuk simbol input dan simbol kosong ($\sqcup$). Jadi $\Sigma \subseteq \Gamma$ dan $\sqcup \in \Gamma$.</td>
+    </tr>
+    <tr>
+     <td><strong>Fungsi transisi</strong></td>
+     <td>$\delta$</td>
+     <td>Aturan yang menentukan langkah berikutnya — berdasarkan state saat ini dan simbol yang dibaca di pita.</td>
+    </tr>
+    <tr>
+     <td><strong>Start state</strong></td>
+     <td>$q_0$</td>
+     <td>State awal — tempat mesin memulai komputasi.</td>
+    </tr>
+    <tr>
+     <td><strong>Accept state</strong></td>
+     <td>$q_{accept}$</td>
+     <td>State penerima — jika mesin mencapai state ini, masukan diterima. (Bisa juga tidak ada — beberapa formalisme memakai state halt.)</td>
+    </tr>
+    <tr>
+     <td><strong>Reject state</strong></td>
+     <td>$q_{reject}$</td>
+     <td>State penolak — jika mesin mencapai state ini, masukan ditolak. (Opsional — beberapa formalisme memakai "tidak ada transisi" sebagai penolakan.)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">C. Pita dan Kepala Baca-Tulis</h3>
+ <p class="lesson-text"><strong>Pita</strong> (<em>tape</em>) adalah "memori" dari Mesin Turing. Ia memiliki beberapa ciri khas:</p>
+ <ul>
+  <li><strong>Tak terbatas</strong> — pita tidak memiliki batas kiri atau kanan. Ia memanjang tanpa henti ke kedua arah. (Dalam pengertian ini, "tak terbatas" bukan berarti "sangat besar" — melainkan "tidak ada batasnya".)</li>
+  <li><strong>Terbagi menjadi sel-sel</strong> — setiap sel bisa berisi satu simbol dari alfabet pita $\Gamma$. Sel-sel yang belum ditulis berisi simbol kosong $\sqcup$.</li>
+  <li><strong>Bisa diakses di posisi mana pun</strong> — kepala baca-tulis bisa bergerak ke kiri atau ke kanan — satu sel per langkah — dan membaca atau menulis simbol di posisi tersebut.</li>
+  <li><strong>Hanya berisi satu simbol per sel</strong> — mesin tidak bisa menyimpan "string" dalam satu sel; setiap sel hanya menyimpan satu simbol.</li>
+ </ul>
+ <p class="lesson-text"><strong>Kepala baca-tulis</strong> (<em>head</em>) adalah "mata dan tangan" dari Mesin Turing. Ia:</p>
+ <ul>
+  <li><strong>Menunjuk ke satu sel</strong> pada pita pada satu waktu — yaitu sel yang sedang dibaca.</li>
+  <li><strong>Bisa membaca simbol</strong> di sel yang ditunjuk.</li>
+  <li><strong>Bisa menulis simbol baru</strong> — mengganti simbol di sel yang ditunjuk dengan simbol lain.</li>
+  <li><strong>Bisa bergerak</strong> ke kiri ($L$) atau ke kanan ($R$) — satu sel per langkah — atau tetap di tempat ($S$) untuk beberapa formalisme.</li>
+ </ul>
+ <p class="lesson-text">Analogi sederhana: pita seperti kertas gulung yang sangat panjang — dan kepala baca-tulis seperti pensil yang bisa menulis dan menghapus di kertas itu. Bedanya, Mesin Turing tidak "melihat" seluruh pita — ia hanya bisa membaca satu sel pada satu waktu — sel yang sedang ditunjuk oleh kepalanya.</p>
+
+ <h3 class="lesson-subheading">D. Fungsi Transisi</h3>
+ <p class="lesson-text">Fungsi transisi Mesin Turing memiliki bentuk:</p>
+ <p class="lesson-text">$\delta(q, a) = (q', b, D)$</p>
+ <p class="lesson-text">Di mana:</p>
+ <ul>
+  <li>$q \in Q$ — state saat ini.</li>
+  <li>$a \in \Gamma$ — simbol yang sedang dibaca di pita.</li>
+  <li>$q' \in Q$ — state berikutnya.</li>
+  <li>$b \in \Gamma$ — simbol baru yang ditulis di pita (menggantikan $a$).</li>
+  <li>$D \in \{L, R\}$ — arah gerakan kepala: $L$ (kiri) atau $R$ (kanan). (Beberapa formalisme menambahkan $S$ untuk "tetap".)</li>
+ </ul>
+ <p class="lesson-text">Perhatikan bahwa setiap transisi <strong>melakukan tiga hal sekaligus</strong>: mengganti state, menulis simbol baru di pita, dan menggerakkan kepala. Ini adalah "langkah dasar" dari Mesin Turing — dan seluruh komputasi adalah rangkaian langkah-langkah seperti ini.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Cara Kerja Mesin Turing</h2>
+
+ <h3 class="lesson-subheading">A. Langkah-Langkah Komputasi</h3>
+ <p class="lesson-text">Komputasi pada Mesin Turing berlangsung dalam langkah-langkah diskret:</p>
+ <ol>
+  <li><strong>Inisialisasi</strong> — pita berisi string input di sel-sel awal (biasanya mulai dari posisi paling kiri), sisanya berisi simbol kosong $\sqcup$. Kepala menunjuk ke sel paling kiri dari string input. Mesin berada di start state $q_0$.</li>
+  <li><strong>Baca</strong> — mesin membaca simbol di sel yang sedang ditunjuk oleh kepala.</li>
+  <li><strong>Transisi</strong> — mesin mencari aturan transisi $\delta(q, a)$ — berdasarkan state saat ini dan simbol yang dibaca. Jika ada, mesin melakukan transisi: mengganti state, menulis simbol baru, dan menggerakkan kepala sesuai arah.</li>
+  <li><strong>Ulangi</strong> langkah 2–3 sampai mesin mencapai $q_{accept}$ atau $q_{reject}$ — atau sampai tidak ada transisi yang sesuai (yang juga bisa dianggap sebagai penolakan).</li>
+  <li><strong>Hasil</strong> — jika mesin mencapai $q_{accept}$ — masukan <strong>diterima</strong>. Jika mencapai $q_{reject}$ atau tidak ada transisi — masukan <strong>ditolak</strong>.</li>
+ </ol>
+ <p class="lesson-text">Perhatikan bahwa komputasi bisa <strong>tidak berhenti</strong> — yaitu mesin bisa terus berjalan tanpa pernah mencapai $q_{accept}$ atau $q_{reject}$. Dalam hal ini, masukan tidak diterima — tetapi juga tidak ditolak secara eksplisit. Konsep ini — yang disebut <strong>non-termination</strong> — sangat penting dalam pembahasan tentang Halting Problem (akan dibahas tersendiri).</p>
+
+ <h3 class="lesson-subheading">B. Contoh: Mengenali Bahasa $\{a^n b^n \mid n \geq 0\}$</h3>
+ <p class="lesson-text">Mari kita rancang Mesin Turing yang menerima bahasa $\{a^n b^n \mid n \geq 0\}$ — yaitu string dengan $n$ kali 'a' diikuti oleh $n$ kali 'b', di mana $n$ sama. Bahasa ini sudah bisa dikenali oleh pushdown automaton (dibahas di artikel Pushdown Automata) — tetapi Mesin Turing bisa melakukannya dengan pendekatan yang berbeda.</p>
+ <p class="lesson-text">Ide dasarnya: Mesin Turing bisa "mencoret" satu 'a' dan satu 'b' secara bergantian — sampai semua 'a' dan 'b' habis tercoret. Jika jumlahnya sama, semua akan tercoret — dan mesin menerima. Jika tidak sama, akan ada sisa yang tidak bisa dicoret — dan mesin menolak.</p>
+ <p class="lesson-text">Algoritma:</p>
+ <ol>
+  <li>Mulai dari kiri pita. Jika simbol pertama adalah $\sqcup$ (string kosong), <strong>terima</strong> (karena $n = 0$ valid).</li>
+  <li>Jika simbol pertama adalah 'b', <strong>tolak</strong> (karena string harus dimulai dengan 'a' atau kosong).</li>
+  <li>Jika simbol pertama adalah 'a', <strong>coret</strong> (ganti dengan simbol khusus misalnya 'X') — lalu bergerak ke kanan melewati semua 'a' dan 'X' — sampai menemukan 'b' pertama.</li>
+  <li>Coret 'b' tersebut (ganti dengan 'Y') — lalu bergerak ke kiri melewati semua 'a', 'X', dan 'Y' — sampai kembali ke awal pita.</li>
+  <li>Ulangi dari langkah 2.</li>
+  <li>Jika setelah semua 'a' tercoret (ditandai 'X'), pita hanya berisi 'X' dan 'Y' (tidak ada 'a' atau 'b' tersisa), <strong>terima</strong>.</li>
+  <li>Jika masih ada 'a' tetapi tidak ada 'b' (atau sebaliknya), <strong>tolak</strong>.</li>
+ </ol>
+ <p class="lesson-text">Inilah yang disebut "pencoretan bergantian" — dan ini adalah teknik klasik untuk membuktikan bahwa suatu bahasa bisa dikenali oleh Mesin Turing. Perhatikan bahwa Mesin Turing menggunakan pita sebagai "memori" — ia menandai simbol-simbol yang sudah "dipakai" dengan simbol khusus — sehingga bisa "mengingat" apa yang sudah diproses.</p>
+
+ <h3 class="lesson-subheading">C. Tape sebagai Memori Tak Terbatas</h3>
+ <p class="lesson-text">Kunci kekuatan Mesin Turing adalah <strong>pita yang tak terbatas</strong>. Berbeda dari stack pada pushdown automaton — yang hanya bisa diakses dari atas — pita Mesin Turing bisa diakses di posisi mana pun. Ini memberi kemampuan yang jauh lebih besar:</p>
+ <ul>
+  <li><strong>Bisa "kembali" ke posisi mana pun</strong> — tidak seperti stack yang harus di-pop untuk mengakses elemen di bawahnya.</li>
+  <li><strong>Bisa menyimpan informasi dalam jumlah tak terbatas</strong> — tidak terbatas oleh jumlah state (seperti finite automaton) atau struktur LIFO (seperti pushdown automaton).</li>
+  <li><strong>Bisa mensimulasikan model komputasi lain</strong> — termasuk finite automaton, pushdown automaton, dan bahkan komputer modern.</li>
+ </ul>
+ <p class="lesson-text">Justru karena kekuatan inilah Mesin Turing menjadi <strong>model komputasi universal</strong> — dalam pengertian: apa pun yang bisa dihitung oleh komputer "wajar" bisa dihitung oleh Mesin Turing. Inilah yang akan dibahas lebih lanjut di bagian Mesin Turing Universal.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Varian-Varian Mesin Turing</h2>
+ <p class="lesson-text">Seperti finite automaton dan pushdown automaton, Mesin Turing juga memiliki beberapa varian. Namun — penting untuk dipahami — <strong>semua varian ini memiliki kekuatan yang setara</strong> dengan Mesin Turing standar. Artinya, bahasa yang bisa dikenali oleh satu varian juga bisa dikenali oleh varian lain — dan sebaliknya.</p>
+
+ <h3 class="lesson-subheading">A. Multi-Tape Turing Machine</h3>
+ <p class="lesson-text"><strong>Multi-tape Turing Machine</strong> adalah Mesin Turing yang memiliki <strong>lebih dari satu pita</strong>. Setiap pita memiliki kepala baca-tulis sendiri — dan mesin bisa membaca, menulis, dan menggerakkan kepala di semua pita secara bersamaan dalam satu langkah.</p>
+ <p class="lesson-text">Multi-tape Turing Machine lebih <strong>nyaman</strong> untuk merancang algoritma — karena Anda bisa "menyimpan" informasi berbeda di pita berbeda. Misalnya: satu pita untuk input asli, satu pita untuk "catatan" sementara, satu pita untuk output. Ini jauh lebih mudah daripada mencoba menyimpan semuanya di satu pita.</p>
+ <p class="lesson-text">Namun — meskipun lebih nyaman — multi-tape Turing Machine <strong>tidak lebih kuat</strong> daripada single-tape Turing Machine. Setiap multi-tape Turing Machine bisa disimulasikan oleh single-tape Turing Machine — meskipun dengan "biaya" waktu yang lebih besar (karena single-tape harus "berpindah-pindah" untuk mensimulasikan akses ke beberapa pita).</p>
+
+ <h3 class="lesson-subheading">B. Nondeterministic Turing Machine</h3>
+ <p class="lesson-text"><strong>Nondeterministic Turing Machine</strong> adalah Mesin Turing yang — seperti NFA pada finite automaton — bisa memiliki <strong>lebih dari satu</strong> transisi untuk setiap kombinasi (state, simbol). Mesin menerima string jika <em>ada</em> setidaknya satu jalur komputasi yang berakhir di $q_{accept}$.</p>
+ <p class="lesson-text">Seperti multi-tape, nondeterministic Turing Machine <strong>tidak lebih kuat</strong> daripada deterministic Turing Machine — dalam pengertian bahasa yang dikenali. Setiap nondeterministic Turing Machine bisa disimulasikan oleh deterministic Turing Machine — dengan cara "menelusuri semua kemungkinan jalur". Namun — seperti multi-tape — simulasi ini bisa memerlukan waktu yang jauh lebih lama.</p>
+ <p class="lesson-text">Perbedaan nondeterministic dan deterministic Turing Machine menjadi penting dalam <strong>Teori Kompleksitas</strong> — khususnya dalam definisi kelas NP (nondeterministic polynomial time). Ini akan dibahas di artikel tentang Kelas P dan NP.</p>
+
+ <h3 class="lesson-subheading">C. Varian Lain</h3>
+ <p class="lesson-text">Ada beberapa varian lain dari Mesin Turing yang juga memiliki kekuatan setara:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Varian</th>
+     <th>Ciri</th>
+     <th>Ekivalensi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Multi-head Turing Machine</strong></td>
+     <td>Beberapa kepala pada satu pita — bisa membaca dan menulis di beberapa posisi sekaligus</td>
+     <td>Setara dengan single-tape</td>
+    </tr>
+    <tr>
+     <td><strong>Two-way infinite tape</strong></td>
+     <td>Pita yang tak terbatas ke <em>dua</em> arah (kiri dan kanan) — bukan hanya satu arah</td>
+     <td>Setara dengan one-way infinite tape (yang tak terbatas ke satu arah)</td>
+    </tr>
+    <tr>
+     <td><strong>Offline Turing Machine</strong></td>
+     <td>Memiliki input tape khusus yang hanya bisa dibaca (read-only) — terpisah dari pita kerja</td>
+     <td>Setara dengan Mesin Turing standar</td>
+    </tr>
+    <tr>
+     <td><strong>Multi-dimensional Turing Machine</strong></td>
+     <td>Pita berupa grid 2D (atau lebih) — bukan garis 1D</td>
+     <td>Setara — pita 1D bisa mensimulasikan pita 2D</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Prinsip umumnya: <strong>menambah fitur ke Mesin Turing tidak menambah kekuatan komputasinya</strong> — selama fitur-fitur itu masih dalam kerangka "wajar". Inilah yang menjadi inti dari <strong>Tesis Church-Turing</strong> (akan dibahas tersendiri) — yang menyatakan bahwa semua model komputasi yang "wajar" memiliki kekuatan yang setara dengan Mesin Turing.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Mesin Turing Universal</h2>
+
+ <h3 class="lesson-subheading">A. Konsep Mesin Turing Universal</h3>
+ <p class="lesson-text"><strong>Mesin Turing Universal</strong> (<em>Universal Turing Machine</em>, UTM) adalah <strong>Mesin Turing khusus</strong> yang bisa mensimulasikan Mesin Turing lain — yaitu: diberi deskripsi dari sebuah Mesin Turing $M$ (dalam bentuk yang bisa dibaca mesin) dan input $w$ — Mesin Turing Universal akan mensimulasikan langkah-langkah yang dilakukan $M$ pada input $w$.</p>
+ <p class="lesson-text">Ide ini — yang sangat revolusioner pada 1936 — adalah: <strong>program bisa disimpan sebagai data</strong>. Mesin Turing tidak perlu "dibangun ulang" untuk setiap tugas — cukup diberi deskripsi program — dan ia akan menjalankan program tersebut. Inilah yang menjadi fondasi dari <strong>komputer modern</strong> — di mana program (seperti file <code>.exe</code> atau <code>.py</code>) adalah data yang bisa disimpan, dibaca, dan dijalankan oleh komputer.</p>
+
+ <h3 class="lesson-subheading">B. Encoding Program sebagai Data</h3>
+ <p class="lesson-text">Untuk bisa mensimulasikan Mesin Turing lain, Mesin Turing Universal memerlukan cara untuk <strong>mengodekan</strong> deskripsi Mesin Turing — yaitu fungsi transisi, state, dan alfabet — menjadi string yang bisa disimpan di pita. Ada beberapa cara encoding yang umum:</p>
+ <ul>
+  <li><strong>Encoding sebagai tuple string</strong> — setiap aturan transisi dikodekan sebagai string — dan seluruh aturan dikodekan sebagai rangkaian string yang dipisahkan oleh delimiter.</li>
+  <li><strong>Encoding biner</strong> — setiap simbol dalam deskripsi dikodekan sebagai string biner — sehingga deskripsi Mesin Turing menjadi string biner panjang.</li>
+  <li><strong>Encoding melalui Gödel numbering</strong> — setiap komponen (state, simbol, transisi) diberi nomor — dan deskripsi dikodekan sebagai bilangan — analog dengan cara Gödel mengodekan pernyataan matematika.</li>
+ </ul>
+ <p class="lesson-text">Kunci dari encoding ini adalah: deskripsi Mesin Turing bisa <strong>dibaca oleh Mesin Turing Universal</strong> — dan Mesin Turing Universal bisa <strong>menafsirkan</strong> deskripsi tersebut — yaitu menjalankan langkah-langkah yang ditentukan oleh deskripsi.</p>
+
+ <h3 class="lesson-subheading">C. Implikasi: Komputer Modern</h3>
+ <p class="lesson-text">Konsep Mesin Turing Universal memiliki implikasi yang sangat besar:</p>
+ <ul>
+  <li><strong>Program bisa disimpan</strong> — tidak perlu "mengubah kabel" atau "mengubah mesin" untuk menjalankan tugas berbeda. Cukup mengubah program yang disimpan di pita (atau memori).</li>
+  <li><strong>Satu mesin, banyak program</strong> — satu Mesin Turing Universal bisa menjalankan program apa pun — sama seperti satu komputer bisa menjalankan aplikasi apa pun.</li>
+  <li><strong>Fondasi arsitektur von Neumann</strong> — arsitektur komputer modern — yang menyimpan program dan data di memori yang sama — berakar pada konsep Mesin Turing Universal.</li>
+  <li><strong>Konsep "software"</strong> — gagasan bahwa "perangkat lunak" adalah entitas yang bisa dipisahkan dari "perangkat keras" — juga berakar pada konsep Mesin Turing Universal.</li>
+ </ul>
+ <p class="lesson-text">Sebelum Turing, "komputer" merujuk pada <em>orang</em> yang menghitung — atau pada mesin khusus untuk tugas tertentu (seperti mesin penjumlah). Turing menunjukkan bahwa satu mesin universal bisa melakukan <em>apa saja</em> — asalkan diberi program yang tepat. Inilah yang membuka jalan bagi komputer modern.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Batas Komputasi</h2>
+
+ <h3 class="lesson-subheading">A. Decidability dan Recognizability</h3>
+ <p class="lesson-text">Salah satu kontribusi terbesar Mesin Turing adalah menyediakan <strong>kerangka formal</strong> untuk membicarakan tentang <strong>batas-batas komputasi</strong> — yaitu apa yang bisa dan tidak bisa dihitung. Dalam kerangka Mesin Turing, ada dua konsep penting:</p>
+ <ul>
+  <li><strong>Recognizable</strong> (<em>recursively enumerable</em>) — sebuah bahasa dikatakan <em>recognizable</em> jika ada Mesin Turing yang <strong>menerima</strong> setiap string dalam bahasa tersebut — tetapi <em>tidak harus</em> menolak string yang bukan anggota. Untuk string yang bukan anggota, Mesin Turing bisa saja "berjalan selamanya" — tidak berhenti.</li>
+  <li><strong>Decidable</strong> (<em>recursive</em>) — sebuah bahasa dikatakan <em>decidable</em> jika ada Mesin Turing yang <strong>selalu berhenti</strong> — yaitu menerima setiap string dalam bahasa dan menolak setiap string yang bukan anggota. Tidak ada "non-termination".</li>
+ </ul>
+ <p class="lesson-text">Perhatikan hierarkinya: <strong>setiap bahasa yang decidable juga recognizable</strong> — tetapi tidak sebaliknya. Ada bahasa yang <em>recognizable</em> tetapi <em>tidak decidable</em> — dan inilah yang paling menarik: bahasa-bahasa tersebut bisa "dikenali" secara semi — tetapi tidak bisa "diputuskan" sepenuhnya.</p>
+
+ <h3 class="lesson-subheading">B. Pengantar Halting Problem</h3>
+ <p class="lesson-text">Contoh paling terkenal dari bahasa yang <em>recognizable</em> tetapi <em>tidak decidable</em> adalah <strong>Halting Problem</strong> — yaitu masalah menentukan apakah sebuah program (atau Mesin Turing) akan berhenti atau berjalan selamanya pada input tertentu.</p>
+ <p class="lesson-text">Secara informal, Halting Problem bertanya: "Diberikan sebuah program $P$ dan input $w$ — apakah $P$ akan berhenti ketika dijalankan pada $w$, atau akan berjalan selamanya?"</p>
+ <p class="lesson-text">Bahasa yang terkait dengan Halting Problem — sebut saja $A_{TM}$ — adalah himpunan pasangan $\langle M, w \rangle$ di mana $M$ adalah deskripsi Mesin Turing dan $w$ adalah input — dan $M$ berhenti pada $w$. Bahasa ini <strong>recognizable</strong> — yaitu ada Mesin Turing yang bisa "mensimulasikan" $M$ pada $w$ — dan jika $M$ berhenti, Mesin Turing akan tahu (menerima); jika $M$ tidak berhenti, Mesin Turing akan terus mensimulasikan (berjalan selamanya, tidak pernah menolak).</p>
+ <p class="lesson-text">Namun — dan inilah hasil yang mengagumkan dari Alan Turing pada 1936 — <strong>$A_{TM}$ tidak decidable</strong>. Tidak ada Mesin Turing yang bisa <em>selalu berhenti</em> dan memutuskan apakah $M$ berhenti pada $w$ atau tidak. Pembuktian lengkap tentang hal ini akan dibahas di artikel Halting Problem.</p>
+ <p class="lesson-text">Implikasi dari Halting Problem sangat luas: ia menunjukkan bahwa <strong>ada masalah-masalah yang secara fundamental tidak bisa diselesaikan oleh algoritma apa pun</strong> — bukan karena komputer kurang cepat atau kurang memori — melainkan karena secara matematis <em>tidak mungkin</em> ada algoritma untuk menyelesaikannya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Posisi dalam Teori Komputasi</h2>
+
+ <h3 class="lesson-subheading">A. Puncak Hierarki Chomsky</h3>
+ <p class="lesson-text">Dalam <strong>Hierarki Chomsky</strong> — yang mengklasifikasikan bahasa formal berdasarkan kekuatan model komputasi yang bisa mengenalinya — Mesin Turing berada di <strong>puncak</strong>: ia adalah model komputasi untuk <strong>bahasa tipe 0</strong> (<em>recursively enumerable languages</em>) — yaitu kelas bahasa paling luas dalam hierarki.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tipe</th>
+     <th>Model Komputasi</th>
+     <th>Kelas Bahasa</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Tipe 3</td>
+     <td>Finite Automaton</td>
+     <td>Bahasa Reguler</td>
+    </tr>
+    <tr>
+     <td>Tipe 2</td>
+     <td>Pushdown Automaton</td>
+     <td>Bahasa Konteks Bebas</td>
+    </tr>
+    <tr>
+     <td>Tipe 1</td>
+     <td>Linear Bounded Automaton</td>
+     <td>Bahasa Konteks Sensitif</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 0</strong></td>
+     <td><strong>Mesin Turing</strong></td>
+     <td><strong>Bahasa Recursively Enumerable</strong></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa Mesin Turing berada di puncak — tetapi masih ada batas: tidak semua masalah bisa dikenali oleh Mesin Turing. Bahasa yang <em>tidak</em> recognizable adalah masalah-masalah yang bahkan tidak bisa "dikenali secara semi" oleh Mesin Turing — yaitu di luar jangkauan komputasi sama sekali.</p>
+
+ <h3 class="lesson-subheading">B. Hubungan dengan Model Komputasi Lain</h3>
+ <p class="lesson-text">Mesin Turing adalah <strong>titik acuan</strong> dalam Teori Komputasi — hampir semua konsep lain didefinisikan relatif terhadap Mesin Turing:</p>
+ <ul>
+  <li><strong>Kelas P</strong> — masalah yang bisa diselesaikan oleh Mesin Turing <em>deterministik</em> dalam waktu <em>polinomial</em>.</li>
+  <li><strong>Kelas NP</strong> — masalah yang bisa diselesaikan oleh Mesin Turing <em>nondeterministik</em> dalam waktu <em>polinomial</em>.</li>
+  <li><strong>Decidable</strong> — masalah yang bisa diputuskan oleh Mesin Turing yang <em>selalu berhenti</em>.</li>
+  <li><strong>Recognizable</strong> — masalah yang bisa dikenali oleh Mesin Turing (tidak harus selalu berhenti).</li>
+ </ul>
+ <p class="lesson-text">Karena Mesin Turing dianggap sebagai model komputasi "paling kuat yang wajar" — hampir semua definisi formal dalam Teori Komputasi merujuk padanya. Ketika kita mengatakan "masalah ini tidak bisa dihitung", yang dimaksud adalah "tidak bisa dihitung oleh Mesin Turing" — yang dengan Tesis Church-Turing berarti "tidak bisa dihitung oleh komputer apa pun yang wajar".</p>
+
+ <h3 class="lesson-subheading">C. Warisan bagi Ilmu Komputer</h3>
+ <p class="lesson-text">Mesin Turing — meskipun dirancang pada 1936, jauh sebelum komputer elektronik ada — memiliki warisan yang sangat besar:</p>
+ <ul>
+  <li><strong>Fondasi teori komputer modern</strong> — konsep Mesin Turing Universal menjadi dasar arsitektur von Neumann — yang menjadi dasar hampir semua komputer modern.</li>
+  <li><strong>Definisi formal "komputasi"</strong> — Mesin Turing menyediakan definisi formal tentang apa yang dimaksud dengan "komputasi" — yang menjadi acuan dalam Teori Komputasi.</li>
+  <li><strong>Batas komputasi</strong> — Mesin Turing menjadi alat untuk membuktikan batas-batas fundamental komputasi — seperti Halting Problem.</li>
+  <li><strong>Definisi kelas kompleksitas</strong> — Mesin Turing menjadi dasar untuk mendefinisikan kelas-kelas kompleksitas seperti P, NP, dan lainnya.</li>
+  <li><strong>Konsep "program sebagai data"</strong> — Mesin Turing Universal membuka jalan bagi konsep "software" — yang menjadi salah satu konsep paling penting dalam ilmu komputer.</li>
+  <li><strong>Nama "Turing Award"</strong> — penghargaan tertinggi dalam ilmu komputer — dinamai dari Alan Turing — sebagai pengakuan atas kontribusinya yang luar biasa.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira Mesin Turing adalah mesin fisik.</strong> Mesin Turing adalah <strong>model komputasi abstrak</strong> — bukan mesin fisik. Ia adalah representasi matematis — yang digunakan untuk memodelkan dan menganalisis komputasi. Tidak ada mesin Turing fisik yang "benar-benar ada" — meskipun konsepnya menjadi dasar bagi komputer modern.</li>
+  <li><strong>Mengira pita Mesin Turing "benar-benar tak terbatas".</strong> Dalam teori, pita Mesin Turing dianggap tak terbatas — untuk keperluan analisis. Dalam praktik, pita selalu terbatas — tetapi untuk memahami kekuatan komputasi, kita menganggapnya tak terbatas secara abstrak.</li>
+  <li><strong>Mengira Mesin Turing "menghitung" seperti kalkulator.</strong> Mesin Turing tidak "menghitung" dalam pengertian biasa — ia memanipulasi simbol di pita sesuai aturan transisi. "Komputasi" dalam pengertian Mesin Turing jauh lebih umum daripada "perhitungan aritmetika" — mencakup manipulasi string, pengambilan keputusan, dan banyak lagi.</li>
+  <li><strong>Mengira Mesin Turing adalah satu-satunya model komputasi yang universal.</strong> Ada model-model lain yang setara — seperti lambda calculus (Church), register machine, dan model-model lain. Tesis Church-Turing menyatakan bahwa <em>semua</em> model komputasi yang "wajar" memiliki kekuatan yang setara — bukan hanya Mesin Turing.</li>
+  <li><strong>Mengira varian Mesin Turing (multi-tape, nondeterministic) lebih kuat.</strong> Semua varian Mesin Turing yang "wajar" memiliki <strong>kekuatan yang setara</strong> — dalam pengertian bahasa yang dikenali. Menambah pita atau nondeterminisme tidak memperluas kelas bahasa yang bisa dikenali — hanya memudahkan perancangan (atau mempersulit simulasi).</li>
+  <li><strong>Mengira Mesin Turing bisa menyelesaikan semua masalah.</strong> Mesin Turing adalah model komputasi paling kuat yang "wajar" — tetapi <strong>tidak</strong> bisa menyelesaikan semua masalah. Ada masalah-masalah yang secara fundamental tidak bisa dikenali atau diputuskan oleh Mesin Turing — seperti Halting Problem. Inilah yang menjadi batas fundamental komputasi.</li>
+  <li><strong>Mengira "recognizable" sama dengan "decidable".</strong> Bahasa yang <em>decidable</em> adalah <em>subset</em> dari bahasa yang <em>recognizable</em> — tetapi tidak sebaliknya. Ada bahasa yang <em>recognizable</em> tetapi tidak <em>decidable</em> — seperti $A_{TM}$ (Halting Problem).</li>
+  <li><strong>Mengira Mesin Turing "menolak" berarti "berhenti dan menolak".</strong> Dalam beberapa formalisme, Mesin Turing bisa "menolak" dengan berhenti di $q_{reject}$ — tetapi bisa juga "menolak" dengan <em>tidak berhenti</em> (jika tidak ada transisi yang sesuai — atau jika ia berjalan selamanya). Konsep "non-termination" adalah konsep penting yang perlu dipahami terpisah dari "penolakan".</li>
+  <li><strong>Mengira Mesin Turing Universal adalah "komputer fisik".</strong> Mesin Turing Universal juga adalah <strong>model abstrak</strong> — bukan komputer fisik. Yang menjadi komputer fisik adalah <em>implementasi</em> dari konsep ini — dalam bentuk rangkaian elektronik, sistem operasi, dan sebagainya. Namun prinsip-prinsip dasarnya — "program sebagai data", "satu mesin banyak program" — berasal dari konsep Mesin Turing Universal.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Mesin Turing</strong> adalah model komputasi abstrak yang terdiri dari pita tak terbatas, kepala baca-tulis, sejumlah keadaan terbatas, dan aturan transisi — membaca dan menulis simbol di pita untuk melakukan komputasi.</li>
+  <li><strong>Komponen Mesin Turing</strong> (7-tuple): himpunan state ($Q$), alfabet input ($\Sigma$), alfabet pita ($\Gamma$), fungsi transisi ($\delta$), start state ($q_0$), accept state ($q_{accept}$), dan reject state ($q_{reject}$).</li>
+  <li><strong>Fungsi transisi</strong> berbentuk $\delta(q, a) = (q', b, D)$ — mengganti state, menulis simbol baru, dan menggerakkan kepala (kiri atau kanan).</li>
+  <li><strong>Cara kerja</strong>: inisialisasi → baca → transisi → ulangi sampai mencapai $q_{accept}$ atau $q_{reject}$ — atau sampai tidak ada transisi / tidak berhenti.</li>
+  <li><strong>Kekuatan Mesin Turing</strong> berasal dari pita yang tak terbatas dan bisa diakses di posisi mana pun — jauh lebih kuat daripada finite automaton (state terbatas) atau pushdown automaton (stack hanya bisa diakses dari atas).</li>
+  <li><strong>Varian Mesin Turing</strong> (multi-tape, nondeterministic, multi-head) semuanya memiliki <strong>kekuatan yang setara</strong> — tidak ada yang lebih kuat dari Mesin Turing standar. Menambah fitur hanya memudahkan perancangan — tidak memperluas kelas bahasa yang dikenali.</li>
+  <li><strong>Mesin Turing Universal</strong> adalah Mesin Turing khusus yang bisa mensimulasikan Mesin Turing lain — dengan cara "membaca" deskripsi Mesin Turing dan menjalankannya. Konsep ini menjadi fondasi bagi arsitektur komputer modern — "program sebagai data" — dan arsitektur von Neumann.</li>
+  <li><strong>Batas komputasi</strong>: ada dua konsep penting — <strong>recognizable</strong> (bisa dikenali oleh Mesin Turing, tidak harus selalu berhenti) dan <strong>decidable</strong> (bisa diputuskan oleh Mesin Turing yang selalu berhenti). Setiap decidable juga recognizable, tetapi tidak sebaliknya.</li>
+  <li><strong>Halting Problem</strong> adalah contoh bahasa yang <em>recognizable</em> tetapi <em>tidak decidable</em> — dan menjadi bukti bahwa ada masalah-masalah yang secara fundamental tidak bisa diselesaikan oleh algoritma apa pun.</li>
+  <li><strong>Posisi dalam Hierarki Chomsky</strong>: Mesin Turing berada di puncak — model komputasi untuk <strong>bahasa tipe 0</strong> (recursively enumerable) — kelas bahasa paling luas dalam hierarki.</li>
+  <li><strong>Warisan Mesin Turing</strong>: fondasi teori komputer modern, definisi formal "komputasi", batas-batas komputasi, definisi kelas kompleksitas (P, NP), konsep "program sebagai data", dan arsitektur von Neumann — semuanya berakar pada konsep Mesin Turing.</li>
+  <li>Mesin Turing — meskipun dirancang pada 1936, jauh sebelum komputer elektronik ada — tetap menjadi <strong>model komputasi paling fundamental</strong> dalam ilmu komputer — dan menjadi acuan untuk memahami <em>apa yang bisa dan tidak bisa dihitung</em>.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

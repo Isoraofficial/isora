@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Halting Problem</title>
+ <meta name="description" content="Panduan lengkap Halting Problem: pengertian, mengapa masalah ini penting, bukti diagonalisasi Cantor-Turing bahwa Halting Problem tidak dapat diputuskan, teknik pembuktian (kontradiksi dan simulasi), implikasi bagi batas komputasi, bahasa yang terkait (A_TM), hubungan dengan Rice's theorem, serta kesalahpahaman umum tentang masalah ini.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Halting Problem</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda seorang programmer yang sedang men-debug kode. Anda menulis sebuah program — lalu Anda bertanya: "Apakah program ini akan berhenti, atau akan berjalan selamanya dalam loop tak berujung?" Untuk program kecil, Anda mungkin bisa memeriksanya dengan mata. Tetapi bagaimana jika programnya besar — ribuan baris kode — dengan loop bersarang, rekursi, kondisi-kondisi yang kompleks? Bagaimana jika Anda ingin <strong>membuat program lain</strong> yang bisa <em>secara otomatis</em> menjawab pertanyaan ini — untuk program apa pun?</p>
+ <p class="lesson-text">Pertanyaan inilah — dalam bentuk yang paling sederhana — yang menjadi inti dari <strong>Halting Problem</strong>. Dan jawabannya — yang ditemukan Alan Turing pada 1936 — sangat mengejutkan: <strong>tidak ada program semacam itu</strong>. Tidak ada algoritma yang bisa, untuk semua program dan semua input, menentukan apakah program tersebut akan berhenti atau tidak. Bukan karena kita belum cukup pintar untuk membuatnya — melainkan karena secara matematis <strong>mustahil</strong> ada algoritma seperti itu.</p>
+ <p class="lesson-text">Halting Problem adalah <strong>contoh paling terkenal dari masalah yang tidak dapat diputuskan</strong> (<em>undecidable problem</em>) — yaitu masalah yang secara fundamental tidak bisa diselesaikan oleh komputer. Ia menjadi salah satu hasil paling penting dalam Teori Komputasi — dan menjadi <strong>fondasi bagi pemahaman tentang batas-batas komputasi</strong>. Halaman ini membahas Halting Problem secara lengkap: pengertian, mengapa masalah ini penting, bukti ketidakmungkinannya (yang sangat elegan dan bisa dipahami tanpa latar belakang matematika yang berat), implikasi, serta kesalahpahaman umum.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Pengertian Halting Problem</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Informal</h3>
+ <p class="lesson-text"><strong>Halting Problem</strong> adalah masalah menentukan — untuk sebuah program dan input tertentu — apakah program tersebut akan <strong>berhenti</strong> (<em>halt</em>) setelah beberapa waktu — atau akan <strong>berjalan selamanya</strong> (<em>run forever</em>) tanpa pernah berhenti. Program dikatakan "berhenti" jika ia mencapai akhir eksekusi atau mengembalikan nilai. Program dikatakan "berjalan selamanya" jika ia terus-menerus mengeksekusi instruksi tanpa pernah selesai.</p>
+ <p class="lesson-text">Pertanyaan ini bisa dinyatakan dalam berbagai bentuk:</p>
+ <ul>
+  <li>Diberikan program $P$ dan input $w$ — apakah $P$ berhenti ketika dijalankan pada $w$?</li>
+  <li>Apakah ada algoritma yang bisa — untuk semua program dan semua input — menentukan apakah program tersebut akan berhenti?</li>
+  <li>Dapatkah kita membuat program $H$ yang menerima program $P$ dan input $w$ — dan selalu memberi jawaban "ya" (berhenti) atau "tidak" (tidak berhenti) dengan benar?</li>
+ </ul>
+ <p class="lesson-text">Halting Problem adalah masalah <strong>tidak dapat diputuskan</strong> (<em>undecidable</em>) — yaitu tidak ada algoritma yang bisa menyelesaikannya untuk semua kasus. Ini adalah hasil yang dibuktikan oleh Alan Turing pada 1936 — dan menjadi salah satu fondasi Teori Komputasi.</p>
+
+ <h3 class="lesson-subheading">B. Mengapa Masalah Ini Penting</h3>
+ <p class="lesson-text">Mengapa kita peduli dengan Halting Problem? Ada beberapa alasan:</p>
+ <ul>
+  <li><strong>Berkaitan dengan debugging.</strong> Setiap programmer ingin tahu apakah programnya akan berhenti — dan apakah programnya akan berhenti untuk semua input yang mungkin. Alat-alat seperti <em>static analysis</em> dan <em>model checking</em> mencoba menjawab pertanyaan ini — tetapi tidak bisa menjawabnya secara lengkap untuk semua program.</li>
+  <li><strong>Berkaitan dengan verifikasi perangkat lunak.</strong> Salah satu tujuan utama verifikasi formal adalah membuktikan bahwa program selalu berhenti — atau selalu memenuhi spesifikasi tertentu. Halting Problem menunjukkan bahwa verifikasi semacam ini tidak bisa <em>otomatis sepenuhnya</em> — selalu memerlukan penilaian manusia atau batasan pada jenis program yang diverifikasi.</li>
+  <li><strong>Berkaitan dengan batas komputasi.</strong> Halting Problem adalah contoh paling jelas dan paling penting dari masalah yang <em>tidak bisa diselesaikan oleh komputer</em> — bukan karena keterbatasan teknologi, tetapi karena keterbatasan fundamental. Ia menunjukkan bahwa ada batas-batas dari apa yang bisa dihitung.</li>
+  <li><strong>Berkaitan dengan compiler dan bahasa pemrograman.</strong> Banyak analisis compiler — seperti deteksi kode yang tidak akan pernah dieksekusi, atau optimasi yang bergantung pada analisis aliran program — akan menjadi <em>lebih kuat</em> jika Halting Problem bisa diputuskan. Karena tidak bisa — compiler harus menggunakan pendekatan yang lebih lemah — seperti analisis statis yang bersifat aproksimasi.</li>
+  <li><strong>Berkaitan dengan keamanan komputer.</strong> Banyak masalah keamanan — seperti mendeteksi <em>malware</em> atau memverifikasi bahwa kode tidak berbahaya — berkaitan dengan Halting Problem. Karena Halting Problem tidak bisa diputuskan — banyak masalah keamanan juga tidak bisa diputuskan secara umum.</li>
+  <li><strong>Berkaitan dengan kecerdasan buatan.</strong> Diskusi tentang apakah AI bisa "memahami" program — atau apakah AI bisa "menalar" tentang program — berkaitan dengan Halting Problem. Beberapa filsuf berpendapat bahwa hal ini menunjukkan keterbatasan fundamental dari AI.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Mengapa Tidak Bisa Diputuskan</h3>
+ <p class="lesson-text">Halting Problem tidak bisa diputuskan — yaitu tidak ada algoritma yang bisa menyelesaikannya untuk semua kasus. Ini <strong>bukan</strong> berarti bahwa untuk program-program tertentu — kita tidak bisa menentukan apakah mereka berhenti. Untuk banyak program — kita <em>bisa</em> menentukannya:</p>
+ <ul>
+  <li>Program yang jelas berhenti — seperti <code>print("Hello")</code> — jelas berhenti.</li>
+  <li>Program yang jelas tidak berhenti — seperti <code>while true: pass</code> — jelas tidak berhenti.</li>
+  <li>Program dengan input yang diketahui — banyak program bisa dianalisis untuk input tertentu.</li>
+ </ul>
+ <p class="lesson-text">Yang <strong>tidak bisa</strong> adalah membuat <em>satu algoritma umum</em> yang bisa menjawab untuk <em>semua</em> program dan <em>semua</em> input. Tidak ada algoritma yang bisa — untuk sembarang program — menentukan apakah program itu akan berhenti atau tidak. Inilah hasil dari Turing.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Bahasa dan Formulasi Formal</h2>
+
+ <h3 class="lesson-subheading">A. Bahasa $A_{TM}$</h3>
+ <p class="lesson-text">Dalam Teori Komputasi, Halting Problem dinyatakan secara formal sebagai sebuah <strong>bahasa</strong> — yaitu himpunan string. Bahasa ini disebut $A_{TM}$ (Acceptance Problem for Turing Machines) — atau kadang disebut $HALT$ (Halting Problem):</p>
+ <p class="lesson-text" style="text-align: center;">$A_{TM} = \{ \langle M, w \rangle \mid M \text{ adalah Mesin Turing yang menerima } w \}$</p>
+ <p class="lesson-text">Di mana:</p>
+ <ul>
+  <li>$\langle M, w \rangle$ — adalah encoding dari pasangan: Mesin Turing $M$ dan string input $w$.</li>
+  <li>$M$ menerima $w$ — yaitu: ketika dijalankan pada input $w$, $M$ mencapai state penerima — dan berhenti.</li>
+ </ul>
+ <p class="lesson-text">Perhatikan bahwa $A_{TM}$ tidak berbicara tentang "berhenti" secara umum — melainkan tentang "menerima". Namun — kedua konsep ini berkaitan erat. Jika kita bisa menentukan apakah $M$ <em>menerima</em> $w$ — maka kita juga bisa menentukan apakah $M$ <em>berhenti</em> (menerima atau menolak) $w$. Karena itu, $A_{TM}$ dan Halting Problem adalah masalah yang setara.</p>
+
+ <h3 class="lesson-subheading">B. Recognizable vs Decidable</h3>
+ <p class="lesson-text">Bahasa $A_{TM}$ adalah <strong>recognizable</strong> — yaitu ada Mesin Turing yang bisa "mengenali" $A_{TM}$ — dalam pengertian: jika $\langle M, w \rangle$ adalah anggota $A_{TM}$ (yaitu $M$ menerima $w$), maka Mesin Turing akan <em>berhenti dan menerima</em>. Namun — jika $\langle M, w \rangle$ bukan anggota $A_{TM}$ — Mesin Turing bisa saja <em>berjalan selamanya</em> (tidak berhenti).</p>
+ <p class="lesson-text">Mesin Turing untuk "mengenali" $A_{TM}$ kira-kira seperti ini:</p>
+ <ol>
+  <li>Diberikan $\langle M, w \rangle$ — sebagai input.</li>
+  <li><strong>Simulasikan</strong> $M$ pada input $w$.</li>
+  <li>Jika $M$ mencapai state penerima — <strong>terima</strong>.</li>
+  <li>Jika $M$ mencapai state penolak — <strong>tolak</strong>.</li>
+ </ol>
+ <p class="lesson-text">Mesin ini <em>mengenali</em> $A_{TM}$ — karena jika $\langle M, w \rangle$ adalah anggota, ia akan menerima. Namun — jika $\langle M, w \rangle$ bukan anggota — Mesin ini bisa saja berjalan selamanya — karena ia terus mensimulasikan $M$ — dan $M$ sendiri bisa saja berjalan selamanya.</p>
+ <p class="lesson-text">Masalah: apakah $A_{TM}$ juga <strong>decidable</strong> — yaitu: apakah ada Mesin Turing yang <em>selalu berhenti</em> — dan memberi jawaban "ya" atau "tidak" untuk setiap $\langle M, w \rangle$? Jawabannya — yang dibuktikan oleh Turing — adalah <strong>tidak</strong>. $A_{TM}$ adalah <em>recognizable</em> tetapi <em>tidak decidable</em>.</p>
+
+ <h3 class="lesson-subheading">C. Mengapa Recognizable tetapi Tidak Decidable</h3>
+ <p class="lesson-text">Perhatikan perbedaan antara "recognizable" dan "decidable":</p>
+ <ul>
+  <li><strong>Recognizable</strong> — ada Mesin Turing yang <em>menerima</em> setiap string dalam bahasa, tetapi <em>tidak harus</em> menolak string di luar bahasa (bisa berjalan selamanya).</li>
+  <li><strong>Decidable</strong> — ada Mesin Turing yang <strong>selalu berhenti</strong> — baik untuk string dalam bahasa (menerima) maupun string di luar bahasa (menolak).</li>
+ </ul>
+ <p class="lesson-text">$A_{TM}$ adalah recognizable — karena Mesin Turing di atas bisa menerima semua anggota $A_{TM}$. Tetapi $A_{TM}$ tidak decidable — karena tidak ada Mesin Turing yang bisa <em>selalu berhenti</em> dan memberi jawaban yang benar untuk setiap $\langle M, w \rangle$.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Bukti: Halting Problem Tidak Dapat Diputuskan</h2>
+ <p class="lesson-text">Pembuktian bahwa Halting Problem tidak dapat diputuskan adalah salah satu pembuktian paling elegan dalam ilmu komputer. Bukti ini menggunakan teknik <strong>kontradiksi</strong> — dan <strong>diagonalisasi</strong> — yang ditemukan oleh Georg Cantor untuk teori himpunan — dan diterapkan oleh Turing untuk komputasi.</p>
+
+ <h3 class="lesson-subheading">A. Misalkan Ada Mesin Turing yang Bisa Memutuskan</h3>
+ <p class="lesson-text">Mari kita mulai dengan <strong>asumsi</strong>: misalkan ada Mesin Turing $H$ — disebut "Halting Oracle" — yang bisa <strong>memutuskan</strong> Halting Problem. Artinya:</p>
+ <ul>
+  <li>$H$ menerima input $\langle M, w \rangle$ — di mana $M$ adalah Mesin Turing dan $w$ adalah input.</li>
+  <li>$H$ <strong>selalu berhenti</strong> — dan memberi jawaban yang benar:
+   <ul>
+    <li>Jika $M$ berhenti (menerima) $w$ — $H$ menerima $\langle M, w \rangle$.</li>
+    <li>Jika $M$ tidak berhenti pada $w$ — $H$ menolak $\langle M, w \rangle$.</li>
+   </ul>
+  </li>
+ </ul>
+ <p class="lesson-text">Asumsi ini tampaknya masuk akal — karena kita bisa membayangkan program yang sangat cerdas yang bisa menganalisis program lain — dan menentukan apakah program itu berhenti atau tidak.</p>
+
+ <h3 class="lesson-subheading">B. Konstruksi Mesin Kontradiksi $D$</h3>
+ <p class="lesson-text">Sekarang — berdasarkan asumsi bahwa $H$ ada — kita akan membuat Mesin Turing baru yang disebut $D$ (untuk "Diagonal") — yang <strong>menggunakan</strong> $H$ — dan yang akan <strong>menghasilkan kontradiksi</strong>. Mesin $D$ didefinisikan sebagai berikut:</p>
+ <p class="lesson-text">$D$ menerima input $\langle M \rangle$ — yaitu deskripsi dari sebuah Mesin Turing $M$ (hanya mesinnya saja — tanpa input tambahan). $D$ melakukan:</p>
+ <ol>
+  <li><strong>Jalankan $H$ pada input $\langle M, M \rangle$</strong> — yaitu: jalankan $H$ untuk menentukan apakah $M$ menerima $\langle M \rangle$ (yaitu — apakah $M$ menerima input yang berupa deskripsi dirinya sendiri).</li>
+  <li><strong>Jika $H$ mengatakan "ya"</strong> (yaitu $M$ menerima $\langle M \rangle$) — maka $D$ <strong>menolak</strong> (atau berjalan selamanya).</li>
+  <li><strong>Jika $H$ mengatakan "tidak"</strong> (yaitu $M$ tidak menerima $\langle M \rangle$) — maka $D$ <strong>menerima</strong>.</li>
+ </ol>
+ <p class="lesson-text">Perhatikan bahwa $D$ adalah program yang <strong>selalu berhenti</strong> — karena $H$ selalu berhenti — dan $D$ hanya menjalankan $H$ lalu mengambil keputusan (menerima atau menolak) berdasarkan hasil $H$.</p>
+
+ <h3 class="lesson-subheading">C. Kontradiksi: Menerapkan $D$ pada Dirinya Sendiri</h3>
+ <p class="lesson-text">Sekarang — inilah bagian yang elegan — <strong>jalankan $D$ pada input $\langle D \rangle$</strong> — yaitu: jalankan $D$ dengan input berupa deskripsi dirinya sendiri. Apa yang terjadi?</p>
+ <p class="lesson-text">Menurut definisi $D$:</p>
+ <ul>
+  <li>$D$ menjalankan $H$ pada input $\langle D, D \rangle$ — yaitu: $H$ menentukan apakah $D$ menerima $\langle D \rangle$.</li>
+ </ul>
+ <p class="lesson-text">Ada dua kemungkinan:</p>
+ <p class="lesson-text"><strong>Kasus 1: $H$ mengatakan "ya"</strong> — yaitu: $H$ mengatakan bahwa $D$ menerima $\langle D \rangle$.</p>
+ <p class="lesson-text">Menurut definisi $D$ (langkah 2): jika $H$ mengatakan "ya" — maka $D$ <strong>menolak</strong> $\langle D \rangle$. Jadi $D$ <em>menolak</em> — meskipun $H$ mengatakan $D$ <em>menerima</em>. <strong>Kontradiksi!</strong></p>
+ <p class="lesson-text"><strong>Kasus 2: $H$ mengatakan "tidak"</strong> — yaitu: $H$ mengatakan bahwa $D$ tidak menerima $\langle D \rangle$.</p>
+ <p class="lesson-text">Menurut definisi $D$ (langkah 3): jika $H$ mengatakan "tidak" — maka $D$ <strong>menerima</strong> $\langle D \rangle$. Jadi $D$ <em>menerima</em> — meskipun $H$ mengatakan $D$ <em>tidak menerima</em>. <strong>Kontradiksi!</strong></p>
+ <p class="lesson-text">Dalam kedua kasus — ada kontradiksi. Ini berarti <strong>asumsi awal kita salah</strong> — yaitu: tidak ada Mesin Turing $H$ yang bisa memutuskan Halting Problem. <strong>Halting Problem tidak dapat diputuskan.</strong></p>
+
+ <h3 class="lesson-subheading">D. Intuisi di Balik Bukti</h3>
+ <p class="lesson-text">Bukti di atas elegan — tetapi mungkin terasa "licik". Mari kita pahami intuisinya:</p>
+ <p class="lesson-text">Inti dari bukti ini adalah <strong>self-reference</strong> — yaitu: menggunakan sebuah objek untuk merujuk pada dirinya sendiri. Mesin $D$ didefinisikan untuk "melawan" apa yang dikatakan $H$ tentang dirinya — dan ketika $D$ dijalankan pada dirinya sendiri, ia "melawan" prediksi $H$ tentang dirinya sendiri. Inilah yang menciptakan kontradiksi.</p>
+ <p class="lesson-text">Analogi: bayangkan sebuah buku yang berjudul "Buku yang Tidak Boleh Ada di Perpustakaan Ini" — dan perpustakaan yang aturannya adalah "semua buku yang judulnya menyatakan dirinya tidak boleh ada di sini — harus ada di sini — dan semua buku yang judulnya menyatakan dirinya boleh ada di sini — tidak boleh ada di sini". Apakah buku itu boleh ada di perpustakaan? Jika boleh — menurut judulnya, ia tidak boleh. Jika tidak boleh — menurut judulnya, ia harus boleh. Kontradiksi. Ini adalah analogi dari <em>paradoks Russell</em> — dan mirip dengan struktur bukti Halting Problem.</p>
+ <p class="lesson-text">Bukti ini juga terkait dengan <strong>diagonalisasi Cantor</strong> — teknik yang digunakan Georg Cantor untuk membuktikan bahwa bilangan real tidak dapat dihitungkan (<em>uncountable</em>). Diagonalisasi adalah teknik umum untuk membuktikan ketidakmungkinan — dengan cara membuat objek yang "melawan" prediksi dari setiap elemen dalam daftar.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Implikasi Halting Problem</h2>
+
+ <h3 class="lesson-subheading">A. Batas Fundamental Komputasi</h3>
+ <p class="lesson-text">Implikasi paling penting dari Halting Problem adalah: <strong>ada masalah-masalah yang secara fundamental tidak bisa diselesaikan oleh komputer</strong> — bukan karena komputer kurang cepat atau kurang memori — melainkan karena secara matematis <em>tidak mungkin</em> ada algoritma untuk menyelesaikannya.</p>
+ <p class="lesson-text">Ini adalah hasil yang sangat kuat — dan sangat <em>berbeda</em> dari pandangan naif tentang komputer — yang sering mengasumsikan bahwa semua masalah bisa diselesaikan jika komputer cukup cepat dan cukup memori. Halting Problem menunjukkan bahwa asumsi ini <strong>salah</strong> — ada batas-batas fundamental yang tidak bisa dilampaui oleh teknologi apa pun.</p>
+
+ <h3 class="lesson-subheading">B. Banyak Masalah Lain yang Tidak Dapat Diputuskan</h3>
+ <p class="lesson-text">Halting Problem adalah <strong>contoh pertama</strong> — tetapi bukan satu-satunya — masalah yang tidak dapat diputuskan. Banyak masalah lain dalam ilmu komputer juga tidak dapat diputuskan — dan sering kali dibuktikan dengan cara <strong>mereduksi</strong> Halting Problem ke masalah tersebut. Jika Halting Problem tidak dapat diputuskan — dan jika kita bisa "mengurangi" Halting Problem menjadi masalah X — maka masalah X juga tidak dapat diputuskan.</p>
+ <p class="lesson-text">Contoh masalah-masalah yang tidak dapat diputuskan:</p>
+ <ul>
+  <li><strong>Equivalence problem</strong> — apakah dua program akan menghasilkan output yang sama untuk semua input?</li>
+  <li><strong>Optimization problem</strong> — apakah ada program yang lebih kecil yang setara dengan program yang diberikan?</li>
+  <li><strong>Virus detection</strong> — apakah program ini adalah virus? (Ini adalah masalah yang tidak dapat diputuskan secara umum — yang menjelaskan mengapa antivirus selalu menggunakan pendekatan heuristik.)</li>
+  <li><strong>Rice's theorem</strong> — teorema umum yang menyatakan bahwa <em>setiap</em> properti non-trivial dari semantik program tidak dapat diputuskan. (Ini adalah generalisasi dari Halting Problem — dan menunjukkan bahwa banyak properti program yang ingin kita periksa tidak dapat diputuskan.)</li>
+  <li><strong>Dead code detection</strong> — apakah ada kode yang tidak akan pernah dieksekusi?</li>
+  <li><strong>Program equivalence</strong> — apakah dua program selalu menghasilkan output yang sama?</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Dampak pada Verifikasi dan Analisis Program</h3>
+ <p class="lesson-text">Halting Problem memiliki implikasi yang luas pada verifikasi dan analisis program:</p>
+ <ul>
+  <li><strong>Verifikasi otomatis tidak bisa lengkap.</strong> Tidak ada alat yang bisa membuktikan <em>semua</em> properti dari <em>semua</em> program secara otomatis. Selalu ada program dan properti yang memerlukan penilaian manusia.</li>
+  <li><strong>Analisis statis bersifat aproksimasi.</strong> Alat-alat analisis statis — yang memeriksa kode tanpa menjalankannya — tidak bisa sempurna — karena akan memerlukan pemecahan Halting Problem. Mereka selalu menggunakan <em>aproksimasi</em> — yang mungkin melewatkan beberapa kasus (false negative) — atau melaporkan beberapa alarm palsu (false positive).</li>
+  <li><strong>Verifikasi formal memerlukan batasan.</strong> Untuk membuktikan properti program secara otomatis — kita perlu membatasi jenis program yang diverifikasi — misalnya dengan membatasi penggunaan loop atau rekursi. Untuk program yang lebih umum, verifikasi memerlukan <em>anotasi</em> dari manusia — atau teknik <em>interactive theorem proving</em>.</li>
+  <li><strong>Compiler tidak bisa melakukan optimasi sempurna.</strong> Beberapa optimasi compiler — seperti deteksi kode yang tidak terpakai — bergantung pada analisis aliran program. Karena Halting Problem tidak dapat diputuskan — compiler tidak bisa melakukan optimasi ini secara sempurna — dan harus menggunakan pendekatan yang lebih lemah.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Halting Problem dan Bahasa Pemrograman</h3>
+ <p class="lesson-text">Halting Problem memiliki kaitan erat dengan konsep <strong>Turing-complete</strong> — yaitu properti bahasa pemrograman yang bisa menghitung apa saja yang bisa dihitung oleh Mesin Turing. Bahasa pemrograman yang Turing-complete — seperti Python, Java, C, dan JavaScript — <strong>tidak bisa</strong> memiliki prosedur umum untuk memutuskan Halting Problem.</p>
+ <p class="lesson-text">Sebaliknya — ada bahasa-bahasa yang <strong>tidak</strong> Turing-complete — yaitu bahasa yang lebih terbatas. Untuk bahasa-bahasa ini — beberapa analisis yang tidak mungkin dilakukan untuk bahasa Turing-complete bisa dilakukan — misalnya analisis yang menjamin bahwa program selalu berhenti (karena bahasa tersebut tidak memiliki loop atau rekursi tak terbatas).</p>
+ <p class="lesson-text">Contoh bahasa yang bukan Turing-complete: <strong>regular expression</strong> — yang setara dengan finite automaton — dan bahasa query seperti <strong>SQL tanpa rekursi</strong> — yang setara dengan beberapa kelas bahasa yang lebih lemah dari Mesin Turing. Untuk bahasa-bahasa ini — analisis tentang "apakah program selalu berhenti" bisa dilakukan — karena struktur bahasa membatasi komputasi yang mungkin.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Kesalahpahaman Umum tentang Halting Problem</h2>
+
+ <h3 class="lesson-subheading">A. "Halting Problem Tidak Dapat Diputuskan — berarti kita tidak bisa tahu apakah program tertentu berhenti."</h3>
+ <p class="lesson-text">Ini adalah kesalahpahaman yang umum. Halting Problem tidak dapat diputuskan berarti: <strong>tidak ada algoritma umum</strong> yang bisa menentukan — untuk <em>semua</em> program dan <em>semua</em> input — apakah program akan berhenti. Ini <strong>tidak</strong> berarti bahwa untuk program tertentu kita tidak bisa mengetahuinya. Untuk banyak program — kita <em>bisa</em> mengetahuinya — dengan analisis manual, dengan pengujian, atau dengan alat-alat yang lebih lemah.</p>
+
+ <h3 class="lesson-subheading">B. "Jika kita punya komputer yang lebih cepat, Halting Problem bisa diputuskan."</h3>
+ <p class="lesson-text">Halting Problem tidak dapat diputuskan <strong>bukan karena keterbatasan teknologi</strong> — melainkan karena batas matematis. Bahkan komputer dengan kecepatan tak terbatas — atau waktu tak terbatas — tidak bisa memutuskan Halting Problem. Ini adalah batas fundamental — bukan batas praktis.</p>
+
+ <h3 class="lesson-subheading">C. "Halting Problem hanya tentang program yang berjalan selamanya dalam loop."</h3>
+ <p class="lesson-text">Halting Problem bukan hanya tentang loop. Hal ini berkaitan dengan <em>semua</em> bentuk komputasi yang mungkin tidak berhenti — termasuk rekursi tak terbatas, pencarian yang tidak pernah berhasil, dan banyak lagi. Selama program bisa "terus berjalan tanpa henti" — dalam bentuk apa pun — Halting Problem berlaku.</p>
+
+ <h3 class="lesson-subheading">D. "Halting Problem adalah masalah praktis yang tidak relevan."</h3>
+ <p class="lesson-text">Halting Problem memiliki implikasi praktis yang luas — dari keterbatasan alat verifikasi hingga keterbatasan optimasi compiler hingga keterbatasan deteksi malware. Meskipun Halting Problem adalah hasil teoretis — implikasinya terasa di banyak bidang praktis ilmu komputer.</p>
+
+ <h3 class="lesson-subheading">E. "Jika kita membatasi program pada subset tertentu, Halting Problem bisa diputuskan."</h3>
+ <p class="lesson-text">Ini <strong>benar</strong> — dan inilah yang sering dilakukan dalam praktik. Untuk <em>subset</em> tertentu dari program — misalnya program yang tidak memiliki loop atau rekursi — Halting Problem bisa diputuskan. Ini adalah pendekatan yang umum dalam verifikasi perangkat lunak — yaitu <strong>membatasi</strong> jenis program yang diverifikasi — sehingga analisis menjadi mungkin.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Halting Problem dan Topik Terkait</h2>
+
+ <h3 class="lesson-subheading">A. Rice's Theorem</h3>
+ <p class="lesson-text"><strong>Rice's Theorem</strong> adalah generalisasi dari Halting Problem — yang menyatakan bahwa <em>setiap</em> properti non-trivial dari semantik program tidak dapat diputuskan. "Non-trivial" berarti: properti yang tidak selalu benar dan tidak selalu salah untuk semua program. Contoh properti non-trivial:</p>
+ <ul>
+  <li>"Apakah program ini berhenti untuk semua input?" — tidak dapat diputuskan (ini adalah Halting Problem).</li>
+  <li>"Apakah program ini menghitung fungsi yang sama dengan program lain?" — tidak dapat diputuskan.</li>
+  <li>"Apakah program ini memiliki bug?" — tidak dapat diputuskan.</li>
+  <li>"Apakah program ini selalu mengembalikan nilai positif?" — tidak dapat diputuskan.</li>
+ </ul>
+ <p class="lesson-text">Rice's Theorem menunjukkan bahwa <strong>banyak</strong> properti program yang ingin kita periksa — tidak dapat diputuskan. Ini adalah hasil yang sangat kuat — dan menjadi salah satu alasan mengapa verifikasi perangkat lunak otomatis tidak bisa lengkap.</p>
+
+ <h3 class="lesson-subheading">B. Hubungan dengan Diagonalisasi Cantor</h3>
+ <p class="lesson-text">Bukti Halting Problem menggunakan teknik <strong>diagonalisasi</strong> — yang dikembangkan oleh Georg Cantor untuk membuktikan bahwa bilangan real tidak dapat dihitungkan. Diagonalisasi adalah teknik umum untuk membuktikan ketidakmungkinan — dengan cara membuat objek yang "melawan" prediksi dari setiap elemen dalam daftar.</p>
+ <p class="lesson-text">Dalam konteks Halting Problem — diagonalisasi digunakan untuk membuat Mesin Turing $D$ — yang "melawan" prediksi $H$ tentang dirinya sendiri. Ini adalah salah satu contoh paling jelas dari diagonalisasi dalam ilmu komputer — dan menjadi contoh klasik untuk mengajarkan teknik ini.</p>
+
+ <h3 class="lesson-subheading">C. Hubungan dengan Teorema Gödel</h3>
+ <p class="lesson-text">Halting Problem juga berkaitan dengan <strong>teorema ketidaklengkapan Gödel</strong> — yang menyatakan bahwa dalam sistem formal yang cukup kuat untuk memuat aritmetika, selalu ada pernyataan yang benar tetapi tidak dapat dibuktikan dalam sistem tersebut. Keduanya adalah hasil tentang <em>batas</em> — dan keduanya menggunakan teknik <em>self-reference</em> — yaitu teknik yang membuat objek "merujuk pada dirinya sendiri".</p>
+
+ <h3 class="lesson-subheading">D. Hubungan dengan Masalah-Masalah Undecidable Lain</h3>
+ <p class="lesson-text">Halting Problem adalah salah satu contoh pertama dan paling penting dari masalah yang tidak dapat diputuskan — tetapi banyak masalah lain dalam ilmu komputer juga tidak dapat diputuskan. Beberapa contoh:</p>
+ <ul>
+  <li><strong>Post Correspondence Problem</strong> — apakah ada urutan kartu yang membentuk string yang sama di bagian atas dan bawah?</li>
+  <li><strong>Word problem for groups</strong> — apakah dua elemen dalam grup tertentu adalah setara?</li>
+  <li><strong>Diophantine equations</strong> — apakah ada solusi bilangan bulat untuk sistem persamaan polinomial tertentu?</li>
+  <li><strong>Equivalence problem for context-free grammars</strong> — apakah dua context-free grammar menghasilkan bahasa yang sama?</li>
+ </ul>
+ <p class="lesson-text">Semua masalah ini tidak dapat diputuskan — dan banyak di antaranya dibuktikan dengan mereduksi Halting Problem ke masalah tersebut.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira Halting Problem tidak dapat diputuskan karena komputer kita tidak cukup cepat atau tidak cukup pintar.</strong> Halting Problem tidak dapat diputuskan karena batas <em>matematis</em> — bukan karena keterbatasan teknologi. Bahkan komputer dengan kecepatan tak terbatas tidak bisa memutuskan Halting Problem.</li>
+  <li><strong>Mengira Halting Problem berarti kita tidak bisa tahu apakah program tertentu berhenti.</strong> Halting Problem tidak dapat diputuskan berarti: tidak ada <em>algoritma umum</em> yang bisa menjawab untuk semua program dan semua input. Untuk program tertentu — kita bisa mengetahuinya — dengan analisis, pengujian, atau alat-alat lain.</li>
+  <li><strong>Mengira bukti Halting Problem adalah bukti "salah" — karena menggunakan self-reference.</strong> Self-reference adalah teknik yang sah dalam pembuktian matematis — dan digunakan oleh Cantor dan Gödel untuk hasil-hasil penting. Bukti Halting Problem adalah bukti yang valid secara matematis.</li>
+  <li><strong>Mengira Halting Problem hanya tentang loop tak terbatas.</strong> Halting Problem tentang "program yang berhenti atau tidak" — dalam bentuk apa pun. Ini mencakup semua bentuk komputasi yang mungkin tidak berhenti — bukan hanya loop tak terbatas.</li>
+  <li><strong>Mengira Halting Problem tidak relevan secara praktis.</strong> Halting Problem memiliki banyak implikasi praktis — dari keterbatasan verifikasi otomatis hingga keterbatasan optimasi compiler hingga keterbatasan deteksi malware. Implikasi ini terasa di banyak bidang praktis ilmu komputer.</li>
+  <li><strong>Mengira Halting Problem hanya tentang Mesin Turing.</strong> Berdasarkan tesis Church-Turing — Halting Problem tidak dapat diputuskan oleh <em>komputer apa pun yang wajar</em> — bukan hanya oleh Mesin Turing. Ini adalah hasil yang universal.</li>
+  <li><strong>Mengira Halting Problem berarti "tidak ada program yang selalu berhenti".</strong> Justru sebaliknya: banyak program yang selalu berhenti — dan kita bisa membuktikannya. Halting Problem tentang <em>menentukan</em> apakah program berhenti — bukan tentang apakah program <em>selalu</em> berhenti.</li>
+  <li><strong>Mengira "decidable" dan "recognizable" adalah hal yang sama.</strong> "Decidable" lebih kuat dari "recognizable". Bahasa yang <em>recognizable</em> tapi tidak <em>decidable</em> — seperti $A_{TM}$ — adalah bahasa yang bisa "dikenali" tetapi tidak bisa "diputuskan".</li>
+  <li><strong>Mengira Halting Problem hanya tentang "berhenti" — bukan tentang "menerima".</strong> Sebenarnya — "menerima" adalah salah satu cara "berhenti" — dan Halting Problem bisa dirumuskan dalam berbagai cara yang setara: tentang "berhenti", tentang "menerima", atau tentang "menolak". Semua rumusan ini adalah masalah yang sama — dalam pengertian yang setara.</li>
+  <li><strong>Mengira bukti Halting Problem adalah satu-satunya bukti — dan tidak ada bukti lain.</strong> Ada banyak bukti Halting Problem — yang dikembangkan oleh berbagai peneliti — dengan pendekatan yang berbeda. Bukti yang paling terkenal adalah bukti diagonalisasi oleh Turing — tetapi ada juga bukti lain yang setara atau lebih sederhana.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Halting Problem</strong> adalah masalah menentukan — untuk program $P$ dan input $w$ — apakah $P$ akan berhenti atau berjalan selamanya ketika dijalankan pada $w$.</li>
+  <li><strong>Halting Problem tidak dapat diputuskan</strong> — yaitu: tidak ada algoritma yang bisa menentukan — untuk semua program dan semua input — apakah program akan berhenti. Ini adalah hasil yang dibuktikan oleh <strong>Alan Turing</strong> pada 1936.</li>
+  <li><strong>Bahasa $A_{TM}$</strong> adalah formulasi formal dari Halting Problem: himpunan pasangan $\langle M, w \rangle$ di mana $M$ menerima $w$. Bahasa ini <em>recognizable</em> — tetapi <em>tidak decidable</em>.</li>
+  <li><strong>Bukti Halting Problem</strong> menggunakan teknik <strong>kontradiksi</strong> dan <strong>diagonalisasi</strong>: misalkan $H$ adalah Mesin Turing yang bisa memutuskan Halting Problem — lalu buat mesin $D$ yang "melawan" $H$ — dan jalankan $D$ pada dirinya sendiri — menghasilkan kontradiksi.</li>
+  <li><strong>Intuisi bukti</strong>: bukti ini menggunakan <em>self-reference</em> — seperti paradoks Russell — untuk membuat objek yang "melawan" prediksi tentang dirinya sendiri.</li>
+  <li><strong>Implikasi</strong>: ada batas-batas fundamental komputasi — ada masalah yang secara matematis tidak bisa diselesaikan oleh komputer — bukan karena keterbatasan teknologi — melainkan karena batas matematis.</li>
+  <li><strong>Banyak masalah lain</strong> juga tidak dapat diputuskan — seperti equivalence problem, dead code detection, virus detection, dan lain-lain — dan sering dibuktikan dengan mereduksi Halting Problem ke masalah tersebut.</li>
+  <li><strong>Rice's Theorem</strong> — generalisasi dari Halting Problem — menyatakan bahwa setiap properti non-trivial dari semantik program tidak dapat diputuskan.</li>
+  <li><strong>Implikasi praktis</strong>: verifikasi otomatis tidak bisa lengkap; analisis statis bersifat aproksimasi; compiler tidak bisa melakukan optimasi sempurna; dan banyak masalah keamanan berkaitan dengan Halting Problem.</li>
+  <li><strong>Halting Problem dan bahasa pemrograman</strong>: bahasa yang Turing-complete — seperti Python, Java, C — tidak bisa memiliki prosedur umum untuk memutuskan Halting Problem. Bahasa yang lebih terbatas — seperti regular expression atau SQL tanpa rekursi — mungkin memiliki analisis yang lebih kuat.</li>
+  <li><strong>Kesalahpahaman umum</strong>: Halting Problem bukan tentang keterbatasan teknologi; bukan berarti kita tidak bisa tahu tentang program tertentu; dan bukan berarti tidak ada program yang selalu berhenti.</li>
+  <li>Halting Problem adalah <strong>salah satu hasil paling penting</strong> dalam Teori Komputasi — dan menjadi fondasi bagi pemahaman tentang batas-batas komputasi.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

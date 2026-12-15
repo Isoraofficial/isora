@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Tesis Church-Turing</title>
+ <meta name="description" content="Panduan lengkap Tesis Church-Turing: pengertian, latar belakang sejarah (Hilbert, Gödel, Turing, Church), bunyi tesis, mengapa disebut tesis bukan teorema, bukti-bukti pendukung, model-model komputasi yang setara (lambda calculus, Mesin Turing, register machine, cellular automata), implikasi bagi batas komputasi dan Mesin Turing Universal, serta kritik dan perdebatan seputar tesis ini.">
+ <link rel="stylesheet" href="/assets/core/global.css">
+ <script src="/assets/core/head.js"></script>
+ <link rel="stylesheet" href="/assets/core/lesson.css">
+ <script src="/assets/core/latex.js"></script>
+</head>
+<body>
+
+<script src="/assets/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Tesis Church-Turing</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda bertanya kepada seorang ilmuwan komputer: "Apakah ada batas dari apa yang bisa dihitung?" Ia mungkin menjawab dengan merujuk pada <strong>Mesin Turing</strong> — model komputasi yang dirancang Alan Turing pada 1936. Tetapi kemudian Anda bertanya lagi: "Mengapa Mesin Turing yang menjadi patokan? Mengapa bukan model lain? Bagaimana kita tahu bahwa Mesin Turing benar-benar mewakili <em>semua</em> komputasi yang mungkin?"</p>
+ <p class="lesson-text">Jawaban atas pertanyaan-pertanyaan inilah yang menjadi inti dari <strong>Tesis Church-Turing</strong> — yaitu salah satu pernyataan paling fundamental dalam ilmu komputer. Tesis ini menyatakan bahwa <strong>semua model komputasi yang "wajar" memiliki kekuatan yang setara</strong> dengan Mesin Turing — sehingga Mesin Turing benar-benar menjadi patokan universal untuk "apa yang bisa dihitung".</p>
+ <p class="lesson-text">Tesis Church-Turing bukan sekadar pernyataan teknis — ia adalah salah satu <em>klaim filosofis</em> paling penting tentang sifat komputasi. Ia menjawab pertanyaan: apa artinya "bisa dihitung"? Dan mengapa Mesin Turing menjadi jawaban universal untuk pertanyaan itu? Setelah memahami bagian ini, Anda akan melihat bahwa <strong>hampir semua konsep dalam Teori Komputasi</strong> — dari definisi kelas P hingga Halting Problem — bertumpu pada tesis ini.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Latar Belakang Sejarah</h2>
+
+ <h3 class="lesson-subheading">A. Masalah Keputusan Hilbert</h3>
+ <p class="lesson-text">Pada 1928, matematikawan Jerman <strong>David Hilbert</strong> mengajukan sebuah pertanyaan besar dalam <em>Entscheidungsproblem</em> (masalah keputusan): <em>apakah ada prosedur mekanis yang bisa menentukan kebenaran sembarang pernyataan matematika?</em> Hilbert membayangkan sebuah "mesin" — yaitu serangkaian langkah mekanis yang jelas — yang bisa, jika diberi pernyataan matematika apa pun, memutuskan apakah pernyataan itu benar atau salah.</p>
+ <p class="lesson-text">Pertanyaan ini penting karena — jika jawabannya "ya" — maka seluruh matematika bisa "dibuat mekanis" — tidak ada lagi perdebatan filosofis tentang kebenaran matematis, karena semuanya bisa diputuskan oleh prosedur mekanis. Tetapi untuk menjawab pertanyaan ini, kita perlu definisi yang jelas tentang apa yang dimaksud dengan "prosedur mekanis".</p>
+
+ <h3 class="lesson-subheading">B. Teorema Gödel: Batas Sistem Formal</h3>
+ <p class="lesson-text">Pada 1931, <strong>Kurt Gödel</strong> — matematikawan Austria — membuktikan <strong>teorema ketidaklengkapan</strong> (<em>incompleteness theorem</em>). Teorema ini menunjukkan bahwa dalam sistem formal yang cukup kuat untuk memuat aritmetika, <strong>selalu ada pernyataan yang benar tetapi tidak dapat dibuktikan dalam sistem tersebut</strong>. Hasil Gödel menunjukkan bahwa ada batas fundamental dalam sistem formal — tetapi belum menjawab secara langsung pertanyaan Hilbert tentang "prosedur mekanis".</p>
+
+ <h3 class="lesson-subheading">C. Dua Jawaban pada 1936: Turing dan Church</h3>
+ <p class="lesson-text">Pada 1936 — hanya beberapa tahun setelah Gödel — dua makalah penting diterbitkan hampir bersamaan, keduanya menjawab pertanyaan Hilbert dengan cara yang berbeda:</p>
+ <ul>
+  <li><strong>Alan Turing</strong> (Inggris) — dalam makalahnya <em>"On Computable Numbers, with an Application to the Entscheidungsproblem"</em> — mendefinisikan <strong>Mesin Turing</strong> — model komputasi abstrak yang menjadi dasar bagi hampir semua pembahasan komputasi. Ia menggunakan Mesin Turing untuk membuktikan bahwa <strong>Entscheidungsproblem tidak memiliki solusi</strong> — yaitu tidak ada prosedur mekanis umum untuk memutuskan kebenaran sembarang pernyataan matematika.</li>
+  <li><strong>Alonzo Church</strong> (Amerika) — dalam makalahnya <em>"An Unsolvable Problem of Elementary Number Theory"</em> — mengembangkan <strong>lambda calculus</strong> — model komputasi lain yang sepenuhnya berbeda dari Mesin Turing — dan juga membuktikan bahwa Entscheidungsproblem tidak memiliki solusi.</li>
+ </ul>
+ <p class="lesson-text">Yang mengejutkan: kedua pendekatan ini — Mesin Turing dan lambda calculus — <strong>sama sekali berbeda</strong> dalam konsep dan formalisme — tetapi menghasilkan <strong>kesimpulan yang sama persis</strong>. Keduanya mendefinisikan kelas fungsi yang sama — yang disebut <strong>recursive functions</strong> (dalam pengertian teori komputabilitas) atau <strong>computable functions</strong>.</p>
+
+ <h3 class="lesson-subheading">D. Model-Model Lain yang Setara</h3>
+ <p class="lesson-text">Sejak 1936, banyak model komputasi lain telah dikembangkan — oleh matematikawan dan ilmuwan komputer yang berbeda — dan semuanya memiliki kekuatan yang setara dengan Mesin Turing dan lambda calculus:</p>
+ <ul>
+  <li><strong>Lambda calculus</strong> (Church, 1936)</li>
+  <li><strong>Mesin Turing</strong> (Turing, 1936)</li>
+  <li><strong>Recursive functions</strong> (Gödel, Herbrand, Kleene, 1930-an)</li>
+  <li><strong>Combinatory logic</strong> (Curry, 1930-an)</li>
+  <li><strong>Post machines</strong> (Post, 1936)</li>
+  <li><strong>Register machines</strong> (Shepherdson dan Sturgis, 1963)</li>
+  <li><strong>Cellular automata</strong> (von Neumann, 1960-an) — dalam pengertian komputasi</li>
+  <li><strong>Markov algorithms</strong> (Markov, 1950-an)</li>
+  <li>Dan masih banyak lagi — termasuk model-model yang dikembangkan pada abad ke-21</li>
+ </ul>
+ <p class="lesson-text">Kesamaan hasil dari semua model ini — yang dikembangkan secara independen dengan pendekatan yang sangat berbeda — menjadi <strong>bukti kuat</strong> bahwa ada sesuatu yang <em>fundamental</em> tentang kelas fungsi yang bisa dihitung — dan bahwa kelas ini tidak bergantung pada model komputasi tertentu.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Bunyi Tesis Church-Turing</h2>
+
+ <h3 class="lesson-subheading">A. Pernyataan Tesis</h3>
+ <p class="lesson-text"><strong>Tesis Church-Turing</strong> — dalam bentuk yang paling umum — menyatakan:</p>
+ <p class="lesson-text" style="text-align: center;"><em>"Semua model komputasi yang 'wajar' memiliki kekuatan yang setara dengan Mesin Turing."</em></p>
+ <p class="lesson-text">Atau, dalam bentuk yang sedikit berbeda:</p>
+ <p class="lesson-text" style="text-align: center;"><em>"Suatu fungsi dapat dihitung jika dan hanya jika fungsi tersebut dapat dihitung oleh Mesin Turing."</em></p>
+ <p class="lesson-text">Kata kunci di sini adalah <strong>"wajar"</strong> — yaitu model yang "masuk akal", "realistis", atau "dapat diimplementasikan secara fisik". Tesis Church-Turing tidak menyatakan bahwa <em>semua</em> model matematis yang mungkin memiliki kekuatan setara — melainkan bahwa model-model yang <em>wajar</em> (yang bisa dibayangkan sebagai proses komputasi nyata) memiliki kekuatan yang setara.</p>
+
+ <h3 class="lesson-subheading">B. Apa Artinya "Setara"</h3>
+ <p class="lesson-text">Dua model komputasi dikatakan <strong>setara</strong> jika:</p>
+ <ul>
+  <li><strong>Setiap fungsi yang bisa dihitung oleh model A juga bisa dihitung oleh model B</strong>, dan sebaliknya.</li>
+  <li>Dengan kata lain: kelas fungsi yang bisa dihitung oleh kedua model adalah <strong>sama</strong>.</li>
+ </ul>
+ <p class="lesson-text">Perhatikan bahwa "setara" di sini berkaitan dengan <strong>kelas fungsi yang bisa dihitung</strong> — bukan dengan <em>efisiensi</em>. Dua model bisa setara dalam pengertian ini — meskipun satu model mungkin jauh lebih efisien daripada yang lain untuk tugas tertentu. Misalnya: multi-tape Turing Machine setara dengan single-tape Turing Machine — tetapi multi-tape Turing Machine lebih efisien untuk banyak tugas.</p>
+ <p class="lesson-text">Jadi, tesis Church-Turing berbicara tentang <strong>komputabilitas</strong> — bukan tentang <strong>kompleksitas</strong>. Ia menyatakan bahwa semua model "wajar" bisa menghitung hal yang sama — bukan bahwa semuanya sama cepat.</p>
+
+ <h3 class="lesson-subheading">C. Tesis Church-Turing dalam Berbagai Formulasi</h3>
+ <p class="lesson-text">Ada beberapa formulasi tesis Church-Turing — yang semuanya menyatakan hal yang sama tetapi dengan penekanan berbeda:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Formulasi</th>
+     <th>Pernyataan</th>
+     <th>Penekanan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Formulasi Turing</strong></td>
+     <td>"Semua fungsi yang dapat dihitung oleh prosedur mekanis dapat dihitung oleh Mesin Turing."</td>
+     <td>Menekankan Mesin Turing sebagai acuan</td>
+    </tr>
+    <tr>
+     <td><strong>Formulasi Church</strong></td>
+     <td>"Semua fungsi yang dapat dihitung secara efektif dapat dihitung oleh lambda calculus."</td>
+     <td>Menekankan lambda calculus</td>
+    </tr>
+    <tr>
+     <td><strong>Formulasi "efektif"</strong></td>
+     <td>"Fungsi dapat dihitung secara efektif jika dan hanya jika dapat dihitung oleh Mesin Turing."</td>
+     <td>Menekankan "efektif" — yaitu dapat direalisasikan</td>
+    </tr>
+    <tr>
+     <td><strong>Formulasi kesetaraan</strong></td>
+     <td>"Semua model komputasi yang 'wajar' memiliki kelas fungsi yang sama."</td>
+     <td>Menekankan kesetaraan antar model</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perbedaan formulasi ini tidak mengubah isi tesis — hanya menekankan aspek yang berbeda. Yang penting: semua formulasi ini menyatakan bahwa ada <strong>satu kelas fungsi yang fundamental</strong> — yang disebut <em>computable functions</em> — dan kelas ini tidak bergantung pada model komputasi yang dipilih.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Tesis, Bukan Teorema</h2>
+
+ <h3 class="lesson-subheading">A. Mengapa Disebut "Tesis"</h3>
+ <p class="lesson-text">Tesis Church-Turing disebut <strong>"tesis"</strong> — bukan <strong>"teorema"</strong> — karena ia <strong>tidak bisa dibuktikan</strong> dalam pengertian matematis. Sebuah teorema adalah pernyataan yang bisa dibuktikan dari aksioma-aksioma — dengan langkah-langkah logis yang valid. Tesis Church-Turing tidak bisa diperlakukan seperti itu — karena ia melibatkan konsep yang <em>tidak terdefinisi secara formal</em> — yaitu konsep "prosedur mekanis" atau "komputasi yang wajar".</p>
+ <p class="lesson-text">Untuk bisa membuktikan tesis Church-Turing, kita perlu definisi formal tentang "prosedur mekanis" — tetapi definisi formal itulah yang justru menjadi inti dari tesis. Jika kita mendefinisikan "prosedur mekanis" sebagai "apa yang bisa dilakukan oleh Mesin Turing" — maka tesis menjadi <em>tautologi</em> (benar secara definisi) — tetapi kehilangan isinya. Jika kita mendefinisikan "prosedur mekanis" dengan cara lain — maka kita perlu membuktikan bahwa definisi itu setara dengan Mesin Turing — dan bukti itu hanya berlaku untuk definisi tersebut, bukan untuk <em>semua</em> kemungkinan definisi.</p>
+
+ <h3 class="lesson-subheading">B. Analogi dengan Hukum Fisika</h3>
+ <p class="lesson-text">Tesis Church-Turing sering diibaratkan seperti <strong>hukum fisika</strong> — misalnya hukum gravitasi Newton. Hukum gravitasi bukan "teorema matematis" — ia adalah pernyataan tentang dunia nyata — yang <em>didukung oleh banyak bukti</em> — tetapi tidak bisa dibuktikan dengan pembuktian matematis. Bukti untuk hukum gravitasi adalah pengamatan dan eksperimen — bukan pembuktian logis.</p>
+ <p class="lesson-text">Demikian pula, tesis Church-Turing didukung oleh <strong>bukti-bukti</strong> — yaitu kesamaan hasil dari banyak model komputasi yang dikembangkan secara independen — tetapi tidak bisa dibuktikan dalam pengertian matematis. Ia adalah pernyataan tentang <em>apa yang mungkin dihitung</em> — bukan pernyataan tentang sistem formal tertentu.</p>
+
+ <h3 class="lesson-subheading">C. Status Tesis Church-Turing</h3>
+ <p class="lesson-text">Meskipun tidak bisa dibuktikan, tesis Church-Turing memiliki status yang sangat kuat dalam ilmu komputer:</p>
+ <ul>
+  <li><strong>Diterima luas</strong> — hampir semua ilmuwan komputer menerima tesis ini sebagai kebenaran yang mapan.</li>
+  <li><strong>Tidak ada counterexample</strong> — tidak ada model komputasi "wajar" yang ditemukan yang lebih kuat dari Mesin Turing. Setiap kali sebuah model baru dikembangkan — dari lambda calculus hingga komputasi kuantum — ternyata model tersebut <em>tetap</em> setara dengan Mesin Turing dalam hal kelas fungsi yang bisa dihitung.</li>
+  <li><strong>Menjadi fondasi</strong> — hampir semua konsep dalam Teori Komputasi — termasuk definisi kelas P, NP, dan batas-batas komputasi seperti Halting Problem — bertumpu pada tesis ini.</li>
+ </ul>
+ <p class="lesson-text">Jika suatu hari ditemukan model komputasi "wajar" yang <strong>lebih kuat</strong> dari Mesin Turing — yaitu model yang bisa menghitung fungsi yang tidak bisa dihitung oleh Mesin Turing — maka tesis Church-Turing akan <em>terbantahkan</em>. Tetapi hingga kini, tidak ada model seperti itu yang ditemukan — dan banyak ilmuwan berpendapat bahwa tidak akan pernah ada.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Bukti-Bukti Pendukung</h2>
+ <p class="lesson-text">Meskipun tidak bisa dibuktikan secara matematis, tesis Church-Turing didukung oleh beberapa bukti — yang membuatnya sangat kuat secara ilmiah. Berikut bukti-bukti utama:</p>
+
+ <h3 class="lesson-subheading">A. Kesamaan Hasil dari Banyak Model</h3>
+ <p class="lesson-text">Bukti paling kuat adalah: <strong>banyak model komputasi yang dikembangkan secara independen — dengan pendekatan yang sangat berbeda — ternyata memiliki kekuatan yang setara</strong>. Ini bukan hasil yang direncanakan — ini adalah penemuan yang muncul dari berbagai arah:</p>
+ <ul>
+  <li><strong>Lambda calculus</strong> (Church, 1936) — model berbasis fungsi matematis</li>
+  <li><strong>Mesin Turing</strong> (Turing, 1936) — model berbasis manipulasi simbol di pita</li>
+  <li><strong>Recursive functions</strong> (Gödel, Herbrand, Kleene) — model berbasis definisi rekursif</li>
+  <li><strong>Combinatory logic</strong> (Curry) — model berbasis kombinator</li>
+  <li><strong>Post machines</strong> (Post, 1936) — model berbasis aturan produksi string</li>
+  <li><strong>Register machines</strong> (Shepherdson dan Sturgis, 1963) — model berbasis operasi aritmetika sederhana</li>
+  <li><strong>Markov algorithms</strong> (Markov, 1950-an) — model berbasis penulisan ulang string</li>
+ </ul>
+ <p class="lesson-text">Setiap model ini dikembangkan dengan motivasi dan pendekatan yang berbeda — tetapi semuanya mendefinisikan kelas fungsi yang <strong>sama</strong>. Ini adalah bukti kuat bahwa kelas ini adalah sesuatu yang <em>fundamental</em> — bukan artefak dari satu model tertentu.</p>
+
+ <h3 class="lesson-subheading">B. Simulasi Antar Model</h3>
+ <p class="lesson-text">Bukti lain: <strong>setiap model bisa disimulasikan oleh model lain</strong>. Misalnya:</p>
+ <ul>
+  <li>Mesin Turing bisa mensimulasikan lambda calculus</li>
+  <li>Lambda calculus bisa mengekspresikan komputasi Mesin Turing</li>
+  <li>Register machine bisa mensimulasikan Mesin Turing — dan sebaliknya</li>
+  <li>Cellular automaton (seperti Game of Life) bisa mensimulasikan Mesin Turing</li>
+ </ul>
+ <p class="lesson-text">Ini berarti: jika Anda bisa menghitung sesuatu dengan satu model — Anda juga bisa menghitungnya dengan model lain. Tidak ada model yang "lebih kuat" dari yang lain — dalam pengertian kelas fungsi yang bisa dihitung.</p>
+
+ <h3 class="lesson-subheading">C. Tidak Ada Counterexample</h3>
+ <p class="lesson-text">Selama hampir 90 tahun sejak 1936, <strong>tidak ada satu pun model komputasi "wajar" yang ditemukan yang lebih kuat dari Mesin Turing</strong>. Setiap kali model baru dikembangkan — dari komputasi paralel hingga komputasi kuantum — ternyata model tersebut <em>tetap</em> setara dengan Mesin Turing dalam hal kelas fungsi yang bisa dihitung.</p>
+ <p class="lesson-text">Ini adalah bukti negatif — yaitu tidak adanya counterexample — tetapi dalam praktik ilmiah, "tidak adanya counterexample setelah pencarian yang intensif" adalah bukti yang sangat kuat. Ini mirip dengan bukti untuk hukum fisika — yang tidak "dibuktikan" dalam pengertian matematis, tetapi "didukung" oleh banyak bukti dan tidak adanya counterexample.</p>
+
+ <h3 class="lesson-subheading">D. Bukti dari Fisika</h3>
+ <p class="lesson-text">Ada juga argumen yang lebih filosofis — yaitu argumen dari fisika. Beberapa ilmuwan berpendapat bahwa <strong>semua proses fisik yang wajar</strong> — yaitu proses yang bisa direalisasikan di alam semesta — bisa disimulasikan oleh Mesin Turing. Argumennya kira-kira: alam semesta terdiri dari partikel-partikel yang berinteraksi menurut hukum fisika yang bisa dijelaskan secara matematis — dan interaksi ini bisa direpresentasikan sebagai komputasi. Karena itu, semua proses fisik yang wajar bisa direpresentasikan oleh Mesin Turing.</p>
+ <p class="lesson-text">Argumen ini tidak sepenuhnya ketat — dan masih diperdebatkan — tetapi menjadi salah satu argumen yang sering dikutip untuk mendukung tesis Church-Turing. Argumen ini juga yang menjadi dasar bagi banyak diskusi tentang <strong>Digital Physics</strong> — yaitu hipotesis bahwa alam semesta pada dasarnya adalah komputasi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Implikasi Tesis Church-Turing</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Universal "Bisa Dihitung"</h3>
+ <p class="lesson-text">Implikasi paling langsung dari tesis Church-Turing adalah: <strong>konsep "bisa dihitung" menjadi universal</strong>. Kita tidak perlu lagi bertanya "bisa dihitung oleh model apa?" — karena semua model "wajar" memiliki kelas fungsi yang sama. Sebuah fungsi bisa dihitung — atau tidak — tanpa bergantung pada model komputasi yang dipakai.</p>
+ <p class="lesson-text">Inilah yang membuat konsep seperti <strong>computable functions</strong> — yaitu kelas fungsi yang bisa dihitung — menjadi konsep yang <em>fundamental</em>. Fungsi ini bisa dihitung oleh Mesin Turing — oleh lambda calculus — oleh register machine — dan oleh komputer modern — semuanya sama.</p>
+
+ <h3 class="lesson-subheading">B. Mesin Turing sebagai Acuan Universal</h3>
+ <p class="lesson-text">Konsekuensi lain: <strong>Mesin Turing menjadi acuan universal</strong> untuk "apa yang bisa dihitung". Ketika kita mengatakan "masalah ini tidak bisa dihitung" — yang dimaksud adalah "masalah ini tidak bisa dihitung oleh Mesin Turing". Dan berdasarkan tesis Church-Turing — ini berarti "masalah ini tidak bisa dihitung oleh <em>komputer apa pun yang wajar</em>" — bukan hanya oleh Mesin Turing.</p>
+ <p class="lesson-text">Inilah yang membuat pembuktian-pembuktian tentang Mesin Turing — seperti Halting Problem — menjadi pembuktian yang <em>universal</em> — berlaku untuk semua model komputasi "wajar" — bukan hanya untuk Mesin Turing.</p>
+
+ <h3 class="lesson-subheading">C. Mesin Turing Universal</h3>
+ <p class="lesson-text">Tesis Church-Turing juga berkaitan erat dengan konsep <strong>Mesin Turing Universal</strong> — yaitu Mesin Turing yang bisa mensimulasikan Mesin Turing lain. Konsep ini — yang telah dibahas di artikel Mesin Turing — menunjukkan bahwa <strong>satu mesin bisa melakukan apa saja yang bisa dilakukan oleh mesin lain</strong> — asalkan diberi "program" yang sesuai.</p>
+ <p class="lesson-text">Konsep Mesin Turing Universal menjadi dasar dari <strong>arsitektur komputer modern</strong> — di mana satu komputer bisa menjalankan program apa pun. Ini adalah realisasi praktis dari tesis Church-Turing — dan menunjukkan bahwa tesis ini bukan sekadar teori abstrak — melainkan prinsip yang menjadi dasar bagi teknologi komputasi modern.</p>
+
+ <h3 class="lesson-subheading">D. Batas Fundamental Komputasi</h3>
+ <p class="lesson-text">Implikasi paling penting dari tesis Church-Turing — terutama dalam konteks Teori Komputasi — adalah: <strong>ada batas-batas fundamental dari apa yang bisa dihitung</strong> — dan batas-batas ini berlaku universal untuk semua model komputasi "wajar".</p>
+ <p class="lesson-text">Misalnya, <strong>Halting Problem</strong> tidak bisa diputuskan oleh Mesin Turing. Berdasarkan tesis Church-Turing — ini berarti Halting Problem tidak bisa diputuskan oleh <em>komputer apa pun yang wajar</em> — bukan hanya oleh Mesin Turing. Ini adalah hasil yang sangat kuat: ia menunjukkan bahwa ada masalah yang <em>secara fundamental</em> tidak bisa diselesaikan oleh komputer — bukan karena komputer kurang cepat atau kurang memori — melainkan karena secara matematis tidak mungkin.</p>
+
+ <h3 class="lesson-subheading">E. Definisi Kelas Kompleksitas</h3>
+ <p class="lesson-text">Tesis Church-Turing juga menjadi dasar bagi definisi <strong>kelas-kelas kompleksitas</strong> seperti P, NP, dan lainnya. Kelas-kelas ini didefinisikan berdasarkan Mesin Turing — misalnya "P adalah kelas masalah yang bisa diselesaikan oleh Mesin Turing deterministik dalam waktu polinomial". Berdasarkan tesis Church-Turing — definisi ini juga berlaku universal — untuk semua model komputasi "wajar".</p>
+ <p class="lesson-text">Perhatikan bahwa tesis Church-Turing <strong>tidak</strong> menyatakan bahwa semua model komputasi "wajar" memiliki <em>efisiensi yang sama</em> — hanya <em>kelas fungsi yang sama</em>. Karena itu, definisi kelas kompleksitas — yang berkaitan dengan efisiensi — perlu didefinisikan secara lebih hati-hati. Misalnya, kelas P didefinisikan berdasarkan <em>Mesin Turing</em> — bukan "semua model komputasi" — karena efisiensi bisa berbeda antar model. Namun, sebagian besar model "wajar" memiliki efisiensi yang sebanding — sehingga kelas P (dan kelas-kelas lain) sering dianggap sebagai kelas yang "universal".</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Kritik dan Perdebatan</h2>
+
+ <h3 class="lesson-subheading">A. Apa Itu "Wajar"?</h3>
+ <p class="lesson-text">Salah satu kritik utama terhadap tesis Church-Turing adalah: <strong>apa yang dimaksud dengan "wajar"?</strong> Konsep ini tidak didefinisikan secara formal — dan bisa ditafsirkan dengan berbagai cara. Beberapa kritik:</p>
+ <ul>
+  <li><strong>"Wajar" bisa berarti "bisa diimplementasikan secara fisik"</strong> — tetapi apa yang dimaksud dengan "bisa diimplementasikan secara fisik"? Apakah semua proses fisik — termasuk yang melibatkan fisika kuantum — bisa direpresentasikan oleh Mesin Turing?</li>
+  <li><strong>"Wajar" bisa berarti "masuk akal bagi manusia"</strong> — tetapi ini konsep yang subjektif — dan tidak jelas apakah semua model yang "masuk akal" benar-benar setara.</li>
+  <li><strong>"Wajar" bisa berarti "dapat dipahami"</strong> — tetapi banyak model matematis yang "dapat dipahami" tetapi sangat kuat — seperti oracle machines — yang tidak setara dengan Mesin Turing.</li>
+ </ul>
+ <p class="lesson-text">Karena "wajar" tidak didefinisikan secara formal, tesis Church-Turing menjadi pernyataan yang agak "kabur" — dan beberapa kritik berpendapat bahwa tesis ini lebih merupakan <em>konvensi</em> daripada pernyataan tentang kenyataan.</p>
+
+ <h3 class="lesson-subheading">B. Komputasi Kuantum</h3>
+ <p class="lesson-text">Salah satu perdebatan modern tentang tesis Church-Turing berkaitan dengan <strong>komputasi kuantum</strong>. Komputer kuantum — yang menggunakan prinsip-prinsip mekanika kuantum — bisa melakukan beberapa komputasi jauh lebih cepat daripada komputer klasik — misalnya untuk memfaktorkan bilangan besar (algoritma Shor) atau mencari dalam database (algoritma Grover).</p>
+ <p class="lesson-text">Apakah ini berarti komputer kuantum <strong>lebih kuat</strong> daripada Mesin Turing? Jawabannya: <strong>tidak</strong> — dalam pengertian tesis Church-Turing. Komputer kuantum <em>tetap</em> setara dengan Mesin Turing dalam hal <em>kelas fungsi yang bisa dihitung</em> — mereka hanya <em>lebih efisien</em> untuk beberapa tugas. Dalam pengertian kompleksitas — komputer kuantum bisa menyelesaikan beberapa masalah dalam waktu yang lebih singkat — tetapi dalam pengertian komputabilitas — mereka tidak bisa menghitung fungsi yang tidak bisa dihitung oleh Mesin Turing.</p>
+ <p class="lesson-text">Ini adalah contoh penting: tesis Church-Turing berbicara tentang <strong>komputabilitas</strong> — bukan tentang <strong>efisiensi</strong>. Komputer kuantum adalah bukti bahwa tesis Church-Turing — dalam pengertian komputabilitas — masih berlaku — meskipun ada model komputasi baru yang lebih efisien untuk beberapa tugas.</p>
+
+ <h3 class="lesson-subheading">C. Hypercomputation</h3>
+ <p class="lesson-text">Ada juga perdebatan tentang <strong>hypercomputation</strong> — yaitu model komputasi yang <em>lebih kuat</em> daripada Mesin Turing — yaitu bisa menghitung fungsi yang tidak bisa dihitung oleh Mesin Turing. Beberapa contoh model yang diusulkan:</p>
+ <ul>
+  <li><strong>Oracle machines</strong> — Mesin Turing yang dilengkapi dengan "oracle" — yaitu kotak ajaib yang bisa menjawab pertanyaan tertentu (misalnya "apakah program X berhenti pada input Y?") dalam satu langkah.</li>
+  <li><strong>Zeno machines</strong> — Mesin Turing yang bisa menyelesaikan tak terhingga langkah dalam waktu yang terbatas — berdasarkan paradoks Zeno.</li>
+  <li><strong>Komputasi relativistik</strong> — model komputasi yang memanfaatkan fisika relativistik — misalnya untuk "mengirim informasi ke masa lalu".</li>
+  <li><strong>Komputasi kuantum non-standar</strong> — beberapa varian komputasi kuantum yang diklaim lebih kuat dari Mesin Turing.</li>
+ </ul>
+ <p class="lesson-text">Namun — penting untuk dicatat — model-model ini <strong>tidak dianggap "wajar"</strong> dalam pengertian tesis Church-Turing. Oracle machines, misalnya, melibatkan "kotak ajaib" yang tidak bisa direalisasikan secara fisik. Zeno machines melibatkan langkah-langkah yang tidak bisa direalisasikan dalam waktu nyata. Karena itu, model-model ini tidak menjadi counterexample terhadap tesis Church-Turing — karena tesis ini hanya berlaku untuk model yang "wajar".</p>
+ <p class="lesson-text">Perdebatan tentang hypercomputation — apakah model seperti ini "wajar" atau tidak — masih berlangsung. Tetapi mayoritas ilmuwan komputer berpendapat bahwa model-model ini tidak "wajar" — dan karena itu tidak membatalkan tesis Church-Turing.</p>
+
+ <h3 class="lesson-subheading">D. Tesis Church-Turing sebagai Konvensi</h3>
+ <p class="lesson-text">Beberapa filsuf dan ilmuwan berpendapat bahwa tesis Church-Turing sebenarnya lebih merupakan <strong>konvensi</strong> daripada pernyataan tentang kenyataan. Menurut pandangan ini, "bisa dihitung" pada dasarnya didefinisikan sebagai "bisa dihitung oleh Mesin Turing" — dan tesis Church-Turing hanyalah pernyataan bahwa definisi ini <em>konsisten</em> dengan penggunaan istilah "bisa dihitung" dalam praktik.</p>
+ <p class="lesson-text">Menurut pandangan ini, tesis Church-Turing tidak bisa "salah" — karena ia adalah <em>definisi</em>, bukan <em>pernyataan</em>. Namun — pandangan ini juga memiliki kritik — karena tampaknya tesis Church-Turing memiliki <em>isi</em> — yaitu klaim bahwa semua model "wajar" setara — dan klaim ini <em>bisa</em> salah jika ditemukan model "wajar" yang lebih kuat.</p>
+ <p class="lesson-text">Perdebatan ini — antara pandangan "tesis sebagai pernyataan" dan "tesis sebagai konvensi" — masih berlangsung dalam filsafat ilmu komputer. Yang jelas: dalam praktik ilmu komputer, tesis Church-Turing <strong>diterima luas</strong> — dan menjadi fondasi bagi banyak konsep penting.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Tesis Church-Turing dan Perkembangan Ilmu Komputer</h2>
+
+ <h3 class="lesson-subheading">A. Fondasi bagi Teori Komputasi</h3>
+ <p class="lesson-text">Tesis Church-Turing adalah <strong>fondasi bagi seluruh Teori Komputasi</strong>. Tanpa tesis ini — kita tidak bisa mengatakan bahwa "masalah ini tidak bisa dihitung" — karena kita tidak tahu apakah masalah ini mungkin bisa dihitung oleh model lain yang lebih kuat. Tesis Church-Turing memastikan bahwa jika Mesin Turing tidak bisa menghitung sesuatu — maka <em>tidak ada</em> model komputasi "wajar" yang bisa menghitungnya.</p>
+ <p class="lesson-text">Inilah yang membuat hasil-hasil Teori Komputasi — seperti Halting Problem, kelas P, kelas NP — menjadi hasil yang <em>universal</em> — bukan hanya tentang Mesin Turing — tetapi tentang komputasi secara umum.</p>
+
+ <h3 class="lesson-subheading">B. Fondasi bagi Bahasa Pemrograman</h3>
+ <p class="lesson-text">Tesis Church-Turing juga menjadi fondasi bagi <strong>teori bahasa pemrograman</strong>. Konsep <strong>Turing-complete</strong> — yaitu properti bahasa pemrograman yang bisa menghitung apa saja yang bisa dihitung oleh Mesin Turing — berakar pada tesis Church-Turing. Bahasa pemrograman seperti Python, Java, C, dan JavaScript adalah <strong>Turing-complete</strong> — artinya, mereka bisa menghitung apa saja yang bisa dihitung oleh Mesin Turing.</p>
+ <p class="lesson-text">Konsep Turing-complete ini penting karena memberi kita <em>jaminan</em>: jika sebuah masalah bisa dihitung oleh Mesin Turing — maka masalah itu juga bisa dihitung oleh bahasa pemrograman Turing-complete. Sebaliknya — jika sebuah masalah tidak bisa dihitung oleh Mesin Turing — maka masalah itu juga tidak bisa dihitung oleh bahasa pemrograman Turing-complete — apa pun bahasa tersebut.</p>
+
+ <h3 class="lesson-subheading">C. Fondasi bagi Kecerdasan Buatan</h3>
+ <p class="lesson-text">Tesis Church-Turing juga berkaitan dengan perdebatan tentang <strong>kecerdasan buatan</strong> — terutama dalam konteks <em>filsafat pikiran</em>. Beberapa filsuf — seperti <strong>Hilary Putnam</strong> dan <strong>Jerry Fodor</strong> — menggunakan tesis Church-Turing untuk berargumen bahwa <em>pikiran manusia</em> pada dasarnya adalah komputasi — dan karena itu, bisa direpresentasikan oleh Mesin Turing.</p>
+ <p class="lesson-text">Argumen ini tidak sepenuhnya disepakati — dan masih menjadi perdebatan dalam filsafat pikiran. Tetapi tesis Church-Turing — dan konsep Mesin Turing — menjadi salah satu konsep kunci dalam diskusi tentang <em>apa itu pikiran</em> — dan <em>apakah komputer bisa berpikir</em>.</p>
+
+ <h3 class="lesson-subheading">D. Fondasi bagi Teori Kompleksitas</h3>
+ <p class="lesson-text">Tesis Church-Turing juga menjadi fondasi bagi <strong>Teori Kompleksitas</strong> — yaitu studi tentang <em>seberapa efisien</em> sebuah masalah bisa diselesaikan. Kelas-kelas kompleksitas — seperti P, NP, PSPACE — didefinisikan berdasarkan Mesin Turing. Berdasarkan tesis Church-Turing — kelas-kelas ini berlaku universal — untuk semua model komputasi "wajar".</p>
+ <p class="lesson-text">Namun — perlu dicatat — tesis Church-Turing hanya menjamin kesetaraan dalam <em>komputabilitas</em> — bukan <em>efisiensi</em>. Karena itu, kelas-kelas kompleksitas yang didefinisikan berdasarkan Mesin Turing mungkin tidak sepenuhnya "universal" — dalam pengertian bahwa efisiensi bisa berbeda antar model. Inilah salah satu keterbatasan tesis Church-Turing — dan salah satu perdebatan yang masih berlangsung dalam Teori Komputasi.</p>
+
+ <h3 class="lesson-subheading">E. Warisan Tesis Church-Turing</h3>
+ <p class="lesson-text">Tesis Church-Turing — meskipun bukan "teorema" dalam pengertian matematis — memiliki warisan yang sangat besar:</p>
+ <ul>
+  <li><strong>Menyatukan model-model komputasi</strong> — menunjukkan bahwa semua model "wajar" memiliki kelas fungsi yang sama.</li>
+  <li><strong>Memberi definisi universal "bisa dihitung"</strong> — yaitu "bisa dihitung oleh Mesin Turing".</li>
+  <li><strong>Menjadi fondasi bagi Teori Komputasi</strong> — termasuk definisi kelas kompleksitas dan pembuktian batas-batas komputasi.</li>
+  <li><strong>Menjadi fondasi bagi teori bahasa pemrograman</strong> — termasuk konsep "Turing-complete".</li>
+  <li><strong>Menjadi fondasi bagi arsitektur komputer modern</strong> — melalui konsep Mesin Turing Universal.</li>
+  <li><strong>Menjadi fondasi bagi diskusi filosofis tentang komputasi</strong> — termasuk diskusi tentang pikiran, kesadaran, dan kecerdasan buatan.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira tesis Church-Turing adalah teorema.</strong> Tesis Church-Turing adalah <strong>tesis</strong> — bukan teorema. Ia tidak bisa dibuktikan dalam pengertian matematis — karena melibatkan konsep yang tidak terdefinisi secara formal ("prosedur mekanis", "komputasi yang wajar"). Ia didukung oleh bukti-bukti — tetapi tidak bisa dibuktikan.</li>
+  <li><strong>Mengira tesis Church-Turing menyatakan bahwa semua model komputasi setara.</strong> Tesis ini menyatakan bahwa semua model yang <strong>"wajar"</strong> setara — bukan semua model matematis. Ada model matematis yang lebih kuat dari Mesin Turing — seperti oracle machines — tetapi mereka tidak "wajar" dalam pengertian tesis ini.</li>
+  <li><strong>Mengira tesis Church-Turing menyatakan bahwa semua model komputasi sama efisiennya.</strong> Tesis ini berbicara tentang <strong>komputabilitas</strong> — bukan tentang <strong>efisiensi</strong>. Dua model bisa setara dalam pengertian bisa menghitung hal yang sama — tetapi sangat berbeda dalam efisiensi. Komputer kuantum, misalnya, setara dengan Mesin Turing dalam hal komputabilitas — tetapi lebih efisien untuk beberapa tugas.</li>
+  <li><strong>Mengira tesis Church-Turing hanya tentang Mesin Turing.</strong> Tesis ini menyatakan bahwa <em>semua</em> model "wajar" setara dengan Mesin Turing — bukan hanya tentang Mesin Turing. Mesin Turing adalah salah satu acuan — tetapi banyak model lain (lambda calculus, register machine, dan lainnya) juga menjadi acuan yang setara.</li>
+  <li><strong>Mengira tesis Church-Turing bisa dibuktikan jika kita memiliki definisi formal "prosedur mekanis".</strong> Justru sebaliknya: jika kita mendefinisikan "prosedur mekanis" secara formal, tesis menjadi <em>tautologi</em> — benar secara definisi — tetapi kehilangan isinya. Tesis ini tetap merupakan <em>pernyataan</em> tentang kenyataan — bukan tentang definisi.</li>
+  <li><strong>Mengira tesis Church-Turing adalah hasil dari satu orang.</strong> Meskipun namanya berasal dari <strong>Alonzo Church</strong> dan <strong>Alan Turing</strong> — yang keduanya mengembangkan model komputasi secara independen pada 1936 — tesis ini juga didukung oleh banyak kontribusi lain — dari Gödel, Kleene, Post, dan banyak lagi.</li>
+  <li><strong>Mengira tesis Church-Turing berarti "semua masalah bisa dihitung".</strong> Tesis ini justru menunjukkan bahwa <strong>tidak semua masalah bisa dihitung</strong> — yaitu ada batas-batas fundamental dari komputasi. Halting Problem adalah contoh masalah yang tidak bisa dihitung — dan tesis Church-Turing memastikan bahwa masalah ini tidak bisa dihitung oleh model komputasi "wajar" apa pun.</li>
+  <li><strong>Mengira tesis Church-Turing hanya relevan untuk teori abstrak.</strong> Tesis ini memiliki banyak implikasi praktis — dari definisi "Turing-complete" untuk bahasa pemrograman — hingga pemahaman tentang batas-batas komputasi — yang memengaruhi cara kita merancang algoritma dan sistem komputer.</li>
+  <li><strong>Mengira "computable" berarti "bisa dihitung dalam waktu yang wajar".</strong> Konsep "computable" dalam pengertian tesis Church-Turing merujuk pada <em>kemungkinan teoretis</em> untuk menghitung — bukan pada <em>efisiensi praktis</em>. Fungsi bisa "computable" tetapi memerlukan waktu yang sangat lama untuk dihitung — itu tetap "computable".</li>
+  <li><strong>Mengira tesis Church-Turing menolak model komputasi baru.</strong> Tesis ini tidak menolak model komputasi baru — ia hanya menyatakan bahwa semua model yang "wajar" memiliki kelas fungsi yang sama. Model-model baru — seperti komputer kuantum, komputasi biologis, komputasi neuromorfik — tetap memiliki kelas fungsi yang setara — meskipun mereka mungkin lebih efisien untuk beberapa tugas.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Tesis Church-Turing</strong> adalah pernyataan fundamental dalam ilmu komputer yang menyatakan bahwa <strong>semua model komputasi yang "wajar" memiliki kekuatan yang setara</strong> dengan Mesin Turing — dalam hal kelas fungsi yang bisa dihitung.</li>
+  <li><strong>Latar belakang sejarah</strong>: masalah keputusan Hilbert (1928) → teorema ketidaklengkapan Gödel (1931) → Mesin Turing (Turing, 1936) dan lambda calculus (Church, 1936) — keduanya membuktikan bahwa Entscheidungsproblem tidak memiliki solusi.</li>
+  <li><strong>Bunyi tesis</strong>: "Suatu fungsi dapat dihitung jika dan hanya jika fungsi tersebut dapat dihitung oleh Mesin Turing" — atau "semua model komputasi yang 'wajar' memiliki kelas fungsi yang sama".</li>
+  <li><strong>Tesis, bukan teorema</strong>: tesis Church-Turing tidak bisa dibuktikan dalam pengertian matematis — karena melibatkan konsep yang tidak terdefinisi secara formal ("prosedur mekanis", "wajar"). Ia didukung oleh bukti-bukti — tetapi tidak bisa dibuktikan.</li>
+  <li><strong>Bukti pendukung</strong>: kesamaan hasil dari banyak model komputasi (lambda calculus, Mesin Turing, recursive functions, register machines, cellular automata, dan lainnya); kemampuan simulasi antar model; tidak adanya counterexample selama hampir 90 tahun; dan argumen dari fisika.</li>
+  <li><strong>Implikasi</strong>: definisi universal "bisa dihitung"; Mesin Turing sebagai acuan universal; fondasi bagi Mesin Turing Universal; batas-batas fundamental komputasi (seperti Halting Problem); dan definisi kelas kompleksitas (P, NP).</li>
+  <li><strong>Kritik dan perdebatan</strong>: konsep "wajar" tidak didefinisikan secara formal; perdebatan tentang komputasi kuantum (yang setara dalam komputabilitas tetapi lebih efisien untuk beberapa tugas); perdebatan tentang hypercomputation (model yang lebih kuat dari Mesin Turing tetapi tidak "wajar"); dan pandangan bahwa tesis Church-Turing lebih merupakan konvensi daripada pernyataan tentang kenyataan.</li>
+  <li><strong>Warisan</strong>: tesis Church-Turing menjadi fondasi bagi Teori Komputasi, teori bahasa pemrograman (konsep "Turing-complete"), arsitektur komputer modern (Mesin Turing Universal), dan diskusi filosofis tentang komputasi dan pikiran.</li>
+  <li>Tesis Church-Turing — meskipun tidak bisa dibuktikan — diterima luas dalam ilmu komputer — dan menjadi salah satu pernyataan paling fundamental tentang <em>apa yang bisa dihitung</em>.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
