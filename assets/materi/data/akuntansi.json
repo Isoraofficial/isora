@@ -16,9 +16,16 @@
    { "title": "Akuntansi Syariah", "url": "akuntansi-syariah", "icon": "placeholder" },
    { "title": "Akuntansi Forensik", "url": "akuntansi-forensik", "icon": "placeholder" }
   ]},
-  { "title": "Siklus Akuntansi", "url": "siklus-akuntansi", "icon": "siklus-akuntansi", "desc": "Tahapan proses akuntansi", "children": [] },
-  { "title": "Laporan Keuangan", "url": "laporan-keuangan", "icon": "laporan-keuangan", "desc": "Neraca & laporan laba", "children": [] },
-  { "title": "Standar Akuntansi", "url": "standar-akuntansi", "icon": "standar-akuntansi", "desc": "Aturan & pedoman", "children": [] },
+  {"title": "Standar Akuntansi", "url": "standar-akuntansi", "icon": "standar-akuntansi", "desc": "Aturan & pedoman", "children": [
+   { "title": "Kerangka Konseptual Pelaporan Keuangan", "desc": "tujuan pelaporan, karakteristik kualitatif, asumsi dasar, dan definisi elemen laporan keuangan", "tag": ["Standar Akuntansi"], "url": "kerangka-konseptual" },
+   { "title": "SAK Indonesia", "desc": "standar umum yang konvergen dengan IFRS untuk entitas dengan akuntabilitas publik", "tag": ["Standar Akuntansi"], "url": "sak-indonesia" },
+   { "title": "SAK Internasional", "desc": "adopsi penuh standar IFRS untuk entitas dengan pelaporan lintas negara", "tag": ["Standar Akuntansi"], "url": "sak-internasional" },
+   { "title": "SAK Entitas Privat", "desc": "standar lebih ringkas untuk entitas tanpa akuntabilitas publik", "tag": ["Standar Akuntansi"], "url": "sak-ep" },
+   { "title": "SAK EMKM", "desc": "standar akuntansi sederhana untuk usaha mikro, kecil, dan menengah", "tag": ["Standar Akuntansi"], "url": "sak-emkm" },
+   { "title": "Standar Akuntansi Pemerintahan", "desc": "pedoman akuntansi untuk entitas pemerintah dan sektor publik", "tag": ["Standar Akuntansi"], "url": "sap" },
+   { "title": "SAK Syariah", "desc": "standar akuntansi untuk transaksi berbasis prinsip syariah dan lembaga keuangan Islam", "tag": ["Standar Akuntansi"], "url": "sak-syariah" }
+]
+},
   { "title": "Rumus", "url": "rumus", "icon": "rumus", "desc": "Kumpulan rumus akuntansi", "children": [] },
   { "title": "Simbol & Istilah", "url": "simbol-dan-istilah", "icon": "simbol-dan-istilah", "desc": "Istilah keuangan", "children": [] },
   { "title": "Penerapan", "url": "penerapan", "icon": "penerapan", "desc": "Akuntansi di dunia nyata", "children": [] },
