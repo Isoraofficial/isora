@@ -4,10 +4,12 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Beranda</title>
- <link rel="stylesheet" href="/assets/core/global.css">
- <script src="/assets/core/head.js"></script>
+ <meta name="description" content="Isora (Publik Belajar): ruang belajar terbuka tanpa iklan dan tanpa login. Jelajahi materi lintas bidang—kajian, tabel, rumus, hingga game—tanpa distraksi.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <script src="/apex/core/head.js"></script>
  <style>
-  .navbar {
+ .navbar {
  display: flex;
  justify-content: space-between;
  position: fixed;
@@ -19,27 +21,13 @@
  background: var(--background-nav);
  backdrop-filter: blur(12px);
  border-bottom: var(--border);
- z-index: 99;
-}
-
-.brand {
- display: block;
- font-family: var(--font-brand);
- font-size: var(--fz-18);
- font-weight: var(--fw-650);
- color: var(--accent);
- margin: auto 0px auto 4%;
- letter-spacing: 1.4px;
-}
-
-.menu-navbar {
- display: flex;
- gap: 6px;
- height: 100%;
- margin-right: 4%;
-}
-
-.btn-menu-navbar {
+ z-index: 99;}
+.nav-left{
+ display:flex;
+ justify-content: flex-start;
+ gap:8px;
+ margin-left:12px;}
+.btn-menu-nav {
  display: block;
  height: 34px;
  width: 34px;
@@ -48,57 +36,185 @@
  background: var(--125);
  border: var(--border);
  border-radius: 6px;
- transition: border-color .2s, background .2s;
-}
-
-.btn-menu-navbar:hover {
+ transition: border-color .2s, background .2s;}
+.btn-menu-nav:hover {
  background: var(--175);
- border-color: var(--275);
-}
-
-.icon-btn-menu-navbar {
+ border-color: var(--275);}
+.icon-btn-menu-nav {
  color: var(--900);
  height: 100%;
+ width: 100%;}
+#open-menu{
+ background:transparent;
+ border:none;
+ height: 32px;
+ width: 32px;
+ transition: color .2s ease; }
+#open-menu .icon-btn-menu-nav { transition: color .2s ease; }
+#open-menu.is-active { color: var(--accent); }
+#open-menu.is-active .icon-btn-menu-nav { color: var(--accent); }
+body.menu-open { overflow: hidden; }
+.brand {
+ display: block;
+ font-family: var(--font-brand);
+ font-size: var(--fz-18);
+ font-weight: var(--fw-650);
+ color: var(--accent);
+ letter-spacing: 1.4px;
+ margin: auto 0px;}
+.nav-right{
+ display:flex;
+ justify-content: flex-start;
+ gap:8px;
+ margin-right:12px;}
+ 
+/* ASIDE */
+#container-menu {
+ display: block;
+ position: fixed;
+ top: 60px;
+ left: 0;
+ right: 0;
+ bottom: 0;
  width: 100%;
-}
+ background: var(--125);
+ z-index: 98;
+ overflow-y: auto;
+ -webkit-overflow-scrolling: touch;
+ box-sizing: border-box;
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+ transform: translateY(-10px);
+ transition:  opacity .22s ease,  transform .22s ease, visibility .22s ease;}
+#container-menu.is-open {
+ opacity: 1;
+ visibility: visible;
+ pointer-events: auto;
+ transform: translateY(0);}
+.content-menu{
+ display:block;
+ padding:5%;}
+.sub-menu{
+ display:block;
+ font-size:var(--fz-15);
+ font-weight:var(--fw-600);
+ color:var(--text-primary);}
+.box-menu{
+ background:var(--150);
+ border-radius:8px;
+ border:0.5px solid var(--175);
+ margin:8px 0 15px 0;
+ padding:15px;}
+.line-menu{
+ display:block;
+ background:var(--225);
+ height:1px;}
+.btn-menu{
+ display:block;
+ font-size: var(--fz-14);
+ font-weight: var(--fw-400);
+ color: var(--text-secondary);
+ padding:4px 0;
+ margin:4px 0;
+ transition: color .2s ease;}
+.btn-menu:nth-child(1){
+ margin-top:0px;}
+.btn-menu:nth-child(5){margin-bottom:0px;}
+.btn-menu:hover{color:var(--text-primary);}
+.item-preferensi{
+ display: flex;
+ justify-content:space-between;
+ margin: 12px 0px;}
+.item-preferensi:nth-child(1){
+ margin-top:0;}
+.box-preferensi{ 
+ display: block;
+ gap: 2px; }
+.label-preferensi {
+ display:block;
+ font-size: var(--fz-14);
+ font-weight: var(--fw-500);
+ color: var(--850);}
+.desc-preferensi {
+ display:block;
+ font-size: var(--fz-13);
+ font-weight: var(--fw-400);
+ color: var(--550);}
+.btn-group-preferensi{
+ display: inline-flex;
+ border: var(--border);
+ border-radius: 12px;
+ overflow: hidden;
+ background: var(--175);
+ width: max-content;
+ height:max-content;
+ margin: auto 0 auto auto;}
+.btn-group-preferensi .btn-icon-preferensi {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ width: 42px;
+ height: 42px;
+ font-size: var(--fz-14);
+ font-weight: var(--fw-550);
+ color: var(--text-primary);
+ background: transparent;
+ cursor: pointer;
+ transition: background-color .15s ease;}
+.btn-group-preferensi .btn-icon-preferensi:hover:not(:disabled) { background: var(--200); }
+.btn-group-preferensi .btn-icon-preferensi:disabled {
+ color: var(--550);
+ cursor: not-allowed;}
+.btn-group-preferensi .btn-icon-preferensi + .btn-icon-preferensi {
+ border-left: var(--border); }
+.btn-group-preferensi .btn-icon-preferensi:focus-visible {
+ outline: 2px solid var(--accent);
+ outline-offset: -2px; }
+#theme-btn{
+ display: inline-flex;
+ align-items: center;
+ padding: 10px 18px;
+ margin: 0 0 0 auto;
+ font-size: var(--fz-13);
+ font-weight: var(--fw-500);
+ color: var(--text-primary);
+ background: var(--175);
+ border: var(--border);
+ border-radius: 12px;
+ cursor: pointer;
+ transition: background-color .15s ease;
+ max-width: max-content;
+ justify-content: center;}
+#theme-btn:hover {  background: var(--200); }
+#theme-btn:focus-visible { 
+ outline: 2px solid var(--accent); 
+ outline-offset: 2px; }
 
 main {
  display: block;
  padding: 75px 0 25px 0;
- margin: 0px auto;
-}
-
-.content {
- display: block;
-}
-
+ margin: 0px auto;}
+.content {display: block;}
 .line {
  display: block;
  height: 1px;
  width: 100%;
  background: var(--200);
- margin: 25px 0;
-}
-
+ margin: 25px 0;}
 .title-content {
  display: block;
  font-family: var(--font-display);
- font-size: var(--fz-22);
+ font-size: var(--fz-20);
  font-weight: var(--fw-600);
- color:var(--text-primary);
-}
-
+ color:var(--text-primary);}
 .title-content>em {
- font-weight: var(--fw-400);
-}
-
+ font-weight: var(--fw-400);}
 .menu-topic {
  display: grid;
  grid-template-columns: repeat(2, 1fr);
  gap: 12px;
- margin: 15px 0px;
-}
-
+ margin: 15px 0px;}
 .btn-menu-topic {
  display: grid;
  gap: 8px;
@@ -109,74 +225,47 @@ main {
  padding: 12px 16px;
  width: 100%;
  box-sizing: border-box;
- transition: border-color .2s, transform .2s;
-}
-
+ transition: border-color .2s, transform .2s;}
 .btn-menu-topic:hover {
- border-color: var(--accent);
-}
-
-.btn-menu-topic:active {
- transform: scale(.99);
-}
-
+ border-color: var(--accent);}
+.btn-menu-topic:active {transform: scale(.99);}
 .box-title-topic{
  display:block;
  padding:0px;
  margin:0px;
  width:100%;
- box-sizing:border-box;
-}
-
+ box-sizing:border-box;}
 .icon-topic {
  display: block;
  margin: 0 0px;
  height: 36px;
  width: 36px;
- color: var(--accent);
-}
-
+ color: var(--accent);}
 .title-topic {
  display: block;
  font-family: var(--font-display);
  font-size: var(--fz-14-5);
  font-weight: var(--fw-550);
  margin: 2px 0px 4px 0px;
- letter-spacing: 0.4px;
-}
-
+ letter-spacing: 0.4px;}
 .sub-topic {
  display: block;
  font-family: var(--font-display);
  font-size: var(--fz-12-5);
  font-weight: var(--fw-400);
- color: var(--500);
-}
-
-.text-content {
- display: block;
- font-size: var(--fz-14-5);
- font-weight: var(--fw-400);
- color: var(--text-secondary);
- margin: 4px 0;
-}
-
+ color: var(--500);}
 .list-radio {
  list-style: none;
  display: grid;
  gap: 10px;
- margin: 20px 0px;
-}
-
+ margin: 20px 0px;}
 .list-radio li {
  display: flex;
  align-items: flex-start;
  gap: 12px;
  font-size: var(--fz-14);
  color: var(--text-secondary);
- line-height: 1.4;
-}
-
+ line-height: 1.4;}
 .list-radio li::before {
  content: "";
  width: 13px;
@@ -185,85 +274,62 @@ main {
  border-radius: 50%;
  flex-shrink: 0;
  background: radial-gradient(circle at center, var(--accent) 0 3px, transparent 3px);
- margin-top: 3px;
-}
-
+ margin-top: 3px;}
 .content-status {
  display: flex;
  flex-direction: column;
  gap: 16px;
- margin: 15px 0;
-}
-
+ margin: 15px 0;}
 .box-status {
  border: var(--border);
  border-radius: 12px;
  padding: 22px;
  background: var(--125);
- transition: border-color .2s, transform .2s;
-}
-
-.box-status:hover {
- border-color: var(--700);
-}
-
-.box-status:active {
- transform: scale(.99);
-}
-
+ transition: border-color .2s, transform .2s;}
+.box-status:hover { border-color: var(--700);}
+.box-status:active { transform: scale(.99);}
 .title-status {
  position: relative;
  padding: 0px;
  margin: 0 0 16px 0;
- font-size: var(--fz-16);
+ font-size: var(--fz-15-5);
  font-weight: var(--fw-500);
- color: var(--875);
-}
-
+ color: var(--850);}
 .status {
  list-style: none;
  padding: 0;
- margin: 0;
-}
-
+ margin: 0;}
 .status li {
  position: relative;
- padding-left: 32px;
+ padding-left: 30px;
  margin-bottom: 16px;
  color: var(--text-secondary);
  font-size: var(--fz-14);
- line-height: 1.4;
-}
-
-.status li:last-child {
- margin-bottom: 0;
-}
-
+ line-height: 1.4;}
+.status li:last-child { margin-bottom: 0;}
 .status li::before {
  position: absolute;
- left: 4px;
+ left: 6px;
  top: 1px;
- font-size: 14px;
-}
-
+ font-size: 14px;}
 .status.ready li::before {
  content: "✓";
- font-size: var(--fz-14);
+ font-size: var(--fz-13);
  font-weight: var(--fw-700);
- color: var(--900);
-}
-
+ color: var(--900);}
 .status.soon li::before {
  content: "○";
- font-size: var(--fz-14);
+ font-size: var(--fz-18);
  color: var(--500);
- top: 2px;
-}
-
-footer {
- display: block;
-}
-
+ top: -2px;}
+.status-link{
+ display:block;
+ font-size:var(--fz-13-5);
+ font-weight:var(--fw-450);
+ color:var(--accent);
+ font-style:italic;
+ opacity:0.9;}
+footer {display: block;}
 .logo-footer {
  display: block;
  font-family: var(--font-brand);
@@ -271,96 +337,106 @@ footer {
  font-weight: var(--fw-500);
  color: var(--900);
  margin: 0px;
- letter-spacing: 0.7px;
-}
-
+ letter-spacing: 0.7px;}
 .footer-menu {
  display: block;
  border-top: 1px solid var(--200);
  border-bottom: 1px solid var(--200);
  padding: 15px 0;
- margin: 15px 0;
-}
-
-.content-footer-menu {
- display: grid;
-}
-
+ margin: 15px 0;}
+.content-footer-menu { display: grid;}
 .title-menu-footer {
  display: block;
  width: max-content;
  font-size: var(--fz-12);
- font-weight: var(--fw-500);
- color: var(--600);
+ font-weight: var(--fw-550);
+ color: var(--550);
  text-transform: uppercase;
  letter-spacing: 1px;
- margin-bottom: 4px;
-}
-
+ margin-bottom: 4px;}
 .btn-menu-footer {
- display: flex;
- justify-content:flex-start;
- gap:8px;
+ display:block;
  width: max-content;
- margin: 2px 0px;
-}
-
-.icon-menu-footer{
- display:block;
- height:24px;
- width:24px;
- margin:auto 0px;
-}
-
-.text-menu-footer{
- display:block;
  font-size: var(--fz-13);
- font-weight: var(--fw-450);
- margin:auto 0px;
- letter-spacing: 0.4px;
+ font-weight: var(--fw-400);
  color: var(--750);
-}
-
+ margin: 2px 0px;}
 .cr {
  display: block;
  font-size: var(--fz-12);
  font-weight: var(--fw-400);
- color: var(--500);
-}
- 
+ color: var(--500);}
  </style>
- <style></style>
 </head>
 <body>
  
 <nav class="navbar">
- <a class="brand" href="/">ISORA</a>
- <div class="menu-navbar">
-  <a class="btn-menu-navbar" href="sponsor" style="display:none">
-   <svg class="icon-btn-menu-navbar">
-    <use href="/assets/icon/menu-nav-home.svg#sponsor" />
+ <div class="nav-left">
+  <button class="btn-menu-nav" id="open-menu">
+   <svg class="icon-btn-menu-nav">
+    <use href="/apex/icon/menu-nav-home.svg#open-menu" />
+   </svg>
+  </button>
+  <a class="brand" href="/">ISORA</a>
+ </div>
+ <div class="nav-right">
+  <a class="btn-menu-nav" href="/sponsor" style="display:none">
+   <svg class="icon-btn-menu-nav">
+    <use href="/apex/icon/menu-nav-home.svg#sponsor" />
    </svg>
   </a>
-  <a class="btn-menu-navbar" href="dukungan-dan-donasi">
-   <svg class="icon-btn-menu-navbar">
-    <use href="/assets/icon/menu-nav-home.svg#dukungan" />
-   </svg>
-  </a>
-  <a class="btn-menu-navbar" href="/preferensi">
-   <svg class="icon-btn-menu-navbar">
-    <use href="/assets/icon/menu-nav-home.svg#preferensi"/>
+  <a class="btn-menu-nav" href="/dukungan-dan-donasi">
+   <svg class="icon-btn-menu-nav">
+    <use href="/apex/icon/menu-nav-home.svg#dukungan" />
    </svg>
   </a>
  </div>
 </nav>
 
+<aside id="container-menu">
+<div class="content-menu">
+ <p class="sub-menu">Utama</p>
+ <div class="box-menu">
+  <a class="btn-menu" href="/materi">Materi</a>
+  <div class="line-menu"></div>
+  <a class="btn-menu" href="/game">Game</a>
+  <div class="line-menu"></div>
+  <a class="btn-menu" href="/dukungan-dan-donasi">Dukungan & donasi</a>
+  <div class="line-menu"></div>
+ </div>
+ <p class="sub-menu">Preferensi</p>
+ <div class="box-menu">
+  <div class="item-preferensi">
+   <div class="box-preferensi">
+    <p class="label-preferensi">Ukuran Teks</p>
+    <p class="desc-preferensi" id="font-value">100%</p>
+   </div>
+   <div class="btn-group-preferensi">
+    <button id="font-dec" class="btn-icon-preferensi">−</button>
+    <button id="font-reset" class="btn-icon-preferensi">A</button>
+    <button id="font-inc" class="btn-icon-preferensi">+</button>
+   </div>
+  </div>
+  <div class="line-menu"></div>
+  <div class="item-preferensi">
+   <div class="box-preferensi">
+    <p class="label-preferensi">Tema</p>
+    <p class="desc-preferensi">Atur tema situs</p>
+   </div>
+   <button id="theme-btn"></button>
+  </div>
+  <div class="line-menu"></div>
+ </div>
+</div>
+</aside>
+
 <main>
 <div class="content">
- <h1 class="title-content">Eksplorasi <em>isora</em></h1>
+ <h1 class="title-content">Mulai <em>eksplorasi</em></h1>
  <div class="menu-topic">
   <a class="btn-menu-topic" href="materi">
    <svg class="icon-topic">
-    <use href="/assets/icon/menu-home.svg#materi"/>
+    <use href="/apex/icon/menu-home.svg#materi"/>
    </svg>
    <div class="box-title-topic">
     <p class="title-topic">Materi</p>
@@ -369,7 +445,7 @@ footer {
   </a>
   <a class="btn-menu-topic" href="game">
    <svg class="icon-topic">
-    <use href="/assets/icon/menu-home.svg#game"/>
+    <use href="/apex/icon/menu-home.svg#game"/>
    </svg>
    <div class="box-title-topic">
     <p class="title-topic">Game</p>
@@ -383,37 +459,40 @@ footer {
 
 <div class="content">
  <h1 class="title-content">Dirancang untuk <em>fokus</em></h1>
- <p class="text-content">Antarmuka minimalis tanpa distraksi — tanpa iklan. Hanya kamu dan materi.</p>
+ <p class="prose">Antarmuka minimalis tanpa distraksi — tanpa iklan. Hanya kamu dan materi.</p>
  <ul class="list-radio">
-  <li>Format beragam: kajian, tabel, glossarium</li>
-  <li>Game untuk menguji pemahaman</li>
-  <li>Penerapan dan penemuan</li>
+  <li>Struktur materi beragam: cabang, tabel, rumus, simbol, dan glossarium</li>
   <li>Contoh soal dengan pembahasan</li>
+  <li>Penerapan dan penemuan</li>
+  <li>Game untuk menguji pemahaman</li>
  </ul>
 </div>
 
 <div class="line"></div>
 <div class="content">
- <h1 class="title-content">Status <em>demo</em></h1>
- <p class="text-content">Apa yang sudah bisa dicoba, dan apa yang masih dalam pengembangan.</p>
- <div class="content-status">
-  <div class="box-status">
-   <p class="title-status">Sudah tersedia</p>
-   <ul class="status ready">
-    <li>Topik Matematika & Fisika: kajian, tabel, cabang, penemuan, glossarium</li>
-    <li>Halaman Dukungan, dan Preferensi sudah bisa diakses</li>
-    <li>Antarmuka minimalis, tanpa iklan dan tanpa biaya</li>
-   </ul>
-   </div>
-   <div class="box-status">
-    <p class="title-status">Segera hadir</p>
-    <ul class="status soon">
-     <li>Materi lengkap untuk Fisika, Kimia, Biologi</li>
-     <li>Lebih banyak kajian dan game</li>
-     <li>Lebih banyak bacaan</li>
-    </ul>
-   </div>
+ <h1 class="title-content">Status <em>pengembangan</em></h1>
+ <p class="prose">Apa yang sudah tersedia, dan apa yang masih disiapkan.</p>
+<div class="content-status">
+ <div class="box-status">
+  <p class="title-status">Sudah tersedia</p>
+  <ul class="status ready">
+   <li>Referensi lintas bidang: Cabang, Tabel, Rumus/Hukum, Simbol, Penemuan, Penerapan, dan Glossarium</li>
+   <li>Menu khusus bidang: Klasifikasi (Biologi), Algoritma &amp; Komputasi (Informatika), Standar Akuntansi, Logika (Filsafat), serta Grammar &amp; Vocabulary (Bahasa Inggris)</li>
+   <li>Sebagian Kajian Matematika yang sudah dilengkapi contoh soal dan pembahasan</li>
+   <li>Halaman Dukungan dan Preferensi</li>
+  </ul>
  </div>
+ <div class="box-status">
+  <p class="title-status">Segera hadir</p>
+  <ul class="status soon">
+   <li>Penuntasan dan penyeragaman Kajian: Matematika, Fisika, Kimia, Biologi, Astrofisika, dan Informatika</li>
+   <li>Kajian untuk bidang lain: Akuntansi, Filsafat, Psikologi, Sosiologi, Sejarah, dan Sains Kesehatan</li>
+   <li>Perluasan contoh soal, pembahasan, dan game ke lebih banyak topik</li>
+   <li>Lebih banyak latihan dan bacaan tambahan</li>
+  </ul>
+ </div>
+</div>
+ <a class="status-link" href="peta-status">Peta progres lengkap →</a>
 </div>
 
 <div class="line"></div>
@@ -421,45 +500,93 @@ footer {
 <footer>
  <div class="footer-top">
   <div class="logo-footer">ISORA</div>
-  <p class="text-content" style="margin:8px 0px;"><strong>Publik Belajar</strong> adalah proyek belajar terbuka dari Isora — masih dalam tahap demo dan pengembangan.</p>
-  <p class="text-content" style="font-style:italic; color:var(--550);">Kontak: <a style="color:var(--accent)" href="mailto:isorachat@gmail.com">isorachat@gmail.com</a></p>
+  <p class="prose" style="margin:8px 0px;"><strong>Publik Belajar</strong> adalah proyek belajar terbuka dari Isora — dikembangkan secara bertahap.</p>
+  <p class="prose" style="font-style:italic; color:var(--550);">Kontak: <a style="color:var(--accent)" href="mailto:isorachat@gmail.com">isorachat@gmail.com</a></p>
  </div>
  <div class="footer-menu">
   <div class="content-footer-menu">
    <p class="title-menu-footer">Sosial</p>
-   <a class="btn-menu-footer" target="_blank" href="https://www.tiktok.com/@isora_id">
-    <svg class="icon-menu-footer">
-     <use href="/assets/icon/social.svg#tiktok"></use></svg>
-    <span class="text-menu-footer">Tiktok</span>
-   </a>
-   <a class="btn-menu-footer" target="_blank" href="https://youtube.com/@isora_id">
-    <svg class="icon-menu-footer">
-     <use href="/assets/icon/social.svg#youtube"></use></svg>
-    <span class="text-menu-footer">YouTube</span>
-   </a>
-   <a class="btn-menu-footer" target="_blank" href="https://www.instagram.com/isora_id_">
-    <svg class="icon-menu-footer">
-     <use href="/assets/icon/social.svg#instagram"></use></svg>
-    <span class="text-menu-footer">Instagram</span>
-   </a>
+   <a class="btn-menu-footer" target="_blank" href="https://www.tiktok.com/@isora_id">Tiktok</a>
+   <a class="btn-menu-footer" target="_blank" href="https://youtube.com/@isora_id">YouTube</a>
+   <a class="btn-menu-footer" target="_blank" href="https://www.instagram.com/isora_id_">Instagram</a>
   </div>
   <div class="spacer-12"></div>
   <div class="content-footer-menu">
    <p class="title-menu-footer">Lainnya</p>
    <a class="btn-menu-footer" href="/syarat-dan-ketentuan">
-    <span class="text-menu-footer">Syarat & Ketentuan</span>
-   </a>
-   <a class="btn-menu-footer" href="kebijakan-privasi">
-    <span class="text-menu-footer">Kebijakan Privasi</span>
-   </a>
-   <a class="btn-menu-footer" href="tentang-kami">
-    <span class="text-menu-footer">Tentang Kami</span>
-   </a>
+    Syarat & Ketentuan</a>
+   <a class="btn-menu-footer" href="/kebijakan-privasi">
+    Kebijakan Privasi</a>
+   <a class="btn-menu-footer" href="/tentang">
+    Tentang Kami</a>
   </div>
  </div>
  <p class="cr">© 2026 isora • Publik Belajar</p>
 </footer>
 </main>
+<script>
+(function() {
+ const openBtn = document.getElementById('open-menu');
+ const menu = document.getElementById('container-menu');
+ 
+ if (!openBtn || !menu) return;
+ 
+ const setMenuState = (isOpen) => {
+  menu.classList.toggle('is-open', isOpen);
+  openBtn.classList.toggle('is-active', isOpen);
+  openBtn.setAttribute('aria-expanded', String(isOpen));
+  document.body.classList.toggle('menu-open', isOpen);
+ };
+ 
+ setMenuState(false);
+ 
+ openBtn.addEventListener('click', () => {
+  const isOpen = menu.classList.contains('is-open');
+  setMenuState(!isOpen);
+ });
+ 
+ document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+   setMenuState(false);
+   openBtn.focus();
+  }
+ });
+ 
+ menu.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', () => setMenuState(false));
+ });
+})();
 
+
+const $ = (id) => document.getElementById(id);
+
+function renderTheme() {
+ const t = Isora.getTheme();
+ const btn = $('theme-btn');
+ btn.textContent = t === 'dark' ? '🌙 Gelap' : '☀️ Terang';
+ btn.setAttribute('aria-pressed', String(t === 'light'));
+}
+
+function renderFont() {
+ const v = Isora.getFontScale();
+ $('font-value').textContent = Math.round(v * 100) + '%';
+ $('font-dec').disabled = Isora.fontAtMin();
+ $('font-inc').disabled = Isora.fontAtMax();
+}
+
+$('theme-btn').addEventListener('click', () => {
+ Isora.toggleTheme();
+  renderTheme();
+});
+
+$('font-dec').addEventListener('click',  () => { Isora.stepFont(-1); renderFont(); });
+$('font-inc').addEventListener('click',  () => { Isora.stepFont(1);  renderFont(); });
+$('font-reset').addEventListener('click', () => { Isora.resetFont(); renderFont(); });
+
+window.addEventListener('storage', () => { renderTheme(); renderFont(); });
+
+renderTheme();
+renderFont();
+</script>
 </body>
 </html>
