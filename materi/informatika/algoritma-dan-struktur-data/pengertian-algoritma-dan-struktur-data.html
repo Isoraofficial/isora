@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Pengertian Algoritma &amp; Struktur Data</title>
+ <meta name="description" content="Panduan lengkap pengertian Algoritma &amp; Struktur Data: definisi algoritma dan struktur data, ciri-ciri algoritma, contoh-contoh struktur data, hubungan erat antara keduanya, peta ruang lingkup topik yang akan dipelajari, serta alasan mengapa keduanya menjadi fondasi penting dalam ilmu komputer.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <link rel="stylesheet" href="/assets/lesson.css">
+ <script src="/apex/core/head.js"></script>
+ <script src="/apex/init/latex.js"></script>
+ <script src="/apex/init/highlight.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Pengertian Algoritma &amp; Struktur Data</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda diminta untuk mencari satu nama dalam sebuah daftar berisi seribu nama, atau mengurutkan sejuta angka dari yang terkecil ke terbesar. Bagaimana Anda melakukannya? Dan lebih penting lagi: bagaimana komputer melakukannya — secara efisien, cepat, dan tanpa kesalahan? Dua pertanyaan inilah yang menjadi inti dari bidang yang akan kita pelajari: <strong>Algoritma &amp; Struktur Data</strong>.</p>
+ <p class="lesson-text"><strong>Algoritma</strong> adalah <em>resep</em> — langkah-langkah terurut untuk menyelesaikan masalah. <strong>Struktur data</strong> adalah <em>wadah</em> — cara menyimpan dan mengorganisasi data agar bisa diakses dan dimanipulasi secara efisien. Keduanya tidak bisa dipisahkan: algoritma yang baik memerlukan struktur data yang tepat, dan struktur data yang tepat memungkinkan algoritma bekerja optimal. Tanpa memahami keduanya, seorang programmer hanya bisa "menulis kode yang berjalan" — tetapi tidak "menulis kode yang baik".</p>
+ <p class="lesson-text">Halaman ini adalah pintu masuk ke seluruh topik Algoritma &amp; Struktur Data. Kita akan membahas pengertian keduanya, hubungan erat di antara mereka, peta ruang lingkup topik yang akan dipelajari, dan alasan mengapa keduanya menjadi fondasi penting dalam ilmu komputer. Setelah memahami bagian ini, Anda akan memiliki gambaran utuh tentang apa yang akan dipelajari — dan mengapa setiap topik dalam bagian ini penting untuk dipahami.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Apa Itu Algoritma?</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Algoritma</h3>
+ <p class="lesson-text">Kata <strong>algoritma</strong> berasal dari nama <em>Abu Abdullah Muhammad ibn Musa al-Khwarizmi</em> — seorang matematikawan Persia abad ke-9 yang menulis kitab tentang aljabar — yang namanya dilatinkan menjadi <em>Algoritmi</em>. Dari sanalah kata "algoritma" berasal.</p>
+ <p class="lesson-text">Secara formal, <strong>algoritma</strong> adalah <strong>urutan langkah-langkah yang terdefinisi dengan jelas</strong> untuk menyelesaikan suatu masalah — menerima masukan (<em>input</em>), memprosesnya melalui serangkaian langkah, dan menghasilkan keluaran (<em>output</em>). Setiap langkah harus cukup spesifik sehingga bisa dijalankan — baik oleh manusia maupun oleh komputer.</p>
+ <p class="lesson-text">Analogi sederhana: algoritma adalah seperti <strong>resep masakan</strong>. Resep memberi tahu Anda: ambil bahan-bahan (input), lakukan langkah-langkah ini dalam urutan ini (proses), dan hasilnya adalah hidangan yang siap disajikan (output). Perbedaan utamanya: resep untuk manusia bisa menggunakan bahasa yang ambigu — sementara algoritma untuk komputer harus <em>sangat jelas</em> — tidak boleh ada langkah yang ambigu atau bisa ditafsirkan berbeda.</p>
+
+ <h3 class="lesson-subheading">B. Ciri-Ciri Algoritma</h3>
+ <p class="lesson-text">Untuk disebut sebagai algoritma, sebuah urutan langkah harus memenuhi beberapa ciri:</p>
+ <ul>
+  <li><strong>Finiteness</strong> (keterbatasan) — algoritma harus berhenti setelah sejumlah langkah yang berhingga. Tidak boleh ada algoritma yang berjalan tanpa akhir — kecuali memang dirancang untuk itu, seperti sistem operasi.</li>
+  <li><strong>Definiteness</strong> (kepastian) — setiap langkah harus jelas dan tidak ambigu. Tidak boleh ada instruksi seperti "tambahkan sedikit garam" — harus spesifik: "tambahkan 5 gram garam".</li>
+  <li><strong>Input</strong> — algoritma menerima nol atau lebih masukan. Algoritma untuk mencetak "Hello, World!" tidak memerlukan masukan — sementara algoritma untuk mengurutkan array memerlukan array sebagai masukan.</li>
+  <li><strong>Output</strong> — algoritma menghasilkan setidaknya satu keluaran. Algoritma yang tidak menghasilkan apa pun tidak berguna.</li>
+  <li><strong>Effectiveness</strong> (efektivitas) — setiap langkah harus cukup dasar sehingga bisa dijalankan — dalam waktu yang terbatas — dengan sumber daya yang tersedia.</li>
+ </ul>
+ <p class="lesson-text">Selain itu — sebuah algoritma yang baik juga harus <strong>efisien</strong>: memerlukan waktu dan memori yang wajar — bukan hanya "benar" secara hasil, tetapi juga "baik" secara kinerja. Aspek efisiensi inilah yang akan dibahas lebih dalam di topik <strong>Notasi Big O</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Contoh Algoritma Sederhana</h3>
+ <p class="lesson-text">Misalkan kita ingin mencari <strong>nilai terbesar</strong> dalam sebuah daftar angka. Berikut adalah algoritmanya dalam bahasa Python:</p>
+ <pre><code class="language-python">def cari_maksimum(daftar):
+    """Mencari nilai terbesar dalam sebuah daftar."""
+    maks = daftar[0]
+    for nilai in daftar:
+        if nilai &gt; maks:
+            maks = nilai
+    return maks
+
+# Contoh penggunaan
+angka = [3, 7, 2, 9, 1, 8]
+print(cari_maksimum(angka))  # Output: 9
+</code></pre>
+ <p class="lesson-text">Algoritma ini bekerja dengan cara sederhana: anggap elemen pertama sebagai nilai maksimum sementara — lalu periksa setiap elemen lain — jika ada yang lebih besar, ganti nilai maksimum sementara. Setelah semua elemen diperiksa, nilai maksimum sementara adalah jawabannya. Algoritma ini melakukan <strong>n perbandingan</strong> untuk daftar berukuran n — sehingga kompleksitas waktunya adalah O(n) — linear terhadap ukuran masukan.</p>
+ <p class="lesson-text">Perhatikan bahwa algoritma ini <strong>tidak peduli</strong> bagaimana data disimpan — apakah dalam array, linked list, atau struktur lain. Namun — <em>cara mengakses</em> elemen dalam struktur yang berbeda bisa berbeda efisiensinya. Inilah mengapa <strong>struktur data</strong> juga penting — dan akan kita bahas selanjutnya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Apa Itu Struktur Data?</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Struktur Data</h3>
+ <p class="lesson-text"><strong>Struktur data</strong> adalah <strong>cara mengorganisasi, menyimpan, dan mengelola data</strong> dalam memori komputer — sehingga data tersebut bisa diakses dan dimanipulasi secara efisien. Jika algoritma adalah "resep", maka struktur data adalah "wadah" — tempat bahan-bahan (data) disimpan.</p>
+ <p class="lesson-text">Bayangkan sebuah perpustakaan. Buku-buku bisa disusun berdasarkan judul, penulis, tahun terbit, atau kategori. Cara penyusunan ini adalah <em>struktur data</em> — dan pilihan cara penyusunan mempengaruhi seberapa cepat Anda bisa menemukan buku tertentu. Jika buku disusun berdasarkan judul — mencari berdasarkan judul akan cepat — tetapi mencari berdasarkan penulis mungkin lambat. Prinsip yang sama berlaku untuk data dalam komputer: <strong>struktur data yang tepat membuat operasi menjadi cepat — struktur yang salah membuat operasi menjadi lambat</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Peran Struktur Data</h3>
+ <p class="lesson-text">Struktur data memiliki beberapa peran penting:</p>
+ <ul>
+  <li><strong>Efisiensi</strong> — struktur data yang tepat membuat operasi seperti pencarian, penyisipan, dan penghapusan menjadi lebih cepat. Memilih struktur data yang salah bisa membuat program berjalan jauh lebih lambat dari yang seharusnya.</li>
+  <li><strong>Abstraksi</strong> — struktur data menyembunyikan detail implementasi di balik antarmuka yang sederhana. Pengguna struktur data — misalnya programmer yang menggunakan <em>stack</em> — tidak perlu tahu bagaimana stack diimplementasikan di dalam — yang penting adalah operasi <em>push</em> dan <em>pop</em> berfungsi sesuai spesifikasi.</li>
+  <li><strong>Skalabilitas</strong> — struktur data yang baik memungkinkan program menangani data yang besar — tanpa penurunan kinerja yang drastis. Struktur yang buruk mungkin bekerja baik untuk data kecil — tetapi menjadi tidak praktis untuk data besar.</li>
+  <li><strong>Organisasi</strong> — struktur data membantu mengorganisasi data yang kompleks — misalnya relasi antar entitas dalam bentuk <em>graph</em> atau hierarki dalam bentuk <em>tree</em>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Contoh-Contoh Struktur Data</h3>
+ <p class="lesson-text">Ada banyak jenis struktur data — masing-masing dengan kelebihan dan kekurangan — dan cocok untuk kasus penggunaan yang berbeda:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Struktur Data</th>
+     <th>Jenis</th>
+     <th>Kegunaan Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Array</strong></td>
+     <td>Linear</td>
+     <td>Akses elemen berdasarkan indeks — cepat O(1) — tetapi penyisipan dan penghapusan bisa lambat O(n)</td>
+    </tr>
+    <tr>
+     <td><strong>Linked List</strong></td>
+     <td>Linear</td>
+     <td>Penyisipan dan penghapusan cepat O(1) di ujung — tetapi akses berdasarkan indeks lambat O(n)</td>
+    </tr>
+    <tr>
+     <td><strong>Stack</strong></td>
+     <td>Linear — LIFO</td>
+     <td>Operasi terakhir-masuk-pertama-keluar — misalnya untuk undo/redo, parsing, evaluasi ekspresi</td>
+    </tr>
+    <tr>
+     <td><strong>Queue</strong></td>
+     <td>Linear — FIFO</td>
+     <td>Operasi pertama-masuk-pertama-keluar — misalnya untuk antrean, BFS, buffer</td>
+    </tr>
+    <tr>
+     <td><strong>Hash Table</strong></td>
+     <td>Linear (dengan hashing)</td>
+     <td>Akses berdasarkan key — sangat cepat O(1) rata-rata — misalnya untuk kamus, cache, indeks</td>
+    </tr>
+    <tr>
+     <td><strong>Binary Search Tree</strong></td>
+     <td>Pohon</td>
+     <td>Pencarian, penyisipan, dan penghapusan yang efisien O(log n) untuk pohon seimbang</td>
+    </tr>
+    <tr>
+     <td><strong>Heap</strong></td>
+     <td>Pohon</td>
+     <td>Antrean prioritas — elemen dengan prioritas tertinggi selalu diakses lebih dulu</td>
+    </tr>
+    <tr>
+     <td><strong>Graph</strong></td>
+     <td>Non-linear</td>
+     <td>Merepresentasikan relasi antar entitas — jaringan sosial, peta, dependency, dll.</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Masing-masing struktur data ini akan dibahas secara mendalam di topik-topik selanjutnya. Untuk saat ini — cukup dipahami bahwa <strong>tidak ada satu struktur data yang "terbaik" untuk semua masalah</strong> — setiap struktur memiliki kelebihan dan kekurangan — dan pilihan yang tepat bergantung pada operasi apa yang paling sering dilakukan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Hubungan Algoritma dan Struktur Data</h2>
+
+ <h3 class="lesson-subheading">A. Formula Wirth: Algoritma + Struktur Data = Program</h3>
+ <p class="lesson-text">Pada tahun 1976 — <strong>Niklaus Wirth</strong> — seorang ilmuwan komputer Swiss — menerbitkan sebuah buku klasik berjudul <em>Algorithms + Data Structures = Programs</em>. Judul buku ini — yang juga menjadi pernyataan fundamental dalam ilmu komputer — merangkum hubungan erat antara algoritma dan struktur data:</p>
+ <p class="lesson-text" style="text-align: center;"><strong>Algoritma + Struktur Data = Program</strong></p>
+ <p class="lesson-text">Pernyataan ini berarti: <strong>program yang baik</strong> memerlukan keduanya — algoritma yang tepat untuk menyelesaikan masalah — dan struktur data yang tepat untuk menyimpan dan mengelola data. Program yang hanya mengutamakan salah satunya tidak akan optimal: algoritma yang baik tetapi struktur data yang salah akan lambat — struktur data yang baik tetapi algoritma yang salah juga akan lambat.</p>
+
+ <h3 class="lesson-subheading">B. Saling Ketergantungan</h3>
+ <p class="lesson-text">Algoritma dan struktur data saling bergantung satu sama lain:</p>
+ <ul>
+  <li><strong>Algoritma memerlukan struktur data</strong> — algoritma tidak bisa bekerja pada data yang tidak terorganisasi. Misalnya: <em>binary search</em> memerlukan array yang <strong>terurut</strong> — jika array tidak terurut, binary search tidak akan bekerja. Algoritma <em>BFS</em> pada graph memerlukan struktur data <em>queue</em> — dan algoritma <em>DFS</em> memerlukan <em>stack</em> (atau rekursi).</li>
+  <li><strong>Struktur data memerlukan algoritma</strong> — struktur data tidak berguna tanpa algoritma untuk memanipulasinya. Misalnya: <em>hash table</em> memerlukan algoritma <em>hashing</em> untuk menentukan indeks — dan algoritma <em>resolusi kolisi</em> untuk menangani dua key yang menghasilkan indeks yang sama.</li>
+  <li><strong>Pilihan struktur data mempengaruhi efisiensi algoritma</strong> — algoritma yang sama — misalnya pencarian — bisa memiliki kompleksitas yang berbeda tergantung pada struktur data yang digunakan. Pencarian dalam array yang tidak terurut adalah O(n) — tetapi pencarian dalam hash table adalah O(1) rata-rata — dan pencarian dalam binary search tree yang seimbang adalah O(log n).</li>
+ </ul>
+ <p class="lesson-text">Karena itu — ketika merancang sebuah algoritma — kita juga harus memikirkan struktur data yang tepat. Dan ketika memilih struktur data — kita juga harus memikirkan algoritma apa yang akan digunakan untuk memanipulasinya. Keduanya adalah <strong>dua sisi dari koin yang sama</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Contoh Nyata: Mengapa Struktur Data Penting</h3>
+ <p class="lesson-text">Untuk melihat bagaimana pilihan struktur data mempengaruhi efisiensi — perhatikan contoh berikut. Misalkan kita ingin menyimpan sekumpulan data — dan kita sering perlu melakukan operasi: <em>mencari</em>, <em>menyisipkan</em>, dan <em>menghapus</em>. Bandingkan tiga struktur data:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Operasi</th>
+     <th>Array (tidak terurut)</th>
+     <th>Array (terurut)</th>
+     <th>Hash Table</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Pencarian</strong></td>
+     <td>O(n)</td>
+     <td>O(log n)</td>
+     <td>O(1) rata-rata</td>
+    </tr>
+    <tr>
+     <td><strong>Penyisipan</strong></td>
+     <td>O(1)</td>
+     <td>O(n)</td>
+     <td>O(1) rata-rata</td>
+    </tr>
+    <tr>
+     <td><strong>Penghapusan</strong></td>
+     <td>O(n)</td>
+     <td>O(n)</td>
+     <td>O(1) rata-rata</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>tidak ada struktur data yang terbaik untuk semua operasi</strong>. Array yang tidak terurut sangat cepat untuk penyisipan O(1) — tetapi lambat untuk pencarian O(n). Array yang terurut cepat untuk pencarian O(log n) dengan binary search — tetapi lambat untuk penyisipan O(n) karena harus menggeser elemen. Hash table cepat untuk ketiga operasi — tetapi dengan syarat: rata-rata — dan dalam kasus terburuk — jika semua key menghasilkan indeks yang sama — hash table bisa menjadi O(n).</p>
+ <p class="lesson-text">Inilah inti dari mempelajari struktur data: <strong>memahami trade-off</strong> — memahami bahwa setiap struktur memiliki kelebihan dan kekurangan — dan memilih struktur yang <em>paling sesuai</em> dengan kebutuhan aplikasi. Dalam praktik — seorang programmer yang berpengalaman tahu kapan harus menggunakan array, kapan menggunakan hash table, kapan menggunakan tree, dan seterusnya — berdasarkan analisis tentang operasi apa yang paling sering dilakukan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Peta Ruang Lingkup</h2>
+ <p class="lesson-text">Topik Algoritma &amp; Struktur Data cukup luas — dan mencakup banyak sub-topik. Berikut adalah peta ruang lingkupnya — yang menjadi kerangka bagi seluruh materi dalam bagian ini:</p>
+
+ <h3 class="lesson-subheading">A. Peta Algoritma</h3>
+ <p class="lesson-text">Algoritma bisa dikelompokkan menjadi beberapa kategori:</p>
+ <ul>
+  <li><strong>Analisis Kompleksitas</strong> — yaitu <em>Notasi Big O</em> — cara mengukur dan menyatakan efisiensi algoritma — dalam hal waktu dan ruang. Ini adalah <em>fondasi</em> untuk memahami dan membandingkan algoritma.</li>
+  <li><strong>Paradigma Algoritma</strong> — yaitu cara berpikir dalam merancang algoritma. Paradigma utama meliputi:
+   <ul>
+    <li><strong>Rekursi</strong> — fungsi yang memanggil dirinya sendiri — dasar bagi banyak paradigma lain.</li>
+    <li><strong>Divide and Conquer</strong> — bagi masalah menjadi submasalah — selesaikan masing-masing — lalu gabungkan.</li>
+    <li><strong>Dynamic Programming</strong> — optimasi dengan menyimpan hasil submasalah yang sudah dihitung — untuk menghindari komputasi ulang.</li>
+    <li><strong>Greedy</strong> — memilih solusi terbaik lokal di setiap langkah — dan berharap hasil akhirnya juga optimal.</li>
+   </ul>
+  </li>
+  <li><strong>Algoritma Klasik</strong> — yaitu algoritma-algoritma yang sudah mapan dan sering digunakan:
+   <ul>
+    <li><strong>Sorting Algorithms</strong> — bubble, selection, insertion, merge, quick — beserta perbandingannya.</li>
+    <li><strong>Binary Search</strong> — pencarian efisien pada array terurut.</li>
+   </ul>
+  </li>
+  <li><strong>Algoritma Graph</strong> — yaitu algoritma untuk memproses graph:
+   <ul>
+    <li><strong>Traversal</strong> — BFS dan DFS — untuk menjelajahi simpul-simpul graph.</li>
+    <li><strong>Shortest Path</strong> — Dijkstra — untuk mencari jalur terpendek pada graph berbobot.</li>
+   </ul>
+  </li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Peta Struktur Data</h3>
+ <p class="lesson-text">Struktur data bisa dikelompokkan berdasarkan cara data disusun:</p>
+ <ul>
+  <li><strong>Struktur Data Linear</strong> — data disusun dalam urutan linear:
+   <ul>
+    <li><strong>Array</strong> — elemen disimpan dalam blok memori yang berurutan — akses berdasarkan indeks.</li>
+    <li><strong>Linked List</strong> — elemen disimpan dalam simpul-simpul yang terhubung melalui pointer.</li>
+    <li><strong>Stack</strong> — struktur LIFO (Last In, First Out) — operasi <em>push</em> dan <em>pop</em>.</li>
+    <li><strong>Queue</strong> — struktur FIFO (First In, First Out) — operasi <em>enqueue</em> dan <em>dequeue</em>.</li>
+    <li><strong>Hash Table</strong> — penyimpanan key-value dengan hashing — akses sangat cepat.</li>
+   </ul>
+  </li>
+  <li><strong>Struktur Data Non-Linear</strong> — data disusun secara hierarkis atau dalam relasi yang lebih kompleks:
+   <ul>
+    <li><strong>Binary Search Tree</strong> — pohon terurut — pencarian, penyisipan, dan penghapusan yang efisien.</li>
+    <li><strong>Heap</strong> — pohon dengan properti khusus — untuk antrean prioritas.</li>
+    <li><strong>Graph</strong> — kumpulan simpul dan sisi — merepresentasikan relasi antar entitas.</li>
+   </ul>
+  </li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Keterkaitan dengan Bidang Lain</h3>
+ <p class="lesson-text">Algoritma &amp; Struktur Data bukanlah topik yang berdiri sendiri — tetapi menjadi fondasi bagi banyak bidang lain dalam informatika:</p>
+ <ul>
+  <li><strong>Basis Data</strong> — indeks dalam basis data menggunakan struktur data seperti <em>B-tree</em> — dan query dioptimalkan berdasarkan algoritma tertentu.</li>
+  <li><strong>Jaringan Komputer</strong> — routing protocol menggunakan algoritma graph — seperti Dijkstra untuk shortest path.</li>
+  <li><strong>Kecerdasan Buatan</strong> — algoritma pencarian seperti A*, BFS, DFS — dan struktur data seperti <em>graph</em> — digunakan dalam sistem pakar, game AI, dan machine learning.</li>
+  <li><strong>Sistem Operasi</strong> — penjadwalan proses menggunakan <em>priority queue</em> — dan manajemen memori menggunakan struktur data seperti <em>paging table</em>.</li>
+  <li><strong>Kriptografi</strong> — algoritma seperti hashing — yang menjadi dasar struktur data <em>hash table</em> — juga digunakan dalam kriptografi.</li>
+  <li><strong>Kompilator</strong> — parsing menggunakan <em>stack</em> — dan optimasi kode menggunakan algoritma graph.</li>
+  <li><strong>Grafika Komputer</strong> — algoritma rendering — dan struktur data seperti <em>quadtree</em> — digunakan untuk mempercepat operasi grafis.</li>
+ </ul>
+ <p class="lesson-text">Memahami algoritma dan struktur data akan membuka banyak pintu — dan menjadi bekal penting untuk mempelajari bidang-bidang lain dalam informatika.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Mengapa Algoritma &amp; Struktur Data Penting?</h2>
+
+ <h3 class="lesson-subheading">A. Fondasi Pemrograman</h3>
+ <p class="lesson-text">Algoritma &amp; struktur data adalah <strong>fondasi pemrograman</strong> — dalam arti bahwa semua programmer — di semua bahasa — di semua bidang — memerlukan pemahaman tentang keduanya. Bahasa pemrograman bisa berbeda — Python, Java, C++, JavaScript — tetapi konsep-konsep algoritma dan struktur data adalah <em>universal</em>.</p>
+ <p class="lesson-text">Memahami algoritma dan struktur data memungkinkan programmer untuk:</p>
+ <ul>
+  <li>Memilih <strong>algoritma yang tepat</strong> — bukan hanya yang "bisa jalan" — tetapi yang <em>efisien</em> untuk masalah tertentu.</li>
+  <li>Memilih <strong>struktur data yang tepat</strong> — bukan hanya yang "paling mudah" — tetapi yang <em>paling efisien</em> untuk operasi yang sering dilakukan.</li>
+  <li>Mengoptimalkan kode — mengidentifikasi bagian mana yang lambat — dan memperbaikinya dengan algoritma atau struktur data yang lebih baik.</li>
+  <li>Memahami <strong>keterbatasan</strong> — mengetahui kapan sebuah masalah <em>tidak bisa</em> diselesaikan secara efisien — dan menggunakan pendekatan alternatif.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Pemecahan Masalah</h3>
+ <p class="lesson-text">Lebih dari sekadar "teknik pemrograman" — algoritma &amp; struktur data melatih <strong>cara berpikir</strong>:</p>
+ <ul>
+  <li><strong>Berpikir sistematis</strong> — memecah masalah menjadi langkah-langkah kecil — merancang solusi yang jelas — dan memverifikasi bahwa solusi tersebut benar.</li>
+  <li><strong>Berpikir abstrak</strong> — memisahkan antara "apa yang harus dilakukan" (algoritma) dan "bagaimana data disimpan" (struktur data) — dan memilih keduanya secara independen.</li>
+  <li><strong>Berpikir analitis</strong> — menganalisis efisiensi solusi — membandingkan alternatif — dan memilih yang terbaik berdasarkan kriteria objektif.</li>
+  <li><strong>Berpikir kritis</strong> — memahami trade-off — bahwa tidak ada solusi "sempurna" untuk semua kasus — dan bahwa pilihan selalu bergantung pada konteks.</li>
+ </ul>
+ <p class="lesson-text">Keterampilan berpikir ini tidak hanya berguna dalam pemrograman — tetapi juga dalam banyak bidang lain: manajemen proyek, pengambilan keputusan, analisis data, dan pemecahan masalah secara umum.</p>
+
+ <h3 class="lesson-subheading">C. Bekal untuk Topik Lanjutan</h3>
+ <p class="lesson-text">Algoritma &amp; struktur data adalah <strong>prasyarat</strong> untuk banyak topik lanjutan dalam informatika:</p>
+ <ul>
+  <li><strong>Kecerdasan Buatan</strong> — algoritma pencarian, graph, dan struktur data seperti <em>tree</em> dan <em>graph</em> adalah dasar dari AI.</li>
+  <li><strong>Machine Learning</strong> — banyak algoritma ML — seperti <em>decision tree</em>, <em>neural network</em> (yang merepresentasikan sebagai graph) — memerlukan pemahaman tentang struktur data.</li>
+  <li><strong>Data Science</strong> — analisis data — termasuk pemrosesan data berukuran besar — memerlukan algoritma yang efisien dan struktur data yang tepat.</li>
+  <li><strong>Keamanan Siber</strong> — kriptografi — hash function — dan algoritma enkripsi — memerlukan pemahaman tentang algoritma dan struktur data.</li>
+  <li><strong>Sistem Terdistribusi</strong> — algoritma consensus — seperti Paxos dan Raft — memerlukan pemahaman tentang algoritma dan struktur data.</li>
+  <li><strong>Basis Data</strong> — implementasi basis data — indexing — query optimization — memerlukan pemahaman tentang struktur data seperti <em>B-tree</em> dan <em>hash table</em>.</li>
+  <li><strong>Kompilator</strong> — parsing — optimasi — dan code generation — memerlukan pemahaman tentang algoritma dan struktur data.</li>
+ </ul>
+ <p class="lesson-text">Dengan kata lain — memahami algoritma &amp; struktur data adalah <strong>investasi jangka panjang</strong> — yang akan bermanfaat di seluruh perjalanan Anda dalam informatika.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira algoritma harus selalu berupa kode program.</strong> Algoritma adalah <em>konsep</em> — bukan kode. Algoritma bisa dinyatakan dalam pseudocode, diagram, atau bahasa alami — dan baru kemudian diimplementasikan dalam bahasa pemrograman. Fokus pada algoritma adalah <em>logika</em> — bukan <em>sintaks</em>.</li>
+  <li><strong>Mengira struktur data hanya tentang "penyimpanan".</strong> Struktur data bukan hanya tentang "menyimpan data" — tetapi juga tentang <em>operasi</em> apa yang bisa dilakukan — dan <em>seberapa efisien</em> operasi tersebut. Array dan linked list sama-sama "menyimpan data" — tetapi memiliki karakteristik operasi yang sangat berbeda.</li>
+  <li><strong>Mengira algoritma yang benar sudah cukup.</strong> Algoritma yang <em>benar</em> — yang menghasilkan output yang benar — belum tentu <em>baik</em>. Algoritma yang benar tetapi lambat — atau memerlukan memori yang sangat besar — mungkin tidak berguna dalam praktik. <em>Efisiensi</em> adalah aspek penting kedua — setelah <em>kebenaran</em>.</li>
+  <li><strong>Mengira ada struktur data "terbaik".</strong> Tidak ada struktur data yang terbaik untuk semua masalah. Setiap struktur data memiliki kelebihan dan kekurangan — dan pilihan yang tepat bergantung pada <em>operasi apa yang paling sering dilakukan</em> — <em>berapa banyak data</em> — dan <em>batasan sumber daya</em>.</li>
+  <li><strong>Mengira algoritma dan struktur data adalah dua topik yang terpisah.</strong> Algoritma dan struktur data adalah dua sisi dari koin yang sama. Algoritma memerlukan struktur data — dan struktur data memerlukan algoritma. <em>Algoritma + Struktur Data = Program</em> — formula Wirth — merangkum hubungan ini.</li>
+  <li><strong>Mengira Big O adalah "waktu yang sebenarnya".</strong> Big O — yang akan dibahas mendalam di topik selanjutnya — bukanlah waktu yang sebenarnya. Big O adalah <em>orde pertumbuhan</em> — yaitu bagaimana waktu tumbuh seiring bertambahnya ukuran masukan. Algoritma O(n) bisa jadi lebih lambat daripada O(n²) untuk data kecil — tetapi untuk data besar, O(n) akan jauh lebih cepat.</li>
+  <li><strong>Mengira algoritma yang lebih kompleks selalu lebih baik.</strong> Algoritma yang lebih kompleks — misalnya O(n log n) dibanding O(n²) — belum tentu lebih baik dalam semua kasus. Untuk data kecil, algoritma yang lebih sederhana mungkin lebih cepat karena konstanta yang lebih kecil. Analisis kompleksitas membantu membuat keputusan yang tepat — berdasarkan <em>konteks</em>.</li>
+  <li><strong>Mengira "algoritma" hanya tentang "matematika".</strong> Algoritma bukan hanya tentang matematika — tetapi juga tentang <em>logika</em> dan <em>cara berpikir</em>. Banyak algoritma yang efisien ditemukan melalui <em>intuisi</em> — bukan melalui derivasi matematis yang rumit — dan dipahami melalui <em>analogi</em> — bukan melalui formalisme yang kaku.</li>
+  <li><strong>Mengira mempelajari algoritma &amp; struktur data hanya untuk "wawancara kerja".</strong> Algoritma &amp; struktur data memang sering ditanyakan dalam wawancara kerja — tetapi bukan hanya untuk itu. Mereka adalah <strong>fondasi</strong> untuk menjadi programmer yang baik — yang bisa menulis kode yang efisien dan benar — yang bisa memilih pendekatan yang tepat — dan yang bisa memecahkan masalah dengan baik.</li>
+  <li><strong>Mengira semua masalah bisa diselesaikan secara efisien.</strong> Tidak semua masalah bisa diselesaikan secara efisien. Ada masalah-masalah yang — meskipun <em>bisa</em> diselesaikan — memerlukan waktu yang secara praktis tidak mungkin — seperti Traveling Salesman Problem. Memahami hal ini penting — agar kita tidak membuang waktu mencari solusi yang efisien untuk masalah yang — secara fundamental — <em>tidak</em> bisa diselesaikan secara efisien.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Algoritma</strong> adalah urutan langkah-langkah terdefinisi dengan jelas untuk menyelesaikan masalah — menerima masukan, memproses, dan menghasilkan keluaran.</li>
+  <li><strong>Struktur data</strong> adalah cara mengorganisasi, menyimpan, dan mengelola data — sehingga bisa diakses dan dimanipulasi secara efisien.</li>
+  <li><strong>Ciri-ciri algoritma</strong>: finiteness (keterbatasan), definiteness (kepastian), input, output, dan effectiveness (efektivitas).</li>
+  <li><strong>Contoh struktur data</strong>: array, linked list, stack, queue, hash table, binary search tree, heap, dan graph — masing-masing dengan kelebihan dan kekurangan.</li>
+  <li><strong>Formula Wirth</strong>: <em>Algoritma + Struktur Data = Program</em> — keduanya tidak bisa dipisahkan — dan program yang baik memerlukan keduanya.</li>
+  <li><strong>Algoritma dan struktur data saling bergantung</strong>: algoritma memerlukan struktur data yang tepat — dan struktur data memerlukan algoritma untuk dimanipulasi.</li>
+  <li><strong>Peta ruang lingkup</strong>: topik ini mencakup analisis kompleksitas (Big O), paradigma algoritma (rekursi, divide and conquer, DP, greedy), algoritma klasik (sorting, binary search), algoritma graph (traversal, Dijkstra), dan struktur data linear maupun non-linear.</li>
+  <li><strong>Algoritma &amp; struktur data penting</strong> karena: menjadi fondasi pemrograman — dalam bahasa apa pun; melatih cara berpikir sistematis, abstrak, analitis, dan kritis; serta menjadi bekal untuk topik-topik lanjutan — seperti AI, ML, data science, keamanan siber, sistem terdistribusi, basis data, dan kompilator.</li>
+  <li><strong>Tidak ada struktur data yang "terbaik"</strong> — pilihan yang tepat bergantung pada operasi yang sering dilakukan, ukuran data, dan batasan sumber daya.</li>
+  <li><strong>Efisiensi adalah aspek penting</strong> — algoritma yang benar belum tentu baik — harus juga <em>efisien</em>. Analisis kompleksitas — dengan Big O — adalah alat untuk memahami efisiensi ini.</li>
+  <li>Memahami algoritma &amp; struktur data adalah <strong>investasi jangka panjang</strong> — yang akan bermanfaat di seluruh perjalanan Anda dalam informatika — bukan hanya untuk wawancara kerja — tetapi untuk menjadi programmer yang <em>baik</em>.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

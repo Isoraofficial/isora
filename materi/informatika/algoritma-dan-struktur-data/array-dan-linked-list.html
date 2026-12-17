@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Array dan Linked List</title>
+ <meta name="description" content="Panduan lengkap Array dan Linked List: pengertian, karakteristik, implementasi, operasi-operasi dasar (akses, pencarian, penyisipan, penghapusan), kompleksitas waktu masing-masing operasi, perbandingan head-to-head antara keduanya, kapan menggunakan salah satu daripada yang lain, serta variasi seperti dynamic array, doubly linked list, dan circular linked list.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <link rel="stylesheet" href="/assets/lesson.css">
+ <script src="/apex/core/head.js"></script>
+ <script src="/apex/init/latex.js"></script>
+ <script src="/apex/init/highlight.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Array dan Linked List</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda harus menyimpan daftar berisi seratus nama siswa — dan sering kali perlu mengakses siswa berdasarkan nomor urutnya, menambah siswa baru di akhir daftar, atau menghapus siswa yang sudah lulus. Bagaimana Anda menyimpan daftar ini dalam memori komputer? Dua pendekatan klasik yang paling fundamental adalah <strong>array</strong> dan <strong>linked list</strong> — keduanya adalah <em>struktur data linear</em> — yaitu: struktur yang menyimpan elemen dalam urutan tertentu — satu elemen setelah elemen lain.</p>
+ <p class="lesson-text">Meskipun sama-sama menyimpan urutan elemen — array dan linked list memiliki karakteristik yang <strong>sangat berbeda</strong>. Array menyimpan elemen dalam <em>blok memori yang berurutan</em> — sehingga akses berdasarkan indeks sangat cepat — tetapi penyisipan dan penghapusan di tengah bisa lambat. Linked list menyimpan elemen dalam <em>simpul-simpul yang tersebar</em> — yang terhubung melalui <em>pointer</em> — sehingga penyisipan dan penghapusan di posisi yang sudah diketahui sangat cepat — tetapi akses berdasarkan indeks harus melalui traversal — yang lambat.</p>
+ <p class="lesson-text">Halaman ini membahas kedua struktur data ini secara mendalam: pengertian dan karakteristik masing-masing, operasi-operasi dasar beserta kompleksitas waktunya, implementasi dalam kode, perbandingan <em>head-to-head</em> antara keduanya, kapan sebaiknya menggunakan salah satu daripada yang lain, serta variasi-variasi penting — seperti <em>dynamic array</em>, <em>doubly linked list</em>, dan <em>circular linked list</em>. Setelah memahami bagian ini, Anda akan bisa membuat keputusan yang tepat tentang struktur data mana yang sesuai untuk masalah yang sedang dihadapi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Array — Definisi dan Karakteristik</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian Array</h3>
+ <p class="lesson-text"><strong>Array</strong> — dalam bahasa Indonesia kadang disebut <em>larik</em> — adalah <strong>struktur data linear yang menyimpan elemen-elemen dalam blok memori yang berurutan</strong> — di mana setiap elemen bisa diakses melalui <strong>indeks</strong> — yaitu nomor posisi elemen tersebut. Indeks array biasanya dimulai dari 0 — sehingga elemen pertama berada di indeks 0 — elemen kedua di indeks 1 — dan seterusnya.</p>
+ <p class="lesson-text">Analogi sederhana: array seperti <strong>deretan loker</strong> di sekolah — yang diberi nomor urut: 0, 1, 2, 3, dan seterusnya. Setiap loker bisa menyimpan satu barang — dan untuk mengambil barang dari loker tertentu — Anda tinggal pergi ke loker dengan nomor yang sesuai — tanpa harus membuka loker-loker sebelumnya. Inilah keunggulan utama array: <em>akses langsung berdasarkan indeks</em> — atau disebut <strong>random access</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Karakteristik Array</h3>
+ <p class="lesson-text">Beberapa karakteristik penting dari array:</p>
+ <ul>
+  <li><strong>Ukuran tetap</strong> — dalam array klasik (<em>static array</em>) — ukuran array ditentukan saat dibuat — dan tidak bisa berubah selama program berjalan. Untuk mengubah ukuran — kita perlu membuat array baru dengan ukuran yang berbeda — dan menyalin isinya. (Ini berbeda dengan <em>dynamic array</em> — yang akan dibahas nanti.)</li>
+  <li><strong>Elemen bertipe sama</strong> — dalam array klasik — semua elemen harus bertipe sama — misalnya semua integer — atau semua string. Ini memungkinkan elemen disimpan dalam blok memori yang berurutan — dengan ukuran per elemen yang tetap.</li>
+  <li><strong>Akses berdasarkan indeks</strong> — setiap elemen bisa diakses langsung melalui indeksnya — dalam waktu konstan $O(1)$ — karena alamat memori elemen bisa dihitung: <code>alamat = alamat_awal + indeks * ukuran_elemen</code>.</li>
+  <li><strong>Kontigu di memori</strong> — elemen-elemen array disimpan dalam blok memori yang <em>berurutan</em> — tanpa celah — sehingga <em>cache locality</em>-nya sangat baik — yang membuat akses array cepat dalam praktik.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Operasi-Operasi Dasar pada Array</h3>
+ <p class="lesson-text">Beberapa operasi dasar yang bisa dilakukan pada array:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Operasi</th>
+     <th>Deskripsi</th>
+     <th>Kompleksitas</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Akses</strong></td>
+     <td>Mengambil elemen pada indeks tertentu</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>Pencarian</strong></td>
+     <td>Mencari elemen dengan nilai tertentu</td>
+     <td>$O(n)$ — linear search</td>
+    </tr>
+    <tr>
+     <td><strong>Penyisipan di akhir</strong></td>
+     <td>Menambah elemen di posisi terakhir</td>
+     <td>$O(1)$ — jika kapasitas masih cukup</td>
+    </tr>
+    <tr>
+     <td><strong>Penyisipan di tengah</strong></td>
+     <td>Menambah elemen di posisi tertentu — elemen setelahnya digeser</td>
+     <td>$O(n)$</td>
+    </tr>
+    <tr>
+     <td><strong>Penghapusan di akhir</strong></td>
+     <td>Menghapus elemen terakhir</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td><strong>Penghapusan di tengah</strong></td>
+     <td>Menghapus elemen di posisi tertentu — elemen setelahnya digeser</td>
+     <td>$O(n)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>akses adalah $O(1)$</strong> — ini adalah keunggulan utama array. Namun — <strong>penyisipan dan penghapusan di tengah adalah $O(n)$</strong> — karena harus menggeser elemen-elemen setelahnya. Semakin awal posisi penyisipan atau penghapusan — semakin banyak elemen yang harus digeser.</p>
+
+ <h3 class="lesson-subheading">D. Kelebihan dan Kekurangan Array</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kelebihan</th>
+     <th>Kekurangan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Akses berdasarkan indeks sangat cepat — $O(1)$</td>
+     <td>Ukuran tetap — tidak bisa berubah — untuk array klasik</td>
+    </tr>
+    <tr>
+     <td>Cache locality yang baik — elemen berurutan di memori</td>
+     <td>Penyisipan dan penghapusan di tengah lambat — $O(n)$</td>
+    </tr>
+    <tr>
+     <td>Overhead memori minimal — tidak ada pointer tambahan</td>
+     <td>Memerlukan blok memori yang besar dan berurutan — sulit untuk array yang sangat besar</td>
+    </tr>
+    <tr>
+     <td>Sederhana — mudah dipahami dan diimplementasikan</td>
+     <td>Menghapus atau menyisipkan di tengah memerlukan pergeseran elemen</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Array — Implementasi dan Kompleksitas</h2>
+
+ <h3 class="lesson-subheading">A. Representasi Memori</h3>
+ <p class="lesson-text">Untuk memahami mengapa akses array adalah $O(1)$ — kita perlu memahami bagaimana array disimpan di memori. Misalkan kita memiliki array berisi lima integer: <code>[10, 20, 30, 40, 50]</code> — dan array ini dimulai pada alamat memori 1000. Jika setiap integer memerlukan 4 byte — maka elemen-elemen array akan tersimpan sebagai berikut:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Indeks</th>
+     <th>Nilai</th>
+     <th>Alamat Memori</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>0</td>
+     <td>10</td>
+     <td>1000–1003</td>
+    </tr>
+    <tr>
+     <td>1</td>
+     <td>20</td>
+     <td>1004–1007</td>
+    </tr>
+    <tr>
+     <td>2</td>
+     <td>30</td>
+     <td>1008–1011</td>
+    </tr>
+    <tr>
+     <td>3</td>
+     <td>40</td>
+     <td>1012–1015</td>
+    </tr>
+    <tr>
+     <td>4</td>
+     <td>50</td>
+     <td>1016–1019</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Karena elemen-elemen disimpan dalam blok memori yang <strong>berurutan</strong> — dan setiap elemen memiliki ukuran yang <strong>sama</strong> — maka alamat elemen pada indeks $i$ bisa dihitung dengan rumus:</p>
+ <p class="lesson-text" style="text-align: center;">$\text{alamat}(i) = \text{alamat\_awal} + i \times \text{ukuran\_elemen}$</p>
+ <p class="lesson-text">Misalnya — untuk mengakses elemen indeks 3 (nilai 40) — alamatnya adalah $1000 + 3 \times 4 = 1012$ — dan komputer bisa langsung membaca memori di alamat tersebut — dalam <strong>satu operasi</strong>. Inilah yang membuat akses array adalah $O(1)$ — tidak bergantung pada ukuran array — mengakses elemen ke-1.000.000 sama cepatnya dengan mengakses elemen ke-0.</p>
+
+ <h3 class="lesson-subheading">B. Contoh Kode: Operasi Dasar pada Array</h3>
+ <p class="lesson-text">Berikut adalah contoh implementasi operasi-operasi dasar pada array — menggunakan bahasa Python — yang memiliki <em>list</em> sebagai implementasi dynamic array:</p>
+ <pre><code class="language-python"># Membuat array
+arr = [10, 20, 30, 40, 50]
+
+# 1. Akses berdasarkan indeks - O(1)
+print(arr[0])       # 10
+print(arr[2])       # 30
+print(arr[-1])      # 50 (indeks negatif - dari belakang)
+
+# 2. Pencarian linear - O(n)
+def cari(arr, target):
+    for i, nilai in enumerate(arr):
+        if nilai == target:
+            return i
+    return -1
+
+print(cari(arr, 30))    # 2
+print(cari(arr, 99))    # -1
+
+# 3. Penyisipan di akhir - O(1) amortized
+arr.append(60)      # [10, 20, 30, 40, 50, 60]
+
+# 4. Penyisipan di tengah - O(n)
+arr.insert(2, 25)   # [10, 20, 25, 30, 40, 50, 60]
+
+# 5. Penghapusan di akhir - O(1)
+arr.pop()           # [10, 20, 25, 30, 40, 50]
+
+# 6. Penghapusan di tengah - O(n)
+arr.pop(2)          # [10, 20, 30, 40, 50]
+
+# 7. Penghapusan berdasarkan nilai - O(n)
+arr.remove(30)      # [10, 20, 40, 50]
+</code></pre>
+ <p class="lesson-text">Perhatikan bahwa <code>arr.insert(2, 25)</code> memerlukan waktu $O(n)$ — karena Python harus menggeser semua elemen setelah indeks 2 (yaitu 30, 40, 50, 60) ke kanan — untuk memberi ruang bagi nilai 25. Semakin awal posisi penyisipan — semakin banyak elemen yang harus digeser. Hal yang sama berlaku untuk <code>arr.pop(2)</code> — semua elemen setelah indeks 2 harus digeser ke kiri.</p>
+
+ <h3 class="lesson-subheading">C. Mengapa Penyisipan di Tengah Adalah O(n)</h3>
+ <p class="lesson-text">Untuk lebih memahami mengapa penyisipan di tengah array memerlukan waktu $O(n)$ — perhatikan ilustrasi berikut. Misalkan kita memiliki array <code>[10, 20, 30, 40, 50]</code> — dan kita ingin menyisipkan nilai 25 di indeks 2 (di antara 20 dan 30). Langkah-langkahnya:</p>
+ <ol>
+  <li>Elemen di indeks 4 (nilai 50) digeser ke indeks 5.</li>
+  <li>Elemen di indeks 3 (nilai 40) digeser ke indeks 4.</li>
+  <li>Elemen di indeks 2 (nilai 30) digeser ke indeks 3.</li>
+  <li>Nilai 25 ditempatkan di indeks 2.</li>
+ </ol>
+ <p class="lesson-text">Dalam kasus ini — kita harus menggeser <strong>3 elemen</strong>. Jika array berukuran $n$ — dan kita menyisipkan di indeks 0 (paling awal) — kita harus menggeser <em>semua</em> $n$ elemen — sehingga kompleksitasnya $O(n)$. Inilah sebabnya mengapa array <strong>tidak cocok</strong> untuk aplikasi yang sering melakukan penyisipan atau penghapusan di tengah — seperti daftar yang sering berubah-ubah.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Linked List — Definisi dan Karakteristik</h2>
+
+ <h3 class="lesson-subheading">A. Pengertian Linked List</h3>
+ <p class="lesson-text"><strong>Linked list</strong> — dalam bahasa Indonesia disebut <em>daftar bertaut</em> — adalah <strong>struktur data linear yang menyimpan elemen-elemen dalam simpul-simpul (node) yang terhubung melalui pointer</strong>. Setiap simpul menyimpan dua hal: <strong>data</strong> — yaitu nilai yang disimpan — dan <strong>pointer</strong> (atau <em>referensi</em>) — yaitu alamat simpul berikutnya dalam daftar.</p>
+ <p class="lesson-text">Analogi sederhana: linked list seperti <strong>rantai</strong> — setiap mata rantai terhubung ke mata rantai berikutnya. Anda tidak perlu menyimpan semua mata rantai dalam satu blok yang berurutan — mata rantai bisa tersebar di mana saja — asalkan setiap mata rantai tahu ke mana harus "menunjuk" untuk mencapai mata rantai berikutnya. Untuk mencapai mata rantai ke-5 — Anda harus mulai dari mata rantai pertama — lalu mengikuti pointer ke mata rantai kedua — dan seterusnya — sampai mencapai mata rantai ke-5.</p>
+
+ <h3 class="lesson-subheading">B. Komponen Node</h3>
+ <p class="lesson-text">Setiap simpul (<em>node</em>) dalam linked list memiliki dua komponen:</p>
+ <ul>
+  <li><strong>Data</strong> — nilai yang disimpan dalam simpul — bisa berupa integer, string, objek, atau tipe data apapun.</li>
+  <li><strong>Pointer</strong> — referensi ke simpul berikutnya dalam daftar. Untuk simpul terakhir — pointer-nya adalah <code>null</code> (atau <code>None</code> dalam Python) — yang menandakan akhir daftar.</li>
+ </ul>
+ <p class="lesson-text">Selain itu — linked list biasanya memiliki <strong>head</strong> — yaitu referensi ke simpul pertama dalam daftar. Untuk mengakses elemen mana pun dalam linked list — kita harus mulai dari <em>head</em> — dan mengikuti pointer sampai mencapai simpul yang diinginkan. Karena itu — tidak seperti array — linked list tidak mendukung <em>random access</em> — akses berdasarkan indeks memerlukan <strong>traversal</strong> — yaitu: menelusuri simpul-simpul dari awal — yang memerlukan waktu $O(n)$.</p>
+
+ <h3 class="lesson-subheading">C. Jenis-Jenis Linked List</h3>
+ <p class="lesson-text">Ada beberapa jenis linked list — masing-masing dengan karakteristik yang berbeda:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis</th>
+     <th>Deskripsi</th>
+     <th>Keunggulan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Singly Linked List</strong></td>
+     <td>Setiap simpul hanya memiliki pointer ke simpul berikutnya</td>
+     <td>Sederhana — memerlukan memori paling sedikit</td>
+    </tr>
+    <tr>
+     <td><strong>Doubly Linked List</strong></td>
+     <td>Setiap simpul memiliki dua pointer — ke simpul berikutnya dan ke simpul sebelumnya</td>
+     <td>Bisa traversal dari dua arah — penghapusan simpul lebih efisien (tidak perlu mencari simpul sebelumnya)</td>
+    </tr>
+    <tr>
+     <td><strong>Circular Linked List</strong></td>
+     <td>Simpul terakhir menunjuk kembali ke simpul pertama — membentuk lingkaran</td>
+     <td>Bisa traversal tanpa henti — berguna untuk aplikasi seperti <em>round-robin scheduling</em></td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Untuk pembahasan utama — kita akan fokus pada <strong>singly linked list</strong> — karena ini adalah bentuk paling dasar — dan bentuk lain hanyalah variasi darinya. Variasi-variasi ini akan dibahas lebih lanjut di bagian akhir.</p>
+
+ <h3 class="lesson-subheading">D. Kelebihan dan Kekurangan Linked List</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kelebihan</th>
+     <th>Kekurangan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Ukuran dinamis — bisa bertambah atau berkurang sesuai kebutuhan</td>
+     <td>Tidak mendukung random access — akses berdasarkan indeks adalah $O(n)$</td>
+    </tr>
+    <tr>
+     <td>Penyisipan dan penghapusan di posisi yang sudah diketahui adalah $O(1)$</td>
+     <td>Memerlukan memori tambahan untuk pointer</td>
+    </tr>
+    <tr>
+     <td>Tidak memerlukan blok memori yang berurutan — bisa memanfaatkan memori yang terfragmentasi</td>
+     <td>Cache locality buruk — karena simpul tersebar di memori</td>
+    </tr>
+    <tr>
+     <td>Bisa tumbuh tanpa batas — selama memori masih tersedia</td>
+     <td>Traversal selalu dari awal — tidak bisa langsung ke tengah</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Linked List — Implementasi dan Kompleksitas</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Node</h3>
+ <p class="lesson-text">Langkah pertama dalam mengimplementasikan linked list adalah mendefinisikan <strong>node</strong> — yaitu simpul yang menyimpan data dan pointer. Berikut adalah implementasinya dalam Python:</p>
+ <pre><code class="language-python">class Node:
+    def __init__(self, data):
+        self.data = data        # nilai yang disimpan
+        self.next = None        # pointer ke simpul berikutnya</code></pre>
+ <p class="lesson-text">Setiap node memiliki dua atribut: <code>data</code> — yang menyimpan nilai — dan <code>next</code> — yang menunjuk ke simpul berikutnya. Untuk simpul terakhir — <code>next</code> adalah <code>None</code> — yang menandakan akhir dari daftar.</p>
+
+ <h3 class="lesson-subheading">B. Class LinkedList</h3>
+ <p class="lesson-text">Selanjutnya — kita bisa membuat class <strong>LinkedList</strong> — yang membungkus operasi-operasi pada linked list — dengan <code>head</code> sebagai referensi ke simpul pertama:</p>
+ <pre><code class="language-python">class LinkedList:
+    def __init__(self):
+        self.head = None        # awalnya kosong
+
+    def __repr__(self):
+        """Representasi string untuk debugging."""
+        hasil = []
+        current = self.head
+        while current:
+            hasil.append(str(current.data))
+            current = current.next
+        return " -&gt; ".join(hasil) if hasil else "Kosong"</code></pre>
+
+ <h3 class="lesson-subheading">C. Operasi-Operasi Dasar pada Linked List</h3>
+ <p class="lesson-text">Berikut adalah implementasi operasi-operasi dasar pada linked list:</p>
+
+ <h4 class="lesson-subheading">1. Penyisipan di Awal — O(1)</h4>
+ <pre><code class="language-python">    def insert_at_beginning(self, data):
+        """Menyisipkan simpul baru di awal daftar - O(1)."""
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node</code></pre>
+ <p class="lesson-text">Penyisipan di awal adalah $O(1)$ — kita hanya perlu membuat simpul baru — mengarahkan pointer-nya ke simpul lama pertama — dan memperbarui <code>head</code>. Tidak ada elemen yang perlu digeser — tidak seperti array.</p>
+
+ <h4 class="lesson-subheading">2. Penyisipan di Akhir — O(n) (atau O(1) jika ada tail pointer)</h4>
+ <pre><code class="language-python">    def insert_at_end(self, data):
+        """Menyisipkan simpul baru di akhir daftar - O(n)."""
+        new_node = Node(data)
+        if self.head is None:
+            self.head = new_node
+            return
+        current = self.head
+        while current.next:
+            current = current.next
+        current.next = new_node</code></pre>
+ <p class="lesson-text">Penyisipan di akhir memerlukan <strong>traversal</strong> dari awal sampai akhir — untuk menemukan simpul terakhir — sehingga kompleksitasnya $O(n)$. Namun — jika kita menyimpan <em>tail pointer</em> (referensi ke simpul terakhir) — operasi ini bisa menjadi $O(1)$ — kita tinggal menambahkan simpul baru setelah tail — dan memperbarui tail.</p>
+
+ <h4 class="lesson-subheading">3. Penyisipan di Posisi Tertentu — O(n)</h4>
+ <pre><code class="language-python">    def insert_at_position(self, data, position):
+        """Menyisipkan simpul baru pada posisi tertentu - O(n)."""
+        if position &lt; 0:
+            raise ValueError("Posisi tidak boleh negatif")
+        if position == 0:
+            self.insert_at_beginning(data)
+            return
+
+        new_node = Node(data)
+        current = self.head
+        for _ in range(position - 1):
+            if current is None:
+                raise IndexError("Posisi di luar jangkauan")
+            current = current.next
+        new_node.next = current.next
+        current.next = new_node</code></pre>
+ <p class="lesson-text">Untuk menyisipkan di posisi tertentu — kita harus <strong>traversal</strong> sampai simpul sebelum posisi tersebut — yang memerlukan $O(n)$ waktu. Namun — setelah simpul tersebut ditemukan — penyisipan itu sendiri adalah $O(1)$ — hanya mengubah dua pointer. Perhatikan <strong>perbedaan penting</strong> dengan array: pada linked list — <em>penyisipan itu sendiri</em> adalah $O(1)$ — tetapi <em>mencari posisi</em> adalah $O(n)$. Jika posisinya sudah diketahui — misalnya kita sudah memiliki referensi ke simpul tertentu — maka penyisipan bisa $O(1)$.</p>
+
+ <h4 class="lesson-subheading">4. Penghapusan di Awal — O(1)</h4>
+ <pre><code class="language-python">    def delete_at_beginning(self):
+        """Menghapus simpul pertama - O(1)."""
+        if self.head is None:
+            return None
+        deleted_data = self.head.data
+        self.head = self.head.next
+        return deleted_data</code></pre>
+ <p class="lesson-text">Penghapusan di awal adalah $O(1)$ — kita hanya perlu memindahkan <code>head</code> ke simpul berikutnya. Simpul lama akan dihapus secara otomatis oleh <em>garbage collector</em>.</p>
+
+ <h4 class="lesson-subheading">5. Penghapusan Berdasarkan Nilai — O(n)</h4>
+ <pre><code class="language-python">    def delete_by_value(self, value):
+        """Menghapus simpul pertama yang memiliki nilai tertentu - O(n)."""
+        if self.head is None:
+            return
+        if self.head.data == value:
+            self.head = self.head.next
+            return
+
+        current = self.head
+        while current.next and current.next.data != value:
+            current = current.next
+        if current.next:
+            current.next = current.next.next</code></pre>
+ <p class="lesson-text">Penghapusan berdasarkan nilai memerlukan <strong>pencarian</strong> terlebih dahulu — untuk menemukan simpul yang akan dihapus — sehingga kompleksitasnya $O(n)$. Namun — jika kita sudah memiliki referensi ke simpul yang akan dihapus — penghapusannya sendiri adalah $O(1)$ — asalkan kita juga tahu simpul sebelumnya.</p>
+
+ <h4 class="lesson-subheading">6. Pencarian — O(n)</h4>
+ <pre><code class="language-python">    def search(self, value):
+        """Mencari simpul dengan nilai tertentu - O(n)."""
+        current = self.head
+        index = 0
+        while current:
+            if current.data == value:
+                return index
+            current = current.next
+            index += 1
+        return -1</code></pre>
+ <p class="lesson-text">Pencarian pada linked list selalu $O(n)$ — karena kita harus <strong>traversal</strong> dari awal — dan tidak bisa langsung melompat ke indeks tertentu seperti pada array.</p>
+
+ <h4 class="lesson-subheading">7. Akses Berdasarkan Indeks — O(n)</h4>
+ <pre><code class="language-python">    def get(self, index):
+        """Mengambil nilai pada indeks tertentu - O(n)."""
+        if index &lt; 0:
+            raise IndexError("Indeks tidak boleh negatif")
+        current = self.head
+        for _ in range(index):
+            if current is None:
+                raise IndexError("Indeks di luar jangkauan")
+            current = current.next
+        if current is None:
+            raise IndexError("Indeks di luar jangkauan")
+        return current.data</code></pre>
+ <p class="lesson-text">Akses berdasarkan indeks pada linked list memerlukan <strong>traversal</strong> — kita harus mulai dari <code>head</code> — dan mengikuti pointer sampai mencapai indeks yang diinginkan — sehingga kompleksitasnya $O(n)$. Ini adalah <strong>kelemahan utama</strong> linked list dibandingkan array — yang aksesnya $O(1)$.</p>
+
+ <h3 class="lesson-subheading">D. Ringkasan Kompleksitas Linked List</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Operasi</th>
+     <th>Singly Linked List</th>
+     <th>Dengan Tail Pointer</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Akses berdasarkan indeks</td>
+     <td>$O(n)$</td>
+     <td>$O(n)$</td>
+    </tr>
+    <tr>
+     <td>Pencarian</td>
+     <td>$O(n)$</td>
+     <td>$O(n)$</td>
+    </tr>
+    <tr>
+     <td>Penyisipan di awal</td>
+     <td>$O(1)$</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td>Penyisipan di akhir</td>
+     <td>$O(n)$</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td>Penyisipan di tengah (posisi diketahui)</td>
+     <td>$O(1)$</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td>Penyisipan di tengah (posisi harus dicari)</td>
+     <td>$O(n)$</td>
+     <td>$O(n)$</td>
+    </tr>
+    <tr>
+     <td>Penghapusan di awal</td>
+     <td>$O(1)$</td>
+     <td>$O(1)$</td>
+    </tr>
+    <tr>
+     <td>Penghapusan di akhir</td>
+     <td>$O(n)$</td>
+     <td>$O(n)$ — masih perlu traversal</td>
+    </tr>
+    <tr>
+     <td>Penghapusan di tengah (posisi diketahui)</td>
+     <td>$O(1)$ — dengan catatan</td>
+     <td>$O(1)$ — dengan catatan</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa untuk <strong>penghapusan di tengah</strong> — pada singly linked list — kita memerlukan referensi ke simpul <em>sebelum</em> simpul yang akan dihapus — karena kita perlu mengubah pointer <code>next</code> dari simpul sebelumnya. Jika kita hanya memiliki referensi ke simpul yang akan dihapus — kita tidak bisa menghapusnya dalam $O(1)$ — karena kita tidak tahu simpul sebelumnya. (Dalam doubly linked list — ini bukan masalah — karena setiap simpul memiliki pointer ke simpul sebelumnya.)</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Perbandingan Array vs Linked List</h2>
+ <p class="lesson-text">Sekarang setelah memahami kedua struktur data — mari kita bandingkan keduanya secara <strong>head-to-head</strong>:</p>
+
+ <h3 class="lesson-subheading">A. Tabel Perbandingan Lengkap</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>Array</th>
+     <th>Linked List</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Akses berdasarkan indeks</strong></td>
+     <td>$O(1)$ — sangat cepat</td>
+     <td>$O(n)$ — harus traversal</td>
+    </tr>
+    <tr>
+     <td><strong>Pencarian</strong></td>
+     <td>$O(n)$ — linear search<br>(atau $O(\log n)$ jika terurut + binary search)</td>
+     <td>$O(n)$ — selalu linear</td>
+    </tr>
+    <tr>
+     <td><strong>Penyisipan di awal</strong></td>
+     <td>$O(n)$ — harus geser semua elemen</td>
+     <td>$O(1)$ — sangat cepat</td>
+    </tr>
+    <tr>
+     <td><strong>Penyisipan di akhir</strong></td>
+     <td>$O(1)$ — amortized (dynamic array)</td>
+     <td>$O(n)$ — atau $O(1)$ dengan tail pointer</td>
+    </tr>
+    <tr>
+     <td><strong>Penyisipan di tengah</strong></td>
+     <td>$O(n)$ — harus geser elemen</td>
+     <td>$O(1)$ — jika posisi diketahui</td>
+    </tr>
+    <tr>
+     <td><strong>Penghapusan di awal</strong></td>
+     <td>$O(n)$ — harus geser semua elemen</td>
+     <td>$O(1)$ — sangat cepat</td>
+    </tr>
+    <tr>
+     <td><strong>Penghapusan di tengah</strong></td>
+     <td>$O(n)$ — harus geser elemen</td>
+     <td>$O(1)$ — jika referensi ke simpul diketahui</td>
+    </tr>
+    <tr>
+     <td><strong>Ukuran</strong></td>
+     <td>Tetap (static array)<br>Dinamis (dynamic array)</td>
+     <td>Selalu dinamis</td>
+    </tr>
+    <tr>
+     <td><strong>Overhead memori</strong></td>
+     <td>Minimal — hanya elemen</td>
+     <td>Ada — pointer per simpul</td>
+    </tr>
+    <tr>
+     <td><strong>Cache locality</strong></td>
+     <td>Sangat baik — elemen berurutan</td>
+     <td>Buruk — simpul tersebar</td>
+    </tr>
+    <tr>
+     <td><strong>Implementasi</strong></td>
+     <td>Sederhana</td>
+     <td>Lebih kompleks — butuh pointer</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">B. Kapan Menggunakan Array</h3>
+ <p class="lesson-text">Array adalah pilihan yang tepat ketika:</p>
+ <ul>
+  <li><strong>Sering mengakses elemen berdasarkan indeks</strong> — misalnya: array untuk menyimpan data yang perlu diakses berulang kali — seperti nilai siswa berdasarkan nomor urut — atau data <em>image</em> yang perlu diakses pixel per pixel.</li>
+  <li><strong>Ukuran data diketahui sebelumnya</strong> — atau relatif stabil — tidak banyak bertambah atau berkurang.</li>
+  <li><strong>Ingin memanfaatkan cache locality</strong> — misalnya: untuk operasi yang melakukan iterasi berurutan — seperti <em>image processing</em>, <em>matrix operations</em>, atau <em>numerical computation</em>.</li>
+  <li><strong>Tidak banyak penyisipan atau penghapusan di tengah</strong> — atau — jika ada — jumlahnya sedikit — sehingga biaya $O(n)$ bisa diterima.</li>
+  <li><strong>Memori terbatas</strong> — karena array tidak memerlukan overhead pointer.</li>
+ </ul>
+ <p class="lesson-text">Contoh penggunaan array dalam praktik: <em>buffer</em> untuk data streaming, matriks dalam komputasi numerik, <em>lookup table</em> untuk nilai yang sudah dihitung, penyimpanan data dalam cache, dan array untuk <em>dynamic programming</em>.</p>
+
+ <h3 class="lesson-subheading">C. Kapan Menggunakan Linked List</h3>
+ <p class="lesson-text">Linked list adalah pilihan yang tepat ketika:</p>
+ <ul>
+  <li><strong>Sering menyisipkan atau menghapus di awal</strong> — misalnya: implementasi <em>stack</em>, <em>queue</em>, atau <em>undo/redo</em> history — di mana operasi utama adalah push/pop atau enqueue/dequeue.</li>
+  <li><strong>Ukuran data berubah-ubah secara dinamis</strong> — dan tidak diketahui sebelumnya — misalnya: daftar tugas yang terus bertambah dan berkurang — atau <em>playlist</em> yang terus diubah.</li>
+  <li><strong>Tidak memerlukan akses acak berdasarkan indeks</strong> — atau — jika perlu akses — posisinya selalu diketahui — misalnya: kita selalu menambah atau menghapus di awal atau di akhir — bukan di tengah sembarang.</li>
+  <li><strong>Memori terfragmentasi</strong> — dan kita perlu memanfaatkan blok memori kecil yang tersebar — karena linked list tidak memerlukan blok memori yang besar dan berurutan.</li>
+  <li><strong>Ingin implementasi struktur data lain</strong> — seperti <em>stack</em>, <em>queue</em>, <em>graph adjacency list</em> — yang lebih alami diimplementasikan dengan linked list.</li>
+ </ul>
+ <p class="lesson-text">Contoh penggunaan linked list dalam praktik: implementasi <em>stack</em> dan <em>queue</em>, <em>adjacency list</em> untuk graph, <em>undo/redo</em> history, implementasi <em>hash table</em> (dengan chaining), dan <em>LRU cache</em> (dengan doubly linked list).</p>
+
+ <h3 class="lesson-subheading">D. Contoh Kasus: Mana yang Lebih Baik?</h3>
+ <p class="lesson-text">Untuk lebih memahami perbedaan — mari kita lihat beberapa <strong>kasus konkret</strong>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kasus</th>
+     <th>Array</th>
+     <th>Linked List</th>
+     <th>Alasan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Menyimpan nilai siswa — akses berdasarkan nomor urut</td>
+     <td>✅ Lebih baik</td>
+     <td>❌ Kurang baik</td>
+     <td>Array: akses $O(1)$<br>Linked list: akses $O(n)$</td>
+    </tr>
+    <tr>
+     <td>Stack — push dan pop di atas</td>
+     <td>✅ Baik</td>
+     <td>✅ Baik</td>
+     <td>Keduanya $O(1)$ untuk push/pop — array lebih sederhana — tetapi linked list lebih fleksibel dalam ukuran</td>
+    </tr>
+    <tr>
+     <td>Queue — enqueue dan dequeue</td>
+     <td>⚠️ Kurang baik</td>
+     <td>✅ Lebih baik</td>
+     <td>Array: dequeue dari depan $O(n)$<br>Linked list: enqueue dan dequeue di ujung $O(1)$</td>
+    </tr>
+    <tr>
+     <td>Daftar tugas yang sering berubah-ubah</td>
+     <td>⚠️ Kurang baik</td>
+     <td>✅ Lebih baik</td>
+     <td>Linked list: penyisipan/penghapusan $O(1)$ jika posisi diketahui<br>Array: $O(n)$</td>
+    </tr>
+    <tr>
+     <td>Matrix dan operasi numerik</td>
+     <td>✅ Lebih baik</td>
+     <td>❌ Kurang baik</td>
+     <td>Array: cache locality baik — operasi cepat<br>Linked list: cache locality buruk — lambat</td>
+    </tr>
+    <tr>
+     <td>Image processing — akses pixel berdasarkan koordinat</td>
+     <td>✅ Lebih baik</td>
+     <td>❌ Kurang baik</td>
+     <td>Array: akses $O(1)$ — cache locality baik<br>Linked list: akses $O(n)$ — lambat</td>
+    </tr>
+    <tr>
+     <td>Hash table dengan chaining</td>
+     <td>❌ Kurang baik</td>
+     <td>✅ Lebih baik</td>
+     <td>Linked list: penyisipan/penghapusan $O(1)$ — cocok untuk kolisi</td>
+    </tr>
+    <tr>
+     <td>LRU Cache</td>
+     <td>❌ Kurang baik</td>
+     <td>✅ Lebih baik</td>
+     <td>Doubly linked list + hash table: akses, penyisipan, penghapusan semua $O(1)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>tidak ada struktur data yang "terbaik" untuk semua kasus</strong>. Pilihan bergantung pada <em>operasi apa yang paling sering dilakukan</em> — dan <em>karakteristik data</em> yang diolah. Array unggul dalam akses acak dan cache locality — linked list unggul dalam fleksibilitas ukuran dan penyisipan/penghapusan di posisi yang sering berubah.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Variasi dan Pengembangan</h2>
+
+ <h3 class="lesson-subheading">A. Dynamic Array</h3>
+ <p class="lesson-text"><strong>Dynamic array</strong> — dalam Python disebut <em>list</em> — dalam Java disebut <em>ArrayList</em> — dalam C++ disebut <em>vector</em> — adalah array yang <strong>ukurannya bisa berubah secara dinamis</strong> — sesuai kebutuhan. Ini mengatasi salah satu kelemahan utama array klasik — yaitu ukuran yang tetap.</p>
+ <p class="lesson-text">Bagaimana cara kerja dynamic array? Ketika ruang array penuh — dynamic array akan <strong>mengalokasikan array baru</strong> — dengan ukuran yang lebih besar (biasanya dua kali lipat) — menyalin semua elemen — dan menghapus array lama. Proses ini disebut <strong>resizing</strong>. Meskipun resizing memerlukan waktu $O(n)$ — tetapi karena jarang terjadi (hanya ketika kapasitas penuh) — biaya <em>amortized</em> dari penyisipan di akhir adalah $O(1)$ — yaitu: rata-rata biaya per operasi adalah konstan.</p>
+ <p class="lesson-text">Dynamic array adalah kompromi antara array klasik dan linked list — memberikan akses $O(1)$ seperti array — tetapi dengan ukuran yang bisa tumbuh — seperti linked list. Dalam praktik — dynamic array <strong>sering menjadi pilihan default</strong> — karena akses $O(1)$ sangat penting — dan biaya resizing jarang menjadi masalah. Inilah sebabnya Python <em>list</em> — Java <em>ArrayList</em> — dan C++ <em>vector</em> — semuanya adalah dynamic array.</p>
+
+ <h3 class="lesson-subheading">B. Doubly Linked List</h3>
+ <p class="lesson-text"><strong>Doubly linked list</strong> adalah linked list di mana setiap simpul memiliki <strong>dua pointer</strong> — yaitu: pointer ke simpul berikutnya (<code>next</code>) dan pointer ke simpul sebelumnya (<code>prev</code>). Ini memungkinkan <strong>traversal dari dua arah</strong> — maju dan mundur.</p>
+ <pre><code class="language-python">class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None        # pointer ke simpul berikutnya
+        self.prev = None        # pointer ke simpul sebelumnya</code></pre>
+ <p class="lesson-text">Keuntungan doubly linked list dibanding singly linked list:</p>
+ <ul>
+  <li><strong>Traversal dua arah</strong> — bisa bergerak maju atau mundur — berguna untuk aplikasi seperti <em>undo/redo</em>, <em>browser history</em>, atau <em>playlist</em>.</li>
+  <li><strong>Penghapusan simpul lebih efisien</strong> — jika kita memiliki referensi ke simpul yang akan dihapus — kita bisa menghapusnya dalam $O(1)$ — karena kita bisa mengakses simpul sebelumnya melalui pointer <code>prev</code> — dan memperbarui pointer <code>next</code>-nya. Pada singly linked list — ini memerlukan $O(n)$ — karena kita harus mencari simpul sebelumnya.</li>
+  <li><strong>Penyisipan sebelum simpul tertentu</strong> — bisa dilakukan dalam $O(1)$ — jika kita memiliki referensi ke simpul tersebut — karena kita bisa mengakses simpul sebelumnya melalui <code>prev</code>.</li>
+ </ul>
+ <p class="lesson-text">Kerugian doubly linked list:</p>
+ <ul>
+  <li><strong>Memori lebih besar</strong> — setiap simpul memerlukan dua pointer — bukan satu — sehingga memori yang diperlukan sekitar 1,5 kali lebih besar — dibanding singly linked list.</li>
+  <li><strong>Implementasi lebih kompleks</strong> — karena harus mengelola dua pointer — dan memastikan keduanya konsisten.</li>
+ </ul>
+ <p class="lesson-text">Doubly linked list sering digunakan dalam implementasi <em>LRU cache</em> — <em>deque</em> (double-ended queue) — dan struktur data lain yang memerlukan traversal dua arah.</p>
+
+ <h3 class="lesson-subheading">C. Circular Linked List</h3>
+ <p class="lesson-text"><strong>Circular linked list</strong> adalah linked list di mana simpul terakhir menunjuk kembali ke simpul pertama — membentuk <strong>lingkaran</strong>. Tidak ada simpul yang <code>next</code>-nya <code>None</code> — semua simpul memiliki penerus.</p>
+ <p class="lesson-text">Circular linked list berguna untuk aplikasi yang memerlukan <strong>traversal berulang</strong> — misalnya:</p>
+ <ul>
+  <li><strong>Round-robin scheduling</strong> — di sistem operasi — untuk menjadwalkan proses secara bergiliran.</li>
+  <li><strong>Buffer melingkar</strong> (<em>circular buffer</em>) — untuk menyimpan data streaming — di mana data lama ditimpa oleh data baru.</li>
+  <li><strong>Permainan multiplayer</strong> — untuk menggilir pemain.</li>
+  <li><strong>Implementasi antrean</strong> — di mana elemen terakhir terhubung ke elemen pertama.</li>
+ </ul>
+ <p class="lesson-text">Circular linked list bisa berupa <em>singly circular</em> (satu pointer per simpul — menunjuk ke simpul berikutnya) atau <em>doubly circular</em> (dua pointer per simpul — menunjuk ke simpul berikutnya dan sebelumnya — dan simpul pertama <code>prev</code>-nya menunjuk ke simpul terakhir — dan simpul terakhir <code>next</code>-nya menunjuk ke simpul pertama).</p>
+
+ <h3 class="lesson-subheading">D. Tabel Ringkasan Variasi</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Variasi</th>
+     <th>Ciri Khas</th>
+     <th>Kapan Digunakan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Dynamic Array</strong></td>
+     <td>Array dengan ukuran yang bisa tumbuh — resizing otomatis</td>
+     <td>Ketika memerlukan akses $O(1)$ — tetapi ukuran data dinamis</td>
+    </tr>
+    <tr>
+     <td><strong>Singly Linked List</strong></td>
+     <td>Satu pointer per simpul — menunjuk ke simpul berikutnya</td>
+     <td>Implementasi stack — atau ketika traversal hanya satu arah</td>
+    </tr>
+    <tr>
+     <td><strong>Doubly Linked List</strong></td>
+     <td>Dua pointer per simpul — maju dan mundur</td>
+     <td>LRU cache — deque — ketika perlu traversal dua arah</td>
+    </tr>
+    <tr>
+     <td><strong>Circular Linked List</strong></td>
+     <td>Simpul terakhir menunjuk ke simpul pertama</td>
+     <td>Round-robin scheduling — circular buffer — permainan multiplayer</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira array dan linked list selalu bisa saling menggantikan.</strong> Array dan linked list memiliki karakteristik yang <em>sangat berbeda</em> — dan pilihan yang salah bisa membuat program jauh lebih lambat. Array unggul dalam akses acak dan cache locality — linked list unggul dalam fleksibilitas ukuran dan penyisipan/penghapusan. Memilih "salah satu yang benar" tanpa mempertimbangkan <em>operasi yang dominan</em> adalah kesalahan umum.</li>
+  <li><strong>Mengira akses linked list berdasarkan indeks adalah O(1).</strong> Akses berdasarkan indeks pada linked list adalah <strong>$O(n)$</strong> — bukan $O(1)$ — karena kita harus <em>traversal</em> dari awal sampai indeks yang diinginkan. Hanya array (dan dynamic array) yang mendukung akses $O(1)$ berdasarkan indeks. Jika aplikasi sering melakukan akses berdasarkan indeks — linked list <em>bukan</em> pilihan yang tepat.</li>
+  <li><strong>Mengira penyisipan di tengah linked list selalu O(1).</strong> Penyisipan di tengah linked list adalah $O(1)$ <em>hanya jika posisinya sudah diketahui</em> — yaitu: jika kita sudah memiliki referensi ke simpul tempat kita akan menyisipkan. Jika posisinya harus <em>dicari</em> terlebih dahulu — dengan traversal — maka totalnya adalah $O(n)$. Kesalahan umum adalah mengira linked list selalu $O(1)$ untuk penyisipan — padahal kenyataannya tergantung pada apakah posisi sudah diketahui atau belum.</li>
+  <li><strong>Mengira array selalu lebih cepat dari linked list.</strong> Array memang lebih cepat untuk <em>akses</em> — tetapi linked list lebih cepat untuk <em>penyisipan dan penghapusan di awal</em> — karena tidak perlu menggeser elemen. Untuk aplikasi yang sering menyisipkan atau menghapus di awal — seperti implementasi <em>stack</em> atau <em>queue</em> — linked list bisa lebih cepat daripada array — meskipun array memiliki akses $O(1)$.</li>
+  <li><strong>Mengira "ukuran array tidak bisa berubah" selalu benar.</strong> Ini benar untuk <em>static array</em> — seperti array dalam C — tetapi tidak untuk <em>dynamic array</em> — seperti Python list, Java ArrayList, atau C++ vector. Dynamic array <em>bisa</em> berubah ukuran — dengan teknik resizing — meskipun biaya resizing adalah $O(n)$ — tetapi biaya <em>amortized</em> untuk penyisipan di akhir adalah $O(1)$. Dalam praktik — banyak programmer menggunakan dynamic array sebagai pilihan default — karena menggabungkan akses $O(1)$ dengan fleksibilitas ukuran.</li>
+  <li><strong>Mengira array selalu memiliki ukuran tetap di memori.</strong> Dalam bahasa pemrograman modern — <em>list</em> — <em>ArrayList</em> — <em>vector</em> — biasanya adalah <strong>dynamic array</strong> — yang ukurannya bisa berubah — dan mungkin <em>mengalokasikan memori baru</em> ketika kapasitas penuh. Yang "tetap" adalah <em>kapasitas</em> array pada saat tertentu — bukan "ukuran maksimum" — karena kapasitas bisa diperbesar dengan resizing.</li>
+  <li><strong>Mengira linked list tidak memerlukan memori tambahan.</strong> Linked list memerlukan <strong>memori tambahan</strong> untuk menyimpan pointer — satu pointer per simpul untuk singly linked list — dan dua pointer per simpul untuk doubly linked list. Untuk data yang besar — overhead ini bisa signifikan. Misalnya — untuk menyimpan satu juta integer — array memerlukan sekitar 4 MB (dengan asumsi 4 byte per integer) — sedangkan linked list memerlukan sekitar 8 MB (4 byte untuk data + 4 byte untuk pointer — pada sistem 32-bit) — atau 16 MB (pada sistem 64-bit).</li>
+  <li><strong>Mengira cache locality tidak penting.</strong> Cache locality adalah faktor <strong>penting</strong> dalam kinerja — yang sering diabaikan dalam analisis Big O — tetapi bisa menyebabkan perbedaan yang <em>sangat besar</em> dalam praktik. Array — yang elemennya berurutan di memori — bisa diakses jauh lebih cepat — karena CPU cache bisa memuat blok memori yang berisi beberapa elemen sekaligus. Linked list — yang simpulnya tersebar di memori — memerlukan akses memori yang lebih sering — yang lebih lambat. Untuk data yang besar — perbedaan ini bisa membuat array <em>jauh lebih cepat</em> daripada linked list — meskipun kompleksitas Big O-nya sama.</li>
+  <li><strong>Mengira linked list selalu lebih baik untuk data yang dinamis.</strong> Linked list memang lebih fleksibel dalam ukuran — tetapi <em>tidak selalu</em> lebih baik. Untuk banyak aplikasi — dynamic array <em>lebih baik</em> — karena akses $O(1)$ lebih penting daripada fleksibilitas ukuran — dan resizing jarang terjadi — sehingga biaya amortized-nya kecil. Pilihan yang tepat bergantung pada <em>operasi yang dominan</em> — bukan hanya pada "dinamis atau tidak".</li>
+  <li><strong>Mengira pointer di linked list adalah alamat memori fisik.</strong> Dalam bahasa pemrograman tingkat tinggi — seperti Python, Java, atau JavaScript — pointer di linked list adalah <strong>referensi</strong> — bukan alamat memori fisik. Referensi adalah abstraksi yang dikelola oleh runtime — dan bisa berupa alamat memori — atau <em>indeks</em> dalam <em>object pool</em> — atau bentuk lain — tergantung pada implementasi. Yang penting adalah: pointer memungkinkan kita <em>mereferensikan</em> simpul lain — tanpa harus tahu detail alamat memori fisiknya.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Array</strong> adalah struktur data linear yang menyimpan elemen dalam blok memori berurutan — dengan akses berdasarkan indeks dalam $O(1)$.</li>
+  <li><strong>Linked list</strong> adalah struktur data linear yang menyimpan elemen dalam simpul-simpul yang terhubung melalui pointer — dengan ukuran yang dinamis — tetapi akses berdasarkan indeks dalam $O(n)$.</li>
+  <li><strong>Kompleksitas array</strong>: akses $O(1)$; pencarian $O(n)$; penyisipan di akhir $O(1)$ amortized; penyisipan di tengah $O(n)$; penghapusan di akhir $O(1)$; penghapusan di tengah $O(n)$.</li>
+  <li><strong>Kompleksitas linked list</strong>: akses $O(n)$; pencarian $O(n)$; penyisipan di awal $O(1)$; penyisipan di akhir $O(n)$ — atau $O(1)$ dengan tail pointer; penyisipan di tengah $O(1)$ jika posisi diketahui — atau $O(n)$ jika harus dicari; penghapusan di awal $O(1)$; penghapusan di tengah $O(1)$ jika referensi ke simpul sebelumnya diketahui.</li>
+  <li><strong>Array unggul</strong> dalam: akses acak berdasarkan indeks — cache locality — overhead memori minimal — kesederhanaan implementasi.</li>
+  <li><strong>Linked list unggul</strong> dalam: ukuran dinamis — penyisipan dan penghapusan di posisi yang sering berubah — tidak memerlukan blok memori yang berurutan.</li>
+  <li><strong>Kapan menggunakan array</strong>: ketika sering mengakses elemen berdasarkan indeks; ukuran data relatif stabil; ingin memanfaatkan cache locality; tidak banyak penyisipan/penghapusan di tengah.</li>
+  <li><strong>Kapan menggunakan linked list</strong>: ketika sering menyisipkan atau menghapus di awal; ukuran data berubah-ubah secara dinamis; tidak memerlukan akses acak; ingin mengimplementasikan struktur data lain seperti stack, queue, atau adjacency list.</li>
+  <li><strong>Dynamic array</strong> — seperti Python list, Java ArrayList, C++ vector — adalah kompromi: array dengan akses $O(1)$ — tetapi ukuran yang bisa tumbuh — dengan biaya resizing $O(n)$ yang jarang terjadi — sehingga biaya amortized penyisipan di akhir adalah $O(1)$.</li>
+  <li><strong>Doubly linked list</strong> — dua pointer per simpul — memungkinkan traversal dua arah — dan penghapusan simpul dalam $O(1)$ — jika referensi ke simpul diketahui — tetapi memerlukan memori lebih besar.</li>
+  <li><strong>Circular linked list</strong> — simpul terakhir menunjuk ke simpul pertama — berguna untuk aplikasi yang memerlukan traversal berulang — seperti round-robin scheduling dan circular buffer.</li>
+  <li><strong>Cache locality adalah faktor penting</strong> — yang sering diabaikan dalam analisis Big O — tetapi bisa menyebabkan perbedaan kinerja yang <em>sangat besar</em> dalam praktik. Array — dengan elemen berurutan di memori — lebih cepat diakses daripada linked list — yang simpulnya tersebar.</li>
+  <li><strong>Tidak ada struktur data yang "terbaik" untuk semua kasus</strong> — pilihan bergantung pada operasi yang dominan — karakteristik data — dan batasan sumber daya. Memahami perbedaan array dan linked list — beserta kompleksitas masing-masing operasi — adalah <strong>fondasi penting</strong> untuk memilih struktur data yang tepat dalam pemrograman.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
