@@ -4,8 +4,10 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Materi</title>
- <link rel="stylesheet" href="/assets/core/global.css">
- <script src="/assets/core/head.js"></script>
+ <meta name="description" content="Jelajahi materi belajar lintas bidang di Isora: sains, teknologi, sosial, humaniora, akuntansi, hingga bahasa. Gratis, tanpa iklan, dan tanpa login.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <script src="/apex/core/head.js"></script>
  <style>
  .menu-topic {
   display: grid;
@@ -57,7 +59,7 @@
 </head>
 <body>
   
-<script src="/assets/core/nav.js"></script>
+<script src="/apex/core/nav.js"></script>
 
 <main>
  <div class="menu-topic" id="menu-topic-container"></div>
@@ -72,12 +74,12 @@ const menus = [
  { id: 'astrofisika', title: 'Astrofisika', sub: 'Ilmu benda langit dan alam semesta' },
  { id: 'informatika', title: 'Informatika', sub: 'Ilmu komputasi, data dan teknologi' },
  { id: 'sains-kesehatan', title: 'Sains Kesehatan', sub: 'Ilmu tubuh, penyakit dan pengobatan' },
+ { id: 'bahasa-inggris', title: 'Bahasa Inggris', sub: 'Ilmu bahasa, tata bahasa dan percakapan' },
+ { id: 'akuntansi', title: 'Akuntansi', sub: 'Ilmu pencatatan dan laporan keuangan' },
  { id: 'psikologi', title: 'Psikologi', sub: 'Ilmu prilaku dan proses mental' },
  { id: 'sosiologi', title: 'Sosiologi', sub: 'Ilmu masyarakat dan interaksi sosial' },
- { id: 'sejarah', title: 'Sejarah', sub: 'Ilmu peristiwa masa lalu dan warisannya' },
  { id: 'filsafat', title: 'Filsafat', sub: 'Ilmu berpikir kritis dan hakikat sesuatu' },
- { id: 'akuntansi', title: 'Akuntansi', sub: 'Ilmu pencatatan dan laporan keuangan' },
- { id: 'bahasa-inggris', title: 'Bahasa Inggris', sub: 'Ilmu bahasa, tata bahasa dan percakapan' }
+ { id: 'sejarah', title: 'Sejarah', sub: 'Ilmu peristiwa masa lalu dan warisannya' }
 ];
 
 document.getElementById('menu-topic-container').innerHTML = menus.map(m => `
