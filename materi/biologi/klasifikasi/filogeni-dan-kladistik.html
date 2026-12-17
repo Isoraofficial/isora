@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Filogeni dan Kladistik</title>
+ <meta name="description" content="Panduan lengkap filogeni dan kladistik: pengertian filogeni dan kladistik, konsep pohon filogenetik dan cara membacanya, klad dan prinsip monofili, jenis-jenis karakter (homolog, analog, apomorfi, plesiomorfi, autapomorfi, sinapomorfi), outgroup dan polaritas karakter, metode kladistik (parsimoni, maximum likelihood, Bayesian), ukuran kepercayaan (bootstrap), serta kesalahan umum dalam membaca pohon filogenetik.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <link rel="stylesheet" href="/assets/lesson.css">
+ <script src="/apex/core/head.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Filogeni dan Kladistik</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan Anda ingin menyusun silsilah keluarga besar — bukan hanya dua atau tiga generasi, tetapi puluhan generasi ke belakang. Anda mengumpulkan data: siapa anak siapa, siapa saudara siapa, siapa sepupu siapa. Dari data itu, Anda menggambar pohon keluarga — dengan kakek-nenek di bawah, orang tua di tengah, dan anak-cucu di atas. Setiap cabang mewakili garis keturunan; setiap titik pertemuan mewakili nenek moyang bersama.</p>
+ <p class="lesson-text">Itulah, secara sangat sederhana, yang dilakukan <strong>filogeni</strong> dan <strong>kladistik</strong> — tetapi untuk seluruh kehidupan. Filogeni adalah upaya merekonstruksi <strong>sejarah evolusi</strong> organisme — siapa berkerabat dengan siapa, dan seberapa dekat kekerabatannya. Kladistik adalah <strong>metode</strong> yang dipakai untuk merekonstruksi hubungan itu berdasarkan distribusi ciri-ciri organisme. Bersama-sama, keduanya menjadi fondasi bagi seluruh klasifikasi biologi modern.</p>
+ <p class="lesson-text">Jika halaman "Sistem Klasifikasi Filogenetik" membahas <em>sistem</em> klasifikasi yang berupaya mencerminkan hubungan evolusi, halaman ini membahas <em>alat dan metode</em>-nya: apa itu pohon filogenetik dan bagaimana membacanya, apa itu klad dan mengapa hanya kelompok monofiletik yang diakui, apa saja jenis karakter yang dipakai dalam analisis kladistik, bagaimana metode analisis bekerja, dan bagaimana menilai keandalan sebuah pohon filogenetik. Setelah memahami bagian ini, Anda akan bisa membaca pohon filogenetik — dan memahami mengapa pohon itu adalah <em>hipotesis</em> tentang sejarah evolusi, bukan catatan sejarah yang pasti.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Filogeni: Rekonstruksi Sejarah Evolusi</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Filogeni</h3>
+ <p class="lesson-text"><strong>Filogeni</strong> (dari bahasa Yunani: <em>phylon</em> = "bangsa" atau "kelompok", <em>genesis</em> = "asal-usul") adalah <strong>sejarah evolusi suatu kelompok organisme</strong> — yaitu garis keturunan yang menghubungkan organisme-organisme tersebut melalui nenek moyang bersama. Filogeni mencakup informasi tentang siapa berkerabat dengan siapa, kapan garis keturunan berpisah, dan perubahan apa yang terjadi sepanjang perjalanan evolusi.</p>
+ <p class="lesson-text">Berbeda dari klasifikasi tradisional yang mengelompokkan berdasarkan kemiripan ciri, filogeni berusaha merekonstruksi <strong>hubungan kekerabatan yang sebenarnya</strong> — berdasarkan bukti-bukti yang tersedia. Karena itu, filogeni adalah <em>hipotesis ilmiah</em> — bukan catatan sejarah yang pasti — dan dapat direvisi seiring munculnya bukti baru.</p>
+
+ <h3 class="lesson-subheading">B. Filogeni vs Klasifikasi vs Kladistik</h3>
+ <p class="lesson-text">Tiga istilah ini sering tertukar. Perbedaannya:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Istilah</th>
+     <th>Pengertian</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Filogeni</strong></td>
+     <td>Sejarah evolusi suatu kelompok organisme — "kenyataan" tentang hubungan kekerabatan yang ingin direkonstruksi</td>
+     <td>Filogeni mamalia: semua mamalia berasal dari nenek moyang bersama sekitar 200 juta tahun lalu</td>
+    </tr>
+    <tr>
+     <td><strong>Kladistik</strong></td>
+     <td>Metode atau pendekatan untuk merekonstruksi filogeni berdasarkan distribusi karakter</td>
+     <td>Analisis kladistik menggunakan data morfologi dan molekuler untuk menyusun pohon filogenetik</td>
+    </tr>
+    <tr>
+     <td><strong>Klasifikasi (filogenetik)</strong></td>
+     <td>Sistem pengelompokan formal yang disusun berdasarkan filogeni — hasil akhir yang dipakai dalam taksonomi</td>
+     <td>Kelas Mammalia, ordo Primates, famili Felidae — takson-takson formal yang mencerminkan klad</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Untuk memudahkan mengingat: <strong>filogeni</strong> adalah <em>yang ingin diketahui</em>; <strong>kladistik</strong> adalah <em>cara mengetahuinya</em>; <strong>klasifikasi filogenetik</strong> adalah <em>hasil formalnya</em>. Ketiganya saling berkaitan — tetapi berbeda peran.</p>
+
+ <h3 class="lesson-subheading">C. Pohon Filogenetik</h3>
+ <p class="lesson-text"><strong>Pohon filogenetik</strong> (<em>phylogenetic tree</em>) adalah representasi grafis dari filogeni — yaitu diagram bercabang yang menunjukkan hubungan kekerabatan antarorganisme atau antarkelompok organisme. Pohon ini berfungsi seperti "silsilah keluarga" untuk seluruh kehidupan.</p>
+ <p class="lesson-text">Komponen-komponen utama pohon filogenetik:</p>
+ <ul>
+  <li><strong>Daun</strong> (<em>leaf</em>) atau <strong>terminal taxa</strong> — ujung-ujung cabang — mewakili takson yang sedang diteliti (spesies, genus, atau kelompok yang lebih besar).</li>
+  <li><strong>Simpul</strong> (<em>node</em>) — titik percabangan — mewakili <strong>nenek moyang bersama</strong> (<em>common ancestor</em>) — yaitu organisme yang menjadi titik pertemuan dua garis keturunan atau lebih. Simpul ini adalah <em>hipotesis</em> — bukan fosil yang benar-benar ditemukan — tentang organisme yang pernah ada.</li>
+  <li><strong>Cabang</strong> (<em>branch</em>) atau <strong>garis keturunan</strong> (<em>lineage</em>) — garis yang menghubungkan simpul — mewakili garis keturunan yang berjalan sepanjang waktu evolusi.</li>
+  <li><strong>Akar</strong> (<em>root</em>) — titik paling awal dalam pohon — mewakili nenek moyang bersama dari semua takson yang ada dalam pohon.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Membaca Pohon Filogenetik</h2>
+ <p class="lesson-text">Pohon filogenetik bisa tampak rumit — tetapi sebenarnya cukup sederhana jika Anda memahami aturan-aturan dasarnya. Berikut panduan membaca pohon filogenetik:</p>
+
+ <h3 class="lesson-subheading">A. Kedekatan Kekerabatan Ditentukan oleh Simpul Pertemuan</h3>
+ <p class="lesson-text">Aturan paling penting: <strong>kedekatan kekerabatan antara dua takson ditentukan oleh seberapa baru simpul pertemuan mereka</strong> — bukan oleh seberapa dekat posisi mereka pada gambar. Dua takson yang simpul pertemuannya lebih dekat ke ujung pohon (lebih baru) lebih berkerabat dekat daripada dua takson yang simpul pertemuannya lebih dekat ke akar (lebih lama).</p>
+ <p class="lesson-text">Contoh: misalkan dalam sebuah pohon, takson A dan B bertemu di simpul X, sedangkan takson C bertemu dengan (A+B) di simpul Y yang lebih dekat ke akar. Maka A dan B lebih berkerabat dekat satu sama lain daripada dengan C — karena simpul pertemuan mereka (X) lebih baru daripada simpul pertemuan mereka dengan C (Y).</p>
+
+ <h3 class="lesson-subheading">B. Rotasi Cabang Tidak Mengubah Makna</h3>
+ <p class="lesson-text">Pohon filogenetik dapat "diputar" pada simpul mana pun tanpa mengubah hubungan kekerabatannya. Misalnya, jika sebuah simpul memiliki dua cabang — kiri dan kanan — memutar cabang-cabang itu (menukar posisi kiri dan kanan) tidak mengubah arti pohon. Ini karena pohon filogenetik tidak memiliki "urutan kiri-kanan" — yang penting hanya <em>topologi</em>-nya, yaitu siapa bertemu dengan siapa di simpul mana.</p>
+ <p class="lesson-text">Konsekuensi penting: <strong>jangan membaca pohon dari kiri ke kanan sebagai "urutan evolusi"</strong>. Takson yang berada di sebelah kiri tidak berarti "lebih primitif" atau "lebih dulu muncul" daripada takson di sebelah kanan. Semua takson di ujung pohon adalah <em>keturunan</em> dari nenek moyang yang sama — dan sama-sama "modern" dalam pengertian bahwa mereka semua hidup pada saat ini.</p>
+
+ <h3 class="lesson-subheading">C. Jarak Horizontal Bukan Ukuran Waktu</h3>
+ <p class="lesson-text">Pada banyak pohon filogenetik, jarak horizontal (dari kiri ke kanan) <strong>tidak</strong> mewakili waktu evolusi. Yang menentukan waktu adalah <em>urutan percabangan</em> — bukan panjang gambar. Pohon yang hanya menunjukkan urutan percabangan disebut <strong>kladogram</strong>.</p>
+ <p class="lesson-text">Namun, ada juga pohon yang panjang cabangnya benar-benar mewakili jumlah perubahan evolusi atau waktu — yang disebut <strong>filogram</strong> atau <strong>kronogram</strong>. Pada pohon seperti ini, semakin panjang cabang, semakin banyak perubahan (atau semakin lama waktu yang dilalui). Perhatikan jenis pohon yang Anda baca — apakah panjang cabangnya bermakna atau tidak.</p>
+
+ <h3 class="lesson-subheading">D. Simpul Bisa Diputar dan Digabung</h3>
+ <p class="lesson-text">Selain rotasi cabang, ada aturan lain yang sering membingungkan: <strong>simpul bisa "digeser" ke atas atau ke bawah</strong> — selama topologinya tidak berubah. Misalnya, jika simpul X adalah nenek moyang dari A, B, dan C — maka X bisa digambar dengan berbagai cara: (A,B,C) bisa digambar sebagai (A,(B,C)) atau ((A,B),C) — dan semua penggambaran itu <em>ekuivalen</em> — sama-sama menyatakan bahwa A, B, dan C berbagi nenek moyang yang sama di X.</p>
+ <p class="lesson-text">Konsekuensi penting: <strong>jangan membaca pohon dari bawah ke atas sebagai "urutan munculnya takson"</strong>. Semua takson di ujung pohon — A, B, C — sama-sama muncul dari nenek moyang yang sama — bukan berarti A muncul lebih dulu karena posisinya "lebih rendah" pada gambar.</p>
+
+ <h3 class="lesson-subheading">E. Pohon Tidak Menunjukkan "Leluhur"</h3>
+ <p class="lesson-text">Satu hal yang sering disalahpahami: <strong>takson di ujung pohon bukanlah "leluhur" dari takson lain</strong>. Misalnya, dalam pohon yang menunjukkan hubungan antara ikan, amfibi, dan mamalia — ikan bukanlah "leluhur" mamalia. Ikan, amfibi, dan mamalia sama-sama adalah <em>keturunan</em> dari nenek moyang bersama yang hidup di masa lalu — yang mungkin sudah punah dan tidak ada lagi.</p>
+ <p class="lesson-text">Nenek moyang bersama — yang diwakili oleh simpul — adalah organisme <em>hipotetis</em> yang pernah ada di masa lalu. Ia mungkin sudah punah — dan tidak sama dengan takson mana pun yang ada di ujung pohon. Karena itu, pohon filogenetik tidak menunjukkan "siapa yang menjadi siapa" — melainkan "siapa berbagi nenek moyang dengan siapa".</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Klad dan Prinsip Monofili</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Klad</h3>
+ <p class="lesson-text"><strong>Klad</strong> (dari bahasa Yunani <em>klados</em> = "cabang") adalah <strong>kelompok yang mencakup satu nenek moyang bersama dan semua keturunannya</strong>. Klad adalah unit dasar klasifikasi filogenetik — dan setiap simpul dalam pohon filogenetik mendefinisikan sebuah klad.</p>
+ <p class="lesson-text">Konsep klad yang tidak boleh diabaikan: <strong>semua keturunan</strong> dari nenek moyang bersama harus dimasukkan ke dalam klad. Tidak boleh ada anggota yang "dikeluarkan" — karena itu akan membuat kelompok tersebut tidak lagi mencerminkan hubungan kekerabatan yang alami.</p>
+ <p class="lesson-text">Contoh: klad Mammalia mencakup nenek moyang mamalia bersama dan <em>semua</em> keturunannya — yaitu semua mamalia modern, termasuk manusia, kucing, paus, dan kelelawar. Tidak ada mamalia yang dikeluarkan dari klad ini. Klad Felidae mencakup nenek moyang famili Felidae dan <em>semua</em> keturunannya — kucing, harimau, singa, macan, dan semua anggota lain famili Felidae.</p>
+
+ <h3 class="lesson-subheading">B. Monofiletik, Parafiletik, Polifiletik</h3>
+ <p class="lesson-text">Berdasarkan ada tidaknya kesatuan nenek moyang, kelompok organisme dibedakan menjadi tiga:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Kelompok</th>
+     <th>Definisi</th>
+     <th>Status</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Monofiletik</strong></td>
+     <td>Mencakup satu nenek moyang bersama dan <em>semua</em> keturunannya</td>
+     <td>Diakui sebagai klad yang sah</td>
+     <td>Mammalia, Aves, Felidae, genus <em>Homo</em></td>
+    </tr>
+    <tr>
+     <td><strong>Parafiletik</strong></td>
+     <td>Mencakup satu nenek moyang bersama dan <em>sebagian</em> keturunannya — ada yang "dikeluarkan"</td>
+     <td>Tidak diakui</td>
+     <td>"Reptilia" tradisional (tanpa burung), "Pisces" (tanpa tetrapoda), "Invertebrata"</td>
+    </tr>
+    <tr>
+     <td><strong>Polifiletik</strong></td>
+     <td>Mencakup anggota dari beberapa nenek moyang berbeda — tidak ada nenek moyang bersama yang mencakup semua anggotanya</td>
+     <td>Tidak diakui</td>
+     <td>"Hewan berdarah panas" (mamalia + burung), "Hewan terbang" (serangga + burung + kelelawar)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Contoh klasik kelompok <strong>parafiletik</strong>: "Reptilia" tradisional mencakup kadal, ular, buaya, dan penyu — tetapi <em>tidak</em> mencakup burung — padahal burung adalah keturunan dari nenek moyang yang sama dengan buaya (yaitu dari garis keturunan dinosaurus). Karena burung "dikeluarkan", "Reptilia" tradisional tidak monofiletik. Untuk membuatnya monofiletik, burung harus dimasukkan ke dalam Reptilia — sehingga "Reptilia" modern (disebut Sauropsida) mencakup reptil dan burung.</p>
+
+ <p class="lesson-text">Contoh lain: "Pisces" (ikan) tradisional juga parafiletik — karena tetrapoda (amfibi, reptil, burung, mamalia) berasal dari nenek moyang yang sama dengan ikan bertulang keras. Untuk membuat "ikan" monofiletik, tetrapoda harus dimasukkan — sehingga "ikan" menjadi kelompok yang jauh lebih luas dari yang biasa dipahami. Karena alasan ini, taksonomi filogenetik modern seringkali tidak menggunakan "Pisces" sebagai kelompok resmi.</p>
+
+ <p class="lesson-text">Contoh kelompok <strong>polifiletik</strong>: "Hewan berdarah panas" mencakup mamalia dan burung — yang berasal dari dua nenek moyang berbeda yang secara independen mengembangkan kemampuan mengatur suhu tubuh (homeotermi). Kelompok ini tidak memiliki nenek moyang bersama yang mencakup semua anggotanya — sehingga tidak sah dalam kerangka filogenetik.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Karakter dalam Analisis Kladistik</h2>
+ <p class="lesson-text">Analisis kladistik bekerja dengan membandingkan <strong>karakter</strong> — yaitu ciri-ciri yang dapat diamati dan dibandingkan antarorganisme — seperti bentuk tubuh, jumlah struktur tertentu, urutan DNA, atau ciri perilaku. Namun tidak semua karakter bisa dipakai untuk merekonstruksi hubungan kekerabatan. Perlu dibedakan beberapa jenis karakter:</p>
+
+ <h3 class="lesson-subheading">A. Homolog vs Analog</h3>
+ <ul>
+  <li><strong>Karakter homolog</strong> — ciri yang dimiliki bersama oleh dua organisme karena <em>diwarisi dari nenek moyang bersama</em>. Karakter homolog adalah bukti kekerabatan. Contoh: struktur tulang sayap burung dan lengan manusia — keduanya memiliki tulang yang sama (humerus, radius, ulna, karpal, metakarpal, falang) yang diwarisi dari nenek moyang tetrapoda bersama.</li>
+  <li><strong>Karakter analog</strong> — ciri yang dimiliki bersama oleh dua organisme karena <em>adaptasi terhadap lingkungan yang sama</em> — bukan karena diwarisi dari nenek moyang bersama. Karakter analog <strong>tidak</strong> bisa dipakai sebagai bukti kekerabatan. Contoh: sayap serangga dan sayap burung — keduanya digunakan untuk terbang, tetapi strukturnya sama sekali berbeda dan tidak berasal dari nenek moyang bersama.</li>
+ </ul>
+ <p class="lesson-text">Fenomena munculnya kemiripan analog secara independen pada kelompok yang berbeda disebut <strong>konvergensi evolusi</strong> (<em>convergent evolution</em>). Inilah yang menjelaskan mengapa ikan hiu dan lumba-lumba sama-sama berbentuk streamline meskipun tidak berkerabat dekat — keduanya beradaptasi terhadap lingkungan yang sama (air), sehingga tekanan seleksi alam mendorong bentuk tubuh yang serupa. Dalam analisis kladistik, karakter analog harus diidentifikasi dan dikeluarkan — atau setidaknya diberi bobot lebih rendah — karena bisa menyesatkan.</p>
+
+ <h3 class="lesson-subheading">B. Apomorfi dan Plesiomorfi</h3>
+ <p class="lesson-text">Karakter homolog dibedakan menjadi dua jenis berdasarkan kapan karakter itu muncul dalam sejarah evolusi:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Jenis</th>
+     <th>Definisi</th>
+     <th>Nilai untuk Kladistik</th>
+     <th>Contoh</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Apomorfi</strong></td>
+     <td>Ciri turunan yang <em>baru muncul</em> pada suatu kelompok — menjadi ciri khas kelompok tersebut</td>
+     <td>Bukti kekerabatan yang andal</td>
+     <td>Rambut (apomorfi mamalia), bulu (apomorfi burung), kelenjar susu (apomorfi mamalia)</td>
+    </tr>
+    <tr>
+     <td><strong>Plesiomorfi</strong></td>
+     <td>Ciri yang <em>sudah ada</em> pada nenek moyang yang lebih jauh — diwarisi oleh banyak kelompok</td>
+     <td>Tidak menunjukkan kekerabatan dekat</td>
+     <td>Tulang belakang (plesiomorfi vertebrata), mata (plesiomorfi banyak hewan)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Untuk keperluan klasifikasi, <strong>apomorfi bersama</strong> (<em>synapomorphy</em>) — yaitu apomorfi yang dimiliki oleh dua kelompok atau lebih karena diwarisi dari nenek moyang bersama yang baru — adalah bukti kekerabatan yang paling andal. Plesiomorfi bersama tidak bisa dipakai untuk menentukan kekerabatan, karena semua anggota kelompok besar memilikinya.</p>
+
+ <h3 class="lesson-subheading">C. Autapomorfi dan Sinapomorfi</h3>
+ <p class="lesson-text">Apomorfi bisa dibedakan lagi menjadi:</p>
+ <ul>
+  <li><strong>Autapomorfi</strong> — apomorfi yang hanya dimiliki oleh <em>satu</em> takson (unik) — tidak membantu menentukan kekerabatan, karena hanya ada di satu takson. Contoh: bulu adalah autapomorfi burung (jika kita hanya membandingkan burung dengan kelompok lain).</li>
+  <li><strong>Sinapomorfi</strong> — apomorfi yang dimiliki oleh <em>dua atau lebih</em> takson — menunjukkan bahwa mereka berbagi nenek moyang yang lebih baru. Sinapomorfi adalah bukti kekerabatan yang paling berguna dalam analisis kladistik. Contoh: rambut adalah sinapomorfi mamalia — menunjukkan bahwa semua mamalia berbagi nenek moyang bersama.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Symplesiomorfi</h3>
+ <p class="lesson-text"><strong>Symplesiomorfi</strong> adalah plesiomorfi yang dimiliki bersama oleh beberapa takson. Istilah ini menekankan bahwa karakter tersebut <em>tidak berguna</em> untuk menentukan kekerabatan — karena diwarisi dari nenek moyang yang jauh. Contoh: kehadiran tulang belakang adalah symplesiomorfi untuk semua vertebrata — semua vertebrata memilikinya, tetapi kehadirannya tidak menunjukkan bahwa ikan lebih dekat dengan mamalia daripada dengan burung.</p>
+
+ <h3 class="lesson-subheading">E. Outgroup dan Polaritas Karakter</h3>
+ <p class="lesson-text">Untuk menentukan apakah suatu karakter adalah apomorfi atau plesiomorfi, kita memerlukan <strong>polaritas karakter</strong> — yaitu arah evolusi karakter tersebut: mana yang "primitif" (plestomorfik) dan mana yang "baru" (apomorfik). Untuk menentukan polaritas, para ahli kladistik menggunakan <strong>outgroup</strong> — yaitu kelompok yang diketahui berkerabat lebih jauh dari kelompok yang sedang diteliti.</p>
+ <p class="lesson-text">Cara kerjanya: jika suatu karakter dimiliki oleh outgroup (kelompok luar), maka karakter tersebut kemungkinan besar adalah plesiomorfi — sudah ada sebelum kelompok yang diteliti muncul. Jika karakter tersebut hanya dimiliki oleh sebagian anggota kelompok yang diteliti (dan tidak oleh outgroup), maka karakter itu kemungkinan besar adalah apomorfi — muncul pada nenek moyang kelompok tersebut.</p>
+ <p class="lesson-text">Contoh: untuk menentukan apakah "rambut" adalah apomorfi atau plesiomorfi untuk mamalia, kita bisa membandingkan mamalia dengan outgroup — misalnya reptil. Jika reptil tidak memiliki rambut, maka rambut adalah apomorfi mamalia — muncul pada nenek moyang mamalia dan menjadi ciri khas kelompok tersebut.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Metode Analisis Kladistik</h2>
+ <p class="lesson-text">Bagaimana para ahli kladistik menyusun pohon filogenetik dari data karakter? Ada beberapa metode — dan masing-masing memiliki asumsi dan keterbatasan sendiri.</p>
+
+ <h3 class="lesson-subheading">A. Langkah-Langkah Umum</h3>
+ <ol>
+  <li><strong>Memilih takson yang dianalisis.</strong> Menentukan kelompok organisme yang akan direkonstruksi hubungan kekerabatannya.</li>
+  <li><strong>Memilih karakter.</strong> Mengidentifikasi karakter-karakter yang bisa dipakai untuk membandingkan takson — karakter morfologi, molekuler, atau lainnya.</li>
+  <li><strong>Mengkode karakter.</strong> Mengubah karakter menjadi kode yang bisa dianalisis komputer — misalnya "0" untuk tidak memiliki, "1" untuk memiliki.</li>
+  <li><strong>Menentukan polaritas karakter.</strong> Menggunakan outgroup untuk menentukan mana yang plesiomorfi dan mana yang apomorfi.</li>
+  <li><strong>Mencari pohon yang paling sesuai.</strong> Menggunakan algoritma komputer untuk mencari pohon yang paling sesuai dengan data — berdasarkan kriteria tertentu (parsimoni, likelihood, Bayesian).</li>
+  <li><strong>Menguji ketahanan pohon.</strong> Menggunakan metode statistik (seperti bootstrap) untuk menilai seberapa dapat dipercaya setiap simpul dalam pohon.</li>
+ </ol>
+
+ <h3 class="lesson-subheading">B. Parsimoni (Maximum Parsimony)</h3>
+ <p class="lesson-text"><strong>Parsimoni</strong> adalah kriteria yang paling klasik dalam analisis kladistik. Prinsipnya: <strong>pohon yang paling sederhana adalah pohon yang paling baik</strong> — yaitu pohon yang membutuhkan perubahan evolusi paling sedikit. Semakin sedikit perubahan (apomorfi yang harus muncul atau hilang secara independen), semakin kecil kemungkinan pohon itu salah.</p>
+ <p class="lesson-text">Analogi: jika Anda melihat tiga orang dengan pola yang mirip, penjelasan yang paling sederhana adalah mereka berkerabat dekat — bukan bahwa kemiripan itu muncul secara kebetulan melalui evolusi konvergen. Prinsip parsimoni bekerja dengan logika yang sama — memilih penjelasan paling sederhana.</p>
+ <p class="lesson-text">Parsimoni adalah metode yang <strong>intuitif dan mudah dipahami</strong> — tetapi memiliki keterbatasan: kadang-kadang evolusi yang sebenarnya <em>tidak</em> berjalan paling sederhana (misalnya karena konvergensi), sehingga pohon yang paling parsimonius bisa keliru. Karena itu, metode lain juga digunakan — terutama untuk data molekuler yang kompleks.</p>
+
+ <h3 class="lesson-subheading">C. Maximum Likelihood</h3>
+ <p class="lesson-text"><strong>Maximum likelihood</strong> adalah metode yang lebih canggih — yang tidak hanya mencari pohon paling sederhana, tetapi juga <strong>menghitung probabilitas data</strong> jika pohon tertentu benar — berdasarkan model evolusi tertentu (misalnya model mutasi DNA tertentu). Pohon yang paling mungkin (probabilitas tertinggi) dipilih sebagai pohon terbaik.</p>
+ <p class="lesson-text">Maximum likelihood lebih canggih daripada parsimoni karena mempertimbangkan <em>probabilitas</em> perubahan — bukan sekadar menghitung jumlah perubahan. Metode ini sangat berguna untuk data molekuler — karena model evolusi DNA telah dikembangkan dengan sangat detail.</p>
+
+ <h3 class="lesson-subheading">D. Bayesian Inference</h3>
+ <p class="lesson-text"><strong>Bayesian inference</strong> adalah metode yang lebih baru — yang menggabungkan <em>prior probability</em> (informasi awal yang sudah diketahui tentang topologi pohon) dengan <em>likelihood</em> data. Metode ini menghasilkan <strong>distribusi probabilitas posterior</strong> — yaitu sekumpulan pohon yang mungkin, masing-masing dengan probabilitasnya — dan memilih pohon dengan probabilitas tertinggi sebagai pohon terbaik.</p>
+ <p class="lesson-text">Bayesian inference sering dianggap lebih fleksibel daripada maximum likelihood — karena memungkinkan penggunaan prior yang lebih eksplisit — dan lebih cepat secara komputasi untuk dataset besar. Namun metodenya lebih rumit untuk dipahami — terutama karena melibatkan konsep probabilitas Bayesian yang abstrak.</p>
+
+ <h3 class="lesson-subheading">E. Bootstrap dan Nilai Kepercayaan</h3>
+ <p class="lesson-text">Setiap pohon filogenetik adalah <strong>hipotesis</strong> — dan seperti hipotesis ilmiah lainnya, ia perlu dinilai keandalannya. Salah satu cara menilai keandalan adalah <strong>bootstrap</strong> — yaitu teknik statistik yang menguji apakah pohon yang dihasilkan stabil terhadap perubahan kecil dalam data.</p>
+ <p class="lesson-text">Cara kerjanya: dataset karakter "diresample" secara acak — misalnya dengan mengambil subset karakter secara acak dan menyusun pohon baru dari subset itu — dilakukan ratusan atau ribuan kali. Kemudian dilihat berapa persen dari pohon-pohon yang dihasilkan memiliki topologi yang sama dengan pohon asli. Persentase ini disebut <strong>nilai bootstrap</strong>.</p>
+ <p class="lesson-text">Interpretasi nilai bootstrap:</p>
+ <ul>
+  <li><strong>Di atas 90%</strong> — simpul sangat didukung oleh data — keandalan tinggi.</li>
+  <li><strong>70–90%</strong> — simpul cukup didukung — keandalan moderat.</li>
+  <li><strong>Di bawah 70%</strong> — simpul lemah — sebaiknya ditafsirkan dengan hati-hati.</li>
+ </ul>
+ <p class="lesson-text">Dalam pohon filogenetik yang dipublikasikan, nilai bootstrap sering ditulis di dekat simpul — misalnya "95" atau "67" — menunjukkan persentase dukungan untuk simpul tersebut. Semakin tinggi nilainya, semakin dapat dipercaya hubungan kekerabatan yang ditunjukkan oleh simpul itu.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Data Molekuler dalam Kladistik</h2>
+
+ <h3 class="lesson-subheading">A. Urutan DNA dan Protein</h3>
+ <p class="lesson-text">Sejak 1980-an, <strong>data molekuler</strong> — terutama urutan DNA dan protein — menjadi sumber utama untuk analisis kladistik. Ada beberapa alasan mengapa data molekuler sangat berharga:</p>
+ <ul>
+  <li><strong>Jumlah datanya sangat besar.</strong> Setiap pasangan basa dalam DNA bisa menjadi karakter — sehingga ribuan atau puluhan ribu karakter bisa dikumpulkan hanya dari satu gen. Ini jauh lebih banyak daripada yang bisa dikumpulkan dari karakter morfologi.</li>
+  <li><strong>Perubahannya dapat diukur.</strong> Perbedaan urutan basa bisa dihitung secara objektif — tidak bergantung pada penafsiran subjektif seperti pada karakter morfologi.</li>
+  <li><strong>Tersedia untuk semua organisme.</strong> Semua organisme memiliki DNA — termasuk bakteri, arkea, dan eukariota — sehingga data molekuler bisa dipakai untuk membandingkan kelompok yang sangat beragam, yang tidak bisa dibandingkan dengan karakter morfologi.</li>
+  <li><strong>Lebih tahan terhadap konvergensi.</strong> Karakter morfologi seringkali mengalami konvergensi (analogi) — misalnya bentuk tubuh streamline yang muncul berulang kali pada kelompok berbeda. Data molekuler lebih tahan terhadap masalah ini — karena urutan DNA yang sama pada dua organisme lebih mungkin menunjukkan kekerabatan daripada kebetulan.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Gen yang Sering Dipakai</h3>
+ <p class="lesson-text">Beberapa gen yang sering dipakai dalam analisis filogenetik:</p>
+ <ul>
+  <li><strong>rRNA (RNA ribosom)</strong> — gen yang mengkode RNA ribosom — sangat konservatif (lambat berubah) sehingga berguna untuk membandingkan kelompok yang sangat beragam — misalnya antar-domain (Archaea, Bacteria, Eukarya). Inilah yang dipakai oleh Carl Woese untuk menemukan domain Archaea.</li>
+  <li><strong>Gen mitokondria (mtDNA)</strong> — misalnya gen COX1 (sitokrom oksidase subunit 1) — banyak dipakai untuk studi filogeni hewan — terutama untuk membandingkan spesies yang berkerabat dekat (seperti "DNA barcoding").</li>
+  <li><strong>Gen kloroplas (cpDNA)</strong> — banyak dipakai untuk studi filogeni tumbuhan.</li>
+  <li><strong>Gen nuklir</strong> — misalnya gen ribosom nuklir (18S, 28S rRNA) dan gen-gen lain — untuk membandingkan kelompok yang lebih beragam.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Konflik Antar Data</h3>
+ <p class="lesson-text">Kadang-kadang data morfologi dan data molekuler memberikan gambaran yang berbeda tentang hubungan kekerabatan. Dalam kasus seperti ini, ahli kladistik harus memutuskan data mana yang lebih dapat dipercaya — atau mencari penjelasan untuk konflik tersebut. Beberapa penyebab konflik:</p>
+ <ul>
+  <li><strong>Konvergensi pada karakter morfologi</strong> — karakter morfologi bisa mengalami evolusi konvergen (analogi) — sehingga data molekuler seringkali lebih dipercaya.</li>
+  <li><strong>Perbedaan laju evolusi</strong> — beberapa garis keturunan mengalami evolusi lebih cepat daripada yang lain — sehingga data molekuler bisa menyesatkan jika tidak dimodelkan dengan benar.</li>
+  <li><strong>Introgresi dan transfer gen horizontal</strong> — pada beberapa kelompok (terutama bakteri), gen bisa berpindah antarspesies — sehingga pohon gen tertentu bisa berbeda dari pohon spesies.</li>
+ </ul>
+ <p class="lesson-text">Ketika konflik terjadi, para ahli kladistik sering menggabungkan semua data (<em>total evidence</em>) — morfologi dan molekuler — untuk mendapatkan gambaran yang lebih lengkap. Pendekatan ini mengasumsikan bahwa setiap jenis data membawa informasi yang berbeda — dan dengan menggabungkannya, kita bisa mendapatkan pohon yang lebih akurat.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Contoh Penerapan</h2>
+
+ <h3 class="lesson-subheading">A. Kasus Reptilia dan Burung</h3>
+ <p class="lesson-text">Salah satu contoh klasik penggunaan kladistik adalah kasus <strong>Reptilia</strong>. Dalam klasifikasi tradisional, Reptilia adalah kelas tersendiri — mencakup kadal, ular, buaya, penyu — terpisah dari Aves (burung) dan Mammalia (mamalia).</p>
+ <p class="lesson-text">Namun analisis kladistik — berdasarkan karakter morfologi (seperti struktur tulang, tengkorak, dan gigi) dan data molekuler — menunjukkan bahwa burung adalah keturunan dari nenek moyang yang sama dengan buaya dan dinosaurus — yaitu dari garis keturunan <em>archosauria</em>. Dalam kerangka filogenetik, Reptilia tradisional (tanpa burung) bersifat <strong>parafiletik</strong> — tidak mencakup semua keturunan dari nenek moyang bersama. Untuk membuatnya monofiletik, burung harus dimasukkan ke dalam Reptilia — sehingga "Reptilia" dalam pengertian filogenetik (kadang disebut Sauropsida) mencakup reptil dan burung.</p>
+ <p class="lesson-text">Perubahan ini bisa terasa mengganggu — karena kita terbiasa menganggap "burung" sebagai kelompok tersendiri, terpisah dari "reptil". Tetapi dalam kerangka kladistik, "burung" tidak lebih terpisah dari "reptil" daripada "mamalia" — karena burung adalah keturunan dari nenek moyang reptil, sebagaimana mamalia juga keturunan dari nenek moyang amniota. Pandangan ini mencerminkan hubungan evolusi yang sebenarnya — meskipun membutuhkan penyesuaian konseptual.</p>
+
+ <h3 class="lesson-subheading">B. Kasus Jamur</h3>
+ <p class="lesson-text">Contoh lain adalah <strong>jamur</strong>. Dalam sistem klasifikasi tradisional, jamur dikelompokkan sebagai tumbuhan — karena sama-sama tidak bergerak dan tumbuh di tempat tetap. Tetapi analisis kladistik — terutama data molekuler — menunjukkan bahwa jamur tidak berkerabat dekat dengan tumbuhan.</p>
+ <p class="lesson-text">Lebih tepatnya: jamur (Fungi) lebih berkerabat dekat dengan hewan (Animalia) daripada dengan tumbuhan (Plantae). Jamur dan hewan sama-sama termasuk dalam kelompok <strong>Opisthokonta</strong> — kelompok eukariota yang juga mencakup beberapa protista. Bersama-sama, mereka membentuk klad yang berkerabat lebih dekat satu sama lain daripada dengan tumbuhan. Karena itu, jamur dipindahkan ke kingdom tersendiri (Fungi) — bukan lagi bagian dari Plantae.</p>
+ <p class="lesson-text">Ini adalah contoh nyata bagaimana data molekuler — yang tidak tersedia pada masa Linnaeus — mengubah pemahaman tentang hubungan kekerabatan organisme. Kladistik memungkinkan penemuan seperti ini — dan terus merevisi klasifikasi saat bukti baru muncul.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Membaca pohon dari kiri ke kanan sebagai "urutan evolusi".</strong> Posisi kiri-kanan pada pohon filogenetik tidak bermakna — yang penting adalah urutan percabangan (simpul). Takson di sebelah kiri tidak berarti "lebih primitif" daripada takson di sebelah kanan.</li>
+  <li><strong>Mengira panjang cabang selalu mewakili waktu.</strong> Pada kladogram, panjang cabang tidak bermakna — hanya urutan percabangan yang penting. Pada filogram atau kronogram, panjang cabang mewakili jumlah perubahan atau waktu. Perhatikan jenis pohonnya.</li>
+  <li><strong>Mengira takson di ujung pohon adalah "leluhur" dari takson lain.</strong> Semua takson di ujung pohon adalah keturunan dari nenek moyang bersama — bukan leluhur satu sama lain. Nenek moyang bersama diwakili oleh simpul — dan mungkin sudah punah.</li>
+  <li><strong>Mengira "rotasi cabang" mengubah makna pohon.</strong> Pohon filogenetik bisa diputar pada simpul mana pun tanpa mengubah hubungan kekerabatannya — karena yang penting adalah topologi, bukan urutan kiri-kanan.</li>
+  <li><strong>Mengira semua kemiripan menunjukkan kekerabatan.</strong> Kemiripan karena adaptasi terhadap lingkungan yang sama (analogi/konvergensi) tidak menunjukkan kekerabatan dekat. Ikan hiu dan lumba-lumba mirip bentuknya, tetapi tidak berkerabat dekat.</li>
+  <li><strong>Mengira kelompok parafiletik adalah kelompok yang sah.</strong> Dalam kerangka kladistik, hanya kelompok monofiletik (klad) yang diakui. Kelompok parafiletik — seperti "Reptilia" tradisional tanpa burung — tidak mencerminkan hubungan kekerabatan yang sebenarnya.</li>
+  <li><strong>Mengira "klad" sama dengan "takson".</strong> Klad adalah kelompok monofiletik — mencakup nenek moyang bersama dan semua keturunannya. Takson bisa berupa klad atau tidak — tergantung apakah pengelompokannya monofiletik. Dalam klasifikasi filogenetik, semua takson yang diakui adalah klad.</li>
+  <li><strong>Mengira pohon filogenetik adalah "kebenaran final".</strong> Pohon filogenetik adalah hipotesis — dapat direvisi saat data baru muncul. Ini adalah ciri khas kladistik: dinamis dan terus diperbarui.</li>
+  <li><strong>Mengira nilai bootstrap yang tinggi menjamin kebenaran.</strong> Nilai bootstrap menunjukkan seberapa stabil simpul terhadap perubahan kecil dalam data — bukan menjamin bahwa pohon itu "benar". Pohon dengan bootstrap tinggi tetap bisa keliru jika data yang dipakai tidak lengkap atau bias.</li>
+  <li><strong>Mengira kladistik hanya berdasarkan data molekuler.</strong> Data molekuler penting, tetapi data morfologi juga tetap dipakai — terutama untuk fosil yang tidak memiliki DNA, atau untuk analisis gabungan (<em>total evidence</em>).</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Filogeni</strong> adalah sejarah evolusi suatu kelompok organisme — hubungan kekerabatan yang ingin direkonstruksi berdasarkan bukti.</li>
+  <li><strong>Kladistik</strong> adalah metode untuk merekonstruksi filogeni berdasarkan distribusi karakter. <strong>Klasifikasi filogenetik</strong> adalah sistem formal yang disusun berdasarkan filogeni.</li>
+  <li><strong>Pohon filogenetik</strong> adalah representasi grafis dari filogeni — dengan <strong>daun</strong> (takson yang diteliti), <strong>simpul</strong> (nenek moyang bersama), <strong>cabang</strong> (garis keturunan), dan <strong>akar</strong> (nenek moyang semua takson dalam pohon).</li>
+  <li><strong>Membaca pohon</strong>: kedekatan kekerabatan ditentukan oleh seberapa baru simpul pertemuan; rotasi cabang tidak mengubah makna; jarak horizontal bukan ukuran waktu (kecuali pada filogram/kronogram); takson di ujung bukan leluhur takson lain.</li>
+  <li><strong>Klad</strong> adalah kelompok yang mencakup satu nenek moyang bersama dan semua keturunannya. Hanya kelompok monofiletik (klad) yang diakui dalam kladistik.</li>
+  <li><strong>Monofiletik, parafiletik, polifiletik</strong>: hanya monofiletik yang sah. Contoh parafiletik: "Reptilia" tradisional (tanpa burung), "Pisces" (tanpa tetrapoda). Contoh polifiletik: "Hewan berdarah panas" (mamalia + burung).</li>
+  <li><strong>Karakter</strong>: hanya karakter <strong>homolog</strong> yang bisa dipakai sebagai bukti kekerabatan. Karakter <strong>analog</strong> (hasil konvergensi) menyesatkan.</li>
+  <li><strong>Apomorfi vs plesiomorfi</strong>: apomorfi (ciri turunan baru) menunjukkan kekerabatan; plesiomorfi (ciri yang sudah ada pada nenek moyang jauh) tidak. <strong>Sinapomorfi</strong> (apomorfi bersama) adalah bukti kekerabatan paling andal; <strong>autapomorfi</strong> (apomorfi unik) tidak membantu; <strong>symplesiomorfi</strong> (plesiomorfi bersama) juga tidak membantu.</li>
+  <li><strong>Outgroup</strong> adalah kelompok yang berkerabat lebih jauh — dipakai untuk menentukan polaritas karakter (mana yang apomorfi, mana yang plesiomorfi).</li>
+  <li><strong>Metode analisis</strong>: <strong>parsimoni</strong> (pohon paling sederhana), <strong>maximum likelihood</strong> (pohon dengan probabilitas tertinggi), <strong>Bayesian inference</strong> (distribusi probabilitas posterior).</li>
+  <li><strong>Bootstrap</strong> adalah teknik untuk menilai keandalan simpul — nilai di atas 90% menunjukkan dukungan kuat, 70–90% moderat, di bawah 70% lemah.</li>
+  <li><strong>Data molekuler</strong> — terutama urutan DNA dan protein — menjadi sumber utama untuk analisis kladistik modern — karena jumlahnya besar, objektif, tersedia untuk semua organisme, dan lebih tahan terhadap konvergensi.</li>
+  <li>Pohon filogenetik adalah <strong>hipotesis</strong> — dapat direvisi saat data baru muncul. Kladistik adalah pendekatan yang dinamis dan terus diperbarui — bukan daftar final yang harus dihafal.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
