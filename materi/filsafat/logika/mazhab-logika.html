@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Mazhab Logika (Klasik, Intuisionistik, Parakonsisten, dan Relevan: Perdebatan tentang Hukum Excluded Middle)</title>
+ <meta name="description" content="Panduan lengkap mazhab-mazhab logika: logika klasik dan hukum excluded middle serta prinsip ledakan; logika intuisionistik dari Brouwer dan Heyting yang menolak excluded middle dan mengubah makna negasi; logika parakonsisten dari da Costa dan Priest yang mengizinkan kontradiksi tanpa ledakan; logika relevan dari Anderson dan Belnap yang menolak implikasi material karena melanggar relevansi; perdebatan filosofis tentang hukum excluded middle dan apa yang sebenarnya dipertaruhkan; serta implikasi praktis masing-masing mazhab. Dijelaskan dengan bahasa sederhana dan contoh konkret.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <link rel="stylesheet" href="/assets/lesson.css">
+ <script src="/apex/core/head.js"></script>
+ <script src="/apex/init/latex.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Mazhab Logika (Klasik, Intuisionistik, Parakonsisten, dan Relevan: Perdebatan tentang Hukum Excluded Middle)</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Perhatikan pernyataan berikut: <em>“Entah ada bilangan prima yang lebih besar dari 2 dan genap, atau tidak ada.”</em> Hampir semua orang akan setuju bahwa pernyataan ini <strong>niscaya benar</strong> — karena ia hanya mengatakan bahwa <strong>suatu hal terjadi atau tidak terjadi</strong>. Ini adalah <strong>hukum excluded middle</strong> (<em>tertium non datur</em>): “$P$ atau tidak $P$” — setiap pernyataan pasti benar atau salah, tidak ada jalan tengah. Hukum ini <strong>begitu mendasar</strong> sehingga banyak yang menganggapnya sebagai <strong>akal sehat</strong> yang tidak perlu dipertanyakan.</p>
+ <p class="lesson-text">Namun pada awal abad ke-20, sekelompok matematikawan Belanda — dipelopori oleh <strong>L.E.J. Brouwer</strong> — <strong>mempertanyakan</strong> hukum ini. Mereka berargumen bahwa hukum excluded middle <strong>tidak sah</strong> untuk pernyataan tentang <strong>objek matematika yang tak terhingga</strong>, karena kita tidak selalu dapat <strong>memverifikasi</strong> apakah suatu pernyataan benar atau salah. Pandangan ini melahirkan <strong>logika intuisionistik</strong> — salah satu <strong>mazhab logika non-klasik</strong> paling penting.</p>
+ <p class="lesson-text">Sejak saat itu, <strong>logika tidak lagi monolitik</strong>. Ada <strong>keluarga mazhab logika</strong> — masing-masing dengan <strong>aksioma, aturan inferensi, dan semantik</strong>-nya sendiri. <strong>Logika klasik</strong> tetap menjadi <strong>standar</strong> yang paling umum digunakan, tetapi <strong>logika intuisionistik</strong>, <strong>logika parakonsisten</strong>, <strong>logika relevan</strong>, dan <strong>logika fuzzy</strong> menawarkan <strong>alternatif</strong> yang menjawab keberatan-keberatan tertentu terhadap logika klasik. Perbedaan-perbedaan ini <strong>bukan sekadar teknis</strong> — masing-masing mencerminkan <strong>pandangan filosofis</strong> yang berbeda tentang <strong>apa itu kebenaran, makna, dan inferensi yang sah</strong>.</p>
+ <p class="lesson-text">Halaman ini akan memetakan <strong>mazhab-mazhab logika utama</strong>: dari <strong>logika klasik</strong> dan <strong>hukum-hukum fundamental</strong>-nya, <strong>logika intuisionistik</strong> dan <strong>penolakan</strong> terhadap excluded middle, <strong>logika parakonsisten</strong> dan <strong>penolakan</strong> terhadap prinsip ledakan, <strong>logika relevan</strong> dan <strong>penolakan</strong> terhadap implikasi material, hingga <strong>perdebatan filosofis</strong> yang mendasari semuanya. Kita akan melihat bahwa <strong>perbedaan antar mazhab</strong> bukan sekadar soal <strong>simbol-simbol formal</strong>, melainkan tentang <strong>apa yang kita anggap sebagai penalaran yang sah</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Logika Klasik: Standar dan Hukum-hukum Fundamental</h2>
+ <p class="lesson-text"><strong>Logika klasik</strong> adalah <strong>standar</strong> yang paling umum digunakan dalam logika modern — mencakup <strong>logika proposisional</strong>, <strong>logika predikat</strong>, dan <strong>logika kuantifikasi</strong>. Ia adalah <strong>warisan</strong> dari Aristoteles, Frege, dan Russell, dan menjadi <strong>fondasi</strong> bagi sebagian besar matematika dan ilmu komputer. Sebelum memahami mazhab-mazhab alternatif, kita perlu memahami <strong>apa yang mereka tolak</strong> — yaitu, <strong>hukum-hukum fundamental</strong> logika klasik.</p>
+
+ <h3 class="lesson-subheading">A. Hukum Excluded Middle (LEM)</h3>
+ <p class="lesson-text"><strong>Hukum excluded middle</strong> (<em>lex exclusi tertii</em>, disingkat <strong>LEM</strong>) menyatakan:</p>
+ <p class="lesson-text">$$P \vee \neg P$$</p>
+ <p class="lesson-text">Artinya: “$P$ atau tidak $P$” — setiap pernyataan <strong>pasti benar atau salah</strong>; tidak ada <strong>jalan tengah</strong>. Contoh: “$2 + 2 = 4$ atau $2 + 2 \neq 4$” — salah satunya pasti benar. Hukum ini <strong>tampak sepele</strong> — bagaimana mungkin sesuatu tidak benar dan tidak salah sekaligus? Tetapi kita akan melihat bahwa <strong>logika intuisionistik</strong> <strong>menolaknya</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Hukum Non-Kontradiksi (LNC)</h3>
+ <p class="lesson-text"><strong>Hukum non-kontradiksi</strong> (<em>lex contradictionis</em>, disingkat <strong>LNC</strong>) menyatakan:</p>
+ <p class="lesson-text">$$\neg (P \wedge \neg P)$$</p>
+ <p class="lesson-text">Artinya: “Tidak mungkin $P$ dan tidak $P$ <strong>sekaligus</strong>” — tidak ada pernyataan yang <strong>benar dan salah sekaligus</strong>. Hukum ini <strong>hampir universal</strong> dalam tradisi logika Barat — Aristoteles bahkan menganggapnya sebagai <strong>prinsip paling dasar</strong> dari semua pemikiran. Tetapi kita akan melihat bahwa <strong>logika parakonsisten</strong> <strong>mengizinkan</strong> pelanggaran LNC dalam konteks tertentu.</p>
+
+ <h3 class="lesson-subheading">C. Prinsip Ledakan (EFQ)</h3>
+ <p class="lesson-text"><strong>Prinsip ledakan</strong> (<em>ex falso quodlibet</em>, disingkat <strong>EFQ</strong> — “dari yang salah, apa saja”) menyatakan:</p>
+ <p class="lesson-text">$$\bot \vdash Q$$</p>
+ <p class="lesson-text">Artinya: “Dari <strong>kontradiksi</strong>, <strong>apa pun</strong> dapat disimpulkan.” Jika sebuah sistem mengandung kontradiksi (baik $P$ maupun $\neg P$ benar), maka <strong>semua pernyataan</strong> menjadi benar — sistem itu <strong>“meledak”</strong> (<em>explodes</em>). Prinsip ini <strong>sangat kuat</strong> dan <strong>sangat kontra-intuitif</strong> — kita akan melihat bahwa <strong>logika parakonsisten</strong> <strong>menolaknya</strong>.</p>
+
+ <h3 class="lesson-subheading">D. Implikasi Material</h3>
+ <p class="lesson-text"><strong>Implikasi material</strong> ($P \to Q$) didefinisikan sebagai $\neg P \vee Q$ — “tidak $P$ atau $Q$”. Ini berarti bahwa <strong>implikasi material</strong> <strong>salah hanya jika</strong> $P$ benar dan $Q$ salah. Konsekuensinya, <strong>implikasi material</strong> memiliki <strong>paradoks-paradoks</strong>:</p>
+ <ul>
+  <li><strong>Paradoks implikasi material</strong>: “Jika $2 + 2 = 5$, maka Jakarta adalah ibu kota Indonesia” — <strong>benar</strong> menurut implikasi material (karena antesedennya salah), meskipun <strong>tampak tidak masuk akal</strong>.</li>
+  <li>“Jika $2 + 2 = 4$, maka $2 + 2 = 4$” — <strong>benar</strong> (karena konsekuennya benar), meskipun <strong>tidak informatif</strong>.</li>
+ </ul>
+ <p class="lesson-text">Paradoks-paradoks ini mendorong lahirnya <strong>logika relevan</strong>, yang <strong>menolak</strong> implikasi material dan menuntut <strong>hubungan relevansi</strong> antara anteseden dan konsekuen.</p>
+
+ <h3 class="lesson-subheading">E. Semantik Bivalen</h3>
+ <p class="lesson-text">Logika klasik mengandaikan <strong>semantik bivalen</strong> (<em>bivalent semantics</em>): setiap pernyataan memiliki <strong>tepat satu</strong> dari dua nilai kebenaran — <strong>benar</strong> ($\top$) atau <strong>salah</strong> ($\bot$). Tidak ada <strong>nilai ketiga</strong>. Asumsi ini <strong>ditolak</strong> oleh <strong>logika intuisionistik</strong> (yang memiliki <strong>nilai ketiga</strong> untuk pernyataan yang tidak dapat diputuskan) dan <strong>logika fuzzy</strong> (yang mengizinkan <strong>derajat kebenaran</strong> antara 0 dan 1).</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Logika Intuisionistik: Menolak Excluded Middle</h2>
+ <p class="lesson-text"><strong>Logika intuisionistik</strong> adalah <strong>mazhab logika non-klasik</strong> yang paling <strong>mapan</strong> — dikembangkan oleh <strong>L.E.J. Brouwer</strong> (1881–1966) dan <strong>Arend Heyting</strong> (1898–1980) pada awal abad ke-20. Logika ini <strong>menolak</strong> hukum excluded middle dan mengubah <strong>makna</strong> dari operator-operator logika — terutama <strong>negasi</strong> dan <strong>disjungsi</strong>.</p>
+
+ <h3 class="lesson-subheading">A. Latar Belakang Filosofis: Intuisionisme</h3>
+ <p class="lesson-text">Logika intuisionistik lahir dari <strong>filsafat intuisionisme</strong> Brouwer — pandangan bahwa <strong>matematika adalah konstruksi mental</strong>, bukan penemuan tentang <strong>kebenaran objektif</strong> yang <strong>sudah ada</strong> di luar pikiran. Menurut Brouwer, <strong>objek matematika</strong> hanya ada jika <strong>dapat dikonstruksi</strong> oleh <strong>aktivitas mental</strong> matematikawan. Konsekuensinya:</p>
+ <ul>
+  <li><strong>Pernyataan matematika</strong> benar jika kita memiliki <strong>bukti konstruktif</strong> (yaitu, <strong>konstruksi mental</strong>) yang menunjukkan kebenarannya.</li>
+  <li><strong>Pernyataan matematika</strong> salah jika kita memiliki <strong>bukti konstruktif</strong> yang menunjukkan <strong>kemustahilannya</strong> — yaitu, konstruksi yang menunjukkan bahwa asumsinya mengarah pada kontradiksi.</li>
+  <li><strong>Hukum excluded middle</strong> tidak sah karena untuk <strong>pernyataan tertentu</strong> (misalnya, tentang <strong>objek tak terhingga</strong>), kita <strong>tidak memiliki bukti konstruktif</strong> untuk salah satu sisi — kita tidak dapat membuktikan $P$ maupun $\neg P$.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Menolak Hukum Excluded Middle</h3>
+ <p class="lesson-text">Dalam logika intuisionistik, <strong>hukum excluded middle</strong> ($P \vee \neg P$) <strong>bukan teorema</strong>. Artinya, <strong>tidak dapat dibuktikan</strong> untuk <strong>sembarang</strong> pernyataan $P$. Alasan:</p>
+ <ul>
+  <li>Untuk <strong>membuktikan</strong> $P \vee \neg P$ secara <strong>konstruktif</strong>, kita harus <strong>memiliki bukti konstruktif</strong> untuk $P$ <strong>atau</strong> untuk $\neg P$.</li>
+  <li>Tetapi untuk <strong>pernyataan tertentu</strong> — misalnya, “ada bilangan prima yang lebih besar dari $10^{100}$ dan berakhiran 3” — kita <strong>tidak dapat membuktikan</strong> salah satunya (setidaknya saat ini).</li>
+  <li>Karena itu, <strong>hukum excluded middle</strong> tidak <strong>berlaku universal</strong> — hanya berlaku untuk <strong>pernyataan yang dapat diputuskan</strong> (<em>decidable</em>).</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Makna Baru untuk Negasi</h3>
+ <p class="lesson-text">Dalam logika intuisionistik, <strong>negasi</strong> ($\neg P$) <strong>tidak berarti</strong> “$P$ salah” dalam pengertian <strong>bivalen</strong> — melainkan “$P$ <strong>mengarah pada kontradiksi</strong>” atau “dari $P$ dapat diturunkan <strong>kebohongan</strong>”. Secara formal:</p>
+ <p class="lesson-text">$$\neg P \equiv (P \to \bot)$$</p>
+ <p class="lesson-text">Artinya: “$\neg P$” didefinisikan sebagai “jika $P$, maka $\bot$ (kontradiksi)”. Ini berarti bahwa <strong>untuk membuktikan $\neg P$</strong>, kita harus <strong>menunjukkan</strong> bahwa <strong>asumsi $P$</strong> mengarah pada <strong>kontradiksi</strong> — bukan sekadar <strong>menunjukkan</strong> bahwa $P$ salah dalam <strong>model</strong> tertentu.</p>
+
+ <h3 class="lesson-subheading">D. Konsekuensi: Hukum-hukum Klasik yang Hilang</h3>
+ <p class="lesson-text">Dengan <strong>menolak</strong> hukum excluded middle, logika intuisionistik <strong>kehilangan</strong> beberapa <strong>teorema klasik</strong> yang penting:</p>
+ <ul>
+  <li><strong>Hukum excluded middle</strong>: $P \vee \neg P$ — <strong>tidak berlaku</strong>.</li>
+  <li><strong>Penghapusan negasi ganda</strong> (<em>double negation elimination</em>): $\neg \neg P \to P$ — <strong>tidak berlaku</strong>. (Sebaliknya, $P \to \neg \neg P$ <strong>tetap berlaku</strong>.)</li>
+  <li><strong>Hukum Peirce</strong>: $((P \to Q) \to P) \to P$ — <strong>tidak berlaku</strong>.</li>
+  <li><strong>De Morgan untuk kuantor</strong>: $\neg \forall x P(x) \to \exists x \neg P(x)$ — <strong>tidak berlaku</strong> (dalam semantik intuisionistik).</li>
+ </ul>
+ <p class="lesson-text">Sebaliknya, logika intuisionistik <strong>tetap menerima</strong> hukum-hukum lain yang <strong>dapat dibuktikan secara konstruktif</strong>, seperti:</p>
+ <ul>
+  <li><strong>Hukum non-kontradiksi</strong>: $\neg (P \wedge \neg P)$ — <strong>berlaku</strong>.</li>
+  <li><strong>Modus ponens</strong>: $P \to Q$, $P$, $\therefore Q$ — <strong>berlaku</strong>.</li>
+  <li><strong>Hukum identitas</strong>: $P \to P$ — <strong>berlaku</strong>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">E. Semantik Kripke untuk Logika Intuisionistik</h3>
+ <p class="lesson-text"><strong>Saul Kripke</strong> mengembangkan <strong>semantik</strong> untuk logika intuisionistik — mirip dengan <strong>semantik Kripke untuk logika modal</strong>, tetapi dengan <strong>interpretasi yang berbeda</strong>. Dalam semantik ini:</p>
+ <ul>
+  <li><strong>Dunia-dunia</strong> mewakili <strong>tahap-tahap pengetahuan</strong> — dari <strong>kurang pengetahuan</strong> ke <strong>lebih pengetahuan</strong>.</li>
+  <li><strong>Relasi aksesibilitas</strong> bersifat <strong>refleksif</strong>, <strong>transitif</strong>, dan <strong>antisimetris</strong> (bukan simetris) — mewakili <strong>kemajuan pengetahuan</strong> yang tidak dapat dibalik.</li>
+  <li><strong>$\Box P$</strong> dalam semantik intuisionistik <strong>tidak</strong> berarti “niscaya” melainkan “<strong>telah terbukti</strong>” atau “<strong>dapat dibuktikan</strong>”.</li>
+  <li><strong>$\neg P$</strong> berarti “$P$ <strong>tidak akan pernah terbukti</strong>” — yaitu, <strong>tidak ada tahap</strong> di mana $P$ benar.</li>
+ </ul>
+ <p class="lesson-text">Semantik ini menunjukkan bahwa logika intuisionistik <strong>bukan sekadar</strong> “logika klasik tanpa LEM” — ia memiliki <strong>semantik yang koheren</strong> dan <strong>filosofi yang mendalam</strong> tentang <strong>apa itu kebenaran</strong>.</p>
+
+ <h3 class="lesson-subheading">F. Penerapan Logika Intuisionistik</h3>
+ <p class="lesson-text">Logika intuisionistik memiliki <strong>penerapan praktis</strong> yang penting:</p>
+ <ul>
+  <li><strong>Teori pembuktian</strong> (<em>proof theory</em>): logika intuisionistik menjadi <strong>fondasi</strong> bagi <strong>kalkulus natural deduction</strong> dan <strong>kalkulus sekuen</strong> yang dikembangkan oleh <strong>Gentzen</strong>.</li>
+  <li><strong>Ilmu komputer</strong>: logika intuisionistik berkaitan erat dengan <strong>korespondensi Curry–Howard</strong> — yaitu, <strong>isomorfisme</strong> antara <strong>bukti</strong> dalam logika intuisionistik dan <strong>program</strong> dalam <strong>lambda calculus</strong> yang <strong>diketik</strong>. Ini berarti bahwa <strong>logika intuisionistik</strong> menjadi <strong>fondasi</strong> bagi <strong>bahasa pemrograman fungsional</strong> dan <strong>asisten pembuktian</strong> (seperti <strong>Coq</strong>, <strong>Agda</strong>, <strong>Lean</strong>).</li>
+  <li><strong>Topos theory</strong>: dalam matematika, logika intuisionistik menjadi <strong>logika internal</strong> dari <strong>topos</strong> — struktur matematika yang <strong>menggeneralisasi</strong> teori himpunan.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Logika Parakonsisten: Menolak Prinsip Ledakan</h2>
+ <p class="lesson-text"><strong>Logika parakonsisten</strong> adalah <strong>mazhab logika non-klasik</strong> yang <strong>menolak</strong> prinsip ledakan (<em>ex falso quodlibet</em>) — yaitu, <strong>mengizinkan</strong> kontradiksi <strong>tanpa</strong> membuat sistem menjadi <strong>“meledak”</strong> (semua pernyataan menjadi benar). Logika ini <strong>dikembangkan</strong> oleh <strong>Newton da Costa</strong> (lahir 1929) dan <strong>Graham Priest</strong> (lahir 1948), dan menjadi <strong>mazhab penting</strong> dalam filsafat logika kontemporer.</p>
+
+ <h3 class="lesson-subheading">A. Prinsip Ledakan dan Masalahnya</h3>
+ <p class="lesson-text">Dalam logika klasik, <strong>prinsip ledakan</strong> mengatakan bahwa dari <strong>kontradiksi</strong> — misalnya, $P \wedge \neg P$ — <strong>apa pun</strong> dapat disimpulkan. Artinya, jika sebuah sistem <strong>mengandung kontradiksi</strong>, maka <strong>semua pernyataan</strong> menjadi benar — sistem itu <strong>“meledak”</strong> dan menjadi <strong>tidak berguna</strong>.</p>
+ <p class="lesson-text">Masalahnya: ada <strong>banyak situasi</strong> di mana kita <strong>perlu</strong> bekerja dengan <strong>kontradiksi</strong> tanpa <strong>kehilangan</strong> kemampuan penalaran:</p>
+ <ul>
+  <li><strong>Basis data</strong>: basis data nyata sering mengandung <strong>kontradiksi</strong> (misalnya, dua entri yang saling bertentangan tentang alamat seseorang). Jika kita menggunakan logika klasik, basis data itu akan <strong>“meledak”</strong> — semua pertanyaan akan dijawab “ya”. Logika parakonsisten memungkinkan kita untuk <strong>menalar</strong> tentang basis data semacam itu tanpa <strong>ledakan</strong>.</li>
+  <li><strong>Hukum dan norma</strong>: sistem hukum sering mengandung <strong>norma yang saling bertentangan</strong> (misalnya, dua pasal yang saling bertolak belakang). Logika parakonsisten memungkinkan kita untuk <strong>menganalisis</strong> sistem semacam itu tanpa <strong>ledakan</strong>.</li>
+  <li><strong>Fiksi dan cerita</strong>: dalam cerita fiksi, sering ada <strong>kontradiksi</strong> yang <strong>disengaja</strong> (misalnya, karakter yang <strong>mati</strong> di satu bab tetapi <strong>hidup</strong> di bab lain). Logika parakonsisten memungkinkan kita untuk <strong>menalar</strong> tentang dunia fiksi semacam itu.</li>
+  <li><strong>Filsafat dialeteisme</strong>: beberapa filsuf — terutama <strong>Graham Priest</strong> — berpendapat bahwa <strong>beberapa kontradiksi benar-benar benar</strong> (misalnya, paradoks <strong>pembohong</strong>: “kalimat ini salah” — yang tampaknya <strong>benar dan salah sekaligus</strong>). Logika parakonsisten memungkinkan kita untuk <strong>menerima</strong> kontradiksi semacam itu tanpa <strong>ledakan</strong>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Menolak Prinsip Ledakan</h3>
+ <p class="lesson-text">Dalam logika parakonsisten, <strong>prinsip ledakan</strong> ($\bot \vdash Q$) <strong>tidak berlaku</strong>. Artinya, dari <strong>kontradiksi</strong>, kita <strong>tidak dapat menyimpulkan apa pun</strong> secara otomatis — kita hanya dapat menyimpulkan <strong>konsekuensi-konsekuensi tertentu</strong> yang <strong>relevan</strong> dengan kontradiksi tersebut. Ini berarti bahwa <strong>sistem parakonsisten</strong> dapat <strong>mengandung kontradiksi</strong> tanpa <strong>meledak</strong> — inilah yang disebut <strong>“tidak meledak”</strong> (<em>non-explosive</em>).</p>
+
+ <h3 class="lesson-subheading">C. Logika Parakonsisten yang Umum: LP (Logic of Paradox)</h3>
+ <p class="lesson-text">Salah satu sistem logika parakonsisten paling terkenal adalah <strong>LP</strong> (<em>Logic of Paradox</em>) yang dikembangkan oleh <strong>Graham Priest</strong>. Dalam LP:</p>
+ <ul>
+  <li>Ada <strong>tiga nilai kebenaran</strong>: <strong>benar</strong> ($\top$), <strong>salah</strong> ($\bot$), dan <strong>keduanya</strong> ($\top \wedge \bot$ — benar dan salah sekaligus).</li>
+  <li><strong>Negasi</strong> dari <strong>“keduanya”</strong> adalah <strong>“keduanya”</strong> — karena jika $P$ benar dan salah, maka $\neg P$ juga benar dan salah.</li>
+  <li><strong>Konjungsi</strong> dari <strong>“keduanya”</strong> dengan <strong>apa pun</strong> adalah <strong>“keduanya”</strong> — karena setidaknya satu sisi benar dan setidaknya satu sisi salah.</li>
+  <li><strong>Prinsip ledakan</strong> <strong>tidak berlaku</strong>: dari $P \wedge \neg P$ (yang <strong>benar</strong> dalam LP), kita <strong>tidak dapat menyimpulkan</strong> sembarang $Q$.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Logika Parakonsisten lainnya: da Costa dan Sistem C</h3>
+ <p class="lesson-text"><strong>Newton da Costa</strong> mengembangkan <strong>keluarga sistem logika parakonsisten</strong> yang disebut <strong>$C_n$</strong> (untuk $n = 1, 2, \dots$) — masing-masing mengizinkan <strong>tingkat kontradiksi</strong> yang berbeda. Sistem <strong>$C_1$</strong> adalah yang paling sederhana — ia mengizinkan <strong>kontradiksi</strong> tetapi <strong>membatasi</strong> jenis <strong>kontradiksi</strong> yang dapat <strong>ditoleransi</strong>. Sistem <strong>$C_n$</strong> yang lebih tinggi mengizinkan <strong>kontradiksi yang lebih kompleks</strong>.</p>
+
+ <h3 class="lesson-subheading">E. Perdebatan Filosofis: Dialeteisme vs Non-Dialeteisme</h3>
+ <p class="lesson-text">Logika parakonsisten <strong>tidak harus</strong> berarti bahwa <strong>kontradiksi benar-benar ada</strong>. Ada <strong>dua sikap filosofis</strong> yang berbeda:</p>
+ <ul>
+  <li><strong>Dialeteisme</strong> (Graham Priest): <strong>beberapa kontradiksi benar-benar benar</strong>. Contoh: paradoks pembohong — kalimat “kalimat ini salah” tampaknya <strong>benar dan salah sekaligus</strong>. Menurut dialeteisme, kita harus <strong>menerima</strong> bahwa ada <strong>kontradiksi yang benar</strong> — dan logika parakonsisten adalah <strong>logika yang tepat</strong> untuk menanganinya.</li>
+  <li><strong>Non-dialeteisme</strong> (banyak logikawan parakonsisten lainnya): <strong>tidak ada kontradiksi yang benar</strong> — tetapi logika parakonsisten <strong>tetap berguna</strong> sebagai <strong>alat formal</strong> untuk menalar tentang <strong>sistem yang mengandung kontradiksi</strong> (seperti basis data yang tidak konsisten, atau teori yang sedang dalam proses revisi).</li>
+ </ul>
+ <p class="lesson-text">Perdebatan ini <strong>masih berlangsung</strong> hingga hari ini — dan menjadi salah satu <strong>topik paling aktif</strong> dalam filsafat logika kontemporer.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Logika Relevan: Menolak Implikasi Material</h2>
+ <p class="lesson-text"><strong>Logika relevan</strong> adalah <strong>mazhab logika non-klasik</strong> yang <strong>menolak</strong> implikasi material dan <strong>menuntut</strong> adanya <strong>hubungan relevansi</strong> antara anteseden dan konsekuen dalam sebuah implikasi. Logika ini <strong>dikembangkan</strong> oleh <strong>Alan Anderson</strong> dan <strong>Nuel Belnap</strong> pada 1960-an dan 1970-an, dan menjadi <strong>mazhab penting</strong> dalam filsafat logika.</p>
+
+ <h3 class="lesson-subheading">A. Paradoks Implikasi Material</h3>
+ <p class="lesson-text">Dalam logika klasik, <strong>implikasi material</strong> ($P \to Q$) didefinisikan sebagai $\neg P \vee Q$. Ini menghasilkan <strong>paradoks-paradoks</strong> yang <strong>kontra-intuitif</strong>:</p>
+ <ul>
+  <li><strong>Paradoks anteseden salah</strong>: “Jika $2 + 2 = 5$, maka Jakarta adalah ibu kota Indonesia” — <strong>benar</strong> menurut implikasi material (karena antesedennya salah), meskipun <strong>tampak tidak masuk akal</strong>.</li>
+  <li><strong>Paradoks konsekuen benar</strong>: “Jika $2 + 2 = 4$, maka Jakarta adalah ibu kota Indonesia” — <strong>benar</strong> menurut implikasi material (karena konsekuennya benar), meskipun <strong>tidak ada hubungan</strong> antara aritmetika dan geografi.</li>
+  <li><strong>Paradoks implikasi</strong>: dari <strong>kontradiksi</strong> ($P \wedge \neg P$), kita dapat menyimpulkan <strong>apa pun</strong> — karena $\neg(P \wedge \neg P) \vee Q$ selalu benar (karena $\neg(P \wedge \neg P)$ selalu benar).</li>
+ </ul>
+ <p class="lesson-text">Paradoks-paradoks ini <strong>tidak sesuai</strong> dengan <strong>intuisi kita</strong> tentang implikasi — kita <strong>tidak</strong> menganggap “jika $2+2=5$, maka Jakarta ibu kota Indonesia” sebagai <strong>implikasi yang sah</strong>, karena <strong>tidak ada hubungan relevan</strong> antara anteseden dan konsekuen.</p>
+
+ <h3 class="lesson-subheading">B. Menuntut Relevansi</h3>
+ <p class="lesson-text"><strong>Logika relevan</strong> menuntut bahwa dalam sebuah <strong>implikasi yang sah</strong> ($P \to Q$), <strong>anteseden $P$</strong> dan <strong>konsekuen $Q$</strong> harus memiliki <strong>hubungan relevansi</strong> — yaitu, <strong>variabel-variabel</strong> dalam $P$ dan $Q$ harus <strong>berbagi</strong> <strong>konten</strong> yang <strong>relevan</strong>. Secara formal, ini berarti bahwa $P$ dan $Q$ harus <strong>berbagi</strong> <strong>setidaknya satu variabel proposisional</strong> — jika tidak, $P \to Q$ <strong>bukan</strong> implikasi yang sah.</p>
+
+ <h3 class="lesson-subheading">C. Sistem R dan Implikasi Relevan</h3>
+ <p class="lesson-text">Sistem logika relevan yang paling terkenal adalah <strong>sistem R</strong> (dikembangkan oleh Anderson dan Belnap). Dalam sistem R:</p>
+ <ul>
+  <li><strong>Implikasi relevan</strong> ($P \to Q$) <strong>tidak</strong> ekuivalen dengan $\neg P \vee Q$ — implikasi <strong>bukan</strong> fungsi kebenaran dari $P$ dan $Q$.</li>
+  <li><strong>Prinsip ledakan</strong> <strong>tidak berlaku</strong> — dari kontradiksi, kita <strong>tidak dapat menyimpulkan</strong> apa pun secara otomatis.</li>
+  <li><strong>Hukum-hukum klasik</strong> seperti $P \to (Q \to P)$ (implikasi dengan anteseden <strong>tidak relevan</strong>) <strong>tidak berlaku</strong>.</li>
+  <li><strong>Hukum-hukum relevan</strong> seperti $P \to P$ (implikasi identitas) dan $(P \to (Q \to R)) \to ((P \to Q) \to (P \to R))$ (distribusi implikasi) <strong>tetap berlaku</strong>.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">D. Semantik untuk Logika Relevan</h3>
+ <p class="lesson-text">Semantik untuk logika relevan <strong>tidak</strong> menggunakan <strong>tabel kebenaran</strong> klasik — karena implikasi relevan <strong>bukan</strong> fungsi kebenaran. Sebagai gantinya, digunakan <strong>semantik dunia yang mungkin</strong> yang <strong>dimodifikasi</strong> — dengan <strong>relasi aksesibilitas</strong> yang <strong>tidak</strong> bersifat <strong>refleksif</strong>, atau dengan <strong>semantik situasi</strong> (<em>situation semantics</em>) yang dikembangkan oleh <strong>Barwise dan Perry</strong>. Semantik ini lebih <strong>kompleks</strong> daripada semantik klasik, tetapi <strong>menangkap intuisi</strong> tentang <strong>relevansi</strong> yang <strong>hilang</strong> dalam implikasi material.</p>
+
+ <h3 class="lesson-subheading">E. Penerapan Logika Relevan</h3>
+ <p class="lesson-text">Logika relevan memiliki <strong>penerapan</strong> dalam:</p>
+ <ul>
+  <li><strong>Analisis argumen bahasa alami</strong>: logika relevan lebih <strong>sesuai</strong> dengan <strong>intuisi kita</strong> tentang <strong>implikasi yang sah</strong> dalam bahasa alami — di mana <strong>hubungan relevansi</strong> antara anteseden dan konsekuen <strong>diperlukan</strong>.</li>
+  <li><strong>Filsafat sains</strong>: logika relevan digunakan untuk <strong>menganalisis</strong> <strong>hubungan penjelasan</strong> (<em>explanation</em>) — di mana <strong>eksplanans</strong> (yang menjelaskan) harus <strong>relevan</strong> dengan <strong>eksplanandum</strong> (yang dijelaskan).</li>
+  <li><strong>Kecerdasan buatan</strong>: logika relevan digunakan dalam <strong>sistem penalaran</strong> yang <strong>menghindari</strong> <strong>kesimpulan tidak relevan</strong> — yang <strong>sering muncul</strong> dalam <strong>sistem berbasis aturan</strong> yang <strong>tidak</strong> <strong>terkontrol</strong>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Perdebatan tentang Hukum Excluded Middle</h2>
+ <p class="lesson-text"><strong>Hukum excluded middle</strong> adalah <strong>titik perdebatan</strong> paling <strong>fundamental</strong> dalam filsafat logika. Perdebatan ini <strong>bukan sekadar</strong> soal <strong>simbol formal</strong> — ia <strong>menyentuh</strong> pertanyaan-pertanyaan <strong>filosofis</strong> yang <strong>mendalam</strong> tentang <strong>apa itu kebenaran, makna, dan pengetahuan</strong>.</p>
+
+ <h3 class="lesson-subheading">A. Argumen Pendukung Excluded Middle</h3>
+ <p class="lesson-text"><strong>Pendukung</strong> hukum excluded middle (termasuk <strong>logikawan klasik</strong> dan <strong>realis matematis</strong>) berargumen:</p>
+ <ul>
+  <li><strong>Korespondensi dengan kenyataan</strong>: setiap pernyataan <strong>pasti sesuai atau tidak sesuai</strong> dengan kenyataan — tidak ada <strong>jalan tengah</strong>. Jika pernyataan “ada bilangan prima yang lebih besar dari $10^{100}$ dan berakhiran 3” <strong>tidak benar</strong>, maka <strong>salah</strong>; jika <strong>tidak salah</strong>, maka <strong>benar</strong>. Tidak ada kemungkinan ketiga.</li>
+  <li><strong>Konsistensi dengan logika klasik</strong>: hukum excluded middle adalah <strong>bagian integral</strong> dari logika klasik — yang telah <strong>terbukti</strong> <strong>sangat berhasil</strong> dalam matematika dan ilmu pengetahuan. Menolaknya berarti <strong>kehilangan</strong> banyak <strong>teorema penting</strong>.</li>
+  <li><strong>Argumen dari “tidak dapat dibuktikan”</strong>: jika kita <strong>tidak dapat membuktikan</strong> $P$ maupun $\neg P$, itu <strong>bukan berarti</strong> tidak ada <strong>fakta</strong> tentang $P$ — hanya berarti <strong>pengetahuan kita</strong> yang <strong>terbatas</strong>. <strong>Kebenaran</strong> $P$ atau $\neg P$ <strong>tidak bergantung</strong> pada <strong>kemampuan kita</strong> untuk membuktikannya.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Argumen Penolak Excluded Middle</h3>
+ <p class="lesson-text"><strong>Penolak</strong> hukum excluded middle (terutama <strong>intuisionis</strong>) berargumen:</p>
+ <ul>
+  <li><strong>Kebenaran sebagai konstruksi</strong>: <strong>kebenaran matematika</strong> <strong>bukan</strong> tentang <strong>fakta objektif</strong> yang <strong>sudah ada</strong> di luar pikiran — melainkan tentang <strong>konstruksi mental</strong> yang <strong>dapat dilakukan</strong>. Jika kita <strong>tidak dapat mengkonstruksi</strong> bukti untuk $P$ maupun $\neg P$, maka <strong>tidak ada</strong> <strong>kebenaran</strong> tentang $P$ — bukan karena <strong>kebenaran itu tersembunyi</strong>, melainkan karena <strong>kebenaran itu belum ada</strong>.</li>
+  <li><strong>Bukan soal keyakinan, tapi soal bukti</strong>: hukum excluded middle <strong>mengklaim</strong> bahwa <strong>setiap pernyataan</strong> pasti benar atau salah — tetapi <strong>klaim ini</strong> <strong>tidak dapat dibuktikan</strong> secara <strong>konstruktif</strong>. Menurut intuisionis, kita <strong>tidak berhak</strong> mengklaim sesuatu yang <strong>tidak dapat kita buktikan</strong>.</li>
+  <li><strong>Konsekuensi konstruktif</strong>: menolak hukum excluded middle <strong>memaksa</strong> kita untuk <strong>memberikan bukti konstruktif</strong> untuk setiap klaim eksistensi — sesuatu yang <strong>lebih ketat</strong> dan <strong>lebih informatif</strong> daripada sekadar <strong>klaim non-konstruktif</strong> bahwa “ada” atau “tidak ada”.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Implikasi Praktis Perdebatan</h3>
+ <p class="lesson-text">Perdebatan tentang hukum excluded middle memiliki <strong>implikasi praktis</strong> yang <strong>signifikan</strong>:</p>
+ <ul>
+  <li><strong>Matematika konstruktif</strong>: <strong>intuisionisme</strong> melahirkan <strong>matematika konstruktif</strong> — pendekatan matematika yang <strong>menolak</strong> penggunaan <strong>hukum excluded middle</strong> untuk <strong>pernyataan tentang objek tak terhingga</strong>. Matematika konstruktif telah <strong>menghasilkan</strong> <strong>hasil-hasil baru</strong> yang <strong>tidak ditemukan</strong> dalam matematika klasik.</li>
+  <li><strong>Ilmu komputer</strong>: <strong>korespondensi Curry–Howard</strong> menunjukkan bahwa <strong>logika intuisionistik</strong> <strong>berkorespondensi</strong> dengan <strong>bahasa pemrograman fungsional</strong> — sehingga <strong>penolakan</strong> terhadap <strong>hukum excluded middle</strong> <strong>berkaitan erat</strong> dengan <strong>desain bahasa pemrograman</strong>.</li>
+  <li><strong>Filsafat matematika</strong>: perdebatan ini <strong>mencerminkan</strong> <strong>perbedaan pandangan</strong> tentang <strong>hakikat objek matematika</strong> — apakah <strong>objek matematika</strong> <strong>ada secara independen</strong> (realisme matematis) atau <strong>dikonstruksi oleh pikiran</strong> (intuisionisme).</li>
+  <li><strong>Logika terapan</strong>: dalam <strong>logika terapan</strong> — seperti <strong>analisis argumen</strong> atau <strong>verifikasi program</strong> — pilihan <strong>mazhab logika</strong> dapat <strong>memengaruhi</strong> <strong>apa yang dianggap sebagai argumen yang sah</strong>.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Perbandingan Ringkas Mazhab-mazhab Logika</h2>
+ <p class="lesson-text">Berikut tabel perbandingan ringkas antara mazhab-mazhab logika utama:</p>
+ <ul>
+  <li><strong>Logika Klasik</strong>: <strong>Hukum Excluded Middle</strong> — berlaku; <strong>Hukum Non-Kontradiksi</strong> — berlaku; <strong>Prinsip Ledakan</strong> — berlaku; <strong>Implikasi Material</strong> — berlaku; <strong>Semantik</strong> — bivalen; <strong>Penolakan Utama</strong> — tidak ada (standar).</li>
+  <li><strong>Logika Intuisionistik</strong>: <strong>Hukum Excluded Middle</strong> — <strong>tidak berlaku</strong>; <strong>Hukum Non-Kontradiksi</strong> — berlaku; <strong>Prinsip Ledakan</strong> — berlaku; <strong>Implikasi Material</strong> — berlaku (dalam bentuk intuisionistik); <strong>Semantik</strong> — Kripke (tahap pengetahuan); <strong>Penolakan Utama</strong> — penolakan terhadap LEM.</li>
+  <li><strong>Logika Parakonsisten</strong>: <strong>Hukum Excluded Middle</strong> — berlaku (dalam banyak sistem); <strong>Hukum Non-Kontradiksi</strong> — <strong>tidak berlaku</strong> (mengizinkan kontradiksi); <strong>Prinsip Ledakan</strong> — <strong>tidak berlaku</strong>; <strong>Implikasi Material</strong> — berlaku (dalam banyak sistem); <strong>Semantik</strong> — nilai ketiga (“keduanya”); <strong>Penolakan Utama</strong> — penolakan terhadap prinsip ledakan.</li>
+  <li><strong>Logika Relevan</strong>: <strong>Hukum Excluded Middle</strong> — berlaku; <strong>Hukum Non-Kontradiksi</strong> — berlaku (dalam banyak sistem); <strong>Prinsip Ledakan</strong> — <strong>tidak berlaku</strong>; <strong>Implikasi Material</strong> — <strong>tidak berlaku</strong>; <strong>Semantik</strong> — semantik situasi atau dunia yang mungkin dimodifikasi; <strong>Penolakan Utama</strong> — penolakan terhadap implikasi material.</li>
+ </ul>
+ <p class="lesson-text">Perlu dicatat bahwa <strong>batas-batas antar mazhab</strong> tidak selalu <strong>tegas</strong>. Ada <strong>banyak sistem</strong> yang <strong>menggabungkan</strong> <strong>elemen-elemen</strong> dari <strong>beberapa mazhab</strong> — misalnya, ada <strong>logika parakonsisten intuisionistik</strong>, <strong>logika relevan parakonsisten</strong>, dan sebagainya. <strong>Mazhab-mazhab ini</strong> <strong>bukan</strong> <strong>kubu-kubu yang saling bermusuhan</strong>, melainkan <strong>keluarga pendekatan</strong> yang <strong>berbeda</strong> dalam <strong>menjawab</strong> <strong>pertanyaan-pertanyaan filosofis</strong> tentang <strong>logika</strong>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira logika klasik adalah satu-satunya logika yang sah.</strong> Logika klasik adalah <strong>standar</strong>, tetapi <strong>bukan satu-satunya</strong> mazhab logika. Logika intuisionistik, parakonsisten, dan relevan adalah <strong>alternatif</strong> yang <strong>koheren</strong> dan <strong>bermanfaat</strong> — masing-masing menjawab <strong>keberatan</strong> tertentu terhadap logika klasik.</li>
+  <li><strong>Mengira logika intuisionistik “menolak semua logika klasik”.</strong> Logika intuisionistik <strong>tetap menerima</strong> banyak <strong>hukum klasik</strong> — seperti <strong>hukum non-kontradiksi</strong>, <strong>modus ponens</strong>, dan <strong>hukum identitas</strong>. Yang <strong>ditolak</strong> hanyalah <strong>hukum-hukum tertentu</strong> yang <strong>tidak dapat dibuktikan secara konstruktif</strong> — terutama <strong>hukum excluded middle</strong>.</li>
+  <li><strong>Mengira logika parakonsisten “menerima semua kontradiksi”.</strong> Logika parakonsisten <strong>mengizinkan</strong> kontradiksi <strong>tanpa ledakan</strong> — tetapi <strong>bukan</strong> berarti <strong>semua</strong> kontradiksi <strong>diterima</strong>. Sistem parakonsisten <strong>membatasi</strong> <strong>jenis kontradiksi</strong> yang <strong>dapat ditoleransi</strong>, dan <strong>tetap</strong> memiliki <strong>aturan inferensi</strong> yang <strong>ketat</strong>.</li>
+  <li><strong>Mengira logika relevan “menolak semua implikasi”.</strong> Logika relevan <strong>menolak</strong> <strong>implikasi material</strong> — tetapi <strong>tetap memiliki</strong> <strong>implikasi relevan</strong> yang <strong>lebih ketat</strong>. Implikasi relevan <strong>menuntut</strong> adanya <strong>hubungan relevansi</strong> antara anteseden dan konsekuen — <strong>bukan</strong> berarti <strong>menolak</strong> implikasi sepenuhnya.</li>
+  <li><strong>Mengira perdebatan tentang excluded middle “hanya soal teknis”.</strong> Perdebatan ini <strong>menyentuh</strong> <strong>pertanyaan filosofis mendalam</strong> tentang <strong>hakikat kebenaran, makna, dan pengetahuan</strong> — dan memiliki <strong>implikasi praktis</strong> dalam <strong>matematika, ilmu komputer, dan filsafat</strong>.</li>
+  <li><strong>Mengira mazhab-mazhab logika “saling bermusuhan”.</strong> Mazhab-mazhab logika <strong>bukan</strong> <strong>kubu-kubu yang saling bermusuhan</strong> — mereka adalah <strong>keluarga pendekatan</strong> yang <strong>berbeda</strong>, dan <strong>banyak sistem</strong> yang <strong>menggabungkan</strong> <strong>elemen-elemen</strong> dari <strong>beberapa mazhab</strong>.</li>
+  <li><strong>Mengira logika non-klasik “tidak berguna”.</strong> Logika non-klasik memiliki <strong>penerapan praktis</strong> yang <strong>signifikan</strong> — dalam <strong>ilmu komputer</strong> (logika intuisionistik dan korespondensi Curry–Howard), <strong>basis data</strong> (logika parakonsisten), <strong>kecerdasan buatan</strong> (logika relevan), dan <strong>filsafat</strong> (semua mazhab).</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Logika klasik</strong> adalah <strong>standar</strong> yang paling umum digunakan — dengan <strong>hukum excluded middle</strong> ($P \vee \neg P$), <strong>hukum non-kontradiksi</strong> ($\neg(P \wedge \neg P)$), <strong>prinsip ledakan</strong> ($\bot \vdash Q$), <strong>implikasi material</strong>, dan <strong>semantik bivalen</strong>.</li>
+  <li><strong>Logika intuisionistik</strong> (Brouwer, Heyting) <strong>menolak hukum excluded middle</strong> — karena <strong>kebenaran matematika</strong> adalah <strong>konstruksi mental</strong>, bukan <strong>fakta objektif</strong>. Logika ini <strong>mengubah makna negasi</strong> ($\neg P \equiv P \to \bot$) dan <strong>kehilangan</strong> beberapa <strong>teorema klasik</strong> seperti <strong>penghapusan negasi ganda</strong>.</li>
+  <li><strong>Logika parakonsisten</strong> (da Costa, Priest) <strong>menolak prinsip ledakan</strong> — <strong>mengizinkan kontradiksi</strong> tanpa membuat sistem <strong>“meledak”</strong>. Logika ini <strong>berguna</strong> untuk <strong>menalar</strong> tentang <strong>basis data yang tidak konsisten</strong>, <strong>sistem hukum yang bertentangan</strong>, dan <strong>fiksi</strong>.</li>
+  <li><strong>Logika relevan</strong> (Anderson, Belnap) <strong>menolak implikasi material</strong> — <strong>menuntut</strong> adanya <strong>hubungan relevansi</strong> antara anteseden dan konsekuen. Logika ini <strong>lebih sesuai</strong> dengan <strong>intuisi kita</strong> tentang <strong>implikasi yang sah</strong> dalam bahasa alami.</li>
+  <li><strong>Perdebatan tentang hukum excluded middle</strong> <strong>menyentuh</strong> <strong>pertanyaan filosofis mendalam</strong> tentang <strong>hakikat kebenaran, makna, dan pengetahuan</strong>. <strong>Pendukung</strong> LEM berargumen dari <strong>korespondensi dengan kenyataan</strong> dan <strong>keberhasilan logika klasik</strong>; <strong>penolak</strong> LEM berargumen dari <strong>kebenaran sebagai konstruksi</strong> dan <strong>tuntutan bukti konstruktif</strong>.</li>
+  <li><strong>Mazhab-mazhab logika</strong> <strong>bukan</strong> <strong>kubu-kubu yang saling bermusuhan</strong> — mereka adalah <strong>keluarga pendekatan</strong> yang <strong>berbeda</strong>, dan <strong>banyak sistem</strong> yang <strong>menggabungkan</strong> <strong>elemen-elemen</strong> dari <strong>beberapa mazhab</strong>.</li>
+  <li><strong>Logika non-klasik</strong> memiliki <strong>penerapan praktis</strong> yang <strong>signifikan</strong> — dalam <strong>ilmu komputer</strong> (korespondensi Curry–Howard untuk logika intuisionistik), <strong>basis data</strong> (logika parakonsisten), <strong>kecerdasan buatan</strong> (logika relevan), dan <strong>filsafat</strong> (semua mazhab).</li>
+  <li>Pada akhirnya, <strong>pilihan mazhab logika</strong> <strong>bukan</strong> soal <strong>selera</strong> — melainkan <strong>mencerminkan</strong> <strong>pandangan filosofis</strong> tentang <strong>apa itu kebenaran, makna, dan inferensi yang sah</strong>. Memahami <strong>mazhab-mazhab ini</strong> berarti memahami <strong>keragaman pendekatan</strong> terhadap <strong>pertanyaan-pertanyaan paling mendasar</strong> dalam logika.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
