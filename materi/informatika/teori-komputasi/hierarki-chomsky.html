@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Hierarki Chomsky</title>
+ <meta name="description" content="Panduan lengkap Hierarki Chomsky: pengertian, empat tipe bahasa formal (tipe 3 reguler, tipe 2 konteks bebas, tipe 1 konteks sensitif, tipe 0 recursively enumerable), aturan produksi tiap tipe, model komputasi yang sesuai (Finite Automaton, Pushdown Automaton, Linear Bounded Automaton, Mesin Turing), contoh bahasa, hubungan antar tipe, serta kesalahan umum.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <link rel="stylesheet" href="/assets/lesson.css">
+ <script src="/apex/core/head.js"></script>
+ <script src="/apex/init/latex.js"></script>
+ <script src="/apex/init/highlight.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Hierarki Chomsky</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Bayangkan sebuah perpustakaan besar yang menyimpan buku-buku tentang bahasa. Ada buku tentang pola teks sederhana — seperti "string yang berakhir dengan 1". Ada buku tentang bahasa pemrograman — dengan struktur bersarang seperti blok <code>if (...) { ... }</code>. Ada buku tentang bahasa yang lebih kompleks — seperti aturan pengecekan tipe yang bergantung pada konteks. Dan ada buku tentang bahasa yang paling umum — bahasa yang bisa dikenali oleh komputer mana pun. Bagaimana semua jenis bahasa ini disusun dalam satu kerangka yang teratur?</p>
+ <p class="lesson-text">Jawabannya adalah <strong>Hierarki Chomsky</strong> — yaitu <strong>klasifikasi bahasa formal ke dalam empat kelas</strong> berdasarkan pada <em>kekuatan aturan produksinya</em> dan <em>kekuatan model komputasi yang bisa mengenalinya</em>. Hierarki ini diperkenalkan oleh <strong>Noam Chomsky</strong> pada 1956 — dan menjadi salah satu kerangka paling fundamental dalam Teori Komputasi, linguistik, dan teori bahasa pemrograman.</p>
+ <p class="lesson-text">Hierarki Chomsky menyatukan semua model komputasi yang telah kita bahas — Finite Automaton, Pushdown Automaton, dan Mesin Turing — dalam satu kerangka yang utuh. Setiap tipe bahasa dalam hierarki ini terkait dengan <strong>model komputasi spesifik</strong> — dan setiap model komputasi terkait dengan <strong>jenis grammar spesifik</strong>. Setelah memahami bagian ini, Anda akan melihat Teori Automata, Teori Bahasa Formal, dan Teori Komputasi sebagai satu kerangka yang terpadu — bukan topik-topik yang terpisah.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Pengertian dan Sejarah</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Hierarki Chomsky</h3>
+ <p class="lesson-text"><strong>Hierarki Chomsky</strong> adalah <strong>klasifikasi bahasa formal ke dalam empat kelas</strong> (disebut tipe 0, 1, 2, dan 3) berdasarkan <em>batasan yang diberikan pada aturan produksi grammar</em>. Setiap kelas bahasa — yang disebut <strong>tipe</strong> — memiliki <strong>model komputasi yang sesuai</strong> — yaitu model yang bisa mengenali bahasa-bahasa dalam kelas tersebut.</p>
+ <p class="lesson-text">Konsep "bahasa formal" dalam konteks ini merujuk pada <strong>himpunan string</strong> yang dibentuk dari alfabet tertentu — dan "grammar" merujuk pada <strong>sistem aturan</strong> yang menentukan string mana yang termasuk dalam bahasa tersebut. Hierarki Chomsky mengklasifikasikan grammar berdasarkan pada seberapa "bebas" aturan produksinya — dan semakin bebas aturan produksinya, semakin luas bahasa yang bisa dihasilkan dan dikenali.</p>
+
+ <h3 class="lesson-subheading">B. Sejarah Singkat</h3>
+ <p class="lesson-text"><strong>Noam Chomsky</strong> — seorang linguist dan filsuf Amerika — memperkenalkan hierarki ini dalam makalahnya yang berjudul <em>"Three Models for the Description of Language"</em> (1956) — dan kemudian mengembangkannya dalam buku <em>"Syntactic Structures"</em> (1957). Chomsky mengembangkan hierarki ini dalam konteks studi tentang <strong>bahasa alami</strong> — yaitu bahasa manusia — tetapi kerangka ini kemudian menjadi fondasi bagi <strong>teori bahasa formal</strong> dalam ilmu komputer.</p>
+ <p class="lesson-text">Pada masa itu — 1950-an dan 1960-an — para ilmuwan komputer sedang mengembangkan teori tentang bahasa pemrograman dan compiler. Hierarki Chomsky menyediakan kerangka yang berguna untuk memahami bahasa pemrograman — dan untuk merancang compiler. Sejak itu, hierarki ini menjadi salah satu konsep paling fundamental dalam ilmu komputer — dan menjadi jembatan antara linguistik dan ilmu komputer.</p>
+
+ <h3 class="lesson-subheading">C. Empat Tipe dalam Hierarki</h3>
+ <p class="lesson-text">Hierarki Chomsky terdiri dari empat tipe bahasa — yang disusun dari yang paling <strong>luas</strong> (tipe 0) hingga yang paling <strong>sempit</strong> (tipe 3):</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tipe</th>
+     <th>Nama</th>
+     <th>Model Komputasi</th>
+     <th>Nama Grammar</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Tipe 0</strong></td>
+     <td>Recursively Enumerable</td>
+     <td>Mesin Turing</td>
+     <td>Unrestricted Grammar</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 1</strong></td>
+     <td>Context-Sensitive</td>
+     <td>Linear Bounded Automaton</td>
+     <td>Context-Sensitive Grammar</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 2</strong></td>
+     <td>Context-Free</td>
+     <td>Pushdown Automaton</td>
+     <td>Context-Free Grammar</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 3</strong></td>
+     <td>Regular</td>
+     <td>Finite Automaton</td>
+     <td>Regular Grammar</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa urutan tipe <strong>tidak</strong> mengikuti urutan "kekuatan" — melainkan urutan "kebebasan aturan". Tipe 0 adalah yang <strong>paling bebas</strong> (aturan produksi tanpa batasan) — dan tipe 3 adalah yang <strong>paling terbatas</strong> (aturan produksi yang sangat ketat).</p>
+ <p class="lesson-text">Konsekuensi: <strong>setiap bahasa dalam tipe yang lebih tinggi (angka kecil) juga merupakan bahasa dalam tipe yang lebih rendah (angka besar)</strong>. Misalnya: setiap bahasa reguler (tipe 3) juga bahasa konteks bebas (tipe 2), juga bahasa konteks sensitif (tipe 1), juga bahasa recursively enumerable (tipe 0). Sebaliknya tidak berlaku — ada bahasa tipe 2 yang bukan tipe 3, dan seterusnya. Hierarki ini adalah <strong>hierarki inklusi yang ketat</strong> — setiap tipe adalah <em>subset</em> ketat dari tipe di atasnya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Aturan Produksi Grammar</h2>
+ <p class="lesson-text">Untuk memahami Hierarki Chomsky, kita perlu memahami dulu konsep <strong>grammar</strong> dan <strong>aturan produksi</strong>. Grammar adalah sistem aturan yang menentukan string mana yang termasuk dalam bahasa. Aturan produksi memiliki bentuk umum:</p>
+ <p class="lesson-text">$\alpha \rightarrow \beta$</p>
+ <p class="lesson-text">Di mana $\alpha$ dan $\beta$ adalah string dari simbol-simbol — bisa berisi <em>non-terminal</em> (variabel yang akan diperluas) dan <em>terminal</em> (simbol yang muncul di string akhir). Aturan ini berarti: "$\alpha$ bisa diganti dengan $\beta$".</p>
+ <p class="lesson-text">Perbedaan antara empat tipe dalam hierarki Chomsky terletak pada <strong>batasan apa yang diberikan pada $\alpha$ dan $\beta$</strong>:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tipe</th>
+     <th>Batasan pada Aturan Produksi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Tipe 0</strong></td>
+     <td>Tidak ada batasan — $\alpha$ dan $\beta$ bisa berupa string apa pun (asalkan $\alpha$ tidak kosong).</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 1</strong></td>
+     <td>$|\alpha| \leq |\beta|$ — panjang sisi kiri tidak lebih dari panjang sisi kanan — <em>kecuali</em> untuk aturan $S \rightarrow \varepsilon$ (jika $S$ adalah start symbol dan $S$ tidak muncul di sisi kanan aturan lain).</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 2</strong></td>
+     <td>$\alpha$ adalah <strong>satu non-terminal</strong> — $\beta$ bisa berupa string apa pun (dari terminal dan non-terminal).</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 3</strong></td>
+     <td>$\alpha$ adalah satu non-terminal, dan $\beta$ memiliki bentuk khusus: $aB$ atau $a$ (atau $Ba$ atau $a$ — tergantung varian <em>right-linear</em> atau <em>left-linear</em>) — di mana $a$ adalah terminal dan $B$ adalah non-terminal.</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa <strong>semakin ke bawah dalam tabel — semakin ketat batasan aturannya</strong>. Tipe 0 tanpa batasan; tipe 1 dengan batasan panjang; tipe 2 dengan batasan bentuk sisi kiri; tipe 3 dengan batasan bentuk sisi kanan juga. Inilah yang membuat hierarki ini disebut "hierarki" — yaitu hierarki berdasarkan <em>kebebasan aturan</em>.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Tipe 3 — Bahasa Reguler</h2>
+
+ <h3 class="lesson-subheading">A. Definisi dan Model Komputasi</h3>
+ <p class="lesson-text"><strong>Bahasa reguler</strong> (tipe 3) adalah kelas bahasa yang paling sempit dalam Hierarki Chomsky. Bahasa ini dikenali oleh <strong>Finite Automaton</strong> — baik DFA maupun NFA (yang keduanya setara) — dan dibangkitkan oleh <strong>Regular Grammar</strong>.</p>
+
+ <h3 class="lesson-subheading">B. Regular Grammar</h3>
+ <p class="lesson-text"><strong>Regular Grammar</strong> adalah grammar dengan aturan produksi yang sangat terbatas — hanya boleh berbentuk salah satu dari:</p>
+ <ul>
+  <li><strong>Right-linear</strong>: $A \rightarrow aB$ atau $A \rightarrow a$ (di mana $A$ dan $B$ adalah non-terminal, dan $a$ adalah terminal)</li>
+  <li><strong>Left-linear</strong>: $A \rightarrow Ba$ atau $A \rightarrow a$</li>
+ </ul>
+ <p class="lesson-text">Perhatikan bahwa sisi kanan dari aturan regular grammar hanya boleh berisi <strong>paling banyak satu non-terminal</strong> — dan non-terminal itu harus berada di <strong>ujung</strong> (kiri atau kanan). Tidak boleh ada aturan seperti $A \rightarrow BC$ (dua non-terminal) — seperti yang ada dalam context-free grammar.</p>
+ <p class="lesson-text">Contoh regular grammar untuk bahasa string biner yang berakhir dengan "1":</p>
+ <ul>
+  <li>$S \rightarrow 0S \mid 1S \mid 1$</li>
+ </ul>
+ <p class="lesson-text">Cara membaca: "sebuah S bisa diganti dengan 0 diikuti S, atau 1 diikuti S, atau 1 saja". Dengan aturan ini, kita bisa membangkitkan string seperti "1", "01", "11", "001", "101", "011", dan seterusnya — yaitu semua string biner yang berakhir dengan "1".</p>
+
+ <h3 class="lesson-subheading">C. Contoh Bahasa Reguler</h3>
+ <ul>
+  <li><strong>String biner yang berakhir dengan 1</strong> — dikenali oleh DFA dengan 2 state</li>
+  <li><strong>String biner yang mengandung setidaknya satu "1"</strong> — dikenali oleh NFA dengan 2 state</li>
+  <li><strong>String dengan jumlah 0 genap</strong> — dikenali oleh DFA dengan 2 state</li>
+  <li><strong>String yang merupakan bilangan biner kelipatan 3</strong> — dikenali oleh DFA dengan 3 state</li>
+  <li><strong>Alamat email valid</strong> (versi sederhana) — dikenali oleh DFA</li>
+ </ul>
+ <p class="lesson-text">Karakteristik bahasa reguler: <strong>tidak memerlukan memori tambahan</strong> — hanya state yang terbatas. Ini membuat bahasa reguler sangat efisien untuk dikenali — dan banyak diterapkan dalam <em>lexical analysis</em>, <em>regular expression</em>, dan pemrosesan pola teks.</p>
+
+ <h3 class="lesson-subheading">D. Bahasa yang Bukan Reguler</h3>
+ <p class="lesson-text">Tidak semua bahasa bisa dikenali oleh finite automaton. Contoh klasik bahasa yang <strong>bukan</strong> reguler: <strong>$L = \{a^n b^n \mid n \geq 0\}$</strong> — string dengan $n$ kali 'a' diikuti oleh $n$ kali 'b', di mana $n$ sama. Bahasa ini memerlukan "penghitungan" — yang tidak bisa dilakukan oleh finite automaton — sehingga menjadi bahasa tipe 2 (konteks bebas), bukan tipe 3.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Tipe 2 — Bahasa Konteks Bebas</h2>
+
+ <h3 class="lesson-subheading">A. Definisi dan Model Komputasi</h3>
+ <p class="lesson-text"><strong>Bahasa konteks bebas</strong> (tipe 2) adalah kelas bahasa yang dikenali oleh <strong>Pushdown Automaton</strong> dan dibangkitkan oleh <strong>Context-Free Grammar</strong>. Kelas ini lebih luas daripada bahasa reguler — tetapi masih belum sekuat bahasa yang dikenali oleh Mesin Turing.</p>
+
+ <h3 class="lesson-subheading">B. Context-Free Grammar</h3>
+ <p class="lesson-text"><strong>Context-Free Grammar (CFG)</strong> adalah grammar dengan aturan produksi yang berbentuk:</p>
+ <p class="lesson-text">$A \rightarrow \beta$</p>
+ <p class="lesson-text">Di mana $A$ adalah <strong>satu non-terminal</strong> (sisi kiri harus berupa satu non-terminal — tidak boleh lebih), dan $\beta$ bisa berupa <strong>string apa pun</strong> dari terminal dan non-terminal (termasuk string kosong $\varepsilon$).</p>
+ <p class="lesson-text">Kunci dari CFG adalah: sisi kiri selalu berupa <strong>satu non-terminal</strong>. Inilah yang membuatnya disebut "context-free" — karena aturan berlaku <em>tanpa melihat konteks</em> di sekitar non-terminal yang sedang diganti. Berbeda dari context-sensitive grammar — yang aturannya bisa bergantung pada konteks di sekitar non-terminal.</p>
+ <p class="lesson-text">Contoh CFG untuk bahasa $\{a^n b^n \mid n \geq 0\}$:</p>
+ <ul>
+  <li>$S \rightarrow aSb \mid \varepsilon$</li>
+ </ul>
+ <p class="lesson-text">Cara membaca: "sebuah S bisa diganti dengan a diikuti S diikuti b, atau string kosong". Dengan aturan ini, kita bisa membangkitkan ε, ab, aabb, aaabbb, dan seterusnya — sesuai dengan bahasa yang diinginkan.</p>
+
+ <h3 class="lesson-subheading">C. Contoh Bahasa Konteks Bebas</h3>
+ <ul>
+  <li><strong>$\{a^n b^n \mid n \geq 0\}$</strong> — string dengan jumlah 'a' sama dengan jumlah 'b'</li>
+  <li><strong>Palindrom</strong> — string yang sama jika dibaca dari kiri atau kanan — seperti "aba", "abba", "abcba"</li>
+  <li><strong>Ekspresi aritmetika</strong> — seperti "3 + 4 * (5 - 2)" — dengan tanda kurung bersarang</li>
+  <li><strong>Sebagian besar sintaks bahasa pemrograman</strong> — seperti blok <code>if (...) { ... }</code> — dengan struktur bersarang</li>
+  <li><strong>Bahasa HTML / XML</strong> (dalam pengertian struktur bersarang tag) — tag-tag yang saling membungkus</li>
+ </ul>
+ <p class="lesson-text">Karakteristik bahasa konteks bebas: memerlukan <strong>stack</strong> — yaitu memori LIFO — untuk "mengingat" informasi bersarang. Ini membuat bahasa konteks bebas sangat penting dalam compiler — karena <em>parser</em> menggunakan pushdown automaton untuk memahami struktur sintaks bahasa pemrograman.</p>
+
+ <h3 class="lesson-subheading">D. Bahasa yang Bukan Konteks Bebas</h3>
+ <p class="lesson-text">Bahasa seperti <strong>$\{a^n b^n c^n \mid n \geq 0\}$</strong> — string dengan jumlah 'a', 'b', dan 'c' yang sama — <strong>bukan</strong> bahasa konteks bebas. Mengapa? Karena PDA hanya memiliki <em>satu stack</em> — dan satu stack tidak cukup untuk "menghitung" tiga hal berbeda secara bersamaan. Bahasa ini memerlukan memori yang lebih kuat — seperti yang disediakan oleh Mesin Turing.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Tipe 1 — Bahasa Konteks Sensitif</h2>
+
+ <h3 class="lesson-subheading">A. Definisi dan Model Komputasi</h3>
+ <p class="lesson-text"><strong>Bahasa konteks sensitif</strong> (tipe 1) adalah kelas bahasa yang dikenali oleh <strong>Linear Bounded Automaton (LBA)</strong> — yaitu Mesin Turing yang pitanya dibatasi hanya sepanjang string input — dan dibangkitkan oleh <strong>Context-Sensitive Grammar</strong>. Kelas ini lebih luas daripada bahasa konteks bebas — tetapi lebih sempit daripada bahasa recursively enumerable (tipe 0).</p>
+
+ <h3 class="lesson-subheading">B. Context-Sensitive Grammar</h3>
+ <p class="lesson-text"><strong>Context-Sensitive Grammar</strong> adalah grammar dengan aturan produksi yang berbentuk:</p>
+ <p class="lesson-text">$\alpha A \beta \rightarrow \alpha \gamma \beta$</p>
+ <p class="lesson-text">Di mana $A$ adalah non-terminal, $\alpha$ dan $\beta$ adalah string dari terminal dan non-terminal (konteks di kiri dan kanan $A$), dan $\gamma$ adalah string dari terminal dan non-terminal yang tidak kosong. Kunci dari context-sensitive grammar: aturan hanya berlaku <strong>jika $A$ berada dalam konteks $\alpha$ dan $\beta$</strong> — yaitu "di antara $\alpha$ dan $\beta$". Inilah yang membuatnya disebut "context-sensitive" — berbeda dari context-free yang tidak peduli konteks.</p>
+ <p class="lesson-text">Batasan lain yang penting: dalam context-sensitive grammar, sisi kanan aturan <strong>tidak boleh lebih pendek</strong> dari sisi kiri — yaitu $|\alpha \gamma \beta| \geq |\alpha A \beta|$, atau dengan kata lain $|\gamma| \geq |A|$ (karena $A$ adalah satu simbol, ini berarti $|\gamma| \geq 1$ — dan $|\alpha \gamma \beta| = |\alpha| + |\gamma| + |\beta| \geq |\alpha| + 1 + |\beta| = |\alpha A \beta|$). Ini berarti: <strong>aturan produksi tidak boleh memperpendek string</strong> — kecuali untuk aturan khusus $S \rightarrow \varepsilon$ (dengan syarat $S$ adalah start symbol dan tidak muncul di sisi kanan aturan lain).</p>
+
+ <h3 class="lesson-subheading">C. Contoh Bahasa Konteks Sensitif</h3>
+ <p class="lesson-text">Contoh klasik bahasa konteks sensitif: <strong>$\{a^n b^n c^n \mid n \geq 1\}$</strong> — string dengan jumlah 'a', 'b', dan 'c' yang sama. Bahasa ini <strong>bukan</strong> bahasa konteks bebas (karena memerlukan lebih dari satu stack) — tetapi <strong>adalah</strong> bahasa konteks sensitif — karena bisa dikenali oleh Linear Bounded Automaton.</p>
+ <p class="lesson-text">Contoh lain: <strong>$\{ww \mid w \in \{a, b\}^*\}$</strong> — yaitu string yang merupakan duplikat dari dirinya sendiri — seperti "aa", "abab", "abbaabba". Bahasa ini juga bukan konteks bebas — tetapi konteks sensitif.</p>
+
+ <h3 class="lesson-subheading">D. Linear Bounded Automaton</h3>
+ <p class="lesson-text"><strong>Linear Bounded Automaton (LBA)</strong> adalah Mesin Turing dengan <strong>batasan</strong>: pita kerjanya hanya boleh sepanjang string input — tidak boleh memanjang melebihi panjang input. Ini berarti: LBA memiliki memori yang <strong>sebanding dengan panjang input</strong> — bukan tak terbatas seperti Mesin Turing.</p>
+ <p class="lesson-text">Meskipun LBA lebih terbatas daripada Mesin Turing, ia tetap <strong>lebih kuat</strong> dari pushdown automaton — karena pita LBA bisa diakses di posisi mana pun (seperti Mesin Turing), sedangkan stack PDA hanya bisa diakses dari atas. Inilah yang memungkinkan LBA mengenali bahasa seperti $\{a^n b^n c^n\}$ — yang memerlukan "penghitungan" tiga hal secara bersamaan — tetapi masih bisa dilakukan dengan memori yang sebanding dengan panjang input.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VI. Tipe 0 — Bahasa Recursively Enumerable</h2>
+
+ <h3 class="lesson-subheading">A. Definisi dan Model Komputasi</h3>
+ <p class="lesson-text"><strong>Bahasa recursively enumerable</strong> (tipe 0) adalah kelas bahasa yang paling luas dalam Hierarki Chomsky — yaitu kelas bahasa yang dikenali oleh <strong>Mesin Turing</strong> — dan dibangkitkan oleh <strong>Unrestricted Grammar</strong>.</p>
+ <p class="lesson-text">Perlu dicatat: "recursively enumerable" — kadang disebut juga "recursively enumerable languages" atau "type 0 languages" — adalah kelas bahasa yang <strong>paling luas</strong> dalam pengertian model komputasi yang "wajar". Bahasa di luar kelas ini — yaitu bahasa yang bahkan tidak bisa dikenali oleh Mesin Turing — berada di luar jangkauan komputasi sama sekali.</p>
+
+ <h3 class="lesson-subheading">B. Unrestricted Grammar</h3>
+ <p class="lesson-text"><strong>Unrestricted Grammar</strong> adalah grammar dengan aturan produksi yang <strong>tidak memiliki batasan khusus</strong> — yaitu sisi kiri dan sisi kanan bisa berupa string apa pun dari terminal dan non-terminal — asalkan sisi kiri tidak kosong ($\alpha \neq \varepsilon$).</p>
+ <p class="lesson-text">Bentuk umum aturan produksi dalam unrestricted grammar:</p>
+ <p class="lesson-text">$\alpha \rightarrow \beta$</p>
+ <p class="lesson-text">Di mana $\alpha$ dan $\beta$ bisa berupa string apa pun (dari terminal dan non-terminal), dengan syarat $\alpha \neq \varepsilon$. Inilah yang membuatnya disebut "unrestricted" — tidak ada batasan seperti pada context-sensitive (yang mengharuskan $|\alpha| \leq |\beta|$) atau context-free (yang mengharuskan sisi kiri berupa satu non-terminal).</p>
+ <p class="lesson-text">Perhatikan: aturan seperti $AB \rightarrow BA$ (menukar dua non-terminal) — atau $AB \rightarrow \varepsilon$ (menghapus dua non-terminal sekaligus) — <strong>tidak diperbolehkan</strong> dalam context-sensitive grammar (karena $|\alpha| > |\beta|$) — tetapi <strong>diperbolehkan</strong> dalam unrestricted grammar. Inilah yang membuat unrestricted grammar — dan Mesin Turing — jauh lebih kuat daripada model-model sebelumnya.</p>
+
+ <h3 class="lesson-subheading">C. Contoh Bahasa Recursively Enumerable</h3>
+ <p class="lesson-text">Semua bahasa yang dikenali oleh Mesin Turing termasuk dalam kelas ini — termasuk bahasa-bahasa yang kompleks seperti:</p>
+ <ul>
+  <li><strong>Bahasa yang dikenali oleh Mesin Turing mana pun</strong> — secara definisi.</li>
+  <li><strong>Halting Problem</strong> — himpunan pasangan $\langle M, w \rangle$ di mana Mesin Turing $M$ berhenti pada input $w$ — adalah bahasa recursively enumerable. Bahasa ini <em>recognizable</em> oleh Mesin Turing — tetapi <em>tidak decidable</em>.</li>
+  <li><strong>Bahasa yang memerlukan memori tak terbatas</strong> — seperti bahasa yang melibatkan simulasi Mesin Turing lain.</li>
+ </ul>
+ <p class="lesson-text">Perhatikan bahwa kelas bahasa recursively enumerable mencakup bahasa-bahasa yang <strong>recognizable</strong> tetapi tidak <strong>decidable</strong> — seperti Halting Problem. Bahasa-bahasa yang decidable juga termasuk dalam kelas ini — karena Mesin Turing yang selalu berhenti juga merupakan Mesin Turing yang mengenali bahasa tersebut.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VII. Hubungan Antar Tipe</h2>
+
+ <h3 class="lesson-subheading">A. Inklusi Ketat</h3>
+ <p class="lesson-text">Hierarki Chomsky adalah <strong>hierarki inklusi yang ketat</strong> — artinya:</p>
+ <ul>
+  <li>Setiap bahasa reguler (tipe 3) juga bahasa konteks bebas (tipe 2)</li>
+  <li>Setiap bahasa konteks bebas (tipe 2) juga bahasa konteks sensitif (tipe 1)</li>
+  <li>Setiap bahasa konteks sensitif (tipe 1) juga bahasa recursively enumerable (tipe 0)</li>
+ </ul>
+ <p class="lesson-text">Tetapi <strong>tidak sebaliknya</strong> — yaitu: ada bahasa konteks bebas yang bukan bahasa reguler, ada bahasa konteks sensitif yang bukan bahasa konteks bebas, dan seterusnya. Inilah yang membuat hierarki ini disebut "ketat" — setiap tipe adalah <em>subset</em> yang tepat dari tipe di atasnya.</p>
+
+ <h3 class="lesson-subheading">B. Diagram Hierarki</h3>
+ <p class="lesson-text">Hierarki ini bisa digambarkan sebagai berikut:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Tipe</th>
+     <th>Kelas Bahasa</th>
+     <th>Model Komputasi</th>
+     <th>Contoh Bahasa</th>
+     <th>Hubungan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Tipe 3</strong></td>
+     <td>Reguler</td>
+     <td>Finite Automaton</td>
+     <td>String biner berakhir dengan 1</td>
+     <td>Subset dari tipe 2</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 2</strong></td>
+     <td>Konteks Bebas</td>
+     <td>Pushdown Automaton</td>
+     <td>$\{a^n b^n\}$</td>
+     <td>Subset dari tipe 1</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 1</strong></td>
+     <td>Konteks Sensitif</td>
+     <td>Linear Bounded Automaton</td>
+     <td>$\{a^n b^n c^n\}$</td>
+     <td>Subset dari tipe 0</td>
+    </tr>
+    <tr>
+     <td><strong>Tipe 0</strong></td>
+     <td>Recursively Enumerable</td>
+     <td>Mesin Turing</td>
+     <td>Halting Problem</td>
+     <td>Kelas paling luas</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan bahwa setiap tipe yang lebih rendah (angka lebih besar) adalah <strong>subset</strong> dari tipe yang lebih tinggi (angka lebih kecil). Bahasa reguler adalah bagian dari bahasa konteks bebas — yang merupakan bagian dari bahasa konteks sensitif — yang merupakan bagian dari bahasa recursively enumerable.</p>
+
+ <h3 class="lesson-subheading">C. Bahasa yang Memisahkan Tipe</h3>
+ <p class="lesson-text">Untuk membuktikan bahwa inklusi ini <strong>ketat</strong> — yaitu bahwa setiap tipe benar-benar lebih luas dari tipe di atasnya — kita perlu contoh bahasa yang menjadi "pemisah" antar tipe:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Pemisah</th>
+     <th>Bahasa</th>
+     <th>Bukan Tipe</th>
+     <th>Tetapi Tipe</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Tipe 3 vs 2</td>
+     <td>$\{a^n b^n \mid n \geq 0\}$</td>
+     <td>Bukan reguler</td>
+     <td>Konteks bebas</td>
+    </tr>
+    <tr>
+     <td>Tipe 2 vs 1</td>
+     <td>$\{a^n b^n c^n \mid n \geq 0\}$</td>
+     <td>Bukan konteks bebas</td>
+     <td>Konteks sensitif</td>
+    </tr>
+    <tr>
+     <td>Tipe 1 vs 0</td>
+     <td>Bahasa yang memerlukan komputasi non-LBA — seperti simulasi Mesin Turing penuh</td>
+     <td>Bukan konteks sensitif</td>
+     <td>Recursively enumerable</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perhatikan pola: setiap contoh pemisah melibatkan "penambahan satu dimensi" — dari satu jenis penghitungan ($a^n$), ke dua jenis ($a^n b^n$), ke tiga jenis ($a^n b^n c^n$), dan seterusnya. Setiap tipe dalam hierarki Chomsky melambangkan "tingkat kekuatan" yang berbeda — dari state terbatas (finite automaton) → stack tunggal (pushdown automaton) → memori terbatas (linear bounded automaton) → memori tak terbatas (Mesin Turing).</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">VIII. Penerapan Hierarki Chomsky</h2>
+
+ <h3 class="lesson-subheading">A. Compiler dan Bahasa Pemrograman</h3>
+ <p class="lesson-text">Hierarki Chomsky memiliki penerapan praktis yang luas dalam <strong>compiler</strong> dan <strong>bahasa pemrograman</strong>:</p>
+ <ul>
+  <li><strong>Lexical analysis</strong> — menggunakan finite automaton (tipe 3) untuk menguraikan token dalam kode sumber — seperti identifier, angka, operator, dan keyword.</li>
+  <li><strong>Parsing</strong> — menggunakan pushdown automaton (tipe 2) untuk memahami struktur sintaksis kode — seperti blok, pernyataan, dan ekspresi. Sebagian besar sintaks bahasa pemrograman adalah bahasa konteks bebas — dan dapat di-parse dengan algoritma seperti LL, LR, dan LALR.</li>
+  <li><strong>Context-sensitive checks</strong> — beberapa pengecekan dalam compiler — seperti pengecekan tipe, pengecekan deklarasi variabel, dan pengecekan scope — memerlukan kekuatan di luar context-free grammar. Pengecekan ini biasanya dilakukan dalam tahap <em>semantic analysis</em> — yang menggunakan teknik-teknik yang lebih kompleks — meskipun konsep formalnya masih terkait dengan tipe 1.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. Regular Expression</h3>
+ <p class="lesson-text"><strong>Regular expression</strong> — notasi untuk mendefinisikan pola string — adalah cara lain untuk menggambarkan bahasa reguler (tipe 3). Regular expression dan finite automaton saling ekuivalen — setiap regular expression bisa dikonversi menjadi finite automaton, dan sebaliknya. Regular expression banyak digunakan dalam <em>pemrosesan teks</em>, <em>validasi input</em>, dan <em>search and replace</em>.</p>
+
+ <h3 class="lesson-subheading">C. Analisis Bahasa Alami</h3>
+ <p class="lesson-text">Chomsky mengembangkan hierarki ini dalam konteks studi tentang <strong>bahasa alami</strong> — dan hierarki ini masih menjadi alat penting dalam <strong>linguistik komputasional</strong>. Beberapa aspek bahasa alami — seperti struktur frasa dan struktur klausa — bisa dimodelkan dengan context-free grammar (tipe 2). Aspek lain — seperti kesesuaian subjek-predikat dan ketergantungan jarak jauh — memerlukan model yang lebih kuat (tipe 1 atau tipe 0).</p>
+
+ <h3 class="lesson-subheading">D. Verifikasi Formal</h3>
+ <p class="lesson-text">Hierarki Chomsky juga digunakan dalam <strong>verifikasi formal</strong> — yaitu memeriksa apakah suatu sistem memenuhi spesifikasi tertentu. Sistem yang memiliki struktur bersarang — seperti protokol komunikasi — sering dimodelkan dengan pushdown automaton (tipe 2) — sedangkan sistem yang lebih kompleks — dengan Mesin Turing (tipe 0).</p>
+
+ <h3 class="lesson-subheading">E. Basis Data dan Query Language</h3>
+ <p class="lesson-text">Bahasa query basis data — seperti SQL — memiliki struktur yang sebagian besar bersifat context-free. Pemahaman tentang hierarki Chomsky membantu dalam merancang parser untuk bahasa-bahasa query — dan dalam memahami batas-batas kekuatan bahasa query tersebut.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira urutan tipe mengikuti urutan kekuatan.</strong> Tipe 0 adalah yang paling <strong>luas</strong> (paling bebas aturannya) — dan tipe 3 adalah yang paling <strong>sempit</strong>. Urutannya adalah tipe 0 (recursively enumerable) → tipe 1 (context-sensitive) → tipe 2 (context-free) → tipe 3 (regular) — dari yang paling luas ke paling sempit.</li>
+  <li><strong>Mengira "regular" adalah yang paling kuat.</strong> Justru sebaliknya — bahasa reguler adalah yang paling <strong>sempit</strong> dalam Hierarki Chomsky. Bahasa reguler dikenali oleh finite automaton — model komputasi paling sederhana. Bahasa yang lebih kompleks — seperti bahasa konteks bebas dan seterusnya — memerlukan model yang lebih kuat.</li>
+  <li><strong>Mengira hierarki ini tentang "bahasa pemrograman".</strong> Hierarki Chomsky adalah tentang <strong>bahasa formal</strong> — yaitu himpunan string yang dibentuk oleh aturan formal. Bahasa pemrograman adalah salah satu penerapan — tetapi hierarki ini lebih umum — mencakup bahasa alami, bahasa query, dan bahasa formal lainnya.</li>
+  <li><strong>Mengira semua bahasa pemrograman adalah bahasa konteks bebas.</strong> Sebagian besar <em>sintaks</em> bahasa pemrograman adalah bahasa konteks bebas — tetapi ada pengecualian — seperti aturan yang memerlukan pengecekan tipe atau deklarasi variabel — yang memerlukan kekuatan lebih dari context-free. Selain itu, banyak bahasa pemrograman memiliki fitur yang membuat sintaksnya lebih kompleks dari context-free.</li>
+  <li><strong>Mengira setiap tipe memiliki model komputasi yang benar-benar berbeda.</strong> Meskipun setiap tipe terkait dengan model komputasi tertentu — model-model ini saling berkaitan. Finite automaton adalah "submodel" dari pushdown automaton (yang bisa diabaikan stack-nya) — dan pushdown automaton adalah "submodel" dari Mesin Turing (yang hanya menggunakan pitanya sebagai stack).</li>
+  <li><strong>Mengira "recognizable" sama dengan "decidable".</strong> Bahasa <em>decidable</em> adalah <em>subset</em> dari bahasa <em>recognizable</em> — tetapi tidak sebaliknya. Bahasa recursively enumerable (tipe 0) mencakup bahasa-bahasa yang <em>recognizable</em> tetapi tidak <em>decidable</em> — seperti Halting Problem.</li>
+  <li><strong>Mengira tipe 1 (context-sensitive) sama dengan tipe 2 (context-free) — hanya berbeda nama.</strong> Keduanya adalah kelas bahasa yang berbeda — dengan <strong>aturan produksi yang berbeda</strong> dan <strong>model komputasi yang berbeda</strong>. Bahasa konteks sensitif lebih luas daripada bahasa konteks bebas — dan memerlukan model komputasi yang lebih kuat (Linear Bounded Automaton).</li>
+  <li><strong>Mengira hierarki Chomsky adalah klasifikasi tentang "kompleksitas waktu".</strong> Hierarki Chomsky adalah tentang <strong>kelas bahasa</strong> — berdasarkan kekuatan aturan produksi dan model komputasi. Ini berbeda dari <strong>kelas kompleksitas</strong> — seperti P, NP, PSPACE — yang berkaitan dengan <em>waktu dan memori</em>. Meskipun keduanya sering dibahas bersama dalam Teori Komputasi — keduanya adalah konsep yang berbeda.</li>
+  <li><strong>Mengira semua bahasa dalam tipe 0 bisa dikenali secara efektif.</strong> Bahasa recursively enumerable (tipe 0) adalah bahasa yang <strong>dikenali</strong> oleh Mesin Turing — tetapi "dikenali" tidak berarti "diputuskan". Ada bahasa tipe 0 yang <em>recognizable</em> tetapi <em>tidak decidable</em> — yaitu bahasa-bahasa yang bisa "dikenali secara semi" (jika string adalah anggota, Mesin Turing bisa mengonfirmasi) — tetapi tidak bisa "diputuskan sepenuhnya" (jika string bukan anggota, Mesin Turing bisa berjalan selamanya).</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Hierarki Chomsky</strong> adalah klasifikasi bahasa formal ke dalam empat tipe — berdasarkan kekuatan aturan produksi dan model komputasi yang sesuai — yang diperkenalkan oleh Noam Chomsky pada 1956.</li>
+  <li><strong>Tipe 3 — Bahasa Reguler</strong> — dikenali oleh Finite Automaton; dibangkitkan oleh Regular Grammar (aturan produksi $A \rightarrow aB$ atau $A \rightarrow a$). Contoh: string biner yang berakhir dengan 1.</li>
+  <li><strong>Tipe 2 — Bahasa Konteks Bebas</strong> — dikenali oleh Pushdown Automaton; dibangkitkan oleh Context-Free Grammar (aturan produksi $A \rightarrow \beta$, di mana $A$ adalah satu non-terminal). Contoh: $\{a^n b^n \mid n \geq 0\}$, palindrom, sebagian besar sintaks bahasa pemrograman.</li>
+  <li><strong>Tipe 1 — Bahasa Konteks Sensitif</strong> — dikenali oleh Linear Bounded Automaton; dibangkitkan oleh Context-Sensitive Grammar (aturan produksi $\alpha A \beta \rightarrow \alpha \gamma \beta$, dengan $|\gamma| \geq 1$). Contoh: $\{a^n b^n c^n \mid n \geq 1\}$, $\{ww \mid w \in \{a,b\}^*\}$.</li>
+  <li><strong>Tipe 0 — Bahasa Recursively Enumerable</strong> — dikenali oleh Mesin Turing; dibangkitkan oleh Unrestricted Grammar (aturan produksi $\alpha \rightarrow \beta$, dengan syarat $\alpha \neq \varepsilon$). Contoh: Halting Problem, semua bahasa yang dikenali oleh Mesin Turing.</li>
+  <li><strong>Inklusi ketat</strong>: setiap tipe adalah <em>subset</em> yang tepat dari tipe di atasnya — bahasa reguler ⊂ bahasa konteks bebas ⊂ bahasa konteks sensitif ⊂ bahasa recursively enumerable.</li>
+  <li><strong>Urutan dari luas ke sempit</strong>: tipe 0 (paling luas) → tipe 1 → tipe 2 → tipe 3 (paling sempit). Urutan ini mengikuti kebebasan aturan produksi — bukan kekuatan model komputasi secara langsung (meskipun keduanya berkorelasi).</li>
+  <li><strong>Contoh pemisah antar tipe</strong>: $\{a^n b^n\}$ memisahkan tipe 3 dan tipe 2; $\{a^n b^n c^n\}$ memisahkan tipe 2 dan tipe 1; bahasa yang memerlukan simulasi Mesin Turing penuh memisahkan tipe 1 dan tipe 0.</li>
+  <li><strong>Penerapan</strong>: compiler (lexical analysis dengan finite automaton, parsing dengan pushdown automaton), regular expression, analisis bahasa alami, verifikasi formal, dan basis data.</li>
+  <li>Hierarki Chomsky menyatukan Finite Automaton, Pushdown Automaton, Linear Bounded Automaton, dan Mesin Turing dalam satu kerangka — dan menjadi fondasi bagi pemahaman tentang <em>apa yang bisa dikenali oleh model komputasi yang berbeda</em>.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

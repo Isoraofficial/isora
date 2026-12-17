@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Pushdown Automata</title>
+ <meta name="description" content="Panduan lengkap Pushdown Automata: pengertian, komponen (7-tuple dengan stack), cara kerja stack LIFO, contoh a^n b^n, bahasa konteks bebas dan Context-Free Grammar, ekivalensi PDA dan CFG, perbedaan DPDA vs NPDA, penerapan pada parser dan struktur bersarang, serta kesalahan umum.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <link rel="stylesheet" href="/assets/lesson.css">
+ <script src="/apex/core/head.js"></script>
+ <script src="/apex/init/latex.js"></script>
+ <script src="/apex/init/highlight.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Pushdown Automata</h1>
+
+<section class="lesson-section">
+ <p class="lesson-text">Ingat kembali contoh bahasa <strong>{aⁿbⁿ | n ≥ 0}</strong> — string yang terdiri dari n kali 'a' diikuti oleh n kali 'b', di mana n sama. Misalnya: ε, ab, aabb, aaabbb, dan seterusnya. Bahasa ini <em>tidak</em> bisa dikenali oleh finite automaton — karena finite automaton tidak memiliki cara untuk "mengingat" berapa banyak 'a' yang sudah dibaca. Jumlah state-nya terbatas — sedangkan n bisa berapa saja.</p>
+ <p class="lesson-text">Tetapi bagaimana jika kita bisa memberi finite automaton sebuah "memori tambahan" — misalnya setumpuk kertas yang bisa ditambah dan dikurangi dari atas — untuk "mengingat" hal-hal tertentu? Dengan memori tambahan itu, automaton bisa "mencatat" setiap kali membaca 'a' — lalu "menghapus" catatan itu setiap kali membaca 'b' — sehingga pada akhirnya ia bisa memeriksa apakah jumlah 'a' sama dengan jumlah 'b'. Tambahan memori inilah — berupa <strong>stack</strong> — yang melahirkan <strong>pushdown automaton</strong>.</p>
+ <p class="lesson-text">Pushdown automaton adalah <strong>model komputasi yang lebih kuat daripada finite automaton</strong> — tetapi masih belum sekuat Mesin Turing. Ia menjadi jembatan antara finite automaton (yang sangat terbatas) dan Mesin Turing (yang universal) — dan menjadi fondasi bagi banyak konsep penting dalam ilmu komputer: <em>parser</em> dalam compiler, analisis bahasa pemrograman, pemrosesan struktur bersarang (seperti HTML dan JSON), hingga teori bahasa formal.</p>
+ <p class="lesson-text">Halaman ini membahas pushdown automata secara lengkap: pengertian dan komponen-komponennya, cara kerja stack, contoh-contoh konkret, bahasa konteks bebas dan Context-Free Grammar, ekivalensi PDA dan CFG, perbedaan DPDA dan NPDA, penerapan praktis, serta kesalahan-kesalahan umum. Setelah memahami bagian ini, Anda akan melihat bagaimana menambahkan <em>satu</em> jenis memori saja — stack — sudah melampaui batas finite automaton.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">I. Pengertian dan Komponen</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Dasar</h3>
+ <p class="lesson-text"><strong>Pushdown Automaton (PDA)</strong> adalah <strong>finite automaton yang dilengkapi dengan stack</strong> — yaitu struktur data <em>Last In First Out</em> (LIFO) — di mana elemen yang terakhir dimasukkan adalah yang pertama dikeluarkan. Stack ini berfungsi sebagai memori tambahan — memungkinkan automaton "mengingat" informasi yang tidak terbatas jumlahnya (setidaknya secara teori), dengan cara yang lebih terstruktur daripada sekadar state.</p>
+ <p class="lesson-text">Kata "pushdown" berasal dari operasi <strong>push</strong> — yaitu menambahkan elemen ke bagian atas stack — seperti menumpuk piring di rak. Pasangannya adalah <strong>pop</strong> — yaitu mengambil elemen dari bagian atas stack — seperti mengambil piring paling atas. Karena operasi push dan pop ini — dan karena elemen yang diambil selalu dari atas — stack memiliki sifat LIFO (<em>Last In First Out</em>): elemen terakhir yang masuk adalah yang pertama keluar.</p>
+ <p class="lesson-text">Analogi sederhana: bayangkan sebuah tumpukan piring di dapur. Anda hanya bisa menambah piring di bagian atas (push) — dan mengambil piring dari bagian atas (pop). Anda tidak bisa mengambil piring di tengah atau di bawah tanpa mengangkat piring-piring di atasnya. Keterbatasan ini — hanya bisa mengakses bagian atas — justru membuat stack sangat berguna untuk memodelkan struktur bersarang (seperti tanda kurung, blok kode, atau nested tag).</p>
+
+ <h3 class="lesson-subheading">B. Mengapa Perlu Stack</h3>
+ <p class="lesson-text">Mengapa stack dibutuhkan? Jawabannya berkaitan dengan <strong>keterbatasan finite automaton</strong> yang sudah dibahas di artikel Finite Automata. Finite automaton hanya bisa "mengingat" apa yang direpresentasikan oleh state-nya — dan jumlah state-nya terbatas. Ia tidak bisa mengingat "berapa banyak" atau "seberapa dalam" — hanya bisa mengingat "apakah dalam kondisi X atau bukan".</p>
+ <p class="lesson-text">Stack memberi kemampuan yang sama sekali baru: <strong>menyimpan informasi dalam jumlah tak terbatas secara bertingkat</strong>. Setiap elemen yang di-push ke stack bisa dibaca dan di-pop kembali — sehingga automaton bisa "mengingat" urutan simbol yang sudah dibaca, dalam jumlah berapa pun. Inilah yang memungkinkan pengenalan bahasa seperti {aⁿbⁿ | n ≥ 0} — dan bahasa-bahasa lain yang memerlukan "penghitungan" atau "pencocokan" yang tidak terbatas.</p>
+ <p class="lesson-text">Namun perlu dicatat: stack memiliki <strong>keterbatasan struktural</strong> — ia hanya bisa diakses dari atas (LIFO). Automaton tidak bisa "mengintip" elemen di tengah atau di bawah stack tanpa meng-pop elemen-elemen di atasnya. Keterbatasan ini membedakan PDA dari Mesin Turing — yang memiliki <em>tape</em> dengan akses penuh (bisa membaca dan menulis di posisi mana pun).</p>
+
+ <h3 class="lesson-subheading">C. Komponen-Komponen Pushdown Automaton</h3>
+ <p class="lesson-text">Secara formal, pushdown automaton didefinisikan sebagai <strong>7-tuple</strong> — yaitu tujuh komponen:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Komponen</th>
+     <th>Notasi</th>
+     <th>Makna</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td><strong>Himpunan state</strong></td>
+     <td>Q</td>
+     <td>Himpunan semua keadaan yang dimiliki automaton — berhingga.</td>
+    </tr>
+    <tr>
+     <td><strong>Alfabet input</strong></td>
+     <td>Σ</td>
+     <td>Himpunan simbol masukan yang bisa dibaca — misalnya {a, b}.</td>
+    </tr>
+    <tr>
+     <td><strong>Alfabet stack</strong></td>
+     <td>Γ</td>
+     <td>Himpunan simbol yang bisa disimpan di stack — biasanya mencakup simbol-simbol tambahan selain alfabet input.</td>
+    </tr>
+    <tr>
+     <td><strong>Fungsi transisi</strong></td>
+     <td>δ</td>
+     <td>Aturan yang menentukan state berikutnya dan operasi stack berdasarkan state saat ini, simbol masukan, dan simbol teratas di stack.</td>
+    </tr>
+    <tr>
+     <td><strong>Start state</strong></td>
+     <td>q₀</td>
+     <td>State awal — tempat automaton memulai proses pembacaan masukan.</td>
+    </tr>
+    <tr>
+     <td><strong>Simbol awal stack</strong></td>
+     <td>Z₀</td>
+     <td>Simbol yang pertama kali ada di stack — penanda bahwa stack "kosong" atau "belum berisi apa-apa". Selalu ada satu simbol ini di dasar stack.</td>
+    </tr>
+    <tr>
+     <td><strong>Himpunan accept state</strong></td>
+     <td>F</td>
+     <td>Himpunan state yang dianggap "menerima". String diterima jika automaton berakhir di salah satu state ini.</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Dibandingkan finite automaton — yang memiliki 5-tuple — PDA memiliki <strong>dua komponen tambahan</strong>: <strong>alfabet stack (Γ)</strong> — yaitu simbol-simbol yang bisa disimpan di stack — dan <strong>simbol awal stack (Z₀)</strong> — yaitu penanda dasar stack. Selain itu, fungsi transisi (δ) menjadi lebih kompleks — karena sekarang harus mempertimbangkan simbol teratas di stack juga.</p>
+
+ <h3 class="lesson-subheading">D. Bentuk Fungsi Transisi</h3>
+ <p class="lesson-text">Fungsi transisi PDA memiliki bentuk:</p>
+ <p class="lesson-text">δ(state, simbol_input, simbol_stack_teratas) → (state_baru, simbol_pengganti_stack)</p>
+ <p class="lesson-text">Perhatikan bahwa transisi bergantung pada <strong>tiga hal</strong>:</p>
+ <ul>
+  <li><strong>State saat ini</strong> — seperti pada finite automaton.</li>
+  <li><strong>Simbol input yang dibaca</strong> — seperti pada finite automaton. (Bisa juga ε — yaitu tanpa membaca simbol input — untuk transisi "otomatis".)</li>
+  <li><strong>Simbol teratas di stack</strong> — inilah yang baru. Transisi bisa terjadi hanya jika simbol teratas di stack sesuai dengan yang diharapkan.</li>
+ </ul>
+ <p class="lesson-text">Dan transisi menghasilkan <strong>dua hal</strong>:</p>
+ <ul>
+  <li><strong>State baru</strong> — state berikutnya.</li>
+  <li><strong>Simbol pengganti di stack</strong> — yaitu operasi stack yang dilakukan: bisa mengganti simbol teratas dengan simbol baru (push), menghapus simbol teratas (pop), atau mengganti dengan beberapa simbol sekaligus (kombinasi push dan pop).</li>
+ </ul>
+ <p class="lesson-text">Perhatikan bahwa transisi bisa menggantikan satu simbol stack dengan <em>beberapa</em> simbol sekaligus — misalnya mengganti A dengan BC (B di bawah, C di atas). Ini memungkinkan PDA "mempersiapkan" beberapa simbol sekaligus untuk digunakan pada langkah-langkah berikutnya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">II. Cara Kerja Pushdown Automaton</h2>
+
+ <h3 class="lesson-subheading">A. Proses Pembacaan Masukan</h3>
+ <p class="lesson-text">Cara kerja pushdown automaton secara garis besar:</p>
+ <ol>
+  <li><strong>Mulai</strong> dari start state q₀ — dengan stack yang hanya berisi simbol awal Z₀.</li>
+  <li><strong>Baca</strong> simbol input (jika ada) — dan periksa simbol teratas di stack.</li>
+  <li><strong>Tentukan transisi</strong> — berdasarkan state saat ini, simbol input, dan simbol stack teratas — pilih transisi yang sesuai (jika ada).</li>
+  <li><strong>Lakukan transisi</strong> — pindah ke state baru — dan lakukan operasi stack (push, pop, atau ganti simbol).</li>
+  <li><strong>Ulangi</strong> langkah 2–4 untuk setiap simbol input — atau sampai automaton berhenti (jika tidak ada transisi yang sesuai).</li>
+  <li><strong>Setelah semua simbol input habis</strong> — periksa apakah automaton berada di accept state (atau memenuhi kondisi penerimaan lain, tergantung definisi yang dipakai).</li>
+ </ol>
+
+ <h3 class="lesson-subheading">B. Contoh: Bahasa {aⁿbⁿ | n ≥ 0}</h3>
+ <p class="lesson-text">Mari kita rancang PDA yang menerima bahasa <strong>{aⁿbⁿ | n ≥ 0}</strong> — yaitu string dengan n kali 'a' diikuti oleh n kali 'b', di mana n sama. Inilah bahasa yang tidak bisa dikenali oleh finite automaton — tetapi bisa dikenali oleh PDA.</p>
+ <p class="lesson-text">Komponen PDA ini:</p>
+ <ul>
+  <li><strong>Q</strong> = {q₀, q₁, q₂} — tiga state.</li>
+  <li><strong>Σ</strong> = {a, b} — alfabet input.</li>
+  <li><strong>Γ</strong> = {A, Z₀} — alfabet stack. Simbol A dipakai untuk "menghitung" setiap 'a' yang dibaca; Z₀ adalah simbol awal stack.</li>
+  <li><strong>q₀</strong> = q₀ — start state.</li>
+  <li><strong>Z₀</strong> = Z₀ — simbol awal stack.</li>
+  <li><strong>F</strong> = {q₂} — accept state.</li>
+ </ul>
+ <p class="lesson-text">Fungsi transisinya bisa dinyatakan sebagai berikut:</p>
+ <ol>
+  <li><strong>Di q₀, baca 'a', dengan A atau Z₀ di atas stack:</strong> push A — tetap di q₀. Ini berarti: setiap kali membaca 'a', kita "mencatatnya" dengan menambahkan A ke stack.</li>
+  <li><strong>Di q₀, baca 'b', dengan A di atas stack:</strong> pop A — pindah ke q₁. Ini berarti: saat pertama kali membaca 'b', kita mulai "menghapus" catatan 'a' yang sudah kita buat — dan pindah ke state q₁ (state "sudah mulai membaca b").</li>
+  <li><strong>Di q₁, baca 'b', dengan A di atas stack:</strong> pop A — tetap di q₁. Setiap kali membaca 'b' berikutnya, kita "menghapus" satu catatan 'a'. Ini adalah proses pencocokan jumlah: setiap 'b' diimbangi dengan satu 'a' yang sudah dicatat.</li>
+  <li><strong>Di q₁, baca ε (tanpa input), dengan Z₀ di atas stack:</strong> tetap di q₁ — lalu pindah ke q₂. Ini berarti: jika setelah semua 'b' terbaca, stack sudah kembali ke Z₀ (semua A sudah di-pop) — maka kita pindah ke accept state q₂.</li>
+ </ol>
+ <p class="lesson-text">Perhatikan bahwa PDA ini <strong>menghitung jumlah 'a' dengan menumpuk A di stack</strong> — dan kemudian <strong>mencocokkan jumlah 'b' dengan cara meng-pop A</strong>. Jika setelah semua input habis, stack kembali ke Z₀ — artinya jumlah 'a' sama dengan jumlah 'b' — maka string <strong>diterima</strong>. Jika tidak — misalnya masih ada A di stack, atau ada 'b' yang tidak punya pasangan A — maka string <strong>ditolak</strong>.</p>
+
+ <h3 class="lesson-subheading">C. Mengapa Finite Automaton Tidak Bisa Melakukan Ini</h3>
+ <p class="lesson-text">Perhatikan bahwa kunci dari PDA ini adalah kemampuannya untuk <strong>"menghitung" jumlah 'a' yang sudah dibaca</strong> — dan kemudian membandingkannya dengan jumlah 'b' yang dibaca. Finite automaton tidak bisa melakukan ini — karena jumlah state-nya terbatas — sedangkan n bisa berapa saja.</p>
+ <p class="lesson-text">Misalnya, jika n = 1000, finite automaton memerlukan 1000 state berbeda — untuk "mengingat" bahwa sudah ada 1000 'a' yang dibaca. Tetapi n bisa lebih besar lagi — 10000, 100000, dan seterusnya. Tidak ada jumlah state yang cukup untuk menangani semua kemungkinan n.</p>
+ <p class="lesson-text">Dengan stack, PDA tidak memerlukan state untuk setiap kemungkinan n — ia cukup menumpuk A di stack setiap kali membaca 'a' — dan meng-pop A setiap kali membaca 'b'. Jumlah A di stack <em>tidak terbatas</em> — dan itulah yang memungkinkan PDA menangani bahasa seperti {aⁿbⁿ | n ≥ 0}.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">III. Bahasa Konteks Bebas</h2>
+
+ <h3 class="lesson-subheading">A. Definisi Bahasa Konteks Bebas</h3>
+ <p class="lesson-text"><strong>Bahasa konteks bebas</strong> (<em>context-free language</em>, CFL) adalah <strong>himpunan string yang dikenali oleh pushdown automaton</strong> — apakah PDA deterministik atau nondeterministik. Dengan kata lain, sebuah bahasa disebut konteks bebas jika dan hanya jika ada pushdown automaton yang menerimanya.</p>
+ <p class="lesson-text">Bahasa konteks bebas adalah kelas bahasa <strong>tipe 2</strong> dalam <strong>Hierarki Chomsky</strong> — yaitu kelas bahasa yang lebih luas daripada bahasa reguler (tipe 3) tetapi lebih sempit daripada bahasa yang dikenali oleh Mesin Turing (tipe 0). Ini berarti: PDA bisa mengenali bahasa yang lebih kompleks daripada finite automaton — tetapi masih belum bisa mengenali semua bahasa yang bisa dikenali oleh Mesin Turing.</p>
+
+ <h3 class="lesson-subheading">B. Context-Free Grammar</h3>
+ <p class="lesson-text">Bahasa konteks bebas juga bisa didefinisikan menggunakan <strong>Context-Free Grammar (CFG)</strong> — yaitu sistem aturan untuk membangkitkan string dalam bahasa tersebut. CFG adalah <strong>4-tuple</strong>:</p>
+ <ul>
+  <li><strong>V</strong> — himpunan <em>non-terminal</em> (variabel) — simbol-simbol yang akan "diperluas" menjadi string.</li>
+  <li><strong>Σ</strong> — himpunan <strong>terminal</strong> (alfabet) — simbol-simbol yang muncul di string akhir.</li>
+  <li><strong>R</strong> — himpunan <strong>aturan produksi</strong> — aturan yang menentukan bagaimana sebuah non-terminal bisa diganti dengan string dari non-terminal dan terminal.</li>
+  <li><strong>S</strong> — <strong>start symbol</strong> — non-terminal awal — titik mulai derivasi.</li>
+ </ul>
+ <p class="lesson-text">Contoh CFG untuk bahasa {aⁿbⁿ | n ≥ 0}:</p>
+ <ul>
+  <li><strong>V</strong> = {S} — satu non-terminal.</li>
+  <li><strong>Σ</strong> = {a, b}.</li>
+  <li><strong>R</strong> = dua aturan produksi:
+   <ul>
+    <li>S → aSb</li>
+    <li>S → ε</li>
+   </ul>
+  </li>
+  <li><strong>S</strong> = S.</li>
+ </ul>
+ <p class="lesson-text">Cara membaca aturan produksi ini:</p>
+ <ul>
+  <li><strong>S → aSb</strong> — "sebuah S bisa diganti dengan a, diikuti S, diikuti b". Ini berarti: kita bisa "membungkus" S dengan sepasang 'a' dan 'b' — menambah satu 'a' di kiri dan satu 'b' di kanan.</li>
+  <li><strong>S → ε</strong> — "sebuah S bisa diganti dengan string kosong". Ini adalah "kondisi berhenti" — kita bisa berhenti memperluas S kapan saja.</li>
+ </ul>
+ <p class="lesson-text">Dengan dua aturan ini, kita bisa membangkitkan string seperti:</p>
+ <ul>
+  <li><strong>ε</strong> — terapkan S → ε langsung.</li>
+  <li><strong>ab</strong> — terapkan S → aSb, lalu S → ε (sehingga aSb menjadi ab).</li>
+  <li><strong>aabb</strong> — terapkan S → aSb, lalu S → aSb, lalu S → ε (aSb → aaSbb → aabb).</li>
+  <li><strong>aaabbb</strong> — terapkan S → aSb tiga kali, lalu S → ε.</li>
+  <li>Dan seterusnya — setiap string yang dibangkitkan memiliki jumlah 'a' sama dengan jumlah 'b'.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">C. Ekivalensi PDA dan CFG</h3>
+ <p class="lesson-text">Salah satu hasil paling penting dalam Teori Komputasi adalah: <strong>PDA dan CFG adalah ekivalen</strong> — yaitu:</p>
+ <ul>
+  <li>Setiap bahasa yang dikenali oleh PDA adalah bahasa konteks bebas — yaitu bisa dibangkitkan oleh CFG.</li>
+  <li>Setiap bahasa yang dibangkitkan oleh CFG adalah bahasa konteks bebas — yaitu bisa dikenali oleh PDA.</li>
+ </ul>
+ <p class="lesson-text">Ini berarti: meskipun PDA dan CFG tampak seperti dua hal yang berbeda — PDA sebagai <em>pengenal</em> bahasa, CFG sebagai <em>pembangkit</em> bahasa — keduanya memiliki kekuatan yang setara. Ada prosedur yang bisa mengonversi PDA menjadi CFG — dan sebaliknya. Seperti halnya DFA dan NFA memiliki kekuatan yang setara (yang dibahas di artikel Finite Automata), PDA dan CFG juga memiliki kekuatan yang setara.</p>
+ <p class="lesson-text">Ekivalensi ini penting secara praktis: CFG adalah cara yang lebih <em>deklaratif</em> untuk mendefinisikan bahasa — lebih mudah dibaca dan dipahami — sedangkan PDA adalah cara yang lebih <em>operasional</em> — lebih mudah disimulasikan. Dalam praktik, kita sering mendefinisikan bahasa dengan CFG — lalu mengonversinya menjadi PDA atau parser untuk implementasi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">IV. Deterministik vs Nondeterministik PDA</h2>
+
+ <h3 class="lesson-subheading">A. DPDA dan NPDA</h3>
+ <p class="lesson-text">Seperti finite automaton, pushdown automaton juga memiliki dua varian: <strong>deterministik</strong> (DPDA) dan <strong>nondeterministik</strong> (NPDA). Namun — berbeda dari DFA dan NFA yang memiliki kekuatan yang setara — <strong>DPDA dan NPDA memiliki kekuatan yang berbeda</strong>. Ini adalah perbedaan penting yang tidak boleh disalahpahami.</p>
+ <ul>
+  <li><strong>DPDA (Deterministic Pushdown Automaton)</strong> — untuk setiap kombinasi (state, simbol input, simbol stack teratas), ada <strong>tepat satu</strong> transisi. PDA deterministik bisa "diputuskan" dengan algoritma sederhana — setiap langkahnya pasti.</li>
+  <li><strong>NPDA (Nondeterministic Pushdown Automaton)</strong> — untuk setiap kombinasi (state, simbol input, simbol stack teratas), bisa ada <strong>nol, satu, atau lebih dari satu</strong> transisi. NPDA memiliki kebebasan "menebak" — dan menerima string jika <em>ada</em> setidaknya satu jalur yang berakhir di accept state.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">B. NPDA Lebih Kuat daripada DPDA</h3>
+ <p class="lesson-text">Berbeda dari DFA dan NFA — yang memiliki kekuatan yang setara — <strong>NPDA lebih kuat daripada DPDA</strong>. Ada bahasa-bahasa yang bisa dikenali oleh NPDA tetapi <strong>tidak</strong> bisa dikenali oleh DPDA.</p>
+ <p class="lesson-text">Contoh klasik: <strong>palindrom</strong> — yaitu string yang sama jika dibaca dari kiri ke kanan atau dari kanan ke kiri — seperti "aba", "abba", "abcba", dan sebagainya. Bahasa palindrom <strong>bukan</strong> bahasa konteks bebas deterministik — artinya tidak bisa dikenali oleh DPDA.</p>
+ <p class="lesson-text">Mengapa? Karena untuk mengenali palindrom, PDA harus "menebak" <strong>di mana titik tengah string</strong> — yaitu kapan ia harus berhenti "mencatat" simbol-simbol di stack dan mulai "mencocokkan" dengan simbol-simbol berikutnya. DPDA tidak bisa menebak — ia harus tahu persis kapan harus mulai mencocokkan. Sedangkan NPDA bisa "menebak" — dengan mencoba semua kemungkinan titik tengah secara paralel.</p>
+ <p class="lesson-text">Inilah sebabnya, dalam teori bahasa formal, <strong>DPDA dan NPDA dibedakan</strong> — tidak seperti DFA dan NFA yang digabung dalam satu kelas yang sama. Bahasa yang dikenali oleh DPDA disebut <strong>deterministic context-free language</strong> (DCFL) — yang merupakan <em>subset</em> ketat dari bahasa konteks bebas (CFL) — yaitu bahasa yang dikenali oleh NPDA.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th>Aspek</th>
+     <th>DFA / NFA</th>
+     <th>DPDA / NPDA</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kekuatan</td>
+     <td>Setara — DFA = NFA</td>
+     <td><strong>Berbeda</strong> — NPDA lebih kuat dari DPDA</td>
+    </tr>
+    <tr>
+     <td>Bahasa yang dikenali</td>
+     <td>Bahasa reguler (tipe 3)</td>
+     <td>NPDA: konteks bebas (tipe 2) — DPDA: DCFL (subset dari CFL)</td>
+    </tr>
+    <tr>
+     <td>Contoh bahasa</td>
+     <td>String berakhir dengan 1; string dengan jumlah 0 genap</td>
+     <td>NPDA: {aⁿbⁿ}, palindrom; DPDA: {aⁿbⁿ}, tetapi <em>tidak</em> palindrom</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <p class="lesson-text">Perlu dicatat: perbedaan DPDA dan NPDA ini adalah salah satu perbedaan penting dalam Teori Komputasi. Banyak bahasa yang "intuitif" — seperti palindrom — ternyata memerlukan nondeterminisme — sehingga tidak bisa dikenali oleh PDA deterministik. Ini adalah salah satu kasus langka dalam Teori Komputasi di mana nondeterminisme benar-benar <em>menambah</em> kekuatan komputasi — berbeda dari kasus DFA/NFA.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">V. Penerapan Pushdown Automata</h2>
+ <p class="lesson-text">Pushdown automaton bukan hanya konsep teoretis — ia memiliki banyak penerapan praktis — terutama dalam bidang-bidang yang melibatkan <strong>struktur bersarang</strong> atau <strong>analisis bahasa</strong>.</p>
+
+ <h3 class="lesson-subheading">A. Parser dalam Compiler</h3>
+ <p class="lesson-text">Penerapan paling penting dari PDA adalah dalam <strong>parser</strong> — yaitu komponen <em>compiler</em> yang menguraikan kode sumber menjadi struktur sintaksis (biasanya <em>parse tree</em>). Parser memeriksa apakah kode sumber sesuai dengan aturan tata bahasa pemrograman — dan bagaimana kode tersebut bisa "diturunkan" dari aturan-aturan tersebut.</p>
+ <p class="lesson-text">Banyak algoritma parsing — seperti <strong>LL parser</strong> dan <strong>LR parser</strong> — pada dasarnya adalah implementasi dari pushdown automaton. Stack di dalam parser digunakan untuk "mengingat" simbol-simbol non-terminal yang sedang diproses — misalnya, ketika parser membaca tanda kurung buka, ia mendorong simbol ke stack — dan ketika membaca tanda kurung tutup, ia mengeluarkan simbol dari stack untuk memastikan keduanya cocok.</p>
+ <p class="lesson-text">Alat-alat bantu seperti <strong>yacc</strong> atau <strong>bison</strong> — yang dipakai untuk membangkitkan parser dari definisi grammar — secara internal membangun pushdown automaton berdasarkan grammar yang diberikan. Jadi, ketika Anda menjalankan compiler, ada pushdown automaton yang bekerja di belakang layar.</p>
+
+ <h3 class="lesson-subheading">B. Struktur Bersarang (Nested Structure)</h3>
+ <p class="lesson-text">PDA sangat cocok untuk memodelkan struktur bersarang — yaitu struktur di mana elemen-elemen saling "membungkus" atau "bersarang". Contoh:</p>
+ <ul>
+  <li><strong>Tanda kurung</strong> — "(" dan ")" — dalam ekspresi matematika atau kode. Stack digunakan untuk memastikan setiap "(" memiliki pasangan ")" yang sesuai.</li>
+  <li><strong>HTML / XML</strong> — tag-tag yang bersarang — seperti <code>&lt;div&gt;&lt;p&gt;...&lt;/p&gt;&lt;/div&gt;</code>. Stack digunakan untuk memastikan setiap tag yang dibuka juga ditutup dengan benar.</li>
+  <li><strong>JSON</strong> — objek dan array yang bersarang. Stack digunakan untuk melacak level bersarang.</li>
+  <li><strong>Ekspresi aritmetika</strong> — seperti <code>3 + (4 * (5 - 2))</code> — di mana urutan operasi ditentukan oleh kurung bersarang.</li>
+ </ul>
+ <p class="lesson-text">Struktur bersarang ini adalah salah satu contoh paling jelas di mana stack diperlukan — karena "<em>apa yang terakhir dibuka harus menjadi yang pertama ditutup</em>" — yaitu tepat sifat LIFO dari stack.</p>
+
+ <h3 class="lesson-subheading">C. Analisis Ekspresi dan Evaluasi</h3>
+ <p class="lesson-text">Stack — dan oleh karena itu PDA — digunakan dalam <strong>evaluasi ekspresi</strong> — misalnya untuk mengevaluasi ekspresi aritmetika seperti <code>3 + 4 * 2</code> — dengan memperhatikan urutan operasi. Algoritma <em>shunting-yard</em> — yang dikembangkan oleh <strong>Edsger Dijkstra</strong> — menggunakan stack untuk mengubah notasi infiks (seperti <code>3 + 4</code>) menjadi notasi postfiks (seperti <code>3 4 +</code>) — yang lebih mudah dievaluasi oleh komputer.</p>
+ <p class="lesson-text">Stack juga digunakan dalam <strong>kalkulator Reverse Polish Notation (RPN)</strong> — di mana pengguna memasukkan angka dan operator — dan kalkulator "mengingat" angka-angka yang sudah dimasukkan dalam stack — lalu mengeluarkannya saat operator diterapkan.</p>
+
+ <h3 class="lesson-subheading">D. Verifikasi Protokol dan Sistem</h3>
+ <p class="lesson-text">Seperti finite automaton — yang digunakan untuk memodelkan protokol komunikasi — pushdown automaton juga digunakan dalam <strong>verifikasi sistem yang lebih kompleks</strong> — terutama sistem yang melibatkan <strong>rekursi</strong> atau <strong>struktur bersarang</strong>. Misalnya, protokol yang melibatkan "call" dan "return" (seperti RPC — Remote Procedure Call) bisa dimodelkan sebagai pushdown automaton — dengan stack melacak "siapa memanggil siapa".</p>
+ <p class="lesson-text">Dalam verifikasi formal, <em>pushdown system</em> — yaitu sistem yang memiliki stack — memiliki algoritma verifikasi khusus — yang bisa memeriksa apakah sistem memenuhi spesifikasi tertentu — misalnya "tidak akan pernah masuk state yang tidak valid" atau "selalu mengembalikan nilai dengan benar".</p>
+
+ <h3 class="lesson-subheading">E. Bidang Lain yang Menggunakan Stack</h3>
+ <p class="lesson-text">Prinsip dasar dari stack — LIFO — digunakan di banyak bidang lain dalam ilmu komputer:</p>
+ <ul>
+  <li><strong>Call stack</strong> — dalam pemrograman — untuk melacak fungsi yang sedang dipanggil — melacak <em>return address</em> dan variabel lokal.</li>
+  <li><strong>Undo/Redo</strong> — dalam aplikasi editor — untuk mengingat aksi-aksi yang sudah dilakukan — sehingga pengguna bisa "kembali" ke keadaan sebelumnya.</li>
+  <li><strong>Backtracking</strong> — dalam pencarian solusi (misalnya dalam <em>game</em> seperti catur atau teka-teki) — untuk melacak pilihan-pilihan yang sudah diambil — dan kembali jika pilihan tersebut ternyata tidak mengarah pada solusi.</li>
+  <li><strong>Depth-First Search (DFS)</strong> — dalam graf — menggunakan stack untuk melacak node yang akan dikunjungi.</li>
+ </ul>
+ <p class="lesson-text">Semua penerapan ini — meskipun bukan PDA secara langsung — berakar pada prinsip yang sama: <em>struktur LIFO</em> sangat berguna untuk memodelkan proses yang bersifat bersarang atau rekursif.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Kesalahan Umum</h2>
+ <ul>
+  <li><strong>Mengira pushdown automaton adalah finite automaton yang lebih kuat dalam semua hal.</strong> PDA memang lebih kuat daripada finite automaton — tetapi masih belum sekuat Mesin Turing. Ada bahasa yang tidak bisa dikenali oleh PDA — misalnya bahasa yang memerlukan lebih dari satu stack (seperti {aⁿbⁿcⁿ | n ≥ 0}).</li>
+  <li><strong>Mengira stack bisa diakses di posisi mana pun.</strong> Stack hanya bisa diakses dari <strong>atas</strong> — LIFO. PDA tidak bisa membaca elemen di tengah atau di bawah stack tanpa meng-pop elemen-elemen di atasnya. Inilah keterbatasan struktural dari stack.</li>
+  <li><strong>Mengira DPDA dan NPDA setara seperti DFA dan NFA.</strong> Berbeda dari DFA/NFA — yang memiliki kekuatan setara — <strong>NPDA lebih kuat daripada DPDA</strong>. Ada bahasa (seperti palindrom) yang bisa dikenali NPDA tetapi tidak bisa dikenali DPDA.</li>
+  <li><strong>Mengira bahasa konteks bebas sama dengan bahasa reguler.</strong> Bahasa konteks bebas adalah kelas bahasa yang lebih luas daripada bahasa reguler — setiap bahasa reguler adalah bahasa konteks bebas, tetapi tidak sebaliknya. Bahasa {aⁿbⁿ | n ≥ 0} adalah konteks bebas tetapi bukan reguler.</li>
+  <li><strong>Mengira PDA dan CFG adalah dua hal yang berbeda kekuatannya.</strong> PDA dan CFG memiliki kekuatan yang <strong>setara</strong> — setiap bahasa yang dikenali PDA bisa dibangkitkan CFG, dan sebaliknya. Keduanya adalah dua sisi dari kelas bahasa yang sama: bahasa konteks bebas.</li>
+  <li><strong>Mengira stack bisa menyimpan jumlah yang tidak terbatas dalam arti "benar-benar tidak terbatas".</strong> Secara teori, PDA memiliki stack yang tidak terbatas. Dalam praktik (implementasi), stack selalu terbatas — tetapi untuk keperluan teori, kita menganggapnya tidak terbatas — untuk memahami kekuatan komputasinya secara abstrak.</li>
+  <li><strong>Mengira "pushdown" berarti hanya operasi push.</strong> Meskipun namanya "pushdown" — dan memang berasal dari operasi <em>push</em> — PDA juga melakukan <em>pop</em> (mengambil dari stack) dan operasi lain. Nama "pushdown" merujuk pada sifat LIFO dari stack — seperti tumpukan piring yang "di-push down" (ditekan ke bawah) ketika ditambah — dan "di-pop up" (diangkat) ketika diambil.</li>
+  <li><strong>Mengira pushdown automaton tidak bisa mengenali bahasa reguler.</strong> Justru sebaliknya — PDA <strong>bisa</strong> mengenali semua bahasa reguler (dengan mengabaikan stack-nya) — dan juga bahasa-bahasa yang lebih kompleks. Bahasa reguler adalah <em>subset</em> dari bahasa konteks bebas.</li>
+  <li><strong>Mengira semua parser dalam compiler adalah PDA deterministik.</strong> Beberapa parser — terutama yang menggunakan backtracking — bersifat nondeterministik. Namun dalam praktiknya, banyak parser modern — seperti LL(1), LR(1), LALR — menggunakan PDA deterministik — dengan teknik-teknik khusus untuk menghindari nondeterminisme.</li>
+  <li><strong>Mengira stack dalam PDA sama dengan stack dalam pemrograman.</strong> Stack dalam PDA adalah <em>abstraksi matematis</em> — dengan alfabet stack yang terbatas dan operasi yang didefinisikan secara formal. Stack dalam pemrograman (seperti <code>java.util.Stack</code> atau <code>std::stack</code>) adalah <em>implementasi konkret</em> — dengan tipe data yang lebih kaya dan operasi yang lebih banyak. Keduanya berbagi prinsip LIFO yang sama — tetapi berbeda dalam tingkat abstraksi.</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Ringkasan</h2>
+ <ul>
+  <li><strong>Pushdown Automaton (PDA)</strong> adalah model komputasi yang terdiri dari finite automaton yang dilengkapi dengan <strong>stack</strong> — struktur data LIFO — sebagai memori tambahan.</li>
+  <li><strong>Komponen PDA</strong> (7-tuple): himpunan state (Q), alfabet input (Σ), alfabet stack (Γ), fungsi transisi (δ), start state (q₀), simbol awal stack (Z₀), dan himpunan accept state (F).</li>
+  <li><strong>Fungsi transisi PDA</strong> bergantung pada tiga hal: state saat ini, simbol input, dan simbol teratas di stack — dan menghasilkan state baru serta operasi stack (push, pop, atau ganti).</li>
+  <li><strong>Stack</strong> memberi PDA kemampuan "mengingat" informasi dalam jumlah tak terbatas secara bertingkat — inilah yang memungkinkan pengenalan bahasa seperti {aⁿbⁿ | n ≥ 0} — yang tidak bisa dikenali oleh finite automaton.</li>
+  <li><strong>Bahasa konteks bebas (CFL)</strong> adalah himpunan string yang dikenali oleh PDA. CFL adalah kelas bahasa <strong>tipe 2</strong> dalam Hierarki Chomsky — lebih luas daripada bahasa reguler (tipe 3) tetapi lebih sempit daripada bahasa tipe 0.</li>
+  <li><strong>Context-Free Grammar (CFG)</strong> adalah sistem aturan (4-tuple: V, Σ, R, S) untuk membangkitkan string dalam CFL. CFG dan PDA <strong>ekuivalen</strong> — setiap CFL bisa dikenali PDA dan dibangkitkan CFG, dan sebaliknya.</li>
+  <li><strong>DPDA vs NPDA</strong> — <strong>berbeda</strong> dari DFA/NFA — NPDA <strong>lebih kuat</strong> daripada DPDA. Bahasa palindrom adalah contoh bahasa yang bisa dikenali NPDA tetapi tidak bisa dikenali DPDA. Bahasa yang dikenali DPDA disebut <em>deterministic context-free language</em> (DCFL) — subset dari CFL.</li>
+  <li><strong>Penerapan PDA</strong>: parser dalam compiler (LL, LR, LALR), pemrosesan struktur bersarang (HTML, XML, JSON, tanda kurung), evaluasi ekspresi aritmetika (shunting-yard, RPN), verifikasi protokol dan sistem bersarang, serta prinsip-prinsip LIFO dalam call stack, undo/redo, backtracking, dan DFS.</li>
+  <li>PDA adalah <strong>jembatan</strong> antara finite automaton (terbatas) dan Mesin Turing (universal) — ia lebih kuat dari finite automaton tetapi belum sekuat Mesin Turing. Ada bahasa yang memerlukan lebih dari satu stack (seperti {aⁿbⁿcⁿ}) yang tidak bisa dikenali oleh PDA — dan memerlukan Mesin Turing.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
