@@ -55,7 +55,6 @@ window.SaveGame = {
   },
 
   reset(game, category) {
-    // Reset progres, tamat tetap (kalau pernah tamat → lanjut free play)
     return this.save(game, category, {
       currentId: 1,
       nyawa: this.defaultLives,
@@ -64,7 +63,6 @@ window.SaveGame = {
   },
 
   gameOver(game, category) {
-    // Hanya terpanggil saat !tamat (mode normal)
     return this.save(game, category, {
       currentId: 1,
       nyawa: this.defaultLives,
