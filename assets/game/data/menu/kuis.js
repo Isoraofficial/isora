@@ -40,5 +40,11 @@ const dataMenu = [
     desc: "Konversi berbagai satuan panjang dan berat.",
     category: ["matematika"],
     slug: "pengukuran-dan-satuan"
+  },
+  {
+    title: "Aljabar Dasar",
+    desc: "Substitusi nilai variabel dan selesaikan persamaan sederhana.",
+    category: ["matematika"],
+    slug: "aljabar-dasar"
   }
 ];
