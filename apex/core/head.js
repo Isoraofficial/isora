@@ -41,7 +41,21 @@
  }
  
  // -----------------------------------------------------------------
- // 3. PUBLIC API
+ // 3. GOOGLE ANALYTICS (GA4)
+ // -----------------------------------------------------------------
+ const GA_ID = 'G-4DYSRYY47J';
+ const gtagScript = document.createElement('script');
+ gtagScript.async = true;
+ gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+ document.head.appendChild(gtagScript);
+ 
+ window.dataLayer = window.dataLayer || [];
+ window.gtag = function() { window.dataLayer.push(arguments); };
+ window.gtag('js', new Date());
+ window.gtag('config', GA_ID);
+ 
+ // -----------------------------------------------------------------
+ // 4. PUBLIC API
  // -----------------------------------------------------------------
  const api = {
   getTheme: () => ROOT.dataset.theme,
@@ -83,7 +97,7 @@
  window.Isora = api;
  
  // -----------------------------------------------------------------
- // 4. CROSS-TAB SYNC
+ // 5. CROSS-TAB SYNC
  // -----------------------------------------------------------------
  window.addEventListener('storage', (e) => {
   if (e.key === THEME_KEY) {
