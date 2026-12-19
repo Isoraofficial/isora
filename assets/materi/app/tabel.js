@@ -1,44 +1,43 @@
-(async function() {
+(function() {
  'use strict';
-
+ 
  const mainEl = document.querySelector('main');
  const listEl = document.getElementById('list-topik');
  
  if (!mainEl || !listEl) return;
-
- const mapelId = mainEl.dataset.mapel;
- const kategoriUrl = mainEl.dataset.kategori;
-
- if (!mapelId || !kategoriUrl) {
-  listEl.innerHTML = '<p>Error: Atribut data tidak lengkap.</p>';
+ 
+ const { mapel: mapelId, kategori: kategoriUrl } = mainEl.dataset;
+ 
+ if (!kategoriUrl) {
+  listEl.innerHTML = '<p>Error: Atribut data kategori tidak ada.</p>';
   return;
  }
-
- try {
-  const res = await fetch(`/assets/materi/data/${mapelId}.json`);
-  if (!res.ok) throw new Error('Gagal load JSON');
-
-  const mapelData = await res.json();
-  const kategoriData = mapelData.data.find(d => d.url === kategoriUrl);
-
-  if (!kategoriData || !kategoriData.children) {
-   listEl.innerHTML = '<p>Data tabel tidak ditemukan.</p>';
-   return;
-  }
-
-  const listItems = kategoriData.children;
-  const baseIconPath = `/assets/materi/icon/tabel/${mapelData.id}.svg`;
-  
-  listEl.innerHTML = listItems.map(item => `
-   <a class="topic-menu" href="${item.url}.html">
-    <svg class="svg-topic-menu">
-     <use href="${baseIconPath}#${item.icon}"></use>
-    </svg>
-    <div class="title-topic-menu">${item.title}</div>
-   </a>`).join('');
-
- } catch (err) {
-  console.error(err);
-  listEl.innerHTML = '<p>Gagal memuat data.</p>';
+ 
+ if (typeof dataMapel === 'undefined') {
+  listEl.innerHTML = '<p>Data mapel belum dimuat.</p>';
+  return;
  }
+ 
+ if (mapelId && dataMapel.id && dataMapel.id !== mapelId) {
+  listEl.innerHTML = `<p>Data mapel tidak cocok (${dataMapel.id} ≠ ${mapelId}).</p>`;
+  return;
+ }
+ 
+ const dataArray = Array.isArray(dataMapel) ? dataMapel : (dataMapel.data || []);
+ const kategoriData = dataArray.find(d => d.url === kategoriUrl);
+ const children = kategoriData?.children;
+ 
+ if (!children?.length) {
+  listEl.innerHTML = '<p>Belum ada topik di kategori ini.</p>';
+  return;
+ }
+ 
+ listEl.innerHTML = children.map(item => `
+    <a class="topic-menu-second" href="${item.url}.html">
+      <span class="title-topic-menu title-topic-menu-second">${item.title}</span>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="svg-topic-arrow" aria-hidden="true">
+        <path fill-rule="evenodd" d="M6.969 2.469a.75.75 0 0 1 1.062 0l9 9a.75.75 0 0 1 0 1.062l-9 9a.75.75 0 0 1-1.062-1.062L15.44 12 6.969 3.531a.75.75 0 0 1 0-1.062" stroke-width="1.5"/>
+      </svg>
+    </a>
+  `).join('');
 })();
