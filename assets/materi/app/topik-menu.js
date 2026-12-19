@@ -1,33 +1,44 @@
-async function loadTopicMenu() {
- try {
+(function() {
+ 'use strict';
+ 
+ function loadTopicMenu() {
   const mainEl = document.querySelector('main');
-  const mapelId = mainEl.dataset.mapel;
   const topicListEl = document.getElementById('list-topik');
   
-  if (!mapelId || !topicListEl) return;
+  if (!topicListEl) return;
   
-  const res = await fetch(`/assets/materi/data/${mapelId}.json`);
-  if (!res.ok) throw new Error(`Gagal load data: ${res.status}`);
+  if (typeof dataMapel === 'undefined') {
+   topicListEl.innerHTML = '<p>Data mapel belum dimuat.</p>';
+   return;
+  }
   
-  const mapelData = await res.json();
-  const baseIconPath = `/assets/materi/icon/menu/${mapelId}.svg`;
+  const datasetMapel = mainEl?.dataset?.mapel;
   
-  topicListEl.innerHTML = mapelData.data.map(topic => `
-   <a class="topic-menu" href="${topic.url}">
-    <svg class="img-topic-menu">
-     <use href="${baseIconPath}#${topic.icon}"></use>
-    </svg>
-    <div class="box-topic-menu">
-     <p class="title-topic-menu">${topic.title}</p>
-     <span class="text-topic-menu">${topic.desc || ''}</span>
-    </div>
-   </a>
-  `).join('');
+  if (datasetMapel && dataMapel.id && dataMapel.id !== datasetMapel) {
+   topicListEl.innerHTML = `<p>Data mapel tidak cocok (${dataMapel.id} ≠ ${datasetMapel}).</p>`;
+   return;
+  }
   
- } catch (error) {
-  console.error(error);
-  document.getElementById('list-topik').innerHTML = '<p>Gagal memuat data.</p>';
+  const mapelId = dataMapel.id || datasetMapel;
+  const dataArray = Array.isArray(dataMapel) ? dataMapel : (dataMapel.data || []);
+  const baseIconPath = mapelId ? `/assets/materi/icon/menu/${mapelId}.svg` : '';
+  
+  topicListEl.innerHTML = dataArray.map(topic => `
+      <a class="topic-menu" href="${topic.url}">
+        <svg class="img-topic-menu">
+          <use href="${baseIconPath}#${topic.icon}"></use>
+        </svg>
+        <div class="box-topic-menu">
+          <p class="title-topic-menu">${topic.title}</p>
+          <span class="text-topic-menu">${topic.desc || ''}</span>
+        </div>
+      </a>
+    `).join('');
  }
-}
-
-loadTopicMenu();
+ 
+ if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', loadTopicMenu);
+ } else {
+  loadTopicMenu();
+ }
+})();
