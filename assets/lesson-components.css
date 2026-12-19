@@ -76,6 +76,7 @@
 
 .topic-menu {
   display: flex;
+  justify-content:flex-start;
   width: 100%;
   padding: 12px 14px;
   background: var(--125);
@@ -89,6 +90,25 @@
 }
 
 .topic-menu:active {
+  transform: scale(.99);
+}
+
+.topic-menu-second {
+  display: flex;
+  justify-content:space-between;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--125);
+  border: 1px solid var(--200);
+  border-radius: 16px;
+  transition: border-color .2s, transform .2s;
+}
+
+.topic-menu-second:hover {
+  border-color: var(--800);
+}
+
+.topic-menu-second:active {
   transform: scale(.99);
 }
 
@@ -108,6 +128,14 @@
   border-radius: 4px;
   padding: 2.5px;
   margin: auto 14px auto 0px;
+  color: var(--accent);
+}
+
+.svg-topic-arrow {
+  display:block;
+  height: 22px;
+  width: 22px;
+  margin: auto 0;
   color: var(--accent);
 }
 
