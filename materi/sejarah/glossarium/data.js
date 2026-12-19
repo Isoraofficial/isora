@@ -1,4 +1,4 @@
-[
+const data = [
   {
     "name": "Historiografi",
     "definition": "Studi tentang penulisan sejarah, mencakup metode, sumber, dan perkembangan interpretasi sejarah dari waktu ke waktu.",
