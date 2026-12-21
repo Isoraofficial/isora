@@ -21,12 +21,11 @@
   
   const mapelId = dataMapel.id || datasetMapel;
   const dataArray = Array.isArray(dataMapel) ? dataMapel : (dataMapel.data || []);
-  const baseIconPath = mapelId ? `/assets/materi/icon/menu/${mapelId}.svg` : '';
   
   topicListEl.innerHTML = dataArray.map(topic => `
       <a class="topic-menu" href="${topic.url}">
         <svg class="img-topic-menu">
-          <use href="${baseIconPath}#${topic.icon}"></use>
+          <use href="#${topic.icon}"></use>
         </svg>
         <div class="box-topic-menu">
           <p class="title-topic-menu">${topic.title}</p>
