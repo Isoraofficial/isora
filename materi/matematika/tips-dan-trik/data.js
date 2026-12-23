@@ -75,8 +75,8 @@ var data = [
   {
     name: "Perkalian Menggunakan Selisih Kuadrat",
     tag: ["Perkalian"],
-    description: "Untuk dua bilangan yang titik tengahnya bulat dan mudah dikuadratkan, gunakan identitas $(a-b)(a+b) = a^2 - b^2$. Pilih $a$ sebagai titik tengah kedua bilangan dan $b$ sebagai setengah selisihnya.",
-    example: "$47 \\times 53 = (50-3)(50+3) = 50^2 - 3^2 = 2500 - 9 = 2491$. Untuk $18 \\times 22 = (20-2)(20+2) = 400 - 4 = 396$."
+    description: "Untuk dua bilangan yang titik tengahnya bulat dan mudah dikuadratkan, gunakan identitas $(a-b)(a+b) = a^{2} - b^{2}$. Pilih $a$ sebagai titik tengah kedua bilangan dan $b$ sebagai setengah selisihnya.",
+    example: "$47 \\times 53 = (50-3)(50+3) = 50^{2} - 3^{2} = 2500 - 9 = 2491$. Untuk $18 \\times 22 = (20-2)(20+2) = 400 - 4 = 396$."
   },
   {
     name: "Perkalian Dua Digit dengan Metode Vertikal-Silang",
@@ -246,151 +246,151 @@ var data = [
     name: "Kuadrat Bilangan Berakhiran 5",
     tag: ["Kuadrat"],
     description: "Untuk bilangan yang berakhiran $5$, tulis $25$ di akhir hasil. Digit di depan dikalikan dengan angka berikutnya (digit tersebut ditambah $1$) untuk mendapatkan digit depan hasil kuadrat.",
-    example: "$35^2$: digit depan $3$, kalikan $3 \\times 4=12$, tulis $25$ → hasil $1225$. Untuk $65^2$: $6 \\times 7=42$ → hasil $4225$."
+    example: "$35^{2}$: digit depan $3$, kalikan $3 \\times 4=12$, tulis $25$ → hasil $1225$. Untuk $65^{2}$: $6 \\times 7=42$ → hasil $4225$."
   },
   {
     name: "Kuadrat Bilangan Dekat 100 di Bawah",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $(100-a)$ dengan $1 \\le a \\le 9$, hasil kuadratnya adalah $(100-2a)$ diikuti oleh $a^2$ yang ditulis dua digit. Jika $a^2 < 10$, tambahkan nol di depan.",
-    example: "$97^2$: $a=3$, $100-6=94$, lalu $3^2=09$ → hasil $9409$. Untuk $96^2$: $a=4$, $100-8=92$, lalu $4^2=16$ → hasil $9216$."
+    description: "Untuk bilangan $(100-a)$ dengan $1 \\le a \\le 9$, hasil kuadratnya adalah $(100-2a)$ diikuti oleh $a^{2}$ yang ditulis dua digit. Jika $a^{2} < 10$, tambahkan nol di depan.",
+    example: "$97^{2}$: $a=3$, $100-6=94$, lalu $3^{2}=09$ → hasil $9409$. Untuk $96^{2}$: $a=4$, $100-8=92$, lalu $4^{2}=16$ → hasil $9216$."
   },
   {
     name: "Kuadrat Bilangan Dekat 100 di Atas",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $(100+a)$ dengan $1 \\le a \\le 9$, hasil kuadratnya adalah $(100+2a)$ diikuti oleh $a^2$ yang ditulis dua digit. Jika $a^2 < 10$, tambahkan nol di depan.",
-    example: "$104^2$: $a=4$, $100+8=108$, lalu $4^2=16$ → hasil $10816$. Untuk $103^2$: $a=3$, $100+6=106$, lalu $3^2=09$ → hasil $10609$."
+    description: "Untuk bilangan $(100+a)$ dengan $1 \\le a \\le 9$, hasil kuadratnya adalah $(100+2a)$ diikuti oleh $a^{2}$ yang ditulis dua digit. Jika $a^{2} < 10$, tambahkan nol di depan.",
+    example: "$104^{2}$: $a=4$, $100+8=108$, lalu $4^{2}=16$ → hasil $10816$. Untuk $103^{2}$: $a=3$, $100+6=106$, lalu $3^{2}=09$ → hasil $10609$."
   },
   {
     name: "Kuadrat Bilangan Dekat 50",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $50 \\pm a$, kuadratnya adalah $2500 \\pm 100a + a^2$. Gunakan tanda plus jika bilangan di atas $50$ dan tanda minus jika di bawah $50$.",
-    example: "$53^2 = 2500 + 300 + 9 = 2809$. Untuk $47^2 = 2500 - 300 + 9 = 2209$."
+    description: "Untuk bilangan $50 \\pm a$, kuadratnya adalah $2500 \\pm 100a + a^{2}$. Gunakan tanda plus jika bilangan di atas $50$ dan tanda minus jika di bawah $50$.",
+    example: "$53^{2} = 2500 + 300 + 9 = 2809$. Untuk $47^{2} = 2500 - 300 + 9 = 2209$."
   },
   {
-    name: "Kuadrat Cepat dengan (a+b)²",
+    name: "Kuadrat Cepat dengan (a+b)^{2}",
     tag: ["Kuadrat"],
-    description: "Pecah bilangan menjadi puluhan dan satuan, lalu gunakan rumus $(a+b)^2 = a^2 + 2ab + b^2$. Cara ini sering lebih cepat daripada perkalian bersusun untuk bilangan dua digit.",
-    example: "$47^2 = (40+7)^2 = 40^2 + 2 \\cdot 40 \\cdot 7 + 7^2 = 1600 + 560 + 49 = 2209$."
+    description: "Pecah bilangan menjadi puluhan dan satuan, lalu gunakan rumus $(a+b)^{2} = a^{2} + 2ab + b^{2}$. Cara ini sering lebih cepat daripada perkalian bersusun untuk bilangan dua digit.",
+    example: "$47^{2} = (40+7)^{2} = 40^{2} + 2 \\cdot 40 \\cdot 7 + 7^{2} = 1600 + 560 + 49 = 2209$."
   },
   {
-    name: "Kuadrat dengan (a−b)²",
+    name: "Kuadrat dengan (a−b)^{2}",
     tag: ["Kuadrat"],
-    description: "Jika bilangan dekat dengan bilangan bulat yang mudah dikuadratkan, gunakan $(a-b)^2 = a^2 - 2ab + b^2$. Pilih $a$ sebagai bilangan bulat terdekat yang mudah dikuadratkan.",
-    example: "$47^2 = (50-3)^2 = 2500 - 300 + 9 = 2209$. Untuk $38^2 = (40-2)^2 = 1600 - 160 + 4 = 1444$."
+    description: "Jika bilangan dekat dengan bilangan bulat yang mudah dikuadratkan, gunakan $(a-b)^{2} = a^{2} - 2ab + b^{2}$. Pilih $a$ sebagai bilangan bulat terdekat yang mudah dikuadratkan.",
+    example: "$47^{2} = (50-3)^{2} = 2500 - 300 + 9 = 2209$. Untuk $38^{2} = (40-2)^{2} = 1600 - 160 + 4 = 1444$."
   },
   {
     name: "Kuadrat dengan Selisih 1 dari Bilangan Bulat",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $n$ yang berdekatan dengan bilangan yang mudah dikuadratkan, gunakan identitas $n^2 = (n-1)(n+1) + 1$. Ini sangat berguna untuk bilangan seperti $19$, $29$, $39$, dan seterusnya.",
-    example: "$19^2 = 18 \\times 20 + 1 = 360 + 1 = 361$. Untuk $29^2 = 28 \\times 30 + 1 = 840 + 1 = 841$."
+    description: "Untuk bilangan $n$ yang berdekatan dengan bilangan yang mudah dikuadratkan, gunakan identitas $n^{2} = (n-1)(n+1) + 1$. Ini sangat berguna untuk bilangan seperti $19$, $29$, $39$, dan seterusnya.",
+    example: "$19^{2} = 18 \\times 20 + 1 = 360 + 1 = 361$. Untuk $29^{2} = 28 \\times 30 + 1 = 840 + 1 = 841$."
   },
   {
     name: "Kuadrat Bilangan Dekat 20",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $(20+a)$ dengan $a$ kecil, gunakan $(20+a)^2 = 400 + 40a + a^2$.",
-    example: "$23^2 = 400 + 120 + 9 = 529$. Untuk $26^2 = 400 + 240 + 36 = 676$."
+    description: "Untuk bilangan $(20 \\pm a)$ dengan $a$ kecil, gunakan $(20 \\pm a)^{2} = 400 \\pm 40a + a^{2}$. Tanda plus untuk bilangan di atas $20$, tanda minus untuk bilangan di bawah $20$.",
+    example: "$23^{2} = 400 + 120 + 9 = 529$. Untuk $18^{2} = 400 - 80 + 4 = 324$."
   },
   {
     name: "Kuadrat Bilangan Dekat 30",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $(30 \\pm a)$, gunakan $(30 \\pm a)^2 = 900 \\pm 60a + a^2$.",
-    example: "$28^2 = 900 - 120 + 4 = 784$. Untuk $33^2 = 900 + 180 + 9 = 1089$."
+    description: "Untuk bilangan $(30 \\pm a)$ dengan $a$ kecil, gunakan $(30 \\pm a)^{2} = 900 \\pm 60a + a^{2}$. Tanda plus untuk bilangan di atas $30$, tanda minus untuk bilangan di bawah $30$.",
+    example: "$33^{2} = 900 + 180 + 9 = 1089$. Untuk $28^{2} = 900 - 120 + 4 = 784$."
   },
   {
     name: "Kuadrat Bilangan Dekat 40",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $(40+a)$ dengan $a$ kecil, gunakan $(40+a)^2 = 1600 + 80a + a^2$.",
-    example: "$42^2 = 1600 + 160 + 4 = 1764$. Untuk $47^2 = 1600 + 560 + 49 = 2209$."
+    description: "Untuk bilangan $(40 \\pm a)$ dengan $a$ kecil, gunakan $(40 \\pm a)^{2} = 1600 \\pm 80a + a^{2}$. Tanda plus untuk bilangan di atas $40$, tanda minus untuk bilangan di bawah $40$.",
+    example: "$42^{2} = 1600 + 160 + 4 = 1764$. Untuk $37^{2} = 1600 - 240 + 9 = 1369$."
   },
   {
     name: "Kuadrat Bilangan Dekat 60",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $(60-a)$ dengan $a$ kecil, gunakan $(60-a)^2 = 3600 - 120a + a^2$.",
-    example: "$58^2 = 3600 - 240 + 4 = 3364$. Untuk $57^2 = 3600 - 360 + 9 = 3249$."
+    description: "Untuk bilangan $(60 \\pm a)$ dengan $a$ kecil, gunakan $(60 \\pm a)^{2} = 3600 \\pm 120a + a^{2}$. Tanda plus untuk bilangan di atas $60$, tanda minus untuk bilangan di bawah $60$.",
+    example: "$63^{2} = 3600 + 360 + 9 = 3969$. Untuk $57^{2} = 3600 - 360 + 9 = 3249$."
   },
   {
     name: "Kuadrat Bilangan Dekat 70",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $(70+a)$ dengan $a$ kecil, gunakan $(70+a)^2 = 4900 + 140a + a^2$.",
-    example: "$72^2 = 4900 + 280 + 4 = 5184$. Untuk $77^2 = 4900 + 980 + 49 = 5929$."
+    description: "Untuk bilangan $(70 \\pm a)$ dengan $a$ kecil, gunakan $(70 \\pm a)^{2} = 4900 \\pm 140a + a^{2}$. Tanda plus untuk bilangan di atas $70$, tanda minus untuk bilangan di bawah $70$.",
+    example: "$72^{2} = 4900 + 280 + 4 = 5184$. Untuk $68^{2} = 4900 - 280 + 4 = 4624$."
   },
   {
     name: "Kuadrat Bilangan Dekat 80",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $(80-a)$ dengan $a$ kecil, gunakan $(80-a)^2 = 6400 - 160a + a^2$.",
-    example: "$79^2 = 6400 - 160 + 1 = 6241$. Untuk $78^2 = 6400 - 320 + 4 = 6084$."
+    description: "Untuk bilangan $(80 \\pm a)$ dengan $a$ kecil, gunakan $(80 \\pm a)^{2} = 6400 \\pm 160a + a^{2}$. Tanda plus untuk bilangan di atas $80$, tanda minus untuk bilangan di bawah $80$.",
+    example: "$83^{2} = 6400 + 480 + 9 = 6889$. Untuk $78^{2} = 6400 - 320 + 4 = 6084$."
   },
   {
     name: "Kuadrat Bilangan Dekat 90",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $(90+a)$ dengan $a$ kecil, gunakan $(90+a)^2 = 8100 + 180a + a^2$.",
-    example: "$93^2 = 8100 + 540 + 9 = 8649$. Untuk $97^2 = 8100 + 1260 + 49 = 9409$."
+    description: "Untuk bilangan $(90 \\pm a)$ dengan $a$ kecil, gunakan $(90 \\pm a)^{2} = 8100 \\pm 180a + a^{2}$. Tanda plus untuk bilangan di atas $90$, tanda minus untuk bilangan di bawah $90$.",
+    example: "$93^{2} = 8100 + 540 + 9 = 8649$. Untuk $88^{2} = 8100 - 360 + 4 = 7744$."
   },
   {
     name: "Kuadrat Bilangan Berakhiran 0",
     tag: ["Kuadrat"],
     description: "Untuk bilangan yang berakhiran $0$, kuadratkan digit di depan nol lalu tulis dua nol di belakang hasilnya.",
-    example: "$70^2 = 7^2 \\times 100 = 49 \\times 100 = 4900$. Untuk $120^2 = 12^2 \\times 100 = 144 \\times 100 = 14400$."
+    example: "$70^{2} = 7^{2} \\times 100 = 49 \\times 100 = 4900$. Untuk $120^{2} = 12^{2} \\times 100 = 144 \\times 100 = 14400$."
   },
   {
     name: "Kuadrat Bilangan Berakhiran 1",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan berakhiran $1$, gunakan $(10a+1)^2 = 100a^2 + 20a + 1$. Hasil kuadrat selalu berakhiran $1$.",
-    example: "$31^2 = (30+1)^2 = 900 + 60 + 1 = 961$. Untuk $41^2 = 1600 + 80 + 1 = 1681$."
+    description: "Untuk bilangan berakhiran $1$, gunakan $(10a+1)^{2} = 100a^{2} + 20a + 1$. Hasil kuadrat selalu berakhiran $1$.",
+    example: "$31^{2} = (30+1)^{2} = 900 + 60 + 1 = 961$. Untuk $41^{2} = 1600 + 80 + 1 = 1681$."
   },
   {
     name: "Kuadrat Bilangan Berakhiran 9",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan berakhiran $9$, gunakan $(10a-1)^2 = 100a^2 - 20a + 1$. Hasil kuadrat selalu berakhiran $1$.",
-    example: "$29^2 = (30-1)^2 = 900 - 60 + 1 = 841$. Untuk $39^2 = 1600 - 80 + 1 = 1521$."
+    description: "Untuk bilangan berakhiran $9$, gunakan $(10a-1)^{2} = 100a^{2} - 20a + 1$. Hasil kuadrat selalu berakhiran $1$.",
+    example: "$29^{2} = (30-1)^{2} = 900 - 60 + 1 = 841$. Untuk $39^{2} = 1600 - 80 + 1 = 1521$."
   },
   {
     name: "Kuadrat Bilangan Berakhiran 2",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan berakhiran $2$, gunakan $(10a+2)^2 = 100a^2 + 40a + 4$. Hasil kuadrat selalu berakhiran $4$.",
-    example: "$32^2 = (30+2)^2 = 900 + 120 + 4 = 1024$. Untuk $42^2 = 1600 + 160 + 4 = 1764$."
+    description: "Untuk bilangan berakhiran $2$, gunakan $(10a+2)^{2} = 100a^{2} + 40a + 4$. Hasil kuadrat selalu berakhiran $4$.",
+    example: "$32^{2} = (30+2)^{2} = 900 + 120 + 4 = 1024$. Untuk $42^{2} = 1600 + 160 + 4 = 1764$."
   },
   {
     name: "Kuadrat Bilangan Berakhiran 3",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan berakhiran $3$, gunakan $(10a+3)^2 = 100a^2 + 60a + 9$. Hasil kuadrat selalu berakhiran $9$.",
-    example: "$33^2 = (30+3)^2 = 900 + 180 + 9 = 1089$. Untuk $43^2 = 1600 + 240 + 9 = 1849$."
+    description: "Untuk bilangan berakhiran $3$, gunakan $(10a+3)^{2} = 100a^{2} + 60a + 9$. Hasil kuadrat selalu berakhiran $9$.",
+    example: "$33^{2} = (30+3)^{2} = 900 + 180 + 9 = 1089$. Untuk $43^{2} = 1600 + 240 + 9 = 1849$."
   },
   {
     name: "Kuadrat Bilangan Berakhiran 4",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan berakhiran $4$, gunakan $(10a+4)^2 = 100a^2 + 80a + 16$. Hasil kuadrat selalu berakhiran $6$.",
-    example: "$34^2 = (30+4)^2 = 900 + 240 + 16 = 1156$. Untuk $44^2 = 1600 + 320 + 16 = 1936$."
+    description: "Untuk bilangan berakhiran $4$, gunakan $(10a+4)^{2} = 100a^{2} + 80a + 16$. Hasil kuadrat selalu berakhiran $6$.",
+    example: "$34^{2} = (30+4)^{2} = 900 + 240 + 16 = 1156$. Untuk $44^{2} = 1600 + 320 + 16 = 1936$."
   },
   {
     name: "Kuadrat Bilangan Berakhiran 6",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan berakhiran $6$, gunakan $(10a+6)^2 = 100a^2 + 120a + 36$. Hasil kuadrat selalu berakhiran $6$.",
-    example: "$36^2 = (30+6)^2 = 900 + 360 + 36 = 1296$. Untuk $46^2 = 1600 + 480 + 36 = 2116$."
+    description: "Untuk bilangan berakhiran $6$, gunakan $(10a+6)^{2} = 100a^{2} + 120a + 36$. Hasil kuadrat selalu berakhiran $6$.",
+    example: "$36^{2} = (30+6)^{2} = 900 + 360 + 36 = 1296$. Untuk $46^{2} = 1600 + 480 + 36 = 2116$."
   },
   {
     name: "Kuadrat Bilangan Berakhiran 7",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan berakhiran $7$, gunakan $(10a+7)^2 = 100a^2 + 140a + 49$. Hasil kuadrat selalu berakhiran $9$.",
-    example: "$37^2 = (30+7)^2 = 900 + 420 + 49 = 1369$. Untuk $47^2 = 1600 + 560 + 49 = 2209$."
+    description: "Untuk bilangan berakhiran $7$, gunakan $(10a+7)^{2} = 100a^{2} + 140a + 49$. Hasil kuadrat selalu berakhiran $9$.",
+    example: "$37^{2} = (30+7)^{2} = 900 + 420 + 49 = 1369$. Untuk $47^{2} = 1600 + 560 + 49 = 2209$."
   },
   {
     name: "Kuadrat Bilangan Berakhiran 8",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan berakhiran $8$, gunakan $(10a+8)^2 = 100a^2 + 160a + 64$. Hasil kuadrat selalu berakhiran $4$.",
-    example: "$38^2 = (30+8)^2 = 900 + 480 + 64 = 1444$. Untuk $48^2 = 1600 + 640 + 64 = 2304$."
+    description: "Untuk bilangan berakhiran $8$, gunakan $(10a+8)^{2} = 100a^{2} + 160a + 64$. Hasil kuadrat selalu berakhiran $4$.",
+    example: "$38^{2} = (30+8)^{2} = 900 + 480 + 64 = 1444$. Untuk $48^{2} = 1600 + 640 + 64 = 2304$."
   },
   {
-    name: "Kuadrat Bilangan 11 sampai 19 dengan Pola (10+a)²",
+    name: "Kuadrat Bilangan 11 sampai 19 dengan Pola (10+a)^{2}",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $11$ sampai $19$, gunakan $(10+a)^2 = 100 + 20a + a^2$. Pola ini menghasilkan kuadrat dengan cepat tanpa perkalian bersusun.",
-    example: "$17^2 = 100 + 140 + 49 = 289$. Untuk $19^2 = 100 + 180 + 81 = 361$."
+    description: "Untuk bilangan $11$ sampai $19$, gunakan $(10+a)^{2} = 100 + 20a + a^{2}$. Pola ini menghasilkan kuadrat dengan cepat tanpa perkalian bersusun.",
+    example: "$17^{2} = 100 + 140 + 49 = 289$. Untuk $19^{2} = 100 + 180 + 81 = 361$."
   },
   {
-    name: "Kuadrat Bilangan 21 sampai 29 dengan Pola (20+a)²",
+    name: "Kuadrat Bilangan 21 sampai 29 dengan Pola (20+a)^{2}",
     tag: ["Kuadrat"],
-    description: "Untuk bilangan $21$ sampai $29$, gunakan $(20+a)^2 = 400 + 40a + a^2$.",
-    example: "$26^2 = 400 + 240 + 36 = 676$. Untuk $29^2 = 400 + 360 + 81 = 841$."
+    description: "Untuk bilangan $21$ sampai $29$, gunakan $(20+a)^{2} = 400 + 40a + a^{2}$.",
+    example: "$26^{2} = 400 + 240 + 36 = 676$. Untuk $29^{2} = 400 + 360 + 81 = 841$."
   },
 
   // ===== PEMBAGIAN (15) =====
@@ -739,8 +739,8 @@ var data = [
   {
     name: "Jumlah n Bilangan Ganjil Pertama",
     tag: ["Deret"],
-    description: "Jumlah $n$ bilangan ganjil pertama ($1 + 3 + 5 + \\cdots + (2n-1)$) selalu sama dengan $n^2$. Ini adalah salah satu pola deret yang paling mudah diingat.",
-    example: "$1 + 3 + 5 + 7 + 9 = 5^2 = 25$. Untuk $1 + 3 + \\cdots + 19$ ($10$ suku): $10^2 = 100$."
+    description: "Jumlah $n$ bilangan ganjil pertama ($1 + 3 + 5 + \\cdots + (2n-1)$) selalu sama dengan $n^{2}$. Ini adalah salah satu pola deret yang paling mudah diingat.",
+    example: "$1 + 3 + 5 + 7 + 9 = 5^{2} = 25$. Untuk $1 + 3 + \\cdots + 19$ ($10$ suku): $10^{2} = 100$."
   },
   {
     name: "Jumlah n Bilangan Genap Pertama",
@@ -752,13 +752,13 @@ var data = [
     name: "Jumlah Deret Kuadrat",
     tag: ["Deret"],
     description: "Jumlah kuadrat $n$ bilangan asli pertama diberikan oleh rumus $\\frac{n(n+1)(2n+1)}{6}$.",
-    example: "$1^2 + 2^2 + 3^2 + 4^2 = \\frac{4 \\cdot 5 \\cdot 9}{6} = 30$."
+    example: "$1^{2} + 2^{2} + 3^{2} + 4^{2} = \\frac{4 \\cdot 5 \\cdot 9}{6} = 30$."
   },
   {
     name: "Jumlah Deret Kubik",
     tag: ["Deret"],
-    description: "Jumlah kubik $n$ bilangan asli pertama sama dengan kuadrat dari jumlah bilangan aslinya, yaitu $\\left(\\frac{n(n+1)}{2}\\right)^2$.",
-    example: "$1^3 + 2^3 + 3^3 = (1+2+3)^2 = 6^2 = 36$."
+    description: "Jumlah kubik $n$ bilangan asli pertama sama dengan kuadrat dari jumlah bilangan aslinya, yaitu $\\left(\\frac{n(n+1)}{2}\\right)^{2}$.",
+    example: "$1^{3} + 2^{3} + 3^{3} = (1+2+3)^{2} = 6^{2} = 36$."
   },
   {
     name: "Jumlah n Bilangan Asli Pertama",
@@ -893,333 +893,5 @@ var data = [
     tag: ["Pecahan"],
     description: "Untuk mengurangkan pecahan dengan penyebut berbeda, samakan penyebutnya dengan KPK, lalu kurangkan pembilangnya.",
     example: "$\\frac{3}{4} - \\frac{1}{6}$: KPK dari $4$ dan $6$ adalah $12$, sehingga $\\frac{9}{12} - \\frac{2}{12} = \\frac{7}{12}$."
-  },
-
-  // ===== ALJABAR (13) =====
-  {
-    name: "Mencari Akar Persamaan Kuadrat dengan Pemfaktoran",
-    tag: ["Aljabar"],
-    description: "Untuk persamaan kuadrat $ax^2 + bx + c = 0$, cari dua bilangan yang hasil kalinya $a \\times c$ dan jumlahnya $b$. Gunakan bilangan tersebut untuk memfaktorkan persamaan menjadi $(x+p)(x+q)=0$, lalu tentukan akar-akarnya.",
-    example: "$x^2 - 5x + 6 = 0$: cari dua bilangan dengan hasil $6$ dan jumlah $-5$, yaitu $-2$ dan $-3$. Faktornya $(x-2)(x-3)=0$, sehingga $x=2$ atau $x=3$."
-  },
-  {
-    name: "Mencari Diskriminan untuk Menentukan Sifat Akar",
-    tag: ["Aljabar"],
-    description: "Diskriminan $D = b^2 - 4ac$ menentukan sifat akar persamaan kuadrat. Jika $D > 0$, ada dua akar real berbeda. Jika $D = 0$, ada akar kembar. Jika $D < 0$, akar-akarnya kompleks.",
-    example: "$x^2 - 4x + 4 = 0$: $D = 16 - 16 = 0$, sehingga akar kembar $x = 2$."
-  },
-  {
-    name: "Menyusun Persamaan Garis dari Dua Titik",
-    tag: ["Aljabar"],
-    description: "Untuk menyusun persamaan garis melalui dua titik $(x_1,y_1)$ dan $(x_2,y_2)$, hitung gradien $m = \\frac{y_2-y_1}{x_2-x_1}$, lalu gunakan rumus $y - y_1 = m(x - x_1)$.",
-    example: "Titik $(1,2)$ dan $(3,8)$: $m = \\frac{8-2}{3-1} = 3$. Persamaan: $y - 2 = 3(x - 1)$, sehingga $y = 3x - 1$."
-  },
-  {
-    name: "Menghitung Gradien dari Dua Titik",
-    tag: ["Aljabar"],
-    description: "Gradien garis yang melalui dua titik $(x_1,y_1)$ dan $(x_2,y_2)$ adalah $m = \\frac{y_2-y_1}{x_2-x_1}$. Gradien menunjukkan kemiringan garis.",
-    example: "Titik $(2,3)$ dan $(6,11)$: $m = \\frac{11-3}{6-2} = \\frac{8}{4} = 2$."
-  },
-  {
-    name: "Mencari Titik Tengah Dua Titik",
-    tag: ["Aljabar"],
-    description: "Titik tengah antara $(x_1,y_1)$ dan $(x_2,y_2)$ adalah $\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right)$. Cukup rata-ratakan koordinat $x$ dan $y$.",
-    example: "Titik $(2,4)$ dan $(8,10)$: titik tengah $= \\left(\\frac{2+8}{2}, \\frac{4+10}{2}\\right) = (5,7)$."
-  },
-  {
-    name: "Menyelesaikan Persamaan Linear Satu Variabel",
-    tag: ["Aljabar"],
-    description: "Untuk menyelesaikan persamaan linear satu variabel, pindahkan semua konstanta ke satu sisi dan variabel ke sisi lain, lalu bagi dengan koefisien variabel.",
-    example: "$3x + 5 = 20 \\to 3x = 15 \\to x = 5$. Untuk $2x - 7 = 9 \\to 2x = 16 \\to x = 8$."
-  },
-  {
-    name: "Menyelesaikan Sistem Persamaan dengan Substitusi",
-    tag: ["Aljabar"],
-    description: "Untuk menyelesaikan sistem persamaan linear dua variabel, nyatakan salah satu variabel dari satu persamaan, lalu substitusikan ke persamaan lainnya.",
-    example: "$x + y = 7$ dan $x - y = 1$. Dari $x = y + 1$, substitusi ke $x + y = 7$ menghasilkan $2y + 1 = 7 \\to y = 3$, $x = 4$."
-  },
-  {
-    name: "Menyelesaikan Sistem Persamaan dengan Eliminasi",
-    tag: ["Aljabar"],
-    description: "Untuk menyelesaikan sistem persamaan linear dua variabel, jumlahkan atau kurangkan kedua persamaan sehingga salah satu variabel hilang, lalu selesaikan variabel yang tersisa.",
-    example: "$2x + y = 8$ dan $x - y = 1$. Jumlahkan: $3x = 9 \\to x = 3$. Substitusi menghasilkan $y = 2$."
-  },
-  {
-    name: "Ekspansi (a+b)²",
-    tag: ["Aljabar"],
-    description: "Gunakan rumus $(a+b)^2 = a^2 + 2ab + b^2$ untuk mengekspansi bentuk kuadrat jumlah dua suku.",
-    example: "$(x+3)^2 = x^2 + 6x + 9$. Untuk $(2x+5)^2 = 4x^2 + 20x + 25$."
-  },
-  {
-    name: "Ekspansi (a−b)²",
-    tag: ["Aljabar"],
-    description: "Gunakan rumus $(a-b)^2 = a^2 - 2ab + b^2$ untuk mengekspansi bentuk kuadrat selisih dua suku.",
-    example: "$(x-4)^2 = x^2 - 8x + 16$. Untuk $(3x-2)^2 = 9x^2 - 12x + 4$."
-  },
-  {
-    name: "Selisih Kuadrat (a+b)(a−b)",
-    tag: ["Aljabar"],
-    description: "Gunakan identitas $(a+b)(a-b) = a^2 - b^2$ untuk mengalikan dua binomial yang merupakan jumlah dan selisih suku yang sama.",
-    example: "$(x+5)(x-5) = x^2 - 25$. Untuk $(2x+3)(2x-3) = 4x^2 - 9$."
-  },
-  {
-    name: "Menyederhanakan Bentuk Aljabar",
-    tag: ["Aljabar"],
-    description: "Gabungkan suku-suku sejenis dengan menjumlahkan atau mengurangkan koefisiennya. Suku sejenis adalah suku yang memiliki variabel dan pangkat yang sama.",
-    example: "$3x + 2x = 5x$. Untuk $4x^2 + 2x^2 = 6x^2$."
-  },
-  {
-    name: "Mengalikan Bentuk Aljabar dengan Sifat Distributif",
-    tag: ["Aljabar"],
-    description: "Gunakan sifat distributif $a(b+c) = ab + ac$ untuk mengalikan suatu suku dengan bentuk dalam kurung.",
-    example: "$2x(3x+4) = 6x^2 + 8x$. Untuk $3(2x-5) = 6x - 15$."
-  },
-
-  // ===== GEOMETRI (10) =====
-  {
-    name: "Menghitung Diagonal Persegi Panjang",
-    tag: ["Geometri"],
-    description: "Diagonal persegi panjang dapat dihitung dengan Teorema Pythagoras: $d = \\sqrt{p^2 + l^2}$, dengan $p$ adalah panjang dan $l$ adalah lebar.",
-    example: "Persegi panjang $6 \\times 8$: $d = \\sqrt{36 + 64} = \\sqrt{100} = 10$."
-  },
-  {
-    name: "Menghitung Luas Belah Ketupat dari Diagonal",
-    tag: ["Geometri"],
-    description: "Luas belah ketupat adalah setengah hasil kali kedua diagonalnya: $L = \\frac{1}{2} \\times d_1 \\times d_2$.",
-    example: "Diagonal $8$ dan $12$: $L = \\frac{1}{2} \\times 8 \\times 12 = 48$."
-  },
-  {
-    name: "Menghitung Luas Segitiga",
-    tag: ["Geometri"],
-    description: "Luas segitiga dihitung dengan rumus $L = \\frac{1}{2} \\times \\text{alas} \\times \\text{tinggi}$. Pastikan alas dan tinggi saling tegak lurus.",
-    example: "Alas $12$ dan tinggi $8$: $L = \\frac{1}{2} \\times 12 \\times 8 = 48$."
-  },
-  {
-    name: "Menghitung Keliling Persegi Panjang",
-    tag: ["Geometri"],
-    description: "Keliling persegi panjang dihitung dengan rumus $K = 2(p + l)$, dengan $p$ adalah panjang dan $l$ adalah lebar.",
-    example: "Panjang $7$ dan lebar $4$: $K = 2(7+4) = 2 \\times 11 = 22$."
-  },
-  {
-    name: "Menghitung Luas Persegi",
-    tag: ["Geometri"],
-    description: "Luas persegi dihitung dengan rumus $L = s^2$, dengan $s$ adalah panjang sisi persegi.",
-    example: "Sisi $9$: $L = 9^2 = 81$."
-  },
-  {
-    name: "Menghitung Keliling Persegi",
-    tag: ["Geometri"],
-    description: "Keliling persegi dihitung dengan rumus $K = 4s$, dengan $s$ adalah panjang sisi persegi.",
-    example: "Sisi $9$: $K = 4 \\times 9 = 36$."
-  },
-  {
-    name: "Menghitung Luas Trapesium",
-    tag: ["Geometri"],
-    description: "Luas trapesium dihitung dengan rumus $L = \\frac{1}{2} \\times (a + b) \\times t$, dengan $a$ dan $b$ adalah panjang sisi sejajar dan $t$ adalah tinggi.",
-    example: "Sisi sejajar $6$ dan $10$, tinggi $4$: $L = \\frac{1}{2} \\times (6+10) \\times 4 = \\frac{1}{2} \\times 16 \\times 4 = 32$."
-  },
-  {
-    name: "Menghitung Luas Jajar Genjang",
-    tag: ["Geometri"],
-    description: "Luas jajar genjang dihitung dengan rumus $L = \\text{alas} \\times \\text{tinggi}$. Tinggi harus tegak lurus terhadap alas.",
-    example: "Alas $8$ dan tinggi $5$: $L = 8 \\times 5 = 40$."
-  },
-  {
-    name: "Menghitung Keliling Lingkaran",
-    tag: ["Geometri"],
-    description: "Keliling lingkaran dihitung dengan rumus $K = \\pi d$ atau $K = 2\\pi r$. Gunakan $\\pi \\approx \\frac{22}{7}$ jika jari-jari kelipatan $7$, atau $\\pi \\approx 3{,}14$ untuk perhitungan umum.",
-    example: "Diameter $14$ dengan $\\pi \\approx \\frac{22}{7}$: $K = \\frac{22}{7} \\times 14 = 44$."
-  },
-  {
-    name: "Menghitung Luas Lingkaran",
-    tag: ["Geometri"],
-    description: "Luas lingkaran dihitung dengan rumus $L = \\pi r^2$. Gunakan nilai $\\pi$ yang sesuai untuk mempermudah perhitungan.",
-    example: "Jari-jari $7$ dengan $\\pi \\approx \\frac{22}{7}$: $L = \\frac{22}{7} \\times 7^2 = \\frac{22}{7} \\times 49 = 154$."
-  },
-
-  // ===== TRIGONOMETRI (8) =====
-  {
-    name: "Nilai Trigonometri Sudut Istimewa",
-    tag: ["Trigonometri"],
-    description: "Pola nilai sinus untuk sudut $0^\\circ$, $30^\\circ$, $45^\\circ$, $60^\\circ$, dan $90^\\circ$ adalah $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$. Nilai kosinus adalah kebalikan urutannya, dan tangen adalah sinus dibagi kosinus.",
-    example: "$\\sin 30^\\circ = \\frac{1}{2}$, $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$. Untuk $\\cos 60^\\circ = \\frac{1}{2}$."
-  },
-  {
-    name: "Menggunakan Sinus Sudut 30°",
-    tag: ["Trigonometri"],
-    description: "Nilai $\\sin 30^\\circ$ adalah $\\frac{1}{2}$. Dalam segitiga siku-siku, sisi di depan sudut $30^\\circ$ panjangnya setengah dari hipotenusa.",
-    example: "Jika hipotenusa $10$, sisi di depan sudut $30^\\circ$ adalah $5$."
-  },
-  {
-    name: "Menggunakan Kosinus Sudut 60°",
-    tag: ["Trigonometri"],
-    description: "Nilai $\\cos 60^\\circ$ adalah $\\frac{1}{2}$. Dalam segitiga siku-siku, sisi di samping sudut $60^\\circ$ panjangnya setengah dari hipotenusa.",
-    example: "Jika hipotenusa $10$, sisi di samping sudut $60^\\circ$ adalah $5$."
-  },
-  {
-    name: "Menggunakan Tangen Sudut 45°",
-    tag: ["Trigonometri"],
-    description: "Nilai $\\tan 45^\\circ$ adalah $1$. Dalam segitiga siku-siku dengan sudut $45^\\circ$, sisi di depan dan sisi di samping sama panjang.",
-    example: "Jika sisi di depan $7$, maka sisi di samping juga $7$."
-  },
-  {
-    name: "Identitas sin²x + cos²x = 1",
-    tag: ["Trigonometri"],
-    description: "Identitas dasar trigonometri menyatakan bahwa kuadrat sinus suatu sudut ditambah kuadrat kosinus sudut tersebut selalu sama dengan $1$.",
-    example: "$\\sin 30^\\circ = \\frac{1}{2}$ dan $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$. $\\left(\\frac{1}{2}\\right)^2 + \\left(\\frac{\\sqrt{3}}{2}\\right)^2 = \\frac{1}{4} + \\frac{3}{4} = 1$."
-  },
-  {
-    name: "Menggunakan Sudut Berpenyiku",
-    tag: ["Trigonometri"],
-    description: "Untuk sudut yang berpenyiku (jumlahnya $90^\\circ$), berlaku $\\sin(90^\\circ - x) = \\cos x$ dan $\\cos(90^\\circ - x) = \\sin x$.",
-    example: "$\\sin 30^\\circ = \\cos 60^\\circ = \\frac{1}{2}$. Untuk $\\cos 30^\\circ = \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$."
-  },
-  {
-    name: "Perbandingan Segitiga 30-60-90",
-    tag: ["Trigonometri"],
-    description: "Pada segitiga siku-siku dengan sudut $30^\\circ$, $60^\\circ$, dan $90^\\circ$, perbandingan sisinya adalah $1 : \\sqrt{3} : 2$.",
-    example: "Jika sisi terpendek $5$, maka sisi lainnya $5\\sqrt{3}$ dan hipotenusa $10$."
-  },
-  {
-    name: "Perbandingan Segitiga 45-45-90",
-    tag: ["Trigonometri"],
-    description: "Pada segitiga siku-siku sama kaki dengan sudut $45^\\circ$, $45^\\circ$, dan $90^\\circ$, perbandingan sisinya adalah $1 : 1 : \\sqrt{2}$.",
-    example: "Jika kaki $3$, maka hipotenusa $3\\sqrt{2}$."
-  },
-
-  // ===== KONVERSI (12) =====
-  {
-    name: "Konversi Celsius ke Fahrenheit (Estimasi)",
-    tag: ["Konversi"],
-    description: "Untuk perkiraan cepat konversi suhu dari Celsius ke Fahrenheit, kalikan suhu Celsius dengan $2$ lalu tambahkan $30$. Hasilnya tidak tepat, tetapi cukup akurat untuk keperluan sehari-hari.",
-    example: "$20^\\circ$C $\\approx 2 \\times 20 + 30 = 70^\\circ$F (nilai tepat $68^\\circ$F). Untuk $30^\\circ$C $\\approx 2 \\times 30 + 30 = 90^\\circ$F (nilai tepat $86^\\circ$F)."
-  },
-  {
-    name: "Konversi Kilometer ke Mil (Estimasi)",
-    tag: ["Konversi"],
-    description: "Untuk perkiraan cepat, kalikan jarak dalam kilometer dengan $0{,}6$ untuk mendapatkan perkiraan dalam mil. Nilai ini sedikit di bawah nilai tepat.",
-    example: "$100$ km $\\approx 100 \\times 0{,}6 = 60$ mil (nilai tepat sekitar $62{,}1$ mil)."
-  },
-  {
-    name: "Konversi Kilogram ke Pon (Estimasi)",
-    tag: ["Konversi"],
-    description: "Satu kilogram kira-kira sama dengan $2{,}2$ pon. Untuk perkiraan cepat, kalikan berat dalam kilogram dengan $2{,}2$.",
-    example: "$10$ kg $\\approx 10 \\times 2{,}2 = 22$ pon."
-  },
-  {
-    name: "Konversi Sentimeter ke Inci (Estimasi)",
-    tag: ["Konversi"],
-    description: "Satu inci sama dengan $2{,}54$ cm. Untuk perkiraan cepat, bagi panjang dalam sentimeter dengan $2{,}5$.",
-    example: "$10$ cm $\\approx 10 \\div 2{,}5 = 4$ inci (nilai tepat sekitar $3{,}94$ inci)."
-  },
-  {
-    name: "Konversi Liter ke Galon (Estimasi)",
-    tag: ["Konversi"],
-    description: "Satu liter kira-kira sama dengan $0{,}264$ galon. Untuk perkiraan cepat, kalikan volume dalam liter dengan $0{,}26$.",
-    example: "$10$ L $\\approx 10 \\times 0{,}26 = 2{,}6$ galon (nilai tepat sekitar $2{,}64$ galon)."
-  },
-  {
-    name: "Konversi Meter ke Kaki (Estimasi)",
-    tag: ["Konversi"],
-    description: "Satu meter kira-kira sama dengan $3{,}28$ kaki. Untuk perkiraan cepat, kalikan panjang dalam meter dengan $3{,}3$.",
-    example: "$5$ m $\\approx 5 \\times 3{,}3 = 16{,}5$ kaki (nilai tepat sekitar $16{,}4$ kaki)."
-  },
-  {
-    name: "Konversi Jam ke Menit",
-    tag: ["Konversi"],
-    description: "Untuk mengubah jam menjadi menit, kalikan jumlah jam dengan $60$. Jika ada menit tambahan, tambahkan setelah perkalian.",
-    example: "$2{,}5$ jam $= 2{,}5 \\times 60 = 150$ menit. Untuk $3$ jam $15$ menit $= 3 \\times 60 + 15 = 195$ menit."
-  },
-  {
-    name: "Konversi Menit ke Detik",
-    tag: ["Konversi"],
-    description: "Untuk mengubah menit menjadi detik, kalikan jumlah menit dengan $60$.",
-    example: "$3$ menit $= 3 \\times 60 = 180$ detik. Untuk $5$ menit $30$ detik $= 5 \\times 60 + 30 = 330$ detik."
-  },
-  {
-    name: "Konversi Persen ke Desimal",
-    tag: ["Konversi"],
-    description: "Untuk mengubah persen menjadi desimal, bagi angka persen dengan $100$. Ini sama dengan menggeser koma dua digit ke kiri.",
-    example: "$45\\% = 45 \\div 100 = 0{,}45$. Untuk $7{,}5\\% = 7{,}5 \\div 100 = 0{,}075$."
-  },
-  {
-    name: "Konversi Desimal ke Persen",
-    tag: ["Konversi"],
-    description: "Untuk mengubah desimal menjadi persen, kalikan desimal dengan $100\\%$. Ini sama dengan menggeser koma dua digit ke kanan dan menambahkan tanda persen.",
-    example: "$0{,}72 = 0{,}72 \\times 100\\% = 72\\%$. Untuk $0{,}045 = 0{,}045 \\times 100\\% = 4{,}5\\%$."
-  },
-  {
-    name: "Konversi Km/jam ke m/detik",
-    tag: ["Konversi"],
-    description: "Untuk mengubah kecepatan dari km/jam ke m/detik, bagi nilai dengan $3{,}6$.",
-    example: "$36$ km/jam $= 36 \\div 3{,}6 = 10$ m/detik. Untuk $72$ km/jam $= 72 \\div 3{,}6 = 20$ m/detik."
-  },
-  {
-    name: "Konversi Mil ke Kilometer (Estimasi)",
-    tag: ["Konversi"],
-    description: "Untuk perkiraan cepat, kalikan jarak dalam mil dengan $1{,}6$ untuk mendapatkan perkiraan dalam kilometer.",
-    example: "$60$ mil $\\approx 60 \\times 1{,}6 = 96$ km (nilai tepat sekitar $96{,}6$ km)."
-  },
-
-  // ===== ESTIMASI (10) =====
-  {
-    name: "Estimasi Fermi untuk Perhitungan Kasar",
-    tag: ["Estimasi"],
-    description: "Bulatkan setiap angka ke orde besarnya (puluhan, ratusan, ribuan) lalu hitung kasar. Teknik ini berguna untuk mengecek apakah hasil kalkulator masuk akal.",
-    example: "$4837 \\times 21 \\approx 5000 \\times 20 = 100000$. Nilai tepatnya $101577$, sehingga hasil harus berada di kisaran ratusan ribu."
-  },
-  {
-    name: "Pembulatan ke Puluhan Terdekat",
-    tag: ["Estimasi"],
-    description: "Untuk membulatkan bilangan ke puluhan terdekat, lihat digit satuannya. Jika $5$ atau lebih, bulatkan ke atas. Jika kurang dari $5$, bulatkan ke bawah.",
-    example: "$47$ dibulatkan menjadi $50$. Untuk $43$ dibulatkan menjadi $40$."
-  },
-  {
-    name: "Pembulatan ke Ratusan Terdekat",
-    tag: ["Estimasi"],
-    description: "Untuk membulatkan bilangan ke ratusan terdekat, lihat digit puluhannya. Jika $5$ atau lebih, bulatkan ke atas. Jika kurang dari $5$, bulatkan ke bawah.",
-    example: "$483$ dibulatkan menjadi $500$. Untuk $427$ dibulatkan menjadi $400$."
-  },
-  {
-    name: "Estimasi dengan Angka Kompatibel",
-    tag: ["Estimasi"],
-    description: "Ganti angka-angka dalam perhitungan dengan bilangan yang lebih mudah dihitung tetapi nilainya berdekatan. Teknik ini mempercepat estimasi tanpa mengorbankan terlalu banyak akurasi.",
-    example: "$198 \\times 5 \\approx 200 \\times 5 = 1000$. Nilai tepatnya $990$, sehingga estimasi cukup dekat."
-  },
-  {
-    name: "Estimasi Hasil Pembagian",
-    tag: ["Estimasi"],
-    description: "Bulatkan pembagi dan bilangan yang dibagi ke angka yang mudah dihitung, lalu lakukan pembagian. Hasilnya adalah perkiraan kasar yang cukup untuk pengecekan.",
-    example: "$812 \\div 4 \\approx 800 \\div 4 = 200$. Nilai tepatnya $203$, sehingga estimasi masuk akal."
-  },
-  {
-    name: "Estimasi dengan Metode Front-End",
-    tag: ["Estimasi"],
-    description: "Jumlahkan digit-digit depan terlebih dahulu, lalu sesuaikan dengan digit-digit berikutnya. Metode ini memberikan perkiraan cepat untuk penjumlahan bilangan besar.",
-    example: "$4837 + 2916 \\approx 4000 + 2000 + 1700 = 7700$. Nilai tepatnya $7753$, sehingga estimasi cukup dekat."
-  },
-  {
-    name: "Estimasi Perkalian dengan Pembulatan",
-    tag: ["Estimasi"],
-    description: "Bulatkan kedua faktor ke bilangan yang mudah dikalikan, lalu kalikan. Semakin dekat pembulatan, semakin akurat estimasinya.",
-    example: "$49 \\times 21 \\approx 50 \\times 20 = 1000$. Nilai tepatnya $1029$, sehingga estimasi cukup dekat."
-  },
-  {
-    name: "Estimasi Akar Kuadrat",
-    tag: ["Estimasi"],
-    description: "Untuk memperkirakan akar kuadrat, cari bilangan bulat yang kuadratnya paling dekat dengan bilangan tersebut.",
-    example: "$\\sqrt{50} \\approx 7$ karena $7^2 = 49$ mendekati $50$."
-  },
-  {
-    name: "Menentukan Orde Besaran Hasil",
-    tag: ["Estimasi"],
-    description: "Bulatkan angka ke pangkat $10$ terdekat lalu hitung. Hasilnya memberikan orde besaran yang bisa digunakan untuk mengecek kewajaran hasil akhir.",
-    example: "$9876 \\times 3 \\approx 10000 \\times 3 = 30000$. Nilai tepatnya $29628$, sehingga hasil berada di orde puluhan ribu."
-  },
-  {
-    name: "Cek Kewajaran Hasil",
-    tag: ["Estimasi"],
-    description: "Sebelum menggunakan hasil perhitungan, bandingkan dengan estimasi kasar. Jika hasilnya jauh berbeda dari estimasi, kemungkinan ada kesalahan dalam perhitungan.",
-    example: "$2{,}1 \\times 3{,}9 \\approx 2 \\times 4 = 8$. Jika hasil kalkulator menunjukkan $82$, maka ada kesalahan penempatan desimal."
   }
 ];
