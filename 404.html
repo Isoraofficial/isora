@@ -9,6 +9,8 @@
  <link rel="stylesheet" href="/apex/core/base.css">
  <link rel="stylesheet" href="/apex/core/global.css">
  <script src="/apex/core/head.js"></script>
+ <script src="/apex/core/fonts.js"></script>
+ <script src="/apex/icon/icons.js"></script>
  <style>
   main{margin-top:0px;}
   .error-code {
@@ -19,7 +21,6 @@
    color: var(--accent);
    line-height: 1;
    margin: 20px 0 8px;}
-  .text{color:var(--800);}
   .error-links {
    margin: 24px 0 8px;
    display: flex;
@@ -28,15 +29,19 @@
   .error-links a {
    display: inline-block;
    padding: 10px 18px;
-   border: var(--border);
-   border-radius: 6px;
+   border: 1.5px solid var(--250);
+   border-radius: 12px;
    background:var(--125);
-   color: var(--900);
+   color: var(--700);
    text-decoration: none;
    font-size: var(--fz-13);
    font-weight: var(--fw-400);
    letter-spacing: 0.3px;
    transition: border-color 0.15s, color 0.15s;}
+   .error-links a:hover{
+    color:var(--900);
+    border-color:var(--900);
+   }
  </style>
 </head>
 <body>
@@ -45,7 +50,7 @@
 
 <main>
  <div class="error-code">404</div>
- <h2 class="title-page">Halaman Tidak Ditemukan</h2>
+ <h2 class="page-title">Halaman Tidak Ditemukan</h2>
  <p class="prose">Halaman yang Anda cari tidak tersedia. Kemungkinan URL salah ketik, atau halaman telah dipindahkan.</p>
  <div class="error-links">
   <a href="/">Kembali ke Beranda</a>
