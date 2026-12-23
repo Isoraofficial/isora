@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Kombinatorika &amp; Matematika Diskrit - Matematika</title>
+ <meta name="description" content="Pengenalan cabang Kombinatorika &amp; Matematika Diskrit: pengertian, sejarah, sub-bidang, konsep kunci, dan penerapannya.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <link rel="stylesheet" href="/assets/lesson.css">
+ <script src="/apex/core/head.js"></script>
+ <script src="/apex/core/fonts.js"></script>
+<script src="/apex/icon/icons.js"></script>
+ <script src="/apex/init/latex.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Kombinatorika &amp; Matematika Diskrit</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Kombinatorika &amp; Matematika Diskrit?</h2>
+ <p class="lesson-text"><strong>Kombinatorika &amp; Matematika Diskrit adalah cabang matematika yang mempelajari struktur diskrit, yaitu struktur yang terdiri atas objek-objek terpisah, seperti graf, permutasi, himpunan berhingga, dan relasi.</strong></p>
+ <p class="lesson-text">Jika analisis sering mempelajari besaran yang berubah secara kontinu, matematika diskrit mempelajari objek yang terpisah: berapa cara menyusun kursi, berapa jalur terpendek dalam jaringan, dan berapa banyak kemungkinan sandi yang bisa dibentuk.</p>
+ <p class="lesson-text">Istilah "kombinatorika" berkaitan dengan kata Latin <em>combinare</em>, yang berarti "menggabungkan". Dari teknik menghitung sederhana, cabang ini berkembang menjadi alat penting bagi ilmu komputer, kriptografi, dan teori jaringan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Kombinatorika &amp; Matematika Diskrit</h2>
+ <p class="lesson-text">Kombinatorika adalah matematika tentang menghitung dan menyusun struktur tanpa harus mendaftar semua kemungkinan satu per satu. Banyak masalah nyata memiliki jumlah kemungkinan yang terlalu besar untuk didaftar.</p>
+ <p class="lesson-text">Sebagai contoh, jumlah cara menyusun 10 buku berbeda dalam satu barisan adalah $10! = 3.628.800$. Jumlah itu dapat dihitung tanpa benar-benar membuat semua susunannya. Inilah inti kombinatorika: menemukan pola dan rumus di balik penghitungan.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Kombinatorika bukan sekadar hitung-hitungan. Ia mempelajari struktur yang muncul dari cara objek tersusun, terhubung, dan saling membatasi.</p>
+ </div>
+ <p class="lesson-text">Karena itu, cabang ini dipakai di banyak bidang lain. Ilmu komputer memakai kombinatorika untuk menganalisis algoritma dan struktur data. Teori kode memakainya untuk merancang kode yang efisien dan tahan galat. Probabilitas diskrit memakainya untuk menghitung peluang dalam ruang sampel berhingga.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Kombinatorika &amp; Matematika Diskrit</h2>
+ <p class="lesson-text">Gagasan kombinatorial sudah muncul sejak zaman kuno, tetapi kombinatorika dan matematika diskrit berkembang pesat sebagai bidang tersendiri pada abad ke-20, seiring berkembangnya ilmu komputer.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Era</th>
+     <th scope="col">Periode</th>
+     <th scope="col">Tokoh Kunci</th>
+     <th scope="col">Kontribusi</th>
+     <th scope="col">Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kuno</td>
+     <td>c. abad ke-3 sampai ke-2 SM; abad ke-10 M</td>
+     <td>Pingala; Halayudha</td>
+     <td>Penghitungan pola suku kata pendek dan panjang; penjelasan susunan bilangan binomial yang dikenal sebagai Meru Prastara</td>
+     <td><em>Chandas Shastra</em>; komentar Halayudha atas karya Pingala</td>
+    </tr>
+    <tr>
+     <td>Klasik</td>
+     <td>1654-1665</td>
+     <td>Pascal, Fermat</td>
+     <td>Segitiga aritmetika dan koefisien binomial; fondasi probabilitas melalui korespondensi tentang masalah pembagian taruhan</td>
+     <td>Korespondensi Pascal-Fermat (1654); <em>Traité du triangle arithmétique</em> (ditulis 1654, diterbitkan 1665)</td>
+    </tr>
+    <tr>
+     <td>Teori Graf</td>
+     <td>1736</td>
+     <td>Euler</td>
+     <td>Analisis masalah Jembatan Königsberg, yang kemudian dipandang sebagai awal teori graf</td>
+     <td><em>Solutio problematis ad geometriam situs pertinentis</em></td>
+    </tr>
+    <tr>
+     <td>Modern</td>
+     <td>1930-sekarang</td>
+     <td>Ramsey, Shannon, Erdős</td>
+     <td>Teori Ramsey; teori informasi; metode probabilistik dan kombinatorika ekstremal</td>
+     <td><em>On a Problem of Formal Logic</em> (1930), <em>A Mathematical Theory of Communication</em> (1948), <em>On the Evolution of Random Graphs</em> (1960, bersama Rényi)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Kombinatorika Enumeratif</h3>
+ <p class="lesson-text">Mempelajari cara menghitung jumlah konfigurasi yang mungkin, seperti permutasi, kombinasi, partisi, dan susunan objek. Ini adalah inti dari kombinatorika klasik.</p>
+ <ul>
+  <li>Permutasi dan kombinasi</li>
+  <li>Prinsip inklusi-eksklusi</li>
+  <li>Fungsi pembangkit</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Teori Graf</h3>
+ <p class="lesson-text">Mempelajari graf, yaitu struktur yang terdiri atas simpul dan sisi yang menghubungkan pasangan simpul. Graf menjadi model untuk jaringan, peta, dan relasi.</p>
+ <ul>
+  <li>Jejak dan sirkuit Euler, serta lintasan dan siklus Hamilton</li>
+  <li>Pohon dan graf planar</li>
+  <li>Pewarnaan graf</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Kombinatorika Ekstremal</h3>
+ <p class="lesson-text">Mempelajari seberapa besar atau kecil suatu struktur kombinatorial dapat dibuat sebelum sifat tertentu pasti muncul atau tidak mungkin dihindari. Contohnya: berapa banyak sisi maksimum yang dapat dimiliki graf sederhana dengan $n$ simpul tanpa mengandung segitiga?</p>
+ <ul>
+  <li>Teori Ramsey</li>
+  <li>Teori graf ekstremal</li>
+  <li>Ketaksamaan kombinatorial</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Teori Kode</h3>
+ <p class="lesson-text">Mempelajari cara mengodekan informasi agar galat dalam penyimpanan atau pengiriman dapat dideteksi dan, dalam batas tertentu, dikoreksi. Teori kode menjadi fondasi komunikasi digital dan penyimpanan data.</p>
+ <ul>
+  <li>Kode linear dan kode Hamming</li>
+  <li>Kode siklik dan kode Reed-Solomon</li>
+  <li>Batas teoretis untuk ukuran dan jarak minimum kode</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Kombinatorika Aljabar</h3>
+ <p class="lesson-text">Menggunakan alat dari aljabar untuk menyelesaikan masalah kombinatorial, dan sebaliknya memakai struktur kombinatorial untuk memahami objek aljabar.</p>
+ <ul>
+  <li>Fungsi simetris dan teori partisi</li>
+  <li>Teori representasi grup simetris</li>
+  <li>Metode aljabar linear dalam kombinatorika</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Cabang</th>
+     <th scope="col">Objek</th>
+     <th scope="col">Fokus</th>
+    </tr>
+   </thead>
+  <tbody>
+    <tr>
+     <td>Kombinatorika probabilistik</td>
+     <td>Struktur acak</td>
+     <td>Membuktikan keberadaan struktur dengan sifat tertentu melalui metode probabilistik</td>
+    </tr>
+    <tr>
+     <td>Kombinatorika geometris</td>
+     <td>Konfigurasi titik, garis, dan bentuk</td>
+     <td>Sifat kombinatorial konfigurasi geometris</td>
+    </tr>
+    <tr>
+     <td>Teori matroid</td>
+     <td>Struktur kebebasan abstrak</td>
+     <td>Generalisasi konsep kebebasan dalam graf dan ruang vektor</td>
+    </tr>
+  </tbody>
+ </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Permutasi dan Kombinasi</h3>
+ <p class="lesson-text">Untuk objek-objek yang semuanya berbeda dan tanpa pengulangan, permutasi menghitung susunan terurut, sedangkan kombinasi menghitung pilihan tanpa memperhatikan urutan. Untuk bilangan bulat $0 \leq k \leq n$:</p>
+ <p class="lesson-text">$$P(n, k) = \frac{n!}{(n-k)!} \qquad \binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$</p>
+ <p class="lesson-text">Misalnya, jumlah cara memilih 3 anggota dari 10 orang adalah $\binom{10}{3} = 120$, sedangkan jumlah cara menyusun 3 dari 10 orang itu dalam barisan berurutan adalah $P(10, 3) = 720$.</p>
+
+ <h3 class="lesson-subheading">Prinsip Sarang Merpati</h3>
+ <p class="lesson-text">Jika $n + 1$ objek ditempatkan ke dalam $n$ kotak, maka setidaknya ada satu kotak yang berisi lebih dari satu objek. Prinsip ini tampak sepele, tetapi sangat kuat dalam pembuktian keberadaan.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Prinsip sarang merpati tidak memberi tahu kotak mana yang berisi lebih dari satu objek. Ia hanya menjamin bahwa hal itu pasti terjadi. Dalam banyak pembuktian, jaminan ini sudah cukup.</p>
+ </div>
+
+ <h3 class="lesson-subheading">Segitiga Pascal</h3>
+ <p class="lesson-text">Koefisien binomial memenuhi identitas Pascal. Untuk $0 &lt; k &lt; n$:</p>
+ <p class="lesson-text">$$\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$$</p>
+ <p class="lesson-text">Identitas ini menghasilkan susunan segitiga Pascal, di mana setiap bilangan interior adalah jumlah dua bilangan di atasnya. Koefisien binomial juga muncul sebagai koefisien ekspansi binomial dan dalam distribusi binomial.</p>
+
+ <h3 class="lesson-subheading">Relasi Rekurensi</h3>
+ <p class="lesson-text">Relasi rekurensi mendefinisikan suku barisan berdasarkan suku-suku sebelumnya, disertai syarat awal. Contoh paling terkenal adalah barisan Fibonacci:</p>
+ <p class="lesson-text">$$F_n = F_{n-1} + F_{n-2} \quad (n \geq 2), \qquad F_0 = 0,\ F_1 = 1$$</p>
+ <p class="lesson-text">Barisan ini memiliki bentuk tertutup yang dikenal sebagai rumus Binet:</p>
+ <p class="lesson-text">$$F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}$$</p>
+ <p class="lesson-text">dengan $\varphi = \frac{1+\sqrt{5}}{2}$ dan $\psi = \frac{1-\sqrt{5}}{2}$.</p>
+
+ <h3 class="lesson-subheading">Graf</h3>
+ <p class="lesson-text">Tabel berikut memakai graf sederhana berhingga: tidak ada gelung, dan tidak ada sisi ganda antara pasangan simpul yang sama.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Konsep</th>
+     <th scope="col">Definisi Singkat</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Graf $G = (V, E)$</td>
+     <td>Himpunan simpul $V$ dan himpunan sisi $E$, dengan setiap sisi adalah pasangan tak terurut dari dua simpul berbeda</td>
+    </tr>
+    <tr>
+     <td>Derajat simpul</td>
+     <td>Banyaknya sisi yang berujung pada simpul tersebut</td>
+    </tr>
+    <tr>
+     <td>Lintasan</td>
+     <td>Barisan simpul berbeda $v_0, v_1, \ldots, v_m$ dengan setiap pasangan berurutan dihubungkan oleh sisi</td>
+    </tr>
+    <tr>
+     <td>Siklus</td>
+     <td>Barisan $v_0, v_1, \ldots, v_m = v_0$ dengan $m \geq 3$, simpul $v_0, \ldots, v_{m-1}$ berbeda, dan setiap pasangan berurutan dihubungkan oleh sisi</td>
+    </tr>
+    <tr>
+     <td>Pohon</td>
+     <td>Graf terhubung yang tidak mengandung siklus</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Salah satu hasil klasik adalah rumus Euler. Untuk graf planar terhubung yang digambar di bidang tanpa sisi berpotongan, berlaku:</p>
+ <p class="lesson-text">$$V - E + F = 2$$</p>
+ <p class="lesson-text">dengan $V$ jumlah simpul, $E$ jumlah sisi, dan $F$ jumlah muka, termasuk muka luar yang tak terbatas.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Teorema Kunci</h2>
+
+ <h3 class="lesson-subheading">Teorema Binomial</h3>
+ <p class="lesson-text">Untuk bilangan bulat tak negatif $n$ dan besaran $x, y$ yang saling komutatif, misalnya bilangan real:</p>
+ <p class="lesson-text">$$(x + y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k$$</p>
+ <p class="lesson-text">Koefisien $\binom{n}{k}$ dapat dipahami sebagai banyaknya cara memilih $k$ dari $n$ faktor yang menyumbangkan $y$, sedangkan faktor lainnya menyumbangkan $x$.</p>
+
+ <h3 class="lesson-subheading">Teorema Ramsey</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Aspek</th>
+     <th scope="col">Keterangan</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Pernyataan</td>
+     <td>Untuk setiap bilangan bulat positif $r$ dan $s$, terdapat bilangan terkecil $R(r, s)$ sehingga setiap graf sederhana dengan $R(r, s)$ simpul memuat klik berukuran $r$ atau himpunan bebas berukuran $s$</td>
+    </tr>
+    <tr>
+     <td>Contoh</td>
+     <td>$R(3, 3) = 6$. Jika hubungan "saling kenal" dimodelkan sebagai sisi dan hubungan itu simetris, maka di antara 6 orang selalu ada 3 orang yang berpasangan saling kenal atau 3 orang yang berpasangan saling tidak kenal</td>
+    </tr>
+    <tr>
+     <td>Status</td>
+     <td>Nilai eksak $R(r, s)$ hanya diketahui untuk sebagian pasangan kecil; untuk pasangan yang lebih besar umumnya baru diketahui batas bawah dan batas atas</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Akibat Rumus Euler untuk Graf Planar</h3>
+ <p class="lesson-text">Dari rumus Euler dapat diturunkan bahwa graf planar sederhana terhubung dengan $V \geq 3$ simpul memiliki paling banyak $3V - 6$ sisi. Graf lengkap $K_5$ memiliki 5 simpul dan 10 sisi, sedangkan $3 \cdot 5 - 6 = 9$. Karena $10 &gt; 9$, $K_5$ tidak planar.</p>
+
+ <h3 class="lesson-subheading">Batas Hamming untuk Kode Biner</h3>
+ <p class="lesson-text">Untuk kode biner dengan panjang blok $n$, banyak kata kode $M$, dan jarak Hamming minimum $d$, berlaku batas Hamming atau batas pengepakan bola:</p>
+ <p class="lesson-text">$$M \cdot \sum_{i=0}^{\lfloor (d-1)/2 \rfloor} \binom{n}{i} \leq 2^n$$</p>
+ <p class="lesson-text">Alasannya, bola-bola berjari-jari $\lfloor (d-1)/2 \rfloor$ di sekitar kata-kata kode yang berbeda saling lepas. Batas ini membatasi seberapa banyak kata kode yang dapat dimuat untuk panjang blok dan jarak minimum tertentu. Jarak minimum $d$ juga menjamin koreksi hingga $\lfloor (d-1)/2 \rfloor$ galat bit per blok.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Ilmu Komputer</h3>
+ <p class="lesson-text">Analisis algoritma memakai penghitungan kombinatorial, antara lain untuk menghitung banyaknya operasi atau konfigurasi yang mungkin. Struktur data seperti pohon dan graf adalah objek diskrit. Basis data relasional memakai himpunan dan relasi. Dalam kriptografi, penghitungan ruang kunci dan ruang kemungkinan menjadi bagian dari analisis keamanan, di samping alat aljabar dan teori bilangan.</p>
+
+ <h3 class="lesson-subheading">Jaringan dan Telekomunikasi</h3>
+ <p class="lesson-text">Jaringan dapat dimodelkan sebagai graf, dengan perangkat sebagai simpul dan tautan sebagai sisi. Algoritma perutean antara lain mencari jalur berbobot minimum dalam graf. Teori kode dipakai untuk mendeteksi dan mengoreksi galat pada penyimpanan dan transmisi data, misalnya kode Reed-Solomon pada berbagai media penyimpanan dan kode LDPC serta kode polar pada standar komunikasi modern seperti 5G.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Biologi: pohon filogenetik memodelkan hubungan kekerabatan, dan analisis sekuens memakai penghitungan serta struktur diskrit</li>
+  <li>Ekonomi: lelang kombinatorial dan masalah alokasi melibatkan pilihan atas himpunan barang atau sumber daya</li>
+  <li>Riset operasi: penjadwalan, penugasan, dan optimasi kombinatorial</li>
+  <li>Fisika statistik: penghitungan konfigurasi mikroskopik sistem partikel</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Blaise Pascal</h3>
+ <p class="lesson-text">Blaise Pascal (1623-1662) adalah matematikawan dan filsuf Prancis. Ia menulis risalah tentang segitiga aritmetika pada 1654, yang diterbitkan setelah kematiannya pada 1665. Korespondensinya dengan Fermat pada 1654 tentang masalah pembagian taruhan menjadi salah satu awal teori probabilitas matematis.</p>
+
+ <h3 class="lesson-subheading">Leonhard Euler</h3>
+ <p class="lesson-text">Leonhard Euler (1707-1783) adalah matematikawan Swiss yang pada 1736 menganalisis masalah Jembatan Königsberg: apakah mungkin berjalan melewati tujuh jembatan kota itu masing-masing tepat sekali? Ia menunjukkan bahwa hal itu tidak mungkin. Analisisnya kemudian dipandang sebagai awal teori graf.</p>
+
+ <h3 class="lesson-subheading">Arthur Cayley</h3>
+ <p class="lesson-text">Arthur Cayley (1821-1895) adalah matematikawan Inggris yang berkontribusi pada penghitungan pohon, antara lain dalam kaitannya dengan isomer kimia. Ia juga berperan penting dalam pengembangan awal teori matriks dan perumusan konsep grup abstrak.</p>
+
+ <h3 class="lesson-subheading">Frank Ramsey</h3>
+ <p class="lesson-text">Frank Ramsey (1903-1930) adalah matematikawan, ekonom, dan filsuf Inggris. Makalahnya <em>On a Problem of Formal Logic</em> (1930) memuat hasil yang menjadi dasar teori Ramsey. Ia meninggal pada usia 26 tahun.</p>
+
+ <h3 class="lesson-subheading">Claude Shannon</h3>
+ <p class="lesson-text">Claude Shannon (1916-2001) adalah matematikawan dan insinyur Amerika. Makalahnya <em>A Mathematical Theory of Communication</em> (1948) mendirikan teori informasi dan menghubungkan probabilitas, pengkodean, dan batas komunikasi yang andal melalui kanal berderau.</p>
+
+ <h3 class="lesson-subheading">Paul Erdős</h3>
+ <p class="lesson-text">Paul Erdős (1913-1996) adalah matematikawan Hungaria yang sangat produktif, dengan sekitar 1.500 publikasi matematis. Ia berperan besar dalam kombinatorika ekstremal, teori graf acak, dan pengembangan metode probabilistik, serta terkenal karena kolaborasinya yang sangat luas.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Permutasi</strong>: susunan terurut dari objek-objek berbeda, dalam konteks dasar tanpa pengulangan.</li>
+  <li><strong>Kombinasi</strong>: pilihan objek tanpa memperhatikan urutan, dalam konteks dasar tanpa pengulangan.</li>
+  <li><strong>Koefisien binomial</strong>: $\binom{n}{k}$, banyaknya himpunan bagian berukuran $k$ dari himpunan berukuran $n$, untuk $0 \leq k \leq n$.</li>
+  <li><strong>Prinsip sarang merpati</strong>: jika $n+1$ objek ditempatkan ke dalam $n$ kotak, setidaknya satu kotak berisi lebih dari satu objek.</li>
+  <li><strong>Relasi rekurensi</strong>: aturan yang menyatakan suku barisan berdasarkan suku-suku sebelumnya, disertai syarat awal.</li>
+  <li><strong>Graf sederhana</strong>: pasangan $(V, E)$ dengan $V$ himpunan simpul dan $E$ himpunan pasangan tak terurut dari dua simpul berbeda.</li>
+  <li><strong>Pohon</strong>: graf terhubung yang tidak mengandung siklus.</li>
+  <li><strong>Graf planar</strong>: graf yang dapat digambar di bidang sehingga sisi-sisinya hanya berpotongan pada simpul ujung bersama.</li>
+  <li><strong>Klik</strong>: himpunan simpul yang setiap pasangan berbeda di dalamnya dihubungkan oleh sisi.</li>
+  <li><strong>Himpunan bebas</strong>: himpunan simpul yang tidak ada dua di antaranya dihubungkan oleh sisi.</li>
+  <li><strong>Bilangan Ramsey</strong>: $R(r, s)$, jumlah simpul terkecil yang menjamin adanya klik berukuran $r$ atau himpunan bebas berukuran $s$ dalam setiap graf sederhana.</li>
+  <li><strong>Kode Hamming</strong>: keluarga kode linear koreksi satu galat yang, dalam bentuk biner standarnya, memiliki jarak minimum 3.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

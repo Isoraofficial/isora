@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Analisis - Matematika</title>
+ <meta name="description" content="Pengenalan cabang Analisis: pengertian, sejarah, sub-bidang, konsep kunci, dan penerapannya.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <link rel="stylesheet" href="/assets/lesson.css">
+ <script src="/apex/core/head.js"></script>
+ <script src="/apex/core/fonts.js"></script>
+ <script src="/apex/icon/icons.js"></script>
+ <script src="/apex/init/latex.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Analisis</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Analisis?</h2>
+ <p class="lesson-text"><strong>Analisis adalah cabang matematika yang mempelajari limit, kontinuitas, turunan, integral, deret, dan perilaku fungsi secara rigor.</strong></p>
+ <p class="lesson-text">Jika aljabar sering menekankan struktur, analisis menekankan pendekatan dan perubahan: bagaimana suatu nilai mendekati nilai lain, bagaimana fungsi berperilaku di sekitar suatu titik, dan bagaimana perubahan kecil pada input memengaruhi output.</p>
+ <p class="lesson-text">Istilah "analisis" berasal dari kata Yunani <em>analysis</em>, yang berarti penguraian. Dari kalkulus Newton dan Leibniz, analisis berkembang menjadi disiplin yang lebih rigor dan luas, mencakup analisis real, analisis kompleks, analisis fungsional, dan persamaan diferensial.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Analisis</h2>
+ <p class="lesson-text">Analisis adalah bahasa matematika untuk perubahan dan kontinuitas. Banyak model kuantitatif dalam sains dan teknik, dari gerak planet sampai dinamika populasi, dirumuskan dalam bahasa analisis.</p>
+ <p class="lesson-text">Sebagai contoh, jika posisi $s(t)$ terdiferensialkan, kecepatan sesaat adalah limit kecepatan rata-rata ketika selang waktu menuju nol:</p>
+ <p class="lesson-text">$$v(t) = \lim_{\Delta t \to 0} \frac{s(t+\Delta t)-s(t)}{\Delta t} = s'(t)$$</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Analisis bukan sekadar kalkulus yang lebih sulit. Kalkulus mengajarkan cara menghitung; analisis menjelaskan mengapa cara itu bekerja, dengan syarat apa, dan kapan ia gagal.</p>
+ </div>
+ <p class="lesson-text">Karena itu, analisis menjadi fondasi bagi banyak cabang lain. Persamaan diferensial memodelkan perubahan. Analisis fungsional mempelajari ruang fungsi dan operator. Teori probabilitas modern memakai teori ukuran, yang merupakan bagian penting dari analisis.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Analisis</h2>
+ <p class="lesson-text">Analisis modern berakar pada kalkulus abad ke-17, lalu menjadi jauh lebih rigor pada abad ke-19 melalui karya antara lain Bolzano, Cauchy, Riemann, dan Weierstrass.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Era</th>
+     <th scope="col">Periode</th>
+     <th scope="col">Tokoh Kunci</th>
+     <th scope="col">Kontribusi</th>
+     <th scope="col">Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Awal</td>
+     <td>1660-an-1687</td>
+     <td>Newton, Leibniz</td>
+     <td>Kalkulus diferensial dan integral, dikembangkan secara independen</td>
+     <td><em>Nova Methodus pro Maximis et Minimis</em> (Leibniz, 1684); <em>Philosophiæ Naturalis Principia Mathematica</em> (Newton, 1687)</td>
+    </tr>
+    <tr>
+     <td>Pengembangan</td>
+     <td>1700-an</td>
+     <td>Euler, Lagrange</td>
+     <td>Deret, persamaan diferensial, fungsi khusus, kalkulus variasi</td>
+     <td><em>Introductio in Analysin Infinitorum</em> (Euler, 1748); <em>Mécanique analytique</em> (Lagrange, 1788)</td>
+    </tr>
+    <tr>
+     <td>Rigorisasi</td>
+     <td>1800-an</td>
+     <td>Cauchy, Riemann, Weierstrass</td>
+     <td>Definisi limit dan kontinuitas yang makin presisi; integral Riemann; perumusan epsilon-delta</td>
+     <td><em>Cours d'Analyse</em> (Cauchy, 1821); karya Riemann tentang deret trigonometri dan integral (ditulis 1854, diterbitkan 1868)</td>
+    </tr>
+    <tr>
+     <td>Modern</td>
+     <td>1900-sekarang</td>
+     <td>Lebesgue, Hilbert, Banach</td>
+     <td>Teori ukuran dan integral Lebesgue; ruang Hilbert; analisis fungsional dan ruang Banach</td>
+     <td><em>Leçons sur l'intégration et la recherche des fonctions primitives</em> (Lebesgue, 1904); <em>Théorie des opérations linéaires</em> (Banach, 1932)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Analisis Real</h3>
+ <p class="lesson-text">Mempelajari bilangan real, barisan, deret, limit, kontinuitas, turunan, dan integral secara rigor. Ini adalah fondasi bagi banyak bagian analisis lainnya.</p>
+ <ul>
+  <li>Sifat kelengkapan bilangan real</li>
+  <li>Barisan dan deret konvergen</li>
+  <li>Kontinuitas dan turunan</li>
+  <li>Integral Riemann dan integral Lebesgue</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Analisis Kompleks</h3>
+ <p class="lesson-text">Mempelajari fungsi bernilai kompleks dari variabel kompleks. Fungsi yang terdiferensialkan kompleks pada suatu himpunan terbuka disebut holomorfik dan memiliki sifat yang sangat kuat: fungsi seperti itu otomatis analitik, sehingga terdiferensialkan tak hingga kali pada himpunan tersebut.</p>
+ <ul>
+  <li>Bilangan kompleks dan bidang kompleks</li>
+  <li>Fungsi holomorfik dan persamaan Cauchy-Riemann</li>
+  <li>Integral kontur dan teorema residu</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Analisis Fungsional</h3>
+ <p class="lesson-text">Mempelajari ruang fungsi, ruang vektor topologis, dan operator di antara mereka. Alih-alih mempelajari satu fungsi, analisis fungsional mempelajari kumpulan fungsi sebagai ruang.</p>
+ <ul>
+  <li>Ruang Banach dan ruang vektor topologis</li>
+  <li>Ruang Hilbert dan hasil kali dalam</li>
+  <li>Operator linear dan spektrumnya</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Persamaan Diferensial</h3>
+ <p class="lesson-text">Mempelajari persamaan yang memuat turunan fungsi yang tidak diketahui, beserta keberadaan, keunikan, dan perilaku solusinya. Persamaan ini menjadi bahasa utama untuk memodelkan perubahan dalam fisika, biologi, ekonomi, dan teknik.</p>
+ <ul>
+  <li>Persamaan diferensial biasa (ODE)</li>
+  <li>Persamaan diferensial parsial (PDE)</li>
+  <li>Masalah nilai awal dan nilai batas</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Analisis Harmonik</h3>
+ <p class="lesson-text">Mempelajari representasi fungsi dan sinyal melalui gelombang dasar, serta generalisasi gagasan itu ke struktur lain.</p>
+ <ul>
+  <li>Deret Fourier dan transformasi Fourier</li>
+  <li>Analisis waktu-frekuensi</li>
+  <li>Analisis harmonik abstrak</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Cabang</th>
+     <th scope="col">Objek</th>
+     <th scope="col">Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Teori ukuran</td>
+     <td>Ruang ukuran dan fungsi terukur</td>
+     <td>Integrasi Lebesgue dan dasar probabilitas</td>
+    </tr>
+    <tr>
+     <td>Analisis nonstandar</td>
+     <td>Bilangan hiperreal dan struktur nonstandar</td>
+     <td>Perumusan kalkulus dengan infinitesimal dalam kerangka logika</td>
+    </tr>
+    <tr>
+     <td>Analisis global</td>
+     <td>Manifold dan operator diferensial</td>
+     <td>Persamaan diferensial dan masalah analisis pada manifold</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Limit</h3>
+ <p class="lesson-text">Limit mendeskripsikan nilai yang didekati fungsi ketika input mendekati suatu titik. Untuk fungsi real yang terdefinisi pada lingkungan tertusuk dari $a$:</p>
+ <p class="lesson-text">$$\lim_{x \to a} f(x) = L$$</p>
+ <p class="lesson-text">berarti untuk setiap $\varepsilon &gt; 0$, ada $\delta &gt; 0$ sehingga jika $0 &lt; |x-a| &lt; \delta$, maka $|f(x)-L| &lt; \varepsilon$.</p>
+
+ <h3 class="lesson-subheading">Kontinuitas</h3>
+ <p class="lesson-text">Fungsi $f$ kontinu di titik $a$ dalam domainnya jika untuk setiap $\varepsilon &gt; 0$ ada $\delta &gt; 0$ sehingga untuk semua $x$ dalam domain dengan $|x-a| &lt; \delta$, berlaku $|f(x)-f(a)| &lt; \varepsilon$. Jika $a$ adalah titik limit domain, syarat ini setara dengan $\lim_{x \to a} f(x) = f(a)$.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Kontinuitas tidak menjamin keberadaan turunan. Fungsi Weierstrass kontinu di setiap titik real, tetapi tidak terdiferensialkan di titik mana pun.</p>
+ </div>
+
+ <h3 class="lesson-subheading">Turunan</h3>
+ <p class="lesson-text">Jika $x$ adalah titik interior domain $f$ dan limit berikut ada sebagai bilangan berhingga, turunan $f$ di $x$ adalah:</p>
+ <p class="lesson-text">$$f'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}$$</p>
+ <p class="lesson-text">Turunan menyatakan kemiringan garis singgung pada grafik fungsi di titik $(x, f(x))$ dan laju perubahan sesaat $f$ terhadap $x$.</p>
+
+ <h3 class="lesson-subheading">Integral</h3>
+ <p class="lesson-text">Integral Riemann tentu dapat dipahami sebagai luas bertanda di bawah kurva. Untuk partisi seragam interval $[a,b]$ menjadi $n$ subinterval sama panjang $\Delta x = (b-a)/n$, dengan titik sampel $x_i^*$ pada subinterval ke-$i$, fungsi yang terintegral Riemann memenuhi:</p>
+ <p class="lesson-text">$$\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i^*)\,\Delta x$$</p>
+ <p class="lesson-text">Definisi umumnya memakai partisi sebarang yang norma partisinya menuju nol.</p>
+ <p class="lesson-text">Salah satu bentuk Teorema Fundamental Kalkulus menyatakan: jika $f$ kontinu pada $[a,b]$ dan $F$ adalah antiturunan $f$ pada interval itu, maka:</p>
+ <p class="lesson-text">$$\int_a^b f(x)\,dx = F(b)-F(a)$$</p>
+ <p class="lesson-text">Bentuk lain memerlukan syarat tambahan. Misalnya, jika $F$ terdiferensialkan di mana-mana pada $[a,b]$ dan $F'$ terintegral Riemann, maka $\int_a^b F'(x)\,dx = F(b)-F(a)$.</p>
+
+ <h3 class="lesson-subheading">Barisan dan Deret</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Konsep</th>
+     <th scope="col">Definisi Singkat</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Barisan konvergen</td>
+     <td>Barisan real $(a_n)$ menuju $L$ jika untuk setiap $\varepsilon &gt; 0$ ada bilangan asli $N$ sehingga $|a_n-L| &lt; \varepsilon$ untuk semua $n \geq N$</td>
+    </tr>
+    <tr>
+     <td>Deret konvergen</td>
+     <td>Deret $\sum a_n$ konvergen jika barisan jumlah parsialnya konvergen ke limit berhingga</td>
+    </tr>
+    <tr>
+     <td>Deret geometri</td>
+     <td>Untuk bilangan real atau kompleks $r$ dengan $|r| &lt; 1$, $\sum_{n=0}^{\infty} r^n = \frac{1}{1-r}$</td>
+    </tr>
+    <tr>
+     <td>Deret p</td>
+     <td>Untuk $p$ real, $\sum_{n=1}^{\infty} \frac{1}{n^p}$ konvergen jika dan hanya jika $p &gt; 1$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Kekonvergenan dan Kelengkapan</h3>
+ <p class="lesson-text">Bilangan real memiliki sifat kelengkapan. Salah satu bentuknya: setiap barisan Cauchy di $\mathbb{R}$ konvergen ke bilangan real. Bentuk lain yang setara untuk $\mathbb{R}$ adalah sifat supremum. Sifat inilah yang membedakan $\mathbb{R}$ dari $\mathbb{Q}$, karena ada barisan Cauchy bilangan rasional yang limitnya irasional.</p>
+ <p class="lesson-text">Kelengkapan menjadi dasar bagi teorema nilai antara, teorema nilai ekstrem untuk fungsi kontinu pada interval tertutup terbatas, dan teorema Bolzano-Weierstrass.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Definisi Formal</h2>
+
+ <h3 class="lesson-subheading">Definisi Limit Epsilon-Delta</h3>
+ <p class="lesson-text">Misalkan $f$ terdefinisi pada lingkungan tertusuk dari $a$. Bilangan $L$ adalah limit $f$ di $a$, ditulis $\lim_{x \to a} f(x)=L$, jika untuk setiap $\varepsilon &gt; 0$ terdapat $\delta &gt; 0$ sehingga untuk semua $x$ dengan $0 &lt; |x-a| &lt; \delta$ berlaku $|f(x)-L| &lt; \varepsilon$.</p>
+
+ <h3 class="lesson-subheading">Kontinu di Titik dan Kontinu Seragam</h3>
+ <p class="lesson-text">Misalkan $f$ terdefinisi pada himpunan $D \subseteq \mathbb{R}$.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Jenis</th>
+     <th scope="col">Definisi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kontinu di $a \in D$</td>
+     <td>$\forall \varepsilon &gt; 0,\ \exists \delta &gt; 0,\ \forall x \in D : |x-a| &lt; \delta \Rightarrow |f(x)-f(a)| &lt; \varepsilon$</td>
+    </tr>
+    <tr>
+     <td>Kontinu seragam pada $D$</td>
+     <td>$\forall \varepsilon &gt; 0,\ \exists \delta &gt; 0,\ \forall x, y \in D : |x-y| &lt; \delta \Rightarrow |f(x)-f(y)| &lt; \varepsilon$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Perbedaannya terletak pada ketergantungan $\delta$: pada kontinuitas di titik, $\delta$ boleh bergantung pada $a$ dan $\varepsilon$; pada kontinuitas seragam, satu $\delta$ harus bekerja untuk semua titik di $D$.</p>
+
+ <h3 class="lesson-subheading">Sifat Supremum</h3>
+ <p class="lesson-text">Bilangan real memenuhi sifat supremum: setiap himpunan bagian tak kosong dari $\mathbb{R}$ yang terbatas di atas memiliki batas atas terkecil, atau supremum, di $\mathbb{R}$.</p>
+ <p class="lesson-text">Sifat ini adalah salah satu perumusan kelengkapan $\mathbb{R}$ dan menjadi dasar bagi banyak teorema analisis real.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Fisika</h3>
+ <p class="lesson-text">Persamaan diferensial menjadi bahasa utama mekanika klasik dan elektromagnetisme, dan juga muncul dalam relativitas umum. Persamaan Schrödinger dalam mekanika kuantum adalah persamaan diferensial parsial. Analisis fungsional, khususnya ruang Hilbert, menjadi kerangka matematis standar bagi mekanika kuantum.</p>
+
+ <h3 class="lesson-subheading">Teknologi</h3>
+ <p class="lesson-text">Pemrosesan sinyal memakai transformasi Fourier dan wavelet untuk menganalisis serta merepresentasikan sinyal. Teori kontrol memakai persamaan diferensial dan analisis kestabilan. Pembelajaran mesin memakai optimasi berbasis gradien dan, pada sebagian pendekatannya, gagasan dari analisis fungsional.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Ekonomi: sebagian model pertumbuhan dan keseimbangan memakai persamaan diferensial</li>
+  <li>Biologi: dinamika populasi dan epidemiologi sering dimodelkan dengan ODE atau PDE</li>
+  <li>Keuangan: kalkulus stokastik dan persamaan diferensial parsial Black-Scholes</li>
+  <li>Meteorologi: simulasi cuaca memakai PDE dan analisis numerik</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Isaac Newton</h3>
+ <p class="lesson-text">Isaac Newton (1643-1727) adalah matematikawan dan fisikawan Inggris yang mengembangkan metode fluksion, bentuk awal kalkulus, secara independen dari Leibniz. <em>Principia</em> (1687) merumuskan hukum gerak dan gravitasi universal secara matematis.</p>
+
+ <h3 class="lesson-subheading">Gottfried Wilhelm Leibniz</h3>
+ <p class="lesson-text">Gottfried Wilhelm Leibniz (1646-1716) adalah polimatik Jerman yang mengembangkan kalkulus secara independen dari Newton. Notasi diferensial dan integral yang ia perkenalkan, termasuk bentuk awal $dy/dx$ dan simbol $\int$, menjadi dasar notasi kalkulus modern.</p>
+
+ <h3 class="lesson-subheading">Augustin-Louis Cauchy</h3>
+ <p class="lesson-text">Augustin-Louis Cauchy (1789-1857) adalah matematikawan Prancis yang berperan besar dalam membuat analisis lebih rigor melalui definisi limit dan kontinuitas. Ia juga meletakkan dasar penting analisis kompleks, termasuk teorema integral Cauchy dalam bentuk awalnya.</p>
+
+ <h3 class="lesson-subheading">Bernhard Riemann</h3>
+ <p class="lesson-text">Bernhard Riemann (1826-1866) adalah matematikawan Jerman. Ia merumuskan integral yang kini disebut integral Riemann, mengembangkan teori fungsi kompleks dan permukaan Riemann, serta memperluas fungsi zeta Euler menjadi fungsi zeta Riemann melalui kelanjutan analitik.</p>
+
+ <h3 class="lesson-subheading">Karl Weierstrass</h3>
+ <p class="lesson-text">Karl Weierstrass (1815-1897) adalah matematikawan Jerman yang merumuskan definisi epsilon-delta secara eksplisit dalam pengajarannya dan menekankan rigor dalam analisis. Contoh fungsi kontinu di mana-mana tetapi tidak terdiferensialkan di titik mana pun yang ia presentasikan pada 1872 mengubah pemahaman matematikawan tentang fungsi.</p>
+
+ <h3 class="lesson-subheading">Henri Lebesgue</h3>
+ <p class="lesson-text">Henri Lebesgue (1875-1941) adalah matematikawan Prancis yang mengembangkan teori ukuran dan integral Lebesgue. Pada interval berhingga, setiap fungsi yang terintegral Riemann juga terintegral Lebesgue dengan nilai yang sama, tetapi integral Lebesgue berlaku untuk kelas fungsi yang jauh lebih luas. Integral ini menjadi fondasi analisis modern dan teori probabilitas.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Limit</strong>: nilai yang didekati fungsi ketika input mendekati titik tertentu, dalam arti epsilon-delta.</li>
+  <li><strong>Kontinuitas</strong>: sifat fungsi di titik domainnya bahwa nilai fungsi dapat dibuat sedekat yang diinginkan dengan nilai di titik itu dengan mengambil input cukup dekat.</li>
+  <li><strong>Turunan</strong>: limit hasil bagi selisih, bila limit berhingga itu ada; menyatakan laju perubahan sesaat.</li>
+  <li><strong>Integral tentu</strong>: akumulasi bertanda sepanjang interval, didefinisikan antara lain melalui limit jumlah Riemann atau melalui teori ukuran Lebesgue.</li>
+  <li><strong>Barisan Cauchy</strong>: barisan yang suku-sukunya pada akhirnya saling berdekatan secara sebarang dekat.</li>
+  <li><strong>Kelengkapan</strong>: dalam konteks ruang metrik, sifat bahwa setiap barisan Cauchy konvergen ke titik dalam ruang itu. Untuk $\mathbb{R}$, sifat ini setara dengan sifat supremum.</li>
+  <li><strong>Kekonvergenan seragam</strong>: kekonvergenan barisan fungsi $f_n$ ke $f$ pada $D$ sedemikian sehingga $\sup_{x \in D} |f_n(x)-f(x)|$ menuju nol.</li>
+  <li><strong>Fungsi holomorfik</strong>: fungsi kompleks yang terdiferensialkan kompleks di setiap titik pada suatu himpunan terbuka.</li>
+  <li><strong>Ruang Hilbert</strong>: ruang vektor atas $\mathbb{R}$ atau $\mathbb{C}$ yang dilengkapi hasil kali dalam dan lengkap terhadap norma yang ditimbulkannya.</li>
+  <li><strong>Transformasi Fourier</strong>: representasi fungsi atau sinyal melalui komponen frekuensinya, dengan definisi dan syarat yang bergantung pada kelas fungsi yang dipakai.</li>
+  <li><strong>Teori ukuran</strong>: studi tentang ukuran, yaitu generalisasi panjang, luas, dan volume, beserta fungsi terukur dan integrasinya.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

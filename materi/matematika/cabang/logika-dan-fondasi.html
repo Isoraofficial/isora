@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Fondasi &amp; Logika - Matematika</title>
+ <meta name="description" content="Pengenalan cabang Fondasi &amp; Logika: logika matematika, teori himpunan, teori kategori, dan fondasi matematika.">
+ <link rel="stylesheet" href="/apex/core/base.css">
+ <link rel="stylesheet" href="/apex/core/global.css">
+ <link rel="stylesheet" href="/assets/lesson.css">
+ <script src="/apex/core/head.js"></script>
+ <script src="/apex/core/fonts.js"></script>
+<script src="/apex/icon/icons.js"></script>
+ <script src="/apex/init/latex.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+<main class="lesson">
+<h1 class="lesson-title">Fondasi &amp; Logika</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Fondasi &amp; Logika?</h2>
+ <p class="lesson-text"><strong>Fondasi &amp; Logika adalah cabang matematika yang mempelajari aturan dasar penalaran matematika: bagaimana pernyataan dibuktikan, bagaimana objek didefinisikan, dan apa yang membuat sistem matematika konsisten.</strong></p>
+ <p class="lesson-text">Jika cabang lain mempelajari bilangan, ruang, atau fungsi, cabang ini mempelajari matematika itu sendiri. Ia bertanya: apa yang membuat sebuah bukti sah? Apa yang membuat sebuah definisi bermakna? Dan sejauh mana sebuah sistem matematika dapat dipercaya?</p>
+ <p class="lesson-text">Istilah "logika" berasal dari <em>logos</em> (Yunani), yang berarti "kata" atau "nalar". Dari logika Aristoteles sampai logika formal modern, cabang ini menjadi fondasi tempat semua cabang matematika lain berdiri.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Fondasi &amp; Logika</h2>
+ <p class="lesson-text">Setiap bukti matematika, dari yang paling sederhana sampai yang paling rumit, berdiri di atas aturan logika. Fondasi &amp; Logika merumuskan aturan-aturan ini secara eksplisit dan menyelidiki konsekuensinya.</p>
+ <p class="lesson-text">Dengan logika formal, sebuah argumen dapat diperiksa tanpa bergantung pada intuisi. Alih-alih "sepertinya benar", matematikawan dapat memastikan apakah suatu kesimpulan benar-benar mengikuti dari premisnya.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Logika bukan hanya alat bantu berpikir. Logika adalah objek matematika itu sendiri, dipelajari dengan rigor yang sama seperti grup atau ruang topologi.</p>
+ </div>
+ <p class="lesson-text">Karena itu, cabang ini menjadi fondasi bagi cabang lain. Teori himpunan menyediakan bahasa untuk mendefinisikan objek matematika. Teori kategori menyediakan kerangka untuk melihat kesamaan antar struktur. Logika menyediakan aturan untuk membuktikan sifat keduanya.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Fondasi &amp; Logika</h2>
+ <p class="lesson-text">Cabang ini baru menjadi disiplin matematika mandiri pada abad ke-19 dan ke-20, meski akarnya sudah ada sejak Yunani kuno.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Era</th>
+     <th scope="col">Periode</th>
+     <th scope="col">Tokoh Kunci</th>
+     <th scope="col">Kontribusi</th>
+     <th scope="col">Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kuno</td>
+     <td>c. 350-200 SM</td>
+     <td>Aristoteles; Chrysippus (Stoa)</td>
+     <td>Silogisme (Aristoteles); logika proposisional awal (Stoa)</td>
+     <td><em>Organon</em> (kompilasi oleh tradisi kemudian); karya Chrysippus sebagian besar hilang</td>
+    </tr>
+    <tr>
+     <td>Modern Awal</td>
+     <td>1847-1897</td>
+     <td>Boole, Frege, Cantor</td>
+     <td>Logika simbolik, logika predikat, teori himpunan</td>
+     <td><em>The Mathematical Analysis of Logic</em> (1847), <em>Begriffsschrift</em> (1879), <em>Beiträge zur Begründung der transfiniten Mengenlehre</em> (1895-1897)</td>
+    </tr>
+    <tr>
+     <td>Krisis Fondasi</td>
+     <td>1901-1931</td>
+     <td>Russell, Zermelo, Hilbert</td>
+     <td>Paradoks Russell, aksiomatisasi himpunan, program Hilbert</td>
+     <td><em>Principia Mathematica</em> (1910-1913, bersama Whitehead), <em>Untersuchungen über die Grundlagen der Mengenlehre</em> (1908), <em>Über das Unendliche</em> (1926)</td>
+    </tr>
+    <tr>
+     <td>Modern</td>
+     <td>1931-sekarang</td>
+     <td>Gödel, Turing, Eilenberg-Mac Lane, Grothendieck</td>
+     <td>Teorema ketidaklengkapan, komputabilitas, teori kategori (1945), aljabar homologis dan topos</td>
+     <td><em>Über formal unentscheidbare Sätze</em> (1931), <em>On Computable Numbers</em> (1936), <em>General Theory of Natural Equivalences</em> (1945), <em>Sur quelques points d'algèbre homologique</em> (1957)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Logika Matematika</h3>
+ <p class="lesson-text">Mempelajari sistem formal untuk menyatakan dan membuktikan pernyataan. Fokusnya pada struktur argumen, bukan isi pernyataannya.</p>
+ <ul>
+  <li>Logika proposisional: pernyataan benar atau salah dan konektifnya</li>
+  <li>Logika predikat: kuantor dan relasi antar objek</li>
+  <li>Logika modal dan temporal: kebenaran yang bergantung pada kemungkinan dan waktu</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Teori Himpunan</h3>
+ <p class="lesson-text">Menyediakan bahasa dasar untuk mendefinisikan hampir semua objek matematika. Hampir semua cabang matematika modern menyatakan objeknya sebagai himpunan dengan struktur tambahan.</p>
+ <ul>
+  <li>Himpunan naif: pendekatan awal Cantor, memunculkan paradoks</li>
+  <li>Himpunan aksiomatik: ZFC dan variannya</li>
+  <li>Kardinalitas dan ordinal: ukuran dan urutan tak hingga</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Teori Kategori</h3>
+ <p class="lesson-text">Mempelajari objek matematika melalui panah (morfisme) di antara mereka, bukan melalui isi internalnya. Pendekatan ini menyatukan konsep dari cabang-cabang yang tampak berbeda. Teori kategori didirikan oleh Samuel Eilenberg dan Saunders Mac Lane pada 1945, kemudian dikembangkan jauh oleh Grothendieck, antara lain melalui kategori abelian dan topos.</p>
+ <ul>
+  <li>Kategori, funktor, dan transformasi natural</li>
+  <li>Limit dan kolimit</li>
+  <li>Topos: generalisasi kategori himpunan</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Teori Tipe</h3>
+ <p class="lesson-text">Alternatif dari teori himpunan sebagai fondasi matematika. Alih-alih objek berada dalam himpunan, setiap objek memiliki tipe. Teori tipe dependen menjadi fondasi bagi asisten pembuktian seperti Coq dan Lean, dan teori tipe memengaruhi sistem tipe bahasa pemrograman fungsional seperti Haskell.</p>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Cabang</th>
+     <th scope="col">Objek</th>
+     <th scope="col">Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Teori model</td>
+     <td>Struktur dan teori orde pertama</td>
+     <td>Hubungan antara teori dan modelnya</td>
+    </tr>
+    <tr>
+     <td>Teori bukti</td>
+     <td>Sistem formal dan buktinya</td>
+     <td>Struktur bukti dan normalisasinya</td>
+    </tr>
+    <tr>
+     <td>Teori komputabilitas</td>
+     <td>Fungsi dan algoritma</td>
+     <td>Batas apa yang bisa dihitung</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Proposisi dan Konektif</h3>
+ <p class="lesson-text">Proposisi adalah pernyataan yang bernilai benar atau salah, tidak keduanya. Konektif logika menggabungkan proposisi menjadi pernyataan yang lebih kompleks.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Konektif</th>
+     <th scope="col">Notasi</th>
+     <th scope="col">Makna</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Negasi</td>
+     <td>$\neg p$</td>
+     <td>"tidak $p$"</td>
+    </tr>
+    <tr>
+     <td>Konjungsi</td>
+     <td>$p \land q$</td>
+     <td>"$p$ dan $q$"</td>
+    </tr>
+    <tr>
+     <td>Disjungsi</td>
+     <td>$p \lor q$</td>
+     <td>"$p$ atau $q$", termasuk kemungkinan keduanya</td>
+    </tr>
+    <tr>
+     <td>Implikasi</td>
+     <td>$p \to q$</td>
+     <td>"jika $p$ maka $q$"</td>
+    </tr>
+    <tr>
+     <td>Bikondisional</td>
+     <td>$p \leftrightarrow q$</td>
+     <td>"$p$ jika dan hanya jika $q$"</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Kuantor</h3>
+ <p class="lesson-text">Kuantor menyatakan "untuk semua" ($\forall$) atau "terdapat" ($\exists$). Keduanya menjadi alat utama untuk menyatakan pernyataan matematika secara presisi.</p>
+ <p class="lesson-text">$$\forall x \in \mathbb{R},\ x^2 \geq 0 \qquad \exists x \in \mathbb{R},\ x^2 = 2$$</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Perbedaan urutan kuantor mengubah makna pernyataan. $\forall x\, \exists y\, (y > x)$ dan $\exists y\, \forall x\, (y > x)$ bukan pernyataan yang sama: untuk bilangan real, yang pertama benar dan yang kedua salah.</p>
+ </div>
+
+ <h3 class="lesson-subheading">Himpunan dan Relasi</h3>
+ <p class="lesson-text">Secara intuitif, himpunan adalah kumpulan objek. Namun dalam teori himpunan aksiomatik (ZFC), himpunan adalah konsep primitif yang tidak didefinisikan, melainkan diatur oleh aksioma. Definisi naif "kumpulan objek yang terdefinisi dengan jelas" adalah pendekatan awal yang justru memunculkan paradoks Russell.</p>
+ <p class="lesson-text">Relasi biner dari $A$ ke $B$ adalah himpunan bagian dari $A \times B$. Fungsi $f : A \to B$ adalah relasi yang memasangkan setiap elemen $A$ ke tepat satu elemen $B$.</p>
+ <p class="lesson-text">$$x \in A, \quad A \subseteq B, \quad A \cup B, \quad A \cap B, \quad A \setminus B$$</p>
+ <p class="lesson-text">Fungsi $f : A \to B$ dikatakan injektif jika untuk semua $x, y \in A$, $f(x) = f(y)$ mengakibatkan $x = y$. Fungsi itu surjektif jika $\forall b \in B,\ \exists a \in A,\ f(a) = b$.</p>
+
+ <h3 class="lesson-subheading">Aksioma, Bukti, dan Konsistensi</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Istilah</th>
+     <th scope="col">Definisi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Aksioma</td>
+     <td>Pernyataan dasar yang diterima tanpa bukti di dalam suatu sistem</td>
+    </tr>
+    <tr>
+     <td>Teorema</td>
+     <td>Pernyataan yang diturunkan dari aksioma melalui bukti</td>
+    </tr>
+    <tr>
+     <td>Konsisten</td>
+     <td>Tidak ada kontradiksi yang bisa diturunkan dari aksioma</td>
+    </tr>
+    <tr>
+     <td>Lengkap (sintaktis)</td>
+     <td>Untuk setiap kalimat dalam bahasanya, kalimat itu atau negasinya dapat dibuktikan</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Kelengkapan sintaktis suatu teori berbeda dari kelengkapan semantik logika orde pertama. Teorema kelengkapan Gödel (1929) menyatakan bahwa suatu kalimat orde pertama dapat dibuktikan dari suatu himpunan kalimat jika dan hanya jika kalimat itu benar di semua model himpunan tersebut. Sebaliknya, teori aritmetika yang cukup kuat tidak lengkap secara sintaktis oleh teorema ketidaklengkapan (1931). Kedua hasil ini tidak bertentangan: yang pertama tentang sistem pembuktian logika orde pertama, yang kedua tentang teori aritmetika tertentu.</p>
+
+ <h3 class="lesson-subheading">Paradoks dan Krisis Fondasi</h3>
+ <p class="lesson-text">Pada awal abad ke-20, muncul paradoks dalam teori himpunan naif. Paradoks Russell (1901) mempertimbangkan kumpulan:</p>
+ <p class="lesson-text">$$R = \{ x \mid x \notin x \}$$</p>
+ <p class="lesson-text">Lalu bertanya: apakah $R \in R$? Jika ya, maka menurut definisinya $R \notin R$. Jika tidak, maka $R$ memenuhi syarat keanggotaan, sehingga $R \in R$. Kontradiksi ini menunjukkan bahwa tidak setiap sifat dapat membentuk himpunan.</p>
+ <p class="lesson-text">Krisis ini memicu aksiomatisasi teori himpunan oleh Zermelo (1908), kemudian disempurnakan secara independen oleh Fraenkel dan Skolem (1922), yang menghasilkan sistem ZFC, fondasi standar matematika modern sampai hari ini. Zermelo merumuskan aksioma pilihan pada 1904 justru untuk membuktikan teorema well-ordering, yaitu bahwa setiap himpunan dapat diberi urutan baik. Kesetaraan aksioma pilihan dengan teorema well-ordering dan lemma Zorn, di atas ZF, ditunjukkan kemudian.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Aksioma Formal</h2>
+
+ <h3 class="lesson-subheading">Aksioma ZFC</h3>
+ <p class="lesson-text">ZFC (Zermelo-Fraenkel + Choice) adalah sistem aksioma standar untuk teori himpunan. Hampir semua matematika modern dapat dirumuskan di dalamnya. Sembilan aksioma berikut adalah yang lazim dicantumkan. Aksioma himpunan kosong tidak dicantumkan terpisah karena keberadaannya dapat diturunkan, misalnya dari Infinitas dan Pemisahan.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Aksioma</th>
+     <th scope="col">Isi Formal</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Ekstensionalitas</td>
+     <td>$\forall A\, \forall B\, [\forall x\, (x \in A \leftrightarrow x \in B) \to A = B]$</td>
+    </tr>
+    <tr>
+     <td>Pasangan</td>
+     <td>$\forall a\, \forall b\, \exists A\, \forall x\, (x \in A \leftrightarrow x = a \lor x = b)$</td>
+    </tr>
+    <tr>
+     <td>Gabungan</td>
+     <td>$\forall \mathcal{F}\, \exists A\, \forall x\, (x \in A \leftrightarrow \exists B \in \mathcal{F},\ x \in B)$</td>
+    </tr>
+    <tr>
+     <td>Kuasa</td>
+     <td>$\forall A\, \exists \mathcal{P}\, \forall B\, (B \in \mathcal{P} \leftrightarrow B \subseteq A)$</td>
+    </tr>
+    <tr>
+     <td>Infinitas</td>
+     <td>$\exists A\, (\emptyset \in A \land \forall x \in A,\ x \cup \{x\} \in A)$</td>
+    </tr>
+    <tr>
+     <td>Pemisahan (skema)</td>
+     <td>Untuk setiap formula $\varphi(x)$ yang tidak memuat $B$ bebas, dengan parameter diperbolehkan: $\forall A\, \exists B\, \forall x\, (x \in B \leftrightarrow x \in A \land \varphi(x))$</td>
+    </tr>
+    <tr>
+     <td>Penggantian (skema)</td>
+     <td>Untuk setiap formula $\varphi(x, y)$ yang tidak memuat $B$ bebas, dengan parameter diperbolehkan: $\forall A\, [\forall x \in A\, \exists! y\, \varphi(x,y) \to \exists B\, \forall y\, (y \in B \leftrightarrow \exists x \in A\, \varphi(x,y))]$</td>
+    </tr>
+    <tr>
+     <td>Fondasi (regularitas)</td>
+     <td>$\forall A\, [A \neq \emptyset \to \exists x \in A\, (x \cap A = \emptyset)]$</td>
+    </tr>
+    <tr>
+     <td>Pilihan</td>
+     <td>Untuk setiap himpunan $\mathcal{F}$ yang anggotanya himpunan tak kosong, terdapat fungsi pilihan $f$ dengan domain $\mathcal{F}$ sehingga $f(A) \in A$ untuk setiap $A \in \mathcal{F}$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Teorema Ketidaklengkapan Gödel</h3>
+ <p class="lesson-text">Teorema ketidaklengkapan pertama, dalam bentuk yang diperkuat Rosser (1936), menyatakan bahwa setiap teori formal $S$ yang memenuhi tiga syarat berikut pasti tidak lengkap secara sintaktis:</p>
+ <ul>
+  <li>efektif: himpunan aksiomanya dapat dienumerasi oleh algoritma,</li>
+  <li>konsisten, dan</li>
+  <li>cukup kuat untuk memuat aritmetika dasar, setidaknya aritmetika Robinson Q.</li>
+ </ul>
+ <p class="lesson-text">Artinya, ada kalimat $\varphi$ dalam bahasa $S$ yang tidak dapat dibuktikan maupun dibantah di dalam $S$:</p>
+ <p class="lesson-text">$$\text{Konsisten}(S) \land \text{Efektif}(S) \land S \supseteq Q \Rightarrow \exists \varphi\, (S \nvdash \varphi \land S \nvdash \neg\varphi)$$</p>
+ <p class="lesson-text">Versi Gödel aslinya (1931) menunjukkan bahwa jika $S$ konsisten, kalimat Gödel $G_S$, yang secara tidak langsung menyatakan "saya tidak dapat dibuktikan di $S$", benar di $\mathbb{N}$ tetapi tidak dapat dibuktikan di $S$. Untuk menyimpulkan juga $S \nvdash \neg G_S$, Gödel semula memakai syarat tambahan berupa $\omega$-konsistensi. Rosser menghapus syarat tambahan itu pada 1936 dengan kalimat yang berbeda.</p>
+ <p class="lesson-text">Syarat "efektif" penting: tanpa itu, kita bisa mengambil semua kalimat aritmetika yang benar di $\mathbb{N}$ sebagai aksioma, dan teori yang dihasilkan lengkap secara trivial, tetapi himpunan aksiomanya tidak dapat dienumerasi oleh algoritma.</p>
+ <p class="lesson-text">Hasil ini bukan berarti matematika gagal, melainkan menunjukkan batas dari setiap sistem formal tunggal yang efektif dan cukup kuat. Matematika tetap berkembang, tetapi dengan kesadaran bahwa tidak semua kebenaran aritmetika bisa ditangkap oleh satu sistem aksioma seperti itu.</p>
+
+ <h3 class="lesson-subheading">Hukum Logika Proposisional</h3>
+ <p class="lesson-text">Beberapa tautologi dasar dalam logika proposisional klasik:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Hukum</th>
+     <th scope="col">Rumus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Identitas</td>
+     <td>$p \to p$</td>
+    </tr>
+    <tr>
+     <td>Eksklusi tengah</td>
+     <td>$p \lor \neg p$</td>
+    </tr>
+    <tr>
+     <td>Nonkontradiksi</td>
+     <td>$\neg(p \land \neg p)$</td>
+    </tr>
+    <tr>
+     <td>Modus ponens</td>
+     <td>$(p \land (p \to q)) \to q$</td>
+    </tr>
+    <tr>
+     <td>Modus tollens</td>
+     <td>$(\neg q \land (p \to q)) \to \neg p$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Ilmu Komputer</h3>
+ <p class="lesson-text">Logika Boolean mendasari sirkuit digital. Teori komputabilitas, yang lahir antara lain dari pertanyaan logis tentang masalah keputusan, mendefinisikan apa yang bisa dan tidak bisa dihitung oleh mesin. Teori tipe dependen menjadi fondasi asisten pembuktian seperti Coq dan Lean, sedangkan sistem tipe bahasa pemrograman fungsional seperti Haskell dipengaruhi oleh teori tipe.</p>
+
+ <h3 class="lesson-subheading">Verifikasi Perangkat Lunak</h3>
+ <p class="lesson-text">Verifikasi formal menggunakan logika untuk membuktikan bahwa sebuah program berperilaku sesuai spesifikasi. Metode ini dipakai antara lain pada sebagian sistem penerbangan, perangkat medis, dan protokol kriptografi.</p>
+
+ <h3 class="lesson-subheading">Basis Data dan AI</h3>
+ <p class="lesson-text">Kalkulus relasional, yang menjadi salah satu dasar teoretis bahasa kueri basis data, berakar pada logika predikat. Representasi pengetahuan dalam AI juga memakai logika formal untuk menyatakan fakta dan aturan inferensi, di samping pendekatan statistik yang kini dominan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Aristoteles</h3>
+ <p class="lesson-text">Aristoteles (384-322 SM) adalah filsuf Yunani yang menyusun sistem logika formal awal melalui silogisme. Kumpulan karyanya tentang logika kemudian dikenal sebagai <em>Organon</em>, nama kompilasi yang diberikan tradisi setelahnya. Logika proposisional awal dikembangkan secara terpisah oleh kaum Stoa, terutama Chrysippus (c. 280-c. 207 SM), melalui jalur yang berbeda dari silogisme Aristoteles.</p>
+
+ <h3 class="lesson-subheading">George Boole</h3>
+ <p class="lesson-text">George Boole (1815-1864) adalah matematikawan Inggris yang mengubah logika menjadi aljabar. Dalam aljabar Boolean, nilai kebenaran diwakili $0$ dan $1$, dan operasi $\land$, $\lor$, $\neg$ memenuhi hukum tertentu. Aljabar ini kemudian menjadi dasar sirkuit digital dan ilmu komputer modern.</p>
+
+ <h3 class="lesson-subheading">Gottlob Frege</h3>
+ <p class="lesson-text">Gottlob Frege (1848-1925) adalah matematikawan dan filsuf Jerman yang menciptakan logika predikat modern. Karyanya, <em>Begriffsschrift</em> (1879), memperkenalkan konsep kuantor dan variabel terikat yang menjadi standar logika formal hingga hari ini, meski notasi dua dimensinya sendiri kemudian ditinggalkan. Notasi yang menang adalah turunan notasi Peano dan Russell.</p>
+
+ <h3 class="lesson-subheading">Bertrand Russell</h3>
+ <p class="lesson-text">Bertrand Russell (1872-1970) adalah filsuf dan matematikawan Inggris yang menemukan paradoks dalam teori himpunan naif pada 1901. Bersama Alfred North Whitehead, ia menulis <em>Principia Mathematica</em> (1910-1913), upaya monumental untuk menurunkan matematika dari prinsip-prinsip logika dan teori tipe.</p>
+
+ <h3 class="lesson-subheading">David Hilbert</h3>
+ <p class="lesson-text">David Hilbert (1862-1943) adalah matematikawan Jerman. Karyanya, <em>Grundlagen der Geometrie</em> (1899), mengaksiomatisasi geometri secara rigor. Pada 1920-an ia merumuskan program Hilbert, yang bertujuan membuktikan konsistensi matematika dengan metode finitistik. Teorema ketidaklengkapan kedua Gödel menunjukkan bahwa teori yang cukup kuat dan konsisten tidak dapat membuktikan konsistensinya sendiri, sehingga program itu tidak dapat diselesaikan dalam bentuk aslinya. Gagasan terkait berlanjut dalam bentuk yang dimodifikasi, misalnya teori bukti Gentzen (1936), yang membuktikan konsistensi aritmetika Peano menggunakan induksi transfinite hingga $\varepsilon_0$, di luar sarana finitistik asli Hilbert.</p>
+
+ <h3 class="lesson-subheading">Kurt Gödel</h3>
+ <p class="lesson-text">Kurt Gödel (1906-1978) adalah matematikawan Austria-Amerika. Pada 1929 ia membuktikan teorema kelengkapan untuk logika orde pertama. Pada 1931 ia membuktikan teorema ketidaklengkapan, yang mengubah cara matematikawan memandang batas sistem formal dan menjadi salah satu hasil paling penting abad ke-20.</p>
+
+ <h3 class="lesson-subheading">Alan Turing</h3>
+ <p class="lesson-text">Alan Turing (1912-1954) adalah matematikawan Inggris yang merumuskan mesin Turing dan, secara independen dari Alonzo Church, menunjukkan bahwa masalah keputusan (Entscheidungsproblem) tidak dapat diselesaikan secara algoritmik. Karyanya menjadi fondasi ilmu komputer teoretis.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Proposisi</strong>: pernyataan yang bernilai benar atau salah.</li>
+  <li><strong>Konektif</strong>: operator logika seperti $\land$, $\lor$, $\neg$, dan $\to$.</li>
+  <li><strong>Kuantor</strong>: simbol $\forall$ (untuk semua) dan $\exists$ (terdapat).</li>
+  <li><strong>Himpunan</strong>: dalam ZFC, konsep primitif yang tidak didefinisikan dan diatur oleh aksioma. Secara intuitif, himpunan dapat dibayangkan sebagai kumpulan objek.</li>
+  <li><strong>Relasi biner</strong>: himpunan bagian dari hasil kali Cartesius $A \times B$.</li>
+  <li><strong>Aksioma</strong>: pernyataan dasar yang diterima tanpa bukti di dalam suatu sistem.</li>
+  <li><strong>Konsistensi</strong>: tidak adanya kontradiksi yang dapat diturunkan dalam sistem.</li>
+  <li><strong>Kelengkapan sintaktis</strong>: sifat teori yang membuktikan setiap kalimat dalam bahasanya atau negasinya.</li>
+  <li><strong>Kelengkapan semantik</strong>: sifat sistem pembuktian logika orde pertama bahwa setiap kalimat yang benar di semua model suatu himpunan kalimat dapat dibuktikan dari himpunan itu.</li>
+  <li><strong>Morfisme</strong>: panah antar objek dalam teori kategori.</li>
+  <li><strong>Funktor</strong>: pemetaan antar kategori yang mempertahankan objek, morfisme, identitas, dan komposisi.</li>
+  <li><strong>Komputabel total</strong>: fungsi yang dapat dihitung oleh mesin Turing yang berhenti pada setiap input. Fungsi parsial komputabel hanya perlu berhenti pada input yang termasuk domainnya.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

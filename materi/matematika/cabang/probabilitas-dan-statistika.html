@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilitas &amp; Statistika - Matematika</title>
+<meta name="description" content="Pengenalan cabang Probabilitas &amp; Statistika: pengertian, sejarah, sub-bidang, konsep kunci, dan penerapannya.">
+<link rel="stylesheet" href="/apex/core/base.css">
+<link rel="stylesheet" href="/apex/core/global.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<script src="/apex/core/head.js"></script>
+<script src="/apex/core/fonts.js"></script>
+<script src="/apex/icon/icons.js"></script>
+<script src="/apex/init/latex.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+
+<main class="lesson">
+<h1 class="lesson-title">Probabilitas &amp; Statistika</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Probabilitas &amp; Statistika?</h2>
+ <p class="lesson-text"><strong>Probabilitas &amp; Statistika adalah cabang matematika yang mempelajari ketidakpastian, variasi, dan penarikan kesimpulan dari data.</strong></p>
+ <p class="lesson-text">Probabilitas bergerak dari model ke kemungkinan hasil: jika sebuah koin adil dilempar, seberapa besar peluang muncul sisi angka? Statistika bergerak ke arah sebaliknya: dari data yang teramati, apa yang dapat disimpulkan tentang proses atau populasi yang menghasilkan data itu, dan seberapa besar ketidakpastian kesimpulan tersebut?</p>
+ <p class="lesson-text">Kata "statistika" berkaitan dengan pengumpulan dan analisis data tentang negara dan masyarakat, sedangkan "probabilitas" berasal dari kata Latin <em>probabilitas</em>, yang berkaitan dengan kemasukakalan atau peluang. Keduanya kini menjadi bahasa matematis untuk ketidakpastian di hampir semua ilmu empiris.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Probabilitas &amp; Statistika</h2>
+ <p class="lesson-text">Probabilitas menyediakan model matematis untuk fenomena acak. Statistika menyediakan metode untuk merancang pengumpulan data, meringkas data, mengestimasi besaran yang tidak diketahui, menguji hipotesis, dan membuat prediksi, lengkap dengan ukuran ketidakpastiannya.</p>
+ <p class="lesson-text">Sebagai contoh, hasil lemparan satu koin tidak dapat dipastikan, tetapi proporsi sisi angka dalam banyak lemparan independen koin adil akan cenderung dekat ke $1/2$. Ketegangan antara ketidakpastian hasil individual dan keteraturan agregat inilah yang dipelajari cabang ini.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Statistika bukan sekadar menghitung rata-rata. Inti statistika adalah membedakan pola yang sungguh didukung data dari variasi yang wajar muncul karena kebetulan.</p>
+ </div>
+ <p class="lesson-text">Karena itu, probabilitas dan statistika menjadi fondasi bagi fisika statistik, genetika populasi, epidemiologi, ekonomi, pembelajaran mesin, dan pengendalian mutu.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Probabilitas &amp; Statistika</h2>
+ <p class="lesson-text">Probabilitas matematis berkembang dari analisis permainan peluang pada abad ke-17, sedangkan statistika modern terbentuk pada akhir abad ke-19 dan awal abad ke-20.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Era</th>
+     <th scope="col">Periode</th>
+     <th scope="col">Tokoh Kunci</th>
+     <th scope="col">Kontribusi</th>
+     <th scope="col">Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Awal</td>
+     <td>1654-1713</td>
+     <td>Pascal, Fermat, Huygens, Jacob Bernoulli</td>
+     <td>Analisis masalah pembagian taruhan; nilai harapan; hukum bilangan besar dalam bentuk awal</td>
+     <td>Korespondensi Pascal-Fermat (1654); <em>De ratiociniis in ludo aleae</em> (Huygens, 1657); <em>Ars Conjectandi</em> (Bernoulli, diterbitkan 1713)</td>
+    </tr>
+    <tr>
+     <td>Klasik</td>
+     <td>1763-1812</td>
+     <td>Bayes, Laplace, Gauss</td>
+     <td>Penalaran invers yang menjadi dasar teorema Bayes; teori probabilitas analitik; kuadrat terkecil dan distribusi normal dalam teori galat</td>
+     <td><em>An Essay towards solving a Problem in the Doctrine of Chances</em> (Bayes, diterbitkan 1763); <em>Théorie analytique des probabilités</em> (Laplace, 1812)</td>
+    </tr>
+    <tr>
+     <td>Statistika Modern</td>
+     <td>1880-an-1930-an</td>
+     <td>Galton, Karl Pearson, Fisher, Neyman</td>
+     <td>Regresi dan korelasi; metode momen dan uji khi-kuadrat; likelihood, desain eksperimen, dan analisis varians; interval kepercayaan dan pengujian hipotesis</td>
+     <td><em>Regression towards Mediocrity in Hereditary Stature</em> (Galton, 1886); <em>Statistical Methods for Research Workers</em> (Fisher, 1925)</td>
+    </tr>
+    <tr>
+     <td>Aksiomatik dan Komputasional</td>
+     <td>1933-sekarang</td>
+     <td>Kolmogorov, Turing, Metropolis, Efron</td>
+     <td>Aksiomatisasi probabilitas dengan teori ukuran; komputasi statistik, metode Monte Carlo, dan bootstrap</td>
+     <td><em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em> (Kolmogorov, 1933); <em>Bootstrap Methods</em> (Efron, 1979)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang</h2>
+
+ <h3 class="lesson-subheading">Teori Probabilitas</h3>
+ <p class="lesson-text">Mempelajari ruang probabilitas, variabel acak, distribusi, nilai harapan, dan teorema limit seperti hukum bilangan besar dan teorema limit pusat.</p>
+ <ul>
+  <li>Ruang sampel, kejadian, dan ukuran probabilitas</li>
+  <li>Variabel acak dan distribusi probabilitas</li>
+  <li>Kekonvergenan variabel acak</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Statistika Deskriptif</h3>
+ <p class="lesson-text">Meringkas dan menampilkan data melalui tabel, grafik, dan ukuran ringkasan seperti rata-rata, median, kuartil, dan simpangan baku.</p>
+ <ul>
+  <li>Ukuran pemusatan dan penyebaran</li>
+  <li>Visualisasi data</li>
+  <li>Analisis data eksploratori</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Inferensi Statistika</h3>
+ <p class="lesson-text">Menarik kesimpulan tentang populasi atau parameter model berdasarkan sampel, dengan memperhitungkan ketidakpastian akibat pengambilan sampel.</p>
+ <ul>
+  <li>Estimasi titik dan interval kepercayaan</li>
+  <li>Pengujian hipotesis</li>
+  <li>Teori keputusan dan estimasi likelihood maksimum</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Statistika Bayesian</h3>
+ <p class="lesson-text">Memperlakukan parameter yang tidak diketahui sebagai variabel acak dengan distribusi prior, lalu memperbaruinya menjadi distribusi posterior menggunakan data dan teorema Bayes.</p>
+ <ul>
+  <li>Distribusi prior dan posterior</li>
+  <li>Model hierarkis</li>
+  <li>Komputasi posterior, termasuk metode Markov chain Monte Carlo</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Proses Stokastik</h3>
+ <p class="lesson-text">Mempelajari keluarga variabel acak yang terindeks waktu atau ruang, sebagai model fenomena acak yang berkembang.</p>
+ <ul>
+  <li>Rantai Markov</li>
+  <li>Proses Poisson</li>
+  <li>Gerak Brown dan kalkulus stokastik</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Cabang</th>
+     <th scope="col">Objek</th>
+     <th scope="col">Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Statistika multivariat</td>
+     <td>Vektor acak dan data berdimensi banyak</td>
+     <td>Analisis komponen utama, klasifikasi, dan penggerombolan</td>
+    </tr>
+    <tr>
+     <td>Analisis deret waktu</td>
+     <td>Data terurut menurut waktu</td>
+     <td>Model autoregresif, peramalan, dan ketergantungan temporal</td>
+    </tr>
+    <tr>
+     <td>Statistika nonparametrik</td>
+     <td>Distribusi dengan asumsi bentuk yang lemah</td>
+     <td>Inferensi tanpa mengasumsikan keluarga distribusi parametrik tertentu</td>
+    </tr>
+    <tr>
+     <td>Pembelajaran statistika</td>
+     <td>Data dan model prediktif</td>
+     <td>Prediksi, regularisasi, dan generalisasi ke data baru</td>
+    </tr>
+  </tbody>
+ </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Ruang Sampel dan Kejadian</h3>
+ <p class="lesson-text">Ruang sampel $\Omega$ adalah himpunan semua hasil yang mungkin dari suatu eksperimen acak. Kejadian adalah himpunan bagian terukur dari $\Omega$ yang diberi probabilitas. Pada lemparan satu dadu adil, $\Omega = \{1,2,3,4,5,6\}$ dan kejadian "muncul bilangan genap" adalah $\{2,4,6\}$.</p>
+ <p class="lesson-text">Jika semua hasil dalam ruang sampel berhingga sama peluangnya, probabilitas kejadian $A$ adalah:</p>
+ <p class="lesson-text">$$P(A) = \frac{|A|}{|\Omega|}$$</p>
+ <p class="lesson-text">Rumus ini hanya berlaku pada keadaan sama peluang tersebut, bukan definisi umum probabilitas.</p>
+
+ <h3 class="lesson-subheading">Probabilitas Bersyarat dan Teorema Bayes</h3>
+ <p class="lesson-text">Probabilitas kejadian $A$ dengan syarat kejadian $B$ terjadi didefinisikan, untuk $P(B) &gt; 0$, sebagai:</p>
+ <p class="lesson-text">$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$</p>
+ <p class="lesson-text">Dari definisi itu diperoleh teorema Bayes, untuk $P(B) &gt; 0$:</p>
+ <p class="lesson-text">$$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$</p>
+ <p class="lesson-text">Teorema ini menunjukkan bahwa peluang suatu hipotesis setelah melihat bukti bergantung bukan hanya pada seberapa cocok bukti itu dengan hipotesis, tetapi juga pada peluang awal hipotesis dan peluang bukti secara keseluruhan.</p>
+
+ <h3 class="lesson-subheading">Independensi</h3>
+ <p class="lesson-text">Dua kejadian $A$ dan $B$ disebut independen jika:</p>
+ <p class="lesson-text">$$P(A \cap B) = P(A)\,P(B)$$</p>
+ <p class="lesson-text">Independensi berbeda dari saling lepas. Jika $A$ dan $B$ saling lepas dan keduanya berprobabilitas positif, maka keduanya tidak independen, karena terjadinya yang satu meniadakan yang lain.</p>
+
+ <h3 class="lesson-subheading">Variabel Acak</h3>
+ <p class="lesson-text">Variabel acak adalah fungsi terukur dari ruang sampel ke bilangan real. Ia mengubah hasil eksperimen menjadi bilangan yang dapat dianalisis, misalnya jumlah sisi angka dalam sepuluh lemparan koin atau tinggi badan seseorang yang dipilih acak dari suatu populasi.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Distribusi</th>
+     <th scope="col">Model</th>
+     <th scope="col">Rumus atau Sifat</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Bernoulli($p$)</td>
+     <td>Satu percobaan dengan hasil sukses berprobabilitas $p$</td>
+     <td>$P(X=1)=p$, $P(X=0)=1-p$</td>
+    </tr>
+    <tr>
+     <td>Binomial($n,p$)</td>
+     <td>Banyak sukses dalam $n$ percobaan Bernoulli independen dengan $p$ sama</td>
+     <td>$P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$ untuk $k=0,\ldots,n$</td>
+    </tr>
+    <tr>
+     <td>Poisson($\lambda$)</td>
+     <td>Banyak kejadian dalam selang tertentu pada model proses Poisson</td>
+     <td>$P(X=k)=e^{-\lambda}\lambda^k/k!$ untuk $k=0,1,2,\ldots$ dan $\lambda &gt; 0$</td>
+    </tr>
+    <tr>
+     <td>Normal($\mu,\sigma^2$)</td>
+     <td>Distribusi kontinu berbentuk lonceng</td>
+     <td>Fungsi kepadatan $f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$ untuk $\sigma &gt; 0$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Nilai Harapan dan Varians</h3>
+ <p class="lesson-text">Nilai harapan $E[X]$ adalah rata-rata tertimbang probabilitas dari variabel acak $X$, bila nilai harapan itu terdefinisi. Untuk variabel acak diskrit dengan nilai $x_i$ berprobabilitas $p_i$:</p>
+ <p class="lesson-text">$$E[X] = \sum_i x_i p_i$$</p>
+ <p class="lesson-text">dengan syarat jumlah nilai mutlaknya berhingga, $\sum_i |x_i|p_i &lt; \infty$.</p>
+ <p class="lesson-text">Varians mengukur penyebaran $X$ di sekitar nilai harapannya. Bila $E[X^2] &lt; \infty$:</p>
+ <p class="lesson-text">$$\operatorname{Var}(X) = E[(X-E[X])^2] = E[X^2] - (E[X])^2$$</p>
+ <p class="lesson-text">Simpangan baku adalah akar kuadrat varians dan memiliki satuan yang sama dengan $X$.</p>
+
+ <h3 class="lesson-subheading">Korelasi</h3>
+ <p class="lesson-text">Untuk variabel acak $X$ dan $Y$ dengan varians berhingga dan positif, korelasi Pearson adalah:</p>
+ <p class="lesson-text">$$\rho_{X,Y} = \frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}$$</p>
+ <p class="lesson-text">Nilainya berada antara $-1$ dan $1$ dan mengukur kekuatan hubungan linear. Korelasi tidak dengan sendirinya membuktikan hubungan sebab akibat. Korelasi nol juga tidak selalu berarti independen, kecuali pada keadaan khusus seperti normal bersama.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Teorema dan Metode Kunci</h2>
+
+ <h3 class="lesson-subheading">Aksioma Kolmogorov</h3>
+ <p class="lesson-text">Dalam perumusan Kolmogorov, probabilitas adalah ukuran $P$ pada ruang terukur $(\Omega, \mathcal{F})$ yang memenuhi tiga syarat:</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Aksioma</th>
+     <th scope="col">Isi</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Ketidaknegatifan</td>
+     <td>$P(A) \geq 0$ untuk setiap kejadian $A \in \mathcal{F}$</td>
+    </tr>
+    <tr>
+     <td>Normalisasi</td>
+     <td>$P(\Omega) = 1$</td>
+    </tr>
+    <tr>
+     <td>Aditivitas terhitung</td>
+     <td>Untuk kejadian $A_1, A_2, \ldots$ yang berpasangan saling lepas, $P(\bigcup_{i=1}^{\infty} A_i) = \sum_{i=1}^{\infty} P(A_i)$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Hukum Bilangan Besar</h3>
+ <p class="lesson-text">Misalkan $X_1, X_2, \ldots$ independen dan berdistribusi sama dengan nilai harapan berhingga $\mu = E[X_1]$. Maka rata-rata sampel $\bar{X}_n = (X_1 + \cdots + X_n)/n$ konvergen ke $\mu$ dalam probabilitas, dan juga hampir pasti. Inilah hukum bilangan besar versi lemah dan versi kuat.</p>
+
+ <h3 class="lesson-subheading">Teorema Limit Pusat</h3>
+ <p class="lesson-text">Misalkan $X_1, X_2, \ldots$ independen dan berdistribusi sama dengan nilai harapan $\mu$ dan varians $\sigma^2$ yang berhingga dan positif. Maka:</p>
+ <p class="lesson-text">$$\frac{\sqrt{n}\,(\bar{X}_n - \mu)}{\sigma} \xrightarrow{d} N(0,1)$$</p>
+ <p class="lesson-text">Artinya, distribusi rata-rata sampel yang distandardisasi mendekati distribusi normal baku ketika $n$ membesar. Teorema ini tidak menyatakan bahwa data aslinya berdistribusi normal.</p>
+
+ <h3 class="lesson-subheading">Interval Kepercayaan</h3>
+ <p class="lesson-text">Interval kepercayaan 95% dihasilkan oleh prosedur yang, pada pengulangan pengambilan sampel dengan cara yang sama, akan memuat parameter sebenarnya pada 95% pengulangan dalam jangka panjang, bila asumsi modelnya terpenuhi.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Dalam statistika frequentist, parameter dianggap tetap dan intervalnya yang acak sebelum data diambil. Karena itu, interval 95% yang sudah terhitung tidak ditafsirkan sebagai probabilitas 95% bahwa parameter berada di dalam interval khusus itu.</p>
+ </div>
+
+ <h3 class="lesson-subheading">Pengujian Hipotesis dan Nilai p</h3>
+ <p class="lesson-text">Nilai p adalah probabilitas, dengan mengasumsikan hipotesis nol dan model statistiknya benar, untuk memperoleh statistik uji yang setidaknya seekstrem yang teramati, menurut arah ekstrem yang ditentukan prosedur uji.</p>
+ <p class="lesson-text">Nilai p bukan probabilitas bahwa hipotesis nol benar, dan bukan pula ukuran besar atau pentingnya efek. Hasil yang signifikan secara statistik belum tentu penting secara praktis.</p>
+
+ <h3 class="lesson-subheading">Regresi Linear</h3>
+ <p class="lesson-text">Model regresi linear sederhana menyatakan nilai harapan respons $Y$ bersyarat pada prediktor $x$ sebagai:</p>
+ <p class="lesson-text">$$E[Y \mid X=x] = \beta_0 + \beta_1 x$$</p>
+ <p class="lesson-text">Koefisien $\beta_1$ menyatakan perubahan nilai harapan $Y$ yang berkaitan dengan kenaikan satu satuan $x$ dalam model. Tanpa desain atau asumsi kausal tambahan, koefisien itu tidak otomatis menyatakan efek sebab akibat.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Sains dan Kedokteran</h3>
+ <p class="lesson-text">Uji klinis memakai pengacakan dan inferensi statistika untuk membandingkan perlakuan. Epidemiologi memakai model probabilitas untuk penyebaran penyakit. Genetika memakai model stokastik untuk pewarisan dan perubahan frekuensi alel. Fisika statistik menghubungkan perilaku mikroskopik partikel dengan besaran makroskopik.</p>
+
+ <h3 class="lesson-subheading">Teknologi</h3>
+ <p class="lesson-text">Pembelajaran mesin memakai model probabilitas, estimasi, dan evaluasi prediktif. Pemrosesan sinyal memakai model derau acak. Teori informasi memakai entropi untuk mengukur ketidakpastian dan batas kompresi. Metode Monte Carlo memakai pengambilan sampel acak untuk mengaproksimasi integral dan besaran yang sulit dihitung langsung.</p>
+
+ <h3 class="lesson-subheading">Bidang Lain</h3>
+ <ul>
+  <li>Ekonomi dan keuangan: ekonometrika, model risiko, dan harga derivatif</li>
+  <li>Industri: pengendalian mutu, keandalan, dan desain eksperimen</li>
+  <li>Ilmu sosial: survei, pengambilan sampel, dan analisis data observasional</li>
+  <li>Cuaca dan iklim: prakiraan probabilistik dan asimilasi data</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Blaise Pascal dan Pierre de Fermat</h3>
+ <p class="lesson-text">Korespondensi Pascal dan Fermat pada 1654 tentang masalah pembagian taruhan dalam permainan yang terhenti menjadi salah satu awal probabilitas matematis. Keduanya menghitung nilai yang adil berdasarkan kemungkinan kelanjutan permainan.</p>
+
+ <h3 class="lesson-subheading">Jacob Bernoulli</h3>
+ <p class="lesson-text">Jacob Bernoulli (1655-1705) adalah matematikawan Swiss. <em>Ars Conjectandi</em>, diterbitkan anumerta pada 1713, memuat bentuk awal hukum bilangan besar yang kini dikaitkan dengan namanya.</p>
+
+ <h3 class="lesson-subheading">Pierre-Simon Laplace</h3>
+ <p class="lesson-text">Pierre-Simon Laplace (1749-1827) adalah matematikawan dan astronom Prancis. <em>Théorie analytique des probabilités</em> (1812) menyatukan banyak hasil probabilitas pada masanya, termasuk penggunaan fungsi pembangkit dan pendekatan normal.</p>
+
+ <h3 class="lesson-subheading">Francis Galton dan Karl Pearson</h3>
+ <p class="lesson-text">Francis Galton (1822-1911) mengembangkan gagasan regresi dan korelasi dalam studi pewarisan sifat. Karl Pearson (1857-1936) memformalkan banyak alat statistika, termasuk koefisien korelasi yang menyandang namanya dan uji khi-kuadrat.</p>
+
+ <h3 class="lesson-subheading">Ronald A. Fisher</h3>
+ <p class="lesson-text">Ronald A. Fisher (1890-1962) adalah statistikawan dan ahli genetika Inggris. Ia mengembangkan antara lain likelihood maksimum, analisis varians, dan prinsip desain eksperimen seperti pengacakan. Karyanya sangat berpengaruh, sekaligus menjadi bahan perdebatan dalam fondasi inferensi statistika.</p>
+
+ <h3 class="lesson-subheading">Andrey Kolmogorov</h3>
+ <p class="lesson-text">Andrey Kolmogorov (1903-1987) adalah matematikawan Rusia yang pada 1933 memberikan aksiomatisasi probabilitas berbasis teori ukuran. Kerangka itu menjadi dasar probabilitas modern dan memungkinkan pembahasan rigor tentang variabel acak, nilai harapan, dan kekonvergenan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Ruang sampel</strong>: himpunan semua hasil yang mungkin dari eksperimen acak.</li>
+  <li><strong>Kejadian</strong>: himpunan bagian terukur dari ruang sampel yang diberi probabilitas.</li>
+  <li><strong>Probabilitas bersyarat</strong>: $P(A \mid B) = P(A \cap B)/P(B)$ untuk $P(B) &gt; 0$.</li>
+  <li><strong>Independensi</strong>: sifat dua kejadian $A$ dan $B$ dengan $P(A \cap B) = P(A)P(B)$.</li>
+  <li><strong>Variabel acak</strong>: fungsi terukur dari ruang sampel ke bilangan real.</li>
+  <li><strong>Distribusi</strong>: aturan yang memberikan probabilitas pada nilai atau selang nilai variabel acak.</li>
+  <li><strong>Nilai harapan</strong>: rata-rata tertimbang probabilitas dari variabel acak, bila terdefinisi.</li>
+  <li><strong>Varians</strong>: nilai harapan kuadrat simpangan dari nilai harapan, bila momen kedua berhingga.</li>
+  <li><strong>Populasi dan sampel</strong>: populasi adalah keseluruhan unit yang menjadi sasaran kesimpulan; sampel adalah bagian yang benar-benar diamati.</li>
+  <li><strong>Parameter dan statistik</strong>: parameter adalah besaran tetap yang mencirikan model atau populasi; statistik adalah fungsi dari data sampel.</li>
+  <li><strong>Interval kepercayaan</strong>: interval hasil prosedur yang memiliki peluang cakupan jangka panjang tertentu di bawah asumsi model.</li>
+  <li><strong>Nilai p</strong>: probabilitas hasil seekstrem atau lebih ekstrem daripada yang teramati, dihitung dengan mengasumsikan hipotesis nol dan modelnya benar.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>

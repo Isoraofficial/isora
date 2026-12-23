@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aljabar - Matematika</title>
+<meta name="description" content="Pengenalan cabang Aljabar: pengertian, sejarah, sub-bidang, konsep kunci, dan penerapannya.">
+<link rel="stylesheet" href="/apex/core/base.css">
+<link rel="stylesheet" href="/apex/core/global.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<script src="/apex/core/head.js"></script>
+<script src="/apex/core/fonts.js"></script>
+<script src="/apex/icon/icons.js"></script>
+<script src="/apex/init/latex.js"></script>
+</head>
+<body>
+
+<script src="/apex/core/nav.js"></script>
+
+<main class="lesson">
+<h1 class="lesson-title">Aljabar</h1>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Apa Itu Aljabar?</h2>
+ <p class="lesson-text"><strong>Aljabar adalah cabang matematika yang mempelajari struktur, operasi, dan relasi antar objek matematika, bukan sekadar mencari nilai $x$.</strong></p>
+ <p class="lesson-text">Fokusnya bukan hanya hasil perhitungan tertentu, melainkan aturan umum yang berlaku untuk seluruh kelas objek. Ketika aritmetika berhenti pada $3 + 5 = 8$, aljabar bertanya lebih jauh: aturan apa yang membuat penjumlahan berperilaku seperti itu, dan aturan serupa apa yang muncul di tempat lain?</p>
+ <p class="lesson-text">Istilah "aljabar" berasal dari kata <em>al-jabr</em> dalam judul karya Al-Khwarizmi pada abad ke-9. Kata itu berarti pemulihan atau pelengkapan, merujuk antara lain pada pemindahan suku negatif ke sisi lain persamaan. Dari teknik menyelesaikan persamaan, aljabar berkembang menjadi bahasa struktural matematika modern.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Peran Aljabar</h2>
+ <p class="lesson-text">Aljabar menyediakan notasi dan aturan yang dipakai di hampir semua cabang matematika. Dengan aljabar, sebuah pola dapat dinyatakan secara singkat dan umum.</p>
+ <p class="lesson-text">Alih-alih menulis $3 \times 1 = 1 \times 3$, $3 \times 2 = 2 \times 3$, dan $3 \times 5 = 5 \times 3$ satu per satu, untuk bilangan real cukup ditulis:</p>
+ <p class="lesson-text">$$a \times b = b \times a \qquad \text{untuk semua } a, b \in \mathbb{R}$$</p>
+ <p class="lesson-text">Satu pernyataan mencakup tak hingga kasus sekaligus. Sifat seperti ini disebut komutativitas perkalian bilangan real, dan tidak berlaku untuk semua operasi, misalnya perkalian matriks pada umumnya tidak komutatif.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Aljabar bukan sekadar matematika dengan huruf. Huruf hanyalah alat; yang dipelajari adalah struktur dan aturan di baliknya.</p>
+ </div>
+ <p class="lesson-text">Karena itu, aljabar dipakai di banyak cabang lain. Geometri analitik menyatakan titik dan transformasi dengan vektor dan matriks. Analisis fungsional mempelajari ruang fungsi sebagai ruang vektor. Teori bilangan aljabar memakai grup, ring, dan field untuk mempelajari bilangan dan faktorisasi.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Perkembangan Aljabar</h2>
+ <p class="lesson-text">Aljabar tidak lahir dalam satu momen. Ia berkembang bertahap, dari teknik penyelesaian persamaan di peradaban kuno sampai struktur abstrak yang dipelajari saat ini. Tabel berikut hanya menampilkan beberapa era kunci.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Era</th>
+     <th scope="col">Periode</th>
+     <th scope="col">Tokoh Kunci</th>
+     <th scope="col">Kontribusi</th>
+     <th scope="col">Karya Utama</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Kuno</td>
+     <td>c. 2000 SM sampai c. 250 M</td>
+     <td>Matematikawan Babilonia; Diophantus</td>
+     <td>Prosedur penyelesaian masalah yang setara dengan persamaan linear dan kuadrat; persamaan Diophantine dan notasi singkatan</td>
+     <td>Lempengan matematika Babilonia; <em>Arithmetica</em> karya Diophantus</td>
+    </tr>
+    <tr>
+     <td>Islam</td>
+     <td>abad ke-9 sampai ke-12</td>
+     <td>Al-Khwarizmi, Al-Karaji, Omar Khayyam</td>
+     <td>Metode sistematis persamaan linear dan kuadrat; aritmetika polinomial; penyelesaian geometris persamaan kubik dengan irisan kerucut</td>
+     <td><em>Kitab al-Jabr wa'l-Muqabala</em>; <em>Al-Fakhri</em>; risalah Omar Khayyam tentang aljabar</td>
+    </tr>
+    <tr>
+     <td>Renaissance dan Awal Modern</td>
+     <td>1545-1637</td>
+     <td>Cardano, Viète, Descartes</td>
+     <td>Penerbitan formula kubik dan kuartik; notasi simbolik untuk besaran diketahui dan tak diketahui; geometri koordinat</td>
+     <td><em>Ars Magna</em> (1545); <em>In artem analyticem isagoge</em> (1591); <em>La Géométrie</em> (1637)</td>
+    </tr>
+    <tr>
+     <td>Modern</td>
+     <td>1824-sekarang</td>
+     <td>Abel, Galois, Hilbert, Noether</td>
+     <td>Ketidakmungkinan formula radikal umum untuk kuintik; teori Galois; teori invarian dan ideal; aljabar abstrak</td>
+     <td>Makalah Abel tentang persamaan derajat lima (1824); <em>Mémoire sur les conditions de résolubilité des équations par radicaux</em> karya Galois; <em>Idealtheorie in Ringbereichen</em> karya Noether (1921)</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="lesson-text">Formula kubik yang diterbitkan Cardano dalam <em>Ars Magna</em> berasal dari karya Scipione del Ferro dan Niccolò Tartaglia, sedangkan penyelesaian persamaan kuartik dalam buku yang sama adalah karya Lodovico Ferrari.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Sub-Bidang Aljabar</h2>
+
+ <h3 class="lesson-subheading">Aljabar Elementer</h3>
+ <p class="lesson-text">Tahap awal yang umumnya diajarkan di sekolah menengah. Materinya mencakup variabel, konstanta, koefisien, manipulasi ekspresi, persamaan linear, sistem persamaan linear, persamaan kuadrat, dan pertidaksamaan.</p>
+ <ul>
+  <li>Menyelesaikan persamaan linear dan kuadrat</li>
+  <li>Memanipulasi dan memfaktorkan polinomial</li>
+  <li>Memahami fungsi elementer dan grafiknya</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Aljabar Linear</h3>
+ <p class="lesson-text">Mempelajari ruang vektor dan transformasi linear. Objek utamanya adalah vektor, matriks sebagai representasi pemetaan linear dalam basis tertentu, dan pemetaan linear antar ruang vektor.</p>
+ <ul>
+  <li>Ruang vektor, subruang, basis, dan dimensi</li>
+  <li>Matriks, determinan, nilai eigen, dan vektor eigen</li>
+  <li>Dekomposisi matriks</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Aljabar Abstrak</h3>
+ <p class="lesson-text">Mempelajari struktur aljabar melalui aksioma yang dipatuhinya, tanpa terikat pada satu contoh spesifik. Dengan begitu, teorema yang dibuktikan untuk suatu kelas struktur berlaku untuk semua contoh dalam kelas itu.</p>
+
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Struktur</th>
+     <th scope="col">Operasi atau Aksi</th>
+     <th scope="col">Sifat Kunci</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Grup</td>
+     <td>Satu operasi biner</td>
+     <td>Asosiatif, memiliki identitas, setiap elemen memiliki invers</td>
+    </tr>
+    <tr>
+     <td>Ring</td>
+     <td>Penjumlahan dan perkalian</td>
+     <td>Grup komutatif terhadap penjumlahan, perkalian asosiatif, distributif</td>
+    </tr>
+    <tr>
+     <td>Field</td>
+     <td>Penjumlahan dan perkalian</td>
+     <td>Ring komutatif dengan $1 \ne 0$ dan setiap elemen tak nol memiliki invers perkalian</td>
+    </tr>
+    <tr>
+     <td>Ruang vektor atas field $F$</td>
+     <td>Penjumlahan vektor dan aksi skalar dari $F$</td>
+     <td>Grup komutatif terhadap penjumlahan, dengan aksi skalar yang memenuhi aksioma ruang vektor</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Teori Grup</h3>
+ <p class="lesson-text">Mempelajari grup, yang antara lain menjadi bahasa formal untuk simetri. Grup muncul di banyak tempat, dari simetri kristal sampai simetri dalam fisika partikel.</p>
+ <ul>
+  <li>Subgrup, subgrup normal, dan grup hasil bagi</li>
+  <li>Homomorfisme dan isomorfisme</li>
+  <li>Grup Lie dan aplikasinya dalam fisika</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Cabang Lanjut</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Cabang</th>
+     <th scope="col">Objek</th>
+     <th scope="col">Fokus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Aljabar komutatif</td>
+     <td>Ring komutatif dan modul</td>
+     <td>Ideal, modul, dan spektrum ring</td>
+    </tr>
+    <tr>
+     <td>Teori representasi</td>
+     <td>Grup, aljabar, dan modul</td>
+     <td>Aksi struktur aljabar pada ruang vektor</td>
+    </tr>
+    <tr>
+     <td>Aljabar homologis</td>
+     <td>Kompleks rantai dan kategori turunan</td>
+     <td>Homologi, kohomologi, dan funktor turunan</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Konsep Dasar</h2>
+
+ <h3 class="lesson-subheading">Variabel dan Ekspresi</h3>
+ <p class="lesson-text">Variabel adalah simbol yang mewakili unsur dari suatu himpunan yang ditentukan konteksnya. Ekspresi aljabar menggabungkan variabel, konstanta, dan operasi menjadi satu bentuk matematika.</p>
+ <p class="lesson-text">Contoh ekspresi: $3x^2 - 2x + 1$, $\frac{a+b}{2}$, dan $\sqrt{x^2+y^2}$ untuk $x, y$ real.</p>
+
+ <h3 class="lesson-subheading">Persamaan dan Solusi</h3>
+ <p class="lesson-text">Persamaan menyatakan kesetaraan antara dua ekspresi. Solusinya adalah nilai variabel dalam domain yang ditentukan yang membuat kesetaraan itu benar.</p>
+ <p class="lesson-text">Untuk $a, b, c$ real dengan $a \ne 0$, solusi kompleks persamaan kuadrat $ax^2 + bx + c = 0$ diberikan oleh:</p>
+ <p class="lesson-text">$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$</p>
+ <p class="lesson-text">Diskriminan $D = b^2 - 4ac$ menentukan solusi realnya: dua solusi real berbeda jika $D &gt; 0$, satu solusi real berulang jika $D = 0$, dan tidak ada solusi real jika $D &lt; 0$.</p>
+ <div class="lesson-note">
+  <p class="lesson-text">Domain solusi harus dinyatakan. Persamaan yang tidak memiliki solusi real dapat memiliki solusi kompleks.</p>
+ </div>
+
+ <h3 class="lesson-subheading">Jenis Ekspresi Polinomial</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Ekspresi</th>
+     <th scope="col">Jenis</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>$3x + 2$</td>
+     <td>Polinomial berderajat 1, atau linear</td>
+    </tr>
+    <tr>
+     <td>$x^2 - 4$</td>
+     <td>Polinomial berderajat 2, atau kuadrat</td>
+    </tr>
+    <tr>
+     <td>$x^3 + 2x - 1$</td>
+     <td>Polinomial berderajat 3, atau kubik</td>
+    </tr>
+    <tr>
+     <td>$\sin(x) + x$</td>
+     <td>Bukan polinomial</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Dari Persamaan ke Struktur</h3>
+ <p class="lesson-text">Upaya menjawab "bagaimana menyelesaikan persamaan?" memunculkan pertanyaan yang lebih dalam: struktur apa yang mengatur solusi persamaan, dan mengapa persamaan umum berderajat lima atau lebih tidak memiliki formula radikal?</p>
+ <p class="lesson-text">Dari sini fokus aljabar meluas dari bilangan dan persamaan ke struktur. Sifat-sifat umum dirumuskan sebagai aksioma, dan objek yang memenuhi aksioma dipelajari sebagai satu kelas.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Aksioma Formal</h2>
+
+ <h3 class="lesson-subheading">Grup</h3>
+ <p class="lesson-text">Grup adalah pasangan $(G, \cdot)$, dengan $G$ himpunan dan $\cdot$ operasi biner pada $G$, yang memenuhi tiga aksioma berikut. Karena $\cdot$ operasi biner pada $G$, hasil $a \cdot b$ selalu berada di $G$.</p>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Aksioma</th>
+     <th scope="col">Isi Formal</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Asosiatif</td>
+     <td>$\forall a, b, c \in G,\ (a \cdot b) \cdot c = a \cdot (b \cdot c)$</td>
+    </tr>
+    <tr>
+     <td>Identitas</td>
+     <td>$\exists e \in G,\ \forall a \in G,\ a \cdot e = e \cdot a = a$</td>
+    </tr>
+    <tr>
+     <td>Invers</td>
+     <td>$\forall a \in G,\ \exists a^{-1} \in G,\ a \cdot a^{-1} = a^{-1} \cdot a = e$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+ <ul>
+  <li>Contoh grup: $(\mathbb{Z}, +)$ dan $(\mathbb{R} \setminus \{0\}, \times)$.</li>
+  <li>Bukan grup: $(\mathbb{Z}, \times)$, karena misalnya $2$ tidak memiliki invers perkalian di $\mathbb{Z}$.</li>
+  <li>Pengurangan bukan operasi biner pada $\mathbb{N}$, karena hasil pengurangan dua bilangan asli tidak selalu bilangan asli.</li>
+ </ul>
+
+ <h3 class="lesson-subheading">Ring dan Field</h3>
+ <p class="lesson-text">Dalam halaman ini, ring berarti ring beridentitas. Ring adalah tripel $(R, +, \cdot)$ yang memenuhi: $(R, +)$ grup komutatif, perkalian asosiatif dan memiliki identitas $1$, serta perkalian distributif terhadap penjumlahan:</p>
+ <p class="lesson-text">$$a \cdot (b+c) = a \cdot b + a \cdot c, \qquad (a+b) \cdot c = a \cdot c + b \cdot c$$</p>
+ <p class="lesson-text">Sebagian buku memakai konvensi ring tanpa mensyaratkan identitas perkalian, jadi konvensi yang dipakai perlu dinyatakan.</p>
+ <p class="lesson-text">Field adalah ring komutatif dengan $1 \ne 0$ di mana setiap elemen tak nol memiliki invers perkalian. Contoh field: $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$, dan $\mathbb{F}_p$ untuk $p$ prima.</p>
+ <p class="lesson-text">Field berhingga dan grup hingga dipakai dalam sebagian sistem kriptografi, sedangkan perluasan field menjadi kerangka teori Galois.</p>
+
+ <h3 class="lesson-subheading">Ringkasan Sifat</h3>
+ <div class="box-table">
+  <table>
+   <thead>
+    <tr>
+     <th scope="col">Sifat</th>
+     <th scope="col">Rumus</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr>
+     <td>Asosiatif</td>
+     <td>$(a \cdot b) \cdot c = a \cdot (b \cdot c)$</td>
+    </tr>
+    <tr>
+     <td>Identitas</td>
+     <td>$a \cdot e = e \cdot a = a$</td>
+    </tr>
+    <tr>
+     <td>Invers</td>
+     <td>$a \cdot a^{-1} = a^{-1} \cdot a = e$</td>
+    </tr>
+    <tr>
+     <td>Distributif</td>
+     <td>$a \cdot (b+c) = a \cdot b + a \cdot c$ dan $(a+b) \cdot c = a \cdot c + b \cdot c$</td>
+    </tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h3 class="lesson-subheading">Homomorfisme</h3>
+ <p class="lesson-text">Homomorfisme grup dari $(G, \cdot)$ ke $(H, \ast)$ adalah fungsi $\varphi : G \to H$ yang memenuhi:</p>
+ <p class="lesson-text">$$\varphi(a \cdot b) = \varphi(a) \ast \varphi(b) \qquad \text{untuk semua } a, b \in G$$</p>
+ <p class="lesson-text">Dari syarat ini mengikuti bahwa $\varphi$ memetakan identitas ke identitas dan invers ke invers. Jika $\varphi$ bijektif, ia disebut isomorfisme grup, dan ditulis $G \cong H$.</p>
+ <p class="lesson-text">Untuk ring, homomorfisme harus mempertahankan penjumlahan dan perkalian. Dalam konvensi ring beridentitas, biasanya juga disyaratkan $\varphi(1_R) = 1_S$.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Penerapan</h2>
+
+ <h3 class="lesson-subheading">Sains</h3>
+ <p class="lesson-text">Mekanika kuantum dirumuskan dengan ruang Hilbert dan operator linear. Grup Lie dan teori representasi dipakai untuk menyatakan simetri dalam fisika. Teorema Noether menghubungkan simetri kontinu tertentu dari aksi suatu sistem dengan besaran yang kekal. Dalam kimia, teori grup dipakai untuk mengklasifikasikan simetri molekul dan menganalisis spektrum.</p>
+
+ <h3 class="lesson-subheading">Teknologi</h3>
+ <p class="lesson-text">Aljabar Boolean menjadi dasar perancangan sirkuit digital. Aljabar linear dipakai luas dalam pembelajaran mesin, grafik komputer, dan pemrosesan citra. Sebagian kriptografi memakai grup hingga, field berhingga, dan struktur aljabar lain.</p>
+
+ <h3 class="lesson-subheading">Industri</h3>
+ <ul>
+  <li>Riset operasi: pemodelan dan optimisasi jadwal, rute, dan sumber daya</li>
+  <li>Matematika keuangan: model harga derivatif dan manajemen risiko</li>
+  <li>Teori kontrol: pemodelan sistem dinamik, termasuk dalam robotika dan penerbangan</li>
+ </ul>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Tokoh Kunci</h2>
+
+ <h3 class="lesson-subheading">Al-Khwarizmi</h3>
+ <p class="lesson-text">Muhammad ibn Musa al-Khwarizmi (c. 780-c. 850) adalah matematikawan yang bekerja di Baghdad pada masa Kekhalifahan Abbasiyah. <em>Kitab al-Jabr wa'l-Muqabala</em> memberikan metode sistematis untuk menyelesaikan persamaan linear dan kuadrat. Istilah aljabar berasal dari kata <em>al-jabr</em> dalam judul karya itu, sedangkan istilah algoritma berasal dari bentuk Latin namanya.</p>
+
+ <h3 class="lesson-subheading">Niels Henrik Abel</h3>
+ <p class="lesson-text">Niels Henrik Abel (1802-1829) adalah matematikawan Norwegia yang membuktikan bahwa tidak ada formula radikal umum untuk persamaan polinomial berderajat lima. Ia juga berkarya penting dalam teori fungsi eliptik dan deret. Grup komutatif kemudian disebut grup Abel untuk menghormatinya, meskipun teori grup abstrak modern berkembang setelah masanya.</p>
+
+ <h3 class="lesson-subheading">Évariste Galois</h3>
+ <p class="lesson-text">Évariste Galois (1811-1832) adalah matematikawan Prancis yang meninggal pada usia 20 tahun akibat luka dalam duel. Karyanya menghubungkan keterlarutan persamaan polinomial dengan radikal dan struktur grup permutasi akar-akarnya, sehingga meletakkan dasar teori Galois. Makalahnya diterbitkan secara anumerta pada 1846.</p>
+
+ <h3 class="lesson-subheading">David Hilbert</h3>
+ <p class="lesson-text">David Hilbert (1862-1943) adalah matematikawan Jerman yang berkontribusi besar pada teori invarian dan aljabar komutatif, termasuk teorema basis Hilbert dan Nullstellensatz. Ia juga merumuskan 23 Masalah Hilbert pada 1900 dan mengaksiomatisasi geometri dalam <em>Grundlagen der Geometrie</em> (1899).</p>
+
+ <h3 class="lesson-subheading">Emmy Noether</h3>
+ <p class="lesson-text">Emmy Noether (1882-1935) adalah matematikawan Jerman dan tokoh sentral aljabar abstrak modern. Karyanya tentang ideal dan modul, termasuk <em>Idealtheorie in Ringbereichen</em> (1921), menjadi fondasi aljabar komutatif modern. Ring yang memenuhi syarat rantai naik untuk ideal disebut ring Noetherian. Teorema Noether dalam fisika matematis menghubungkan simetri kontinu aksi dengan hukum kekekalan.</p>
+</section>
+
+<section class="lesson-section">
+ <h2 class="lesson-section-heading">Istilah Kunci</h2>
+ <ul>
+  <li><strong>Variabel</strong>: simbol yang mewakili unsur dari himpunan yang ditentukan konteks.</li>
+  <li><strong>Koefisien</strong>: faktor yang mengalikan suatu suku, misalnya koefisien $x^2$ dalam $3x^2$ adalah $3$.</li>
+  <li><strong>Persamaan</strong>: pernyataan kesetaraan antara dua ekspresi.</li>
+  <li><strong>Grup</strong>: pasangan $(G, \cdot)$ dengan operasi biner yang asosiatif, memiliki identitas, dan setiap elemen memiliki invers.</li>
+  <li><strong>Ring</strong>: dalam halaman ini, struktur $(R, +, \cdot)$ dengan $(R, +)$ grup komutatif, perkalian asosiatif beridentitas, dan distributif terhadap penjumlahan.</li>
+  <li><strong>Field</strong>: ring komutatif dengan $1 \ne 0$ di mana setiap elemen tak nol memiliki invers perkalian.</li>
+  <li><strong>Homomorfisme grup</strong>: pemetaan $\varphi : G \to H$ dengan $\varphi(a \cdot b) = \varphi(a) \ast \varphi(b)$ untuk semua $a, b \in G$.</li>
+  <li><strong>Isomorfisme</strong>: homomorfisme bijektif yang inversnya juga homomorfisme. Untuk grup, homomorfisme bijektif otomatis memenuhi syarat invers ini.</li>
+  <li><strong>Ideal dua sisi</strong>: subgrup aditif $I$ dari ring $R$ yang memenuhi $rx \in I$ dan $xr \in I$ untuk semua $r \in R$ dan $x \in I$. Ideal dua sisi memungkinkan pembentukan ring hasil bagi $R/I$.</li>
+ </ul>
+</section>
+
+</main>
+</body>
+</html>
