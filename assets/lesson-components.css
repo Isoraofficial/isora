@@ -79,8 +79,8 @@
   justify-content:flex-start;
   width: 100%;
   padding: 12px 14px;
-  background: var(--125);
-  border: 1px solid var(--200);
+  background: var(--100);
+  border: 1.5px solid var(--200);
   border-radius: 16px;
   transition: border-color .2s, transform .2s;
 }
@@ -98,8 +98,8 @@
   justify-content:space-between;
   width: 100%;
   padding: 12px 14px;
-  background: var(--125);
-  border: 1px solid var(--200);
+  background: var(--100);
+  border: 1.5px solid var(--200);
   border-radius: 16px;
   transition: border-color .2s, transform .2s;
 }
@@ -115,9 +115,9 @@
 .img-topic-menu {
   display: block;
   margin: auto 14px auto 0px;
-  height: 30px;
-  width: 30px;
-  color: var(--accent);
+  height: 32px;
+  width: 32px;
+  color: var(--900);
   fill: currentColor;
 }
 
@@ -133,10 +133,11 @@
 
 .svg-topic-arrow {
   display:block;
-  height: 22px;
-  width: 22px;
+  height: 24px;
+  width: 24px;
   margin: auto 0;
-  color: var(--accent);
+  color: var(--800);
+  transform:scale(0.7);
 }
 
 .box-topic-menu {
@@ -180,9 +181,9 @@
   display: block;
   min-width: 0%;
   background: var(--125);
-  border: var(--border);
+  border:1.5px solid var(--250);
   padding: 18px 20px;
-  border-radius: 6px;
+  border-radius: 12px;
   cursor: pointer;
   will-change: transform;
   transition: border-color .2s, transform .2s;
@@ -216,8 +217,8 @@
   display: block;
   font-family: var(--font-display);
   font-size: var(--fz-15);
-  font-weight: var(--fw-550);
-  color: var(--accent);
+  font-weight: var(--fw-600);
+  color: var(--900);
   letter-spacing: 0.5px;
 }
 
@@ -242,6 +243,7 @@
 
 .card-rumus .katex-display .katex {
   margin: 14px 0px;
+  color:var(--875);
 }
 
 .card-box-variabel {
@@ -280,9 +282,9 @@ li .katex {
   font-weight: var(--fw-450);
   font-style: italic;
   color: var(--875);
-  background: var(--150);
-  border: 0.5px solid var(--175);
-  border-radius: 6px;
+  background: var(--175);
+  border: 1px solid var(--250);
+  border-radius: 12px;
   padding: 14px;
   margin: 14px 4px 12px 4px;
 }
@@ -346,8 +348,8 @@ li .katex {
 .card-subtext {
   display: block;
   font-size: var(--fz-14);
-  font-weight: var(--fw-500);
-  color: var(--825);
+  font-weight: var(--fw-550);
+  color: var(--850);
 }
 
 .card-list {
