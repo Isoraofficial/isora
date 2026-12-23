@@ -1,752 +1,1040 @@
-var data = [
+const data = [
   {
-    title: "Teorema Pythagoras",
-    year: "c. 570 SM - Pythagoras",
-    tag: ["Geometri", "Trigonometri"],
-    summary: "Teorema yang menyatakan bahwa dalam segitiga siku-siku, kuadrat panjang sisi miring (hipotenusa) sama dengan jumlah kuadrat panjang kedua sisi lainnya ($a^2 + b^2 = c^2$). Teorema ini menghubungkan tiga sisi segitiga siku-siku dalam satu persamaan sederhana yang menjadi fondasi awal geometri terukur.",
+    title: "Tulang Ishango",
+    year: "c. 20.000 SM",
+    tag: ["Aritmetika", "Prasejarah"],
+    summary: "Artefak tulang dari Zaire (kini RD Kongo) dengan goresan berkelompok yang diduga merepresentasikan barisan bilangan, termasuk bilangan prima dan operasi kelipatan dua. Ini adalah salah satu objek matematis tertua yang diketahui, menunjukkan bahwa manusia prasejarah telah melakukan abstraksi numerik jauh sebelum tulisan ditemukan.",
     impacts: [
-      "Menjadi dasar mutlak bagi pengembangan trigonometri dan geometri analitik",
-      "Digunakan secara masif dalam arsitektur, konstruksi bangunan, dan navigasi laut",
-      "Menjadi salah satu teorema pertama yang dibuktikan secara formal dalam sejarah matematika"
+      "Membuktikan bahwa akar pemikiran matematis sudah ada sejak era prasejarah, jauh sebelum peradaban klasik",
+      "Menjadi bukti material tertua tentang penggunaan pola bilangan dan kemungkinan sistem basis campuran (10 dan 12)"
     ],
     facts: [
-      "Meskipun dinamai Pythagoras, hubungan ini sebenarnya sudah diketahui oleh bangsa Babilonia dan India kuno, namun Pythagoras-lah yang pertama membuktikannya secara matematis.",
-      "Kaum Pythagorean meyakini bahwa seluruh alam semesta dapat dijelaskan melalui bilangan dan rasio harmonis."
+      "Tulang ini ditemukan pada 1950 oleh geolog Belgia Jean de Heinzelin di dekat sumber Sungai Nil.",
+      "Salah satu kolom goresan berisi deret 11, 13, 17, 19—yang oleh sebagian peneliti ditafsirkan sebagai daftar bilangan prima antara 10 dan 20.",
+      "Penanggalan karbon menunjukkan usia artefak ini kemungkinan besar berada dalam rentang 20.000–26.000 tahun sebelum sekarang, meskipun beberapa sumber menyebut angka 18.000–20.000 SM."
+    ]
+  },
+  {
+    title: "Plimpton 322",
+    year: "c. 1800 SM",
+    tag: ["Geometri", "Teori Bilangan"],
+    summary: "Tablet tanah liat Babilonia berisi 15 baris tripel Pythagoras (pasangan bilangan bulat yang memenuhi $a^2 + b^2 = c^2$) dalam sistem basis 60. Tablet ini menunjukkan bahwa bangsa Babilonia telah memahami hubungan sisi segitiga siku-siku lebih dari seribu tahun sebelum Pythagoras, dan ini adalah tabel tripel Pythagoras, bukan tabel trigonometri dalam pengertian modern.",
+    impacts: [
+      "Menjadi bukti tertua pengetahuan tentang tripel Pythagoras, mendahului Pythagoras lebih dari 1.000 tahun",
+      "Mengungkap tingkat lanjut aritmetika Babilonia, termasuk kemampuan menghasilkan tripel secara sistematis"
+    ],
+    facts: [
+      "Tablet ini dinamai sesuai koleksi George Arthur Plimpton, yang membelinya pada 1922.",
+      "Meskipun sering disebut 'tabel trigonometri', para sejarawan menegaskan bahwa konsep sudut pada masa Babilonia berbeda dari trigonometri modern."
+    ]
+  },
+  {
+    title: "Papirus Rhind",
+    year: "c. 1650 SM",
+    tag: ["Aritmetika", "Geometri"],
+    summary: "Dokumen matematika Mesir kuno yang disalin oleh juru tulis Ahmes dari sumber yang lebih tua. Papirus ini memuat sekitar 85 soal tentang pecahan satuan, persamaan linear, luas, dan volume—termasuk pendekatan nilai π—yang menjadi salah satu sumber utama pengetahuan matematika Mesir.",
+    impacts: [
+      "Menjadi sumber primer terpenting untuk memahami matematika Mesir kuno",
+      "Menunjukkan penguasaan pecahan satuan dan metode penyelesaian persamaan yang menjadi ciri khas aritmetika Mesir"
+    ],
+    facts: [
+      "Papirus ini dinamai Alexander Henry Rhind, yang membelinya di Luxor pada 1858.",
+      "Salah satu soal terkenal di dalamnya adalah 'soal 79' yang melibatkan deret geometri, sering dikaitkan dengan teka-teki 'rumah tujuh kucing'."
+    ]
+  },
+  {
+    title: "Teorema Thales",
+    year: "c. 600 SM",
+    tag: ["Geometri"],
+    summary: "Thales dari Miletus merumuskan bahwa sudut yang dibentuk oleh diameter pada keliling lingkaran adalah sudut siku-siku, serta teorema proporsionalitas segmen garis sejajar. Ia dianggap sebagai orang pertama yang membuktikan pernyataan geometris secara deduktif, bukan sekadar mengamati pola.",
+    impacts: [
+      "Menandai kelahiran geometri deduktif dalam tradisi Yunani",
+      "Menjadi fondasi bagi perkembangan teorema proporsionalitas yang kemudian disistematisasi dalam Elemen Euclid"
+    ],
+    facts: [
+      "Thales dianggap sebagai salah satu dari Tujuh Orang Bijak Yunani dan sering disebut 'bapak geometri deduktif'.",
+      "Teorema proporsionalitas yang menyandang namanya (Thales' theorem) menyatakan bahwa garis sejajar yang memotong dua sisi segitiga membagi sisi-sisi itu dalam perbandingan yang sama."
+    ]
+  },
+  {
+    title: "Teorema Pythagoras",
+    year: "c. 500 SM",
+    tag: ["Geometri", "Trigonometri"],
+    summary: "Teorema yang menyatakan bahwa dalam segitiga siku-siku, kuadrat panjang sisi miring sama dengan jumlah kuadrat panjang kedua sisi lainnya ($a^2 + b^2 = c^2$). Pythagoras dan sekolahnya diyakini sebagai yang pertama memberikan pembuktian formal di dunia Yunani, meskipun hubungan ini sudah dikenal oleh Babilonia dan India sebelumnya.",
+    impacts: [
+      "Menjadi fondasi mutlak bagi trigonometri, geometri analitik, dan geometri diferensial",
+      "Digunakan secara masif dalam arsitektur, navigasi, dan ilmu ukur tanah sepanjang sejarah"
+    ],
+    facts: [
+      "Meskipun dinamai Pythagoras, tablet Plimpton 322 dari Babilonia (c. 1800 SM) sudah memuat tripel Pythagoras.",
+      "Kaum Pythagorean meyakini bahwa seluruh alam semesta dapat dijelaskan melalui bilangan dan rasio harmonis.",
+      "Pythagoras sendiri hidup sekitar 570–495 SM, sehingga periode aktivitas sekolahnya pada akhir abad ke-6 SM menjadi konteks yang lebih tepat untuk penetapan tanggal ini."
+    ]
+  },
+  {
+    title: "Elemen Euclid",
+    year: "c. 300 SM",
+    tag: ["Geometri", "Logika Matematika"],
+    summary: "Risalah 13 buku yang menyistematisasi geometri dan teori bilangan elementer Yunani ke dalam struktur aksiomatik-deduktif: definisi, postulat, dan pembuktian proposisi. Elemen menjadi teks matematika paling berpengaruh sepanjang sejarah dan model bagi metode aksiomatik dalam matematika.",
+    impacts: [
+      "Menjadi buku teks matematika tertua yang masih digunakan secara berkelanjutan hingga abad ke-20",
+      "Menetapkan standar pembuktian deduktif dan struktur aksiomatik yang menjadi fondasi matematika modern"
+    ],
+    facts: [
+      "Elemen memuat pembuktian Teorema Pythagoras (Proposisi 47 Buku I) yang menjadi rujukan selama lebih dari dua milenium.",
+      "Euclid juga membuktikan bahwa bilangan prima tidak terhingga banyaknya dan memberikan algoritma untuk mencari FPB (Algoritma Euclid)."
+    ]
+  },
+  {
+    title: "Metode Archimedes (Kalkulus Awal)",
+    year: "c. 250 SM",
+    tag: ["Geometri", "Analisis"],
+    summary: "Archimedes mengembangkan metode 'exhaustion' untuk menghitung luas dan volume bangun lengkung—termasuk lingkaran, bola, dan parabola—dengan mendekatinya melalui poligon berisi banyak sisi. Ia juga memberikan batas atas dan bawah untuk π serta merumuskan prinsip tuas dan hidrostatika.",
+    impacts: [
+      "Menjadi cikal bakal konsep limit dan integral yang kemudian diformalkan dalam kalkulus",
+      "Memberikan pendekatan numerik π yang menjadi standar selama berabad-abad"
+    ],
+    facts: [
+      "Archimedes membuktikan bahwa volume bola adalah dua pertiga volume silinder yang menyelimutinya, dan meminta gambar itu diukir di batu nisannya.",
+      "Ia dianggap sebagai salah satu matematikawan terbesar sepanjang masa dan 'bapak matematika terapan' karena kontribusinya pada mekanika dan hidrostatika."
+    ]
+  },
+  {
+    title: "Sembilan Bab tentang Seni Matematika",
+    year: "c. 100 SM–50 M",
+    tag: ["Aljabar", "Aritmetika"],
+    summary: "Kompilasi matematika Tiongkok kuno yang menjadi teks standar selama hampir dua milenium. Buku ini memuat 246 soal tentang aritmetika, pecahan, luas, volume, persamaan linear, dan segitiga siku-siku, termasuk penggunaan metode eliminasi untuk sistem persamaan linear.",
+    impacts: [
+      "Menjadi sumber matematika paling penting di Tiongkok dan Asia Timur, sebanding dengan Elemen Euclid di Barat",
+      "Memuat versi awal metode eliminasi Gauss dan algoritma akar kuadrat yang sistematis"
+    ],
+    facts: [
+      "Bab 8 memuat metode 'aturan array persegi panjang' yang merupakan pendahulu eliminasi Gauss untuk menyelesaikan sistem persamaan linear.",
+      "Teks ini disusun oleh para sarjana Dinasti Han dan kemudian dikomentari oleh Liu Hui pada abad ke-3 M."
+    ]
+  },
+  {
+    title: "Angka Nol (Śūnya)",
+    year: "628 M",
+    tag: ["Aritmetika", "Aljabar"],
+    summary: "Brahmagupta dalam kitab Brāhmasphuṭasiddhānta adalah matematikawan pertama yang menetapkan aturan aritmetika formal untuk nol sebagai bilangan yang berdiri sendiri—bukan sekadar penanda kekosongan—termasuk aturan penjumlahan, pengurangan, dan perkalian dengan nol.",
+    impacts: [
+      "Menjadi fondasi mutlak bagi sistem bilangan desimal posisional yang digunakan di seluruh dunia saat ini",
+      "Memungkinkan perkembangan aljabar dan kalkulus karena nol menyediakan representasi formal untuk 'tidak ada' dalam persamaan"
+    ],
+    facts: [
+      "Brahmagupta juga merumuskan aturan untuk bilangan negatif ('utang' dan 'kekayaan'), yang menjadi dasar aritmetika bertanda.",
+      "Konsep nol sebagai bilangan kemudian menyebar ke dunia Islam dan Eropa melalui karya Al-Khwarizmi dan Fibonacci."
     ]
   },
   {
     title: "Aljabar (Kitab al-Jabr)",
-    year: "820 M - Al-Khwarizmi",
+    year: "c. 820 M",
     tag: ["Aljabar", "Aritmetika"],
-    summary: "Al-Khwarizmi menulis kitab 'Al-Kitab al-mukhtasar fi hisab al-jabr wa'l-muqabala' yang memisahkan aljabar dari aritmetika menjadi disiplin ilmu sendiri. Di dalamnya, ia memperkenalkan metode sistematis untuk memanipulasi persamaan, memindahkan suku, dan menyelesaikan persamaan linear serta kuadratik secara sistematis.",
+    summary: "Al-Khwarizmi menulis 'Al-Kitab al-mukhtasar fi hisab al-jabr wa'l-muqabala' yang memisahkan aljabar dari aritmetika menjadi disiplin ilmu tersendiri. Di dalamnya, ia memperkenalkan metode sistematis untuk memanipulasi persamaan, memindahkan suku, dan menyelesaikan persamaan linear serta kuadratik.",
     impacts: [
-      "Menjadi fondasi bagi seluruh cabang aljabar modern yang kita pelajari saat ini",
-      "Kata 'aljabar' diambil langsung dari kata 'al-jabr' dalam judul kitabnya",
-      "Memperkenalkan metode sistematis penyelesaian persamaan yang menjadi dasar aljabar elementer"
+      "Menjadi fondasi bagi seluruh cabang aljabar modern",
+      "Kata 'aljabar' berasal langsung dari 'al-jabr' dalam judul kitabnya, dan nama Al-Khwarizmi dilatinkan menjadi 'Algoritmi'—asal istilah 'algoritma'"
     ],
     facts: [
-      "Nama Al-Khwarizmi dilatinkan menjadi 'Algoritmi' oleh bangsa Eropa, yang menjadi asal mula istilah 'algoritma' dalam ilmu komputer.",
-      "Selain kitab al-Jabr, Al-Khwarizmi juga menulis kitab terpisah tentang sistem bilangan Hindu-Arab yang berperan besar dalam menyebarkan sistem desimal posisional ke dunia Islam dan Eropa."
+      "Al-Khwarizmi juga menulis kitab tentang sistem bilangan Hindu-Arab yang berperan besar dalam menyebarkan sistem desimal posisional ke dunia Islam dan Eropa.",
+      "Karyanya menjadi jembatan antara matematika Yunani dan India dengan tradisi matematika Eropa abad pertengahan."
     ]
   },
   {
-    title: "Bilangan Nol (Angka 0)",
-    year: "628 M - Brahmagupta",
+    title: "Klasifikasi Persamaan Kubik",
+    year: "1070 M",
+    tag: ["Aljabar", "Geometri"],
+    summary: "Omar Khayyam menulis 'Treatise on Demonstration of Problems of Algebra' yang mengklasifikasikan semua persamaan kubik ke dalam 25 tipe dan menyelesaikannya melalui konstruksi geometris menggunakan irisan kerucut. Ia juga menyadari bahwa beberapa persamaan kubik tidak dapat diselesaikan dengan penggaris dan jangka saja.",
+    impacts: [
+      "Menjadi karya sistematis pertama tentang persamaan kubik dan meletakkan dasar bagi geometri analitik",
+      "Mengungkap keterbatasan konstruksi penggaris-jangka, yang kemudian menjadi tema sentral dalam aljabar modern"
+    ],
+    facts: [
+      "Khayyam menyatakan bahwa solusi persamaan kubik tertentu memerlukan irisan kerucut dan tidak mungkin diselesaikan dengan penggaris dan jangka.",
+      "Selain matematika, ia dikenal sebagai penyair melalui Rubaiyat, dan berkontribusi pada reformasi kalender Persia."
+    ]
+  },
+  {
+    title: "Liber Abaci dan Deret Fibonacci",
+    year: "1202 M",
     tag: ["Aritmetika", "Aljabar"],
-    summary: "Konsep angka nol sebagai sebuah nilai dan penanda posisi (placeholder) dalam sistem bilangan desimal. Brahmagupta dalam kitab 'Brahmasphutasiddhanta' adalah yang pertama menetapkan aturan aritmetika formal untuk nol sebagai bilangan yang berdiri sendiri, bukan sekadar penanda kekosongan.",
+    summary: "Fibonacci (Leonardo dari Pisa) menulis 'Liber Abaci' yang memperkenalkan sistem bilangan Hindu-Arab (0–9) dan metode aritmetikanya ke Eropa. Buku ini juga memuat soal terkenal tentang perkembangbiakan kelinci yang melahirkan barisan Fibonacci.",
     impacts: [
-      "Menjadi fondasi mutlak bagi sistem bilangan desimal modern",
-      "Memungkinkan terciptanya sistem biner ($0$ dan $1$) yang menjadi dasar komputer",
-      "Memungkinkan penyelesaian persamaan aljabar kompleks yang tidak memiliki solusi positif"
+      "Memicu revolusi aritmetika di Eropa dengan menggantikan angka Romawi dan abakus dengan sistem desimal posisional",
+      "Barisan Fibonacci menjadi salah satu barisan paling terkenal dalam matematika dan muncul dalam berbagai fenomena alam"
     ],
     facts: [
-      "Brahmagupta adalah orang pertama yang menetapkan aturan matematika formal untuk nol, termasuk aturan penjumlahan dan pengurangan dengan nol.",
-      "Awalnya konsep nol ditolak keras oleh filsuf dan gereja di Eropa karena dianggap sebagai konsep 'kekosongan' yang berbahaya."
-    ]
-  },
-  {
-    title: "Algoritma Euclidean (FPB)",
-    year: "c. 300 SM - Euklides",
-    tag: ["Teori Bilangan", "Algoritma"],
-    summary: "Algoritma untuk mencari Faktor Persekutuan Terbesar (FPB) dari dua bilangan bulat dengan cara membagi bilangan yang lebih besar dengan bilangan yang lebih kecil secara berulang. Algoritma ini dideskripsikan dalam buku 'Elements' karya Euklides dan merupakan salah satu algoritma tertua yang masih digunakan hingga saat ini.",
-    impacts: [
-      "Menjadi dasar bagi banyak algoritma dalam ilmu komputer dan kriptografi modern",
-      "Digunakan dalam penyederhanaan pecahan dan perhitungan matematika modular",
-      "Menjadi contoh awal dari algoritma rekursif dalam sejarah matematika"
-    ],
-    facts: [
-      "Algoritma ini sangat efisien sehingga masih digunakan dalam sistem kriptografi modern seperti RSA.",
-      "Euklides juga membuktikan bahwa jumlah bilangan prima itu tak terhingga, sebuah fondasi penting dalam teori bilangan."
-    ]
-  },
-  {
-    title: "Aksioma Euklides (Geometri)",
-    year: "c. 300 SM - Euklides",
-    tag: ["Geometri", "Logika"],
-    summary: "Euklides menyusun sistem aksioma dan postulat yang menjadi dasar geometri bidang. Melalui karyanya 'Elements', ia membangun geometri secara deduktif, dimulai dari definisi dan aksioma sederhana hingga teorema-teorema kompleks yang saling terkait dalam satu sistem logika yang kuat.",
-    impacts: [
-      "Menjadi model bagi pengembangan sistem aksiomatik dalam matematika modern",
-      "Bertahan sebagai standar pengajaran geometri selama lebih dari 2.000 tahun",
-      "Menginspirasi lahirnya geometri non-Euklides pada abad ke-19"
-    ],
-    facts: [
-      "Postulat kelima Euklides (postulat paralel) menjadi perdebatan selama berabad-abad dan akhirnya melahirkan geometri non-Euklides.",
-      "'Elements' adalah salah satu buku paling berpengaruh dalam sejarah peradaban manusia, kedua setelah Alkitab dalam hal jumlah edisi yang diterbitkan."
-    ]
-  },
-  {
-    title: "Metode Ekshausti (Cikal Bakal Integral)",
-    year: "c. 370 SM - Eudoxus (disempurnakan Archimedes, c. 250 SM)",
-    tag: ["Kalkulus", "Geometri"],
-    summary: "Metode untuk menghitung luas dan volume bangun lengkung dengan cara membaginya menjadi bentuk-bentuk lurus yang jumlahnya tak terhingga. Dikembangkan oleh Eudoxus dan digunakan secara sistematis oleh Archimedes, metode ini merupakan cikal bakal konsep integral dalam kalkulus modern, di mana luas lingkaran atau volume bola didekati dengan poligon bersisi banyak.",
-    impacts: [
-      "Menjadi pendahulu langsung bagi pengembangan kalkulus integral oleh Newton dan Leibniz",
-      "Digunakan untuk menghitung nilai $\\pi$ dengan akurasi yang luar biasa pada masanya",
-      "Menunjukkan bahwa matematikawan Yunani kuno telah mendekati konsep limit"
-    ],
-    facts: [
-      "Archimedes menggunakan metode ini untuk membuktikan bahwa volume bola adalah dua per tiga dari volume tabung yang melingkupinya.",
-      "Meskipun mendekati konsep integral, Archimedes tidak memiliki notasi aljabar modern dan harus menyusun argumennya secara geometris murni."
-    ]
-  },
-  {
-    title: "Sistem Angka Hindu-Arab",
-    year: "c. 500–628 M - Aryabhata & Brahmagupta",
-    tag: ["Aritmetika", "Sistem Bilangan"],
-    summary: "Sistem bilangan desimal posisional dengan sepuluh digit ($0$-$9$) yang dikembangkan di India dan kemudian disempurnakan serta disebarkan oleh matematikawan Arab. Sistem ini menggantikan sistem angka Romawi yang rumit dan menjadi standar universal dalam perhitungan matematika, sains, dan perdagangan global.",
-    impacts: [
-      "Menjadi sistem bilangan yang digunakan di seluruh dunia saat ini",
-      "Memungkinkan operasi aritmetika yang jauh lebih efisien dibandingkan sistem angka Romawi",
-      "Menjadi fondasi bagi perkembangan ilmu pengetahuan dan perdagangan global"
-    ],
-    facts: [
-      "Angka '0' yang kita gunakan sekarang berasal dari India, bukan dari Arab, meskipun penyebarannya ke Eropa melalui peradaban Islam.",
-      "Sistem ini awalnya ditolak di Eropa karena dianggap sebagai 'tipuan Arab' dan baru diterima secara luas pada abad ke-15."
-    ]
-  },
-  {
-    title: "Trigonometri (Fungsi Sinus)",
-    year: "c. 500 M - Aryabhata",
-    tag: ["Trigonometri", "Astronomi"],
-    summary: "Aryabhata memperkenalkan konsep fungsi sinus (jya) dalam karyanya 'Aryabhatiya'. Ini menjadi dasar bagi pengembangan trigonometri sebagai cabang matematika yang mempelajari hubungan antara sudut dan sisi segitiga, yang sangat penting dalam pemodelan astronomi dan navigasi.",
-    impacts: [
-      "Menjadi alat penting dalam astronomi, navigasi, dan survei tanah",
-      "Digunakan dalam pemodelan gelombang, audio, dan sinyal listrik",
-      "Menjadi dasar bagi pengembangan kalkulus dan analisis Fourier"
-    ],
-    facts: [
-      "Istilah 'sinus' berasal dari terjemahan keliru kata Arab 'jiba' (tali busur) menjadi 'jaib' (dada), lalu diterjemahkan ke Latin sebagai 'sinus'.",
-      "Aryabhata juga menghitung nilai $\\pi$ dengan akurasi yang sangat baik, yaitu $\\pi \\approx 3{,}1416$."
-    ]
-  },
-  {
-    title: "Deret Fibonacci",
-    year: "1202 - Leonardo Fibonacci",
-    tag: ["Teori Bilangan", "Barisan"],
-    summary: "Barisan bilangan di mana setiap angka adalah jumlah dari dua angka sebelumnya ($0, 1, 1, 2, 3, 5, 8, 13, \\ldots$). Fibonacci memperkenalkannya ke dunia Barat melalui bukunya 'Liber Abaci' sebagai solusi dari masalah populasi kelinci, namun barisan ini ternyata memiliki kaitan mendalam dengan struktur alam semesta.",
-    impacts: [
-      "Menjadi model matematika untuk pertumbuhan populasi dan pola alam",
-      "Muncul dalam struktur tanaman, cangkang kerang, dan galaksi spiral",
-      "Menjadi dasar bagi pengembangan rasio emas (golden ratio)"
-    ],
-    facts: [
-      "Fibonacci bukan orang pertama yang menemukan barisan ini; matematikawan India kuno telah mengetahuinya jauh sebelumnya, tetapi Fibonacci-lah yang memperkenalkannya ke Eropa.",
-      "Rasio dua angka Fibonacci yang berurutan semakin mendekati rasio emas ($1{,}618\\ldots$) seiring bertambahnya angka."
+      "Fibonacci mempelajari sistem bilangan Arab saat berdagang di Afrika Utara bersama ayahnya.",
+      "Barisan Fibonacci (1, 1, 2, 3, 5, 8, …) memiliki kaitan erat dengan rasio emas dan banyak ditemukan dalam pola pertumbuhan tanaman."
     ]
   },
   {
     title: "Logaritma",
-    year: "1614 - John Napier",
+    year: "1614 M",
     tag: ["Aljabar", "Analisis"],
-    summary: "Logaritma adalah operasi matematika yang merupakan kebalikan dari eksponensial. Napier menciptakan logaritma untuk mempermudah perhitungan perkalian dan pembagian bilangan besar menjadi penjumlahan dan pengurangan, yang sangat menghemat waktu bagi para astronom dan ilmuwan pada masa itu.",
+    summary: "John Napier menerbitkan 'Mirifici Logarithmorum Canonis Descriptio' yang memperkenalkan logaritma sebagai alat untuk menyederhanakan perkalian dan pembagian dengan mengubahnya menjadi penjumlahan dan pengurangan. Tabel logaritma Napier segera menjadi alat hitung tak tergantikan bagi astronom dan insinyur.",
     impacts: [
-      "Merevolusi metode perhitungan ilmiah dan astronomi",
-      "Menjadi dasar bagi penggunaan slide rule (mistar hitung) selama berabad-abad",
-      "Digunakan secara luas dalam bidang keuangan, fisika, dan ilmu komputer"
+      "Mengubah praktik komputasi ilmiah dengan menyediakan cara efisien untuk perkalian, pembagian, dan akar",
+      "Menjadi fondasi bagi perkembangan fungsi logaritma dan eksponensial dalam kalkulus"
     ],
     facts: [
-      "Napier menghabiskan sekitar 20 tahun untuk menghitung tabel logaritmanya secara manual.",
-      "Logaritma dianggap sebagai salah satu penemuan terbesar dalam sejarah matematika karena mampu menyederhanakan perhitungan yang sangat rumit."
+      "Napier awalnya menyebut logaritma sebagai 'bilangan artifisial' dan mengembangkan idenya terutama untuk keperluan trigonometri.",
+      "Henry Briggs kemudian menyederhanakan logaritma Napier menjadi logaritma basis 10 yang kita kenal sebagai logaritma umum."
     ]
   },
   {
-    title: "Segitiga Pascal",
-    year: "1654 - Blaise Pascal",
-    tag: ["Kombinatorika", "Aljabar"],
-    summary: "Segitiga Pascal adalah susunan bilangan binomial yang membentuk pola segitiga, di mana setiap angka adalah jumlah dari dua angka di atasnya. Pascal mempelajarinya secara mendalam dalam 'Traité du triangle arithmétique' dan menghubungkannya dengan koefisien ekspansi binomial.",
+    title: "Geometri Analitik",
+    year: "1637 M",
+    tag: ["Geometri", "Aljabar"],
+    summary: "René Descartes dalam 'La Géométrie' memperkenalkan sistem koordinat yang memungkinkan representasi kurva geometris sebagai persamaan aljabar. Ini menyatukan geometri dan aljabar, memungkinkan penyelesaian masalah geometri melalui manipulasi persamaan.",
     impacts: [
-      "Menjadi alat penting dalam ekspansi binomial dan kombinatorika",
-      "Digunakan dalam perhitungan probabilitas dan statistik",
-      "Muncul dalam pola fraktal (Segitiga Sierpinski) dan teori chaos"
+      "Menjadi fondasi bagi kalkulus, fisika matematis, dan seluruh cabang geometri modern",
+      "Membuka jalan bagi representasi grafis fungsi dan analisis kurva melalui persamaan"
     ],
     facts: [
-      "Meskipun dinamai Pascal, segitiga ini telah dikenal di Cina, India, dan Persia jauh sebelum Pascal lahir.",
-      "Pascal menulis 'Traité du triangle arithmétique' pada 1654 sebagai hasil dari korespondensinya dengan Fermat tentang masalah perjudian, yang pada saat yang sama melahirkan dasar teori probabilitas."
+      "Descartes dianggap sebagai 'bapak filsafat modern' dan geometri analitiknya muncul sebagai lampiran dari karyanya tentang metode ilmiah.",
+      "Pierre de Fermat secara independen mengembangkan ide serupa, dan keduanya sering dianggap sebagai penemu bersama geometri analitik."
+    ]
+  },
+  {
+    title: "Kalkulus Diferensial dan Integral",
+    year: "c. 1665–1684",
+    tag: ["Analisis", "Geometri"],
+    summary: "Isaac Newton (metode fluxions, 1665) dan Gottfried Wilhelm Leibniz (calculus differentialis, 1684) secara independen mengembangkan kalkulus—alat matematika untuk mempelajari laju perubahan dan akumulasi. Leibniz mengembangkan notasi $dy/dx$ dan $\int$ yang masih digunakan hingga kini.",
+    impacts: [
+      "Menjadi bahasa universal fisika modern, teknik, ekonomi, dan hampir semua ilmu kuantitatif",
+      "Memungkinkan penyelesaian masalah yang sebelumnya mustahil, seperti luas daerah lengkung dan gerak benda"
+    ],
+    facts: [
+      "Newton mengembangkan kalkulus untuk memecahkan masalah gerak planet, sedangkan Leibniz mengembangkannya sebagai sistem simbolik umum.",
+      "Kedua matematikawan terlibat dalam sengketa prioritas yang pahit, tetapi notasi Leibniz-lah yang akhirnya diadopsi secara universal."
     ]
   },
   {
     title: "Teori Probabilitas",
-    year: "1654 - Blaise Pascal & Pierre de Fermat",
-    tag: ["Probabilitas", "Statistika"],
-    summary: "Pascal dan Fermat mengembangkan dasar-dasar teori probabilitas melalui korespondensi mereka tentang masalah perjudian. Mereka merumuskan konsep peluang dan ekspektasi matematis yang menjadi fondasi statistik modern dan cara manusia memahami ketidakpastian.",
+    year: "1654 M",
+    tag: ["Probabilitas", "Kombinatorika"],
+    summary: "Korespondensi antara Blaise Pascal dan Pierre de Fermat tentang masalah permainan dadu melahirkan teori probabilitas matematis. Mereka mengembangkan metode sistematis untuk menghitung peluang dan nilai harapan, termasuk segitiga Pascal dan prinsip kombinatorial.",
     impacts: [
-      "Menjadi dasar bagi statistik, ilmu aktuaria, dan analisis risiko",
-      "Digunakan dalam fisika kuantum, ekonomi, dan kecerdasan buatan",
-      "Mengubah cara manusia memahami ketidakpastian dan pengambilan keputusan"
+      "Menjadi dasar bagi statistika, ilmu aktuaria, keuangan kuantitatif, dan pengambilan keputusan rasional",
+      "Mengubah cara manusia memahami ketidakpastian dari takdir menjadi fenomena yang dapat dikuantifikasi"
     ],
     facts: [
-      "Teori ini lahir dari pertanyaan seorang bangsawan Prancis, Chevalier de Méré, tentang peluang menang dalam permainan dadu.",
-      "Publikasi pertama berupa buku tentang probabilitas adalah 'De ratiociniis in ludo aleae' karya Christiaan Huygens pada 1657."
+      "Masalah pemicunya adalah 'problem of points': bagaimana membagi taruhan secara adil jika permainan berhenti sebelum selesai.",
+      "Pascal dan Fermat tidak pernah menerbitkan teori mereka bersama; kontribusi mereka tersebar dalam surat-menyurat dan karya terpisah."
     ]
   },
   {
-    title: "Kalkulus (Diferensial & Integral)",
-    year: "1665–1670-an - Isaac Newton & Gottfried Leibniz",
-    tag: ["Kalkulus", "Analisis"],
-    summary: "Kalkulus adalah cabang matematika yang mempelajari perubahan secara kontinu (diferensial) dan akumulasi (integral). Newton mengembangkan metode fluxions sekitar 1665–1666, sementara Leibniz mengembangkan bentuk kalkulus diferensialnya sekitar 1673 dan mempublikasikannya pada 1684, secara independen.",
+    title: "Teori Grafik (Jembatan Königsberg)",
+    year: "1736 M",
+    tag: ["Kombinatorika", "Topologi"],
+    summary: "Leonhard Euler memecahkan masalah Tujuh Jembatan Königsberg dengan membuktikan bahwa tidak ada rute yang melintasi setiap jembatan tepat sekali. Dalam prosesnya, ia meletakkan dasar teori grafik dengan merepresentasikan daratan sebagai simpul dan jembatan sebagai sisi.",
     impacts: [
-      "Menjadi bahasa utama dalam fisika, teknik, dan ekonomi",
-      "Memungkinkan pemodelan gerak planet, aliran fluida, dan pertumbuhan populasi",
-      "Menjadi dasar bagi pengembangan persamaan diferensial dan analisis matematika modern"
+      "Menjadi titik awal teori grafik, salah satu cabang kombinatorika yang paling banyak aplikasinya",
+      "Memperkenalkan gagasan invariant topologis (derajat simpul) yang tidak bergantung pada bentuk geometris"
     ],
     facts: [
-      "Newton dan Leibniz terlibat dalam perdebatan sengit tentang siapa yang menemukan kalkulus lebih dulu, yang memecah belah matematikawan Eropa.",
-      "Notasi kalkulus yang kita gunakan sekarang (seperti $\\int$ dan $\\frac{dy}{dx}$) sebagian besar berasal dari Leibniz, bukan Newton."
+      "Euler membuktikan bahwa perjalanan semacam itu hanya mungkin jika setiap simpul memiliki derajat genap, atau tepat dua simpul berderajat ganjil.",
+      "Makalahnya pada 1736 dianggap sebagai kontribusi paling awal pada teori grafik."
     ]
   },
   {
-    title: "Deret Taylor",
-    year: "1715 - Brook Taylor",
-    tag: ["Analisis", "Kalkulus"],
-    summary: "Deret Taylor adalah representasi fungsi matematika sebagai jumlah tak terhingga dari suku-suku yang dihitung dari nilai turunan fungsi tersebut pada satu titik. Taylor mempublikasikannya dalam 'Methodus Incrementorum Directa et Inversa' (1715), memungkinkan aproksimasi fungsi kompleks dengan polinomial sederhana.",
+    title: "Rumus Euler ($e^{i\pi} + 1 = 0$)",
+    year: "1748 M",
+    tag: ["Analisis", "Bilangan Kompleks"],
+    summary: "Leonhard Euler merumuskan identitas $e^{i\pi} + 1 = 0$ yang menghubungkan lima konstanta fundamental matematika: $e$, $i$, $\pi$, $1$, dan $0$. Rumus ini adalah kasus khusus dari rumus Euler $e^{ix} = \cos x + i \sin x$ yang menjembatani fungsi eksponensial dan trigonometri.",
     impacts: [
-      "Menjadi alat fundamental dalam analisis numerik dan komputasi",
-      "Digunakan dalam kalkulator dan komputer untuk menghitung fungsi trigonometri dan eksponensial",
-      "Menjadi dasar bagi pengembangan deret Maclaurin dan analisis kompleks"
+      "Menjadi salah satu persamaan paling indah dan mendalam dalam matematika, menyatukan cabang-cabang yang tampak terpisah",
+      "Menjadi alat penting dalam analisis Fourier, teknik elektro, dan fisika kuantum"
     ],
     facts: [
-      "Brook Taylor adalah seorang matematikawan Inggris yang juga seorang seniman dan ahli musik.",
-      "Deret ini sangat penting dalam fisika karena memungkinkan penyederhanaan persamaan gerak yang kompleks."
-    ]
-  },
-  {
-    title: "Identitas Euler",
-    year: "1748 - Leonhard Euler",
-    tag: ["Analisis Kompleks", "Trigonometri"],
-    summary: "Identitas Euler menyatakan bahwa $e^{i\\pi} + 1 = 0$, yang menghubungkan lima konstanta matematika paling penting: $e$ (bilangan Euler), $i$ (satuan imajiner), $\\pi$ (pi), $1$, dan $0$. Identitas ini merupakan kasus khusus dari rumus Euler $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$ ketika $\\theta = \\pi$. Rumus ini dianggap sebagai salah satu persamaan paling indah dalam matematika karena kesederhanaannya yang mendalam.",
-    impacts: [
-      "Menjadi jembatan antara analisis kompleks dan trigonometri",
-      "Digunakan dalam pemrosesan sinyal, teori kontrol, dan mekanika kuantum",
-      "Menunjukkan kesatuan yang mendalam antara berbagai cabang matematika"
-    ],
-    facts: [
-      "Euler adalah salah satu matematikawan paling produktif sepanjang masa; ia menulis lebih dari 800 makalah dan buku.",
-      "Rumus ini disebut 'permata matematika' karena keindahan dan kesederhanaannya yang luar biasa."
-    ]
-  },
-  {
-    title: "Metode Newton-Raphson",
-    year: "c. 1669 (Newton) – 1690 (Raphson)",
-    tag: ["Analisis Numerik", "Aljabar"],
-    summary: "Metode iteratif untuk menemukan akar-akar persamaan nonlinear. Newton mengembangkan versi awalnya sekitar 1669, dan Joseph Raphson mempublikasikan versi yang lebih sistematis dan umum pada 1690 dalam 'Analysis Aequationum Universalis'. Metode ini menggunakan turunan fungsi untuk mendekati solusi secara bertahap dan merupakan salah satu algoritma paling efisien dalam analisis numerik modern.",
-    impacts: [
-      "Digunakan secara luas dalam komputasi ilmiah dan teknik",
-      "Menjadi dasar bagi banyak algoritma optimasi dan pembelajaran mesin",
-      "Memungkinkan penyelesaian persamaan yang tidak memiliki solusi eksak"
-    ],
-    facts: [
-      "Newton mengembangkan metode ini untuk menyelesaikan persamaan yang muncul dalam karyanya tentang fluxions dan gravitasi.",
-      "Nama 'Newton-Raphson' diberikan karena Joseph Raphson mempublikasikan versi pertama yang sistematis pada 1690, sebelum Newton mempublikasikan metodenya secara formal."
-    ]
-  },
-  {
-    title: "Teorema Fundamental Aljabar",
-    year: "1799 - Carl Friedrich Gauss",
-    tag: ["Aljabar", "Analisis Kompleks"],
-    summary: "Teorema yang menyatakan bahwa setiap polinomial non-konstan dengan koefisien kompleks memiliki setidaknya satu akar kompleks. Ini berarti setiap persamaan polinomial derajat $n$ memiliki tepat $n$ akar (dengan memperhitungkan multiplisitas), yang menjamin keberadaan solusi dalam sistem bilangan kompleks.",
-    impacts: [
-      "Menjadi fondasi bagi seluruh aljabar modern dan analisis kompleks",
-      "Memastikan bahwa setiap sistem persamaan polinomial memiliki solusi",
-      "Memengaruhi pengembangan teori Galois dan geometri aljabar"
-    ],
-    facts: [
-      "Gauss membuktikan teorema ini dalam disertasi doktoralnya pada usia 22 tahun.",
-      "Teorema ini sangat penting sehingga disebut 'fundamental' karena menjadi dasar bagi banyak cabang matematika lainnya."
-    ]
-  },
-  {
-    title: "Geometri Non-Euklides",
-    year: "1829 - Nikolai Lobachevsky & János Bolyai",
-    tag: ["Geometri", "Logika"],
-    summary: "Geometri non-Euklides adalah sistem geometri yang tidak mengikuti postulat kelima Euklides tentang garis paralel. Lobachevsky dan Bolyai secara terpisah mengembangkan geometri hiperbolik, di mana melalui sebuah titik di luar garis dapat ditarik lebih dari satu garis paralel, membuktikan bahwa geometri Euklides bukanlah satu-satunya geometri yang konsisten.",
-    impacts: [
-      "Merevolusi pemahaman manusia tentang ruang dan geometri",
-      "Menjadi dasar bagi geometri Riemann dan teori relativitas umum Einstein",
-      "Menunjukkan bahwa aksioma matematika bukanlah kebenaran absolut, melainkan pilihan yang dapat menghasilkan sistem yang konsisten"
-    ],
-    facts: [
-      "Lobachevsky mempublikasikan karyanya pada tahun 1829, tetapi ide-idenya ditolak oleh komunitas matematika pada saat itu.",
-      "Bolyai menemukan geometri non-Euklides secara independen dan ayahnya menulis surat kepada Gauss tentang hal itu, yang membalas bahwa ia telah memikirkannya selama 30 tahun."
-    ]
-  },
-  {
-    title: "Teori Grup (Galois)",
-    year: "1832 - Évariste Galois",
-    tag: ["Aljabar Abstrak", "Teori Grup"],
-    summary: "Galois mengembangkan teori grup sebagai alat untuk menentukan apakah persamaan polinomial dapat diselesaikan dengan rumus radikal. Karyanya menjadi fondasi bagi aljabar abstrak modern, yang kemudian berkembang menjadi salah satu cabang matematika paling fundamental.",
-    impacts: [
-      "Menjadi dasar bagi teori grup, yang digunakan di seluruh matematika dan fisika",
-      "Menjawab pertanyaan kuno tentang solvabilitas persamaan kuintik",
-      "Memengaruhi pengembangan teori kriptografi dan simetri dalam fisika partikel"
-    ],
-    facts: [
-      "Galois meninggal dalam duel pada usia 20 tahun, dan karyanya baru diterbitkan secara lengkap beberapa dekade setelah kematiannya.",
-      "Pada malam sebelum duel, ia menuliskan ide-ide matematikanya secara tergesa-gesa, yang kemudian menjadi fondasi teori grup."
+      "Richard Feynman menyebut identitas ini sebagai 'permata matematika' dan 'rumus paling luar biasa dalam matematika'.",
+      "Euler kehilangan penglihatan matanya pada usia lanjut, tetapi produktivitasnya tetap luar biasa hingga akhir hidupnya."
     ]
   },
   {
     title: "Aljabar Boolean",
-    year: "1854 - George Boole",
+    year: "1847–1854",
     tag: ["Logika", "Aljabar"],
-    summary: "Aljabar Boolean adalah sistem aljabar yang menggunakan variabel biner ($0$ dan $1$) dan operator logika (AND, OR, NOT). Boole mengembangkannya sebagai cara untuk memformalkan logika proposisional, yang kemudian terbukti menjadi fondasi bagi desain sirkuit digital dan komputer modern.",
+    summary: "George Boole dalam 'The Mathematical Analysis of Logic' (1847) dan 'The Laws of Thought' (1854) memperkenalkan sistem aljabar yang menerapkan metode matematika pada logika. Dengan merepresentasikan benar/salah sebagai 1/0 dan operasi logika sebagai operasi aljabar, Boole menciptakan bahasa formal untuk penalaran.",
     impacts: [
-      "Menjadi dasar bagi desain sirkuit digital dan komputer modern",
-      "Digunakan dalam ilmu komputer, teori informasi, dan kecerdasan buatan",
-      "Memungkinkan terciptanya bahasa pemrograman dan basis data relasional"
+      "Menjadi fondasi teoretis bagi desain sirkuit digital dan arsitektur komputer modern",
+      "Membuka jalan bagi logika simbolik modern dan ilmu komputer teoretis"
     ],
     facts: [
-      "Boole adalah seorang matematikawan otodidak yang tidak menyelesaikan pendidikan formalnya.",
-      "Karyanya 'An Investigation of the Laws of Thought' dianggap sebagai salah satu buku paling berpengaruh dalam sejarah logika dan ilmu komputer."
+      "Claude Shannon pada 1938 menunjukkan bahwa aljabar Boolean dapat digunakan untuk merancang rangkaian relay listrik—kelahiran ilmu komputer digital.",
+      "Boole adalah seorang profesor matematika di Queen's College, Cork, Irlandia, dan sebagian besar karyanya dihasilkan tanpa latar belakang universitas formal."
     ]
   },
   {
-    title: "Teori Himpunan",
-    year: "1874 - Georg Cantor",
+    title: "Geometri Non-Euclid",
+    year: "1829–1832",
+    tag: ["Geometri", "Logika"],
+    summary: "Nikolai Lobachevsky (1829) dan János Bolyai (1832) secara independen mengembangkan geometri hiperbolik yang memenuhi semua postulat Euclid kecuali postulat kelima (paralel). Ini membuktikan bahwa geometri Euclid bukanlah satu-satunya geometri yang konsisten secara logis.",
+    impacts: [
+      "Merevolusi pemahaman tentang ruang dan membuka jalan bagi geometri Riemann yang menjadi dasar relativitas umum Einstein",
+      "Menunjukkan bahwa aksioma geometri bersifat hipotetis, bukan kebenaran apriori tentang dunia fisik"
+    ],
+    facts: [
+      "Carl Friedrich Gauss juga menemukan geometri non-Euclid tetapi tidak menerbitkannya karena khawatir kontroversi.",
+      "Dalam geometri hiperbolik, jumlah sudut segitiga selalu kurang dari 180 derajat."
+    ]
+  },
+  {
+    title: "Teori Grup dan Teori Galois",
+    year: "1830–1832",
+    tag: ["Aljabar", "Teori Bilangan"],
+    summary: "Évariste Galois mengembangkan teori yang menghubungkan solvabilitas persamaan polinomial dengan struktur grup permutasi akar-akarnya, setelah Niels Henrik Abel membuktikan bahwa persamaan derajat lima tidak dapat diselesaikan dengan radikal. Galois meletakkan dasar teori grup sebagai bahasa simetri.",
+    impacts: [
+      "Menjadi fondasi aljabar abstrak modern dan teori Galois, yang menghubungkan teori medan dan teori grup",
+      "Memberikan kerangka untuk memahami simetri dalam matematika, fisika partikel, dan kimia kuantum"
+    ],
+    facts: [
+      "Galois meninggal dalam duel pada 31 Mei 1832 dalam usia 20 tahun, sehari setelah menuliskan ide-ide revolusionernya dalam surat kepada teman.",
+      "Abel meninggal karena tuberkulosis pada usia 26 tahun, hanya dua hari sebelum tawaran jabatan profesor di Berlin tiba."
+    ]
+  },
+  {
+    title: "Teori Himpunan dan Bilangan Transfinite",
+    year: "1874–1897",
     tag: ["Teori Himpunan", "Logika"],
-    summary: "Cantor mengembangkan teori himpunan sebagai fondasi bagi seluruh matematika. Ia memperkenalkan konsep himpunan tak terhingga dan membuktikan bahwa beberapa ketakterhinggaan lebih besar dari yang lain (misalnya, bilangan real lebih banyak daripada bilangan asli), yang mengubah pemahaman manusia tentang ketakterhinggaan.",
+    summary: "Georg Cantor mengembangkan teori himpunan dan memperkenalkan konsep kardinalitas untuk membandingkan ukuran himpunan tak hingga. Ia membuktikan bahwa bilangan real tidak dapat dipasangkan satu-satu dengan bilangan asli (tak terhitung), dan mengembangkan hierarki bilangan transfinite.",
     impacts: [
-      "Menjadi fondasi bagi hampir semua cabang matematika modern",
-      "Memperkenalkan konsep kardinalitas dan ordinalitas",
-      "Memicu krisis fondasi matematika pada awal abad ke-20"
+      "Menjadi fondasi bagi hampir seluruh matematika modern, dari analisis hingga topologi",
+      "Mengubah pemahaman tentang ketakhinggaan dari konsep filosofis menjadi objek matematis yang dapat dianalisis"
     ],
     facts: [
-      "Cantor menghadapi tentangan keras dari matematikawan sezamannya, terutama Leopold Kronecker, yang menyebut teorinya 'penyakit'.",
-      "Ia meninggal dalam kemiskinan dan dianggap gila oleh banyak orang, tetapi teorinya sekarang diakui sebagai salah satu pencapaian terbesar dalam matematika."
+      "Cantor membuktikan bahwa himpunan kuasa dari sembarang himpunan selalu memiliki kardinalitas lebih besar dari himpunan itu sendiri.",
+      "Teori himpunan Cantor awalnya ditolak oleh banyak matematikawan terkemuka, termasuk Leopold Kronecker, yang menyebutnya 'penyakit'."
     ]
   },
   {
-    title: "Geometri Riemann",
-    year: "1854 - Bernhard Riemann",
-    tag: ["Geometri", "Analisis"],
-    summary: "Riemann memperkenalkan konsep manifold dan metrik yang memungkinkan pengukuran jarak pada permukaan lengkung. Geometri Riemann memperumum geometri Euklides dan non-Euklides, dan menjadi alat matematika yang sangat penting dalam fisika modern.",
-    impacts: [
-      "Menjadi dasar matematika bagi teori relativitas umum Einstein",
-      "Digunakan dalam teori string dan kosmologi modern",
-      "Memungkinkan pemahaman yang lebih dalam tentang ruang dan waktu"
-    ],
-    facts: [
-      "Riemann mempresentasikan ide-idenya dalam kuliah pengukuhan yang dihadiri oleh Gauss, yang sangat terkesan.",
-      "Geometri Riemann adalah salah satu pencapaian paling penting dalam matematika abad ke-19."
-    ]
-  },
-  {
-    title: "Program Hilbert (Masalah 23)",
-    year: "1900 - David Hilbert",
+    title: "Program Hilbert dan Teorema Ketidaklengkapan Gödel",
+    year: "1900–1931",
     tag: ["Logika", "Fondasi Matematika"],
-    summary: "Hilbert mengajukan 23 masalah terbuka dalam matematika pada Kongres Internasional Matematikawan di Paris. Masalah-masalah ini menjadi panduan bagi penelitian matematika selama abad ke-20 dan mendorong lahirnya banyak teori baru dalam matematika.",
+    summary: "David Hilbert merumuskan program untuk membuktikan konsistensi dan kelengkapan seluruh matematika melalui metode finitistik. Kurt Gödel kemudian membuktikan dua teorema ketidaklengkapan (1931) yang menunjukkan bahwa setiap sistem formal yang konsisten dan cukup kuat untuk aritmetika pasti mengandung pernyataan yang tidak dapat dibuktikan maupun disangkal di dalam sistem tersebut.",
     impacts: [
-      "Menjadi agenda penelitian matematika selama lebih dari 100 tahun",
-      "Beberapa masalah telah terpecahkan, sementara yang lain masih terbuka",
-      "Memengaruhi pengembangan logika matematika dan teori komputasi"
+      "Mengakhiri harapan program Hilbert untuk fondasi matematika yang lengkap dan konsisten secara formal",
+      "Mengubah arah filsafat matematika dan ilmu komputer teoretis, terutama teori komputabilitas"
     ],
     facts: [
-      "Hilbert adalah salah satu matematikawan paling berpengaruh pada zamannya dan merupakan advokat kuat untuk formalisasi matematika.",
-      "Masalah kesepuluh Hilbert (tentang solvabilitas persamaan Diophantine) terbukti tidak dapat diselesaikan secara algoritmik."
+      "Teorema pertama Gödel menyatakan bahwa ada pernyataan aritmetika yang benar tetapi tidak dapat dibuktikan dalam sistem formal tertentu.",
+      "Teorema kedua menyatakan bahwa sistem semacam itu tidak dapat membuktikan konsistensinya sendiri—jika sistem tersebut konsisten."
     ]
   },
   {
-    title: "Teorema Ketidaklengkapan Gödel",
-    year: "1931 - Kurt Gödel",
-    tag: ["Logika", "Fondasi Matematika"],
-    summary: "Gödel membuktikan bahwa dalam sistem formal apa pun yang cukup kuat untuk mencakup aritmetika, akan selalu ada pernyataan yang benar tetapi tidak dapat dibuktikan dalam sistem tersebut. Ini menghancurkan harapan Hilbert untuk menciptakan sistem matematika yang lengkap dan konsisten.",
+    title: "Mesin Turing dan Teori Komputabilitas",
+    year: "1936 M",
+    tag: ["Ilmu Komputer", "Logika"],
+    summary: "Alan Turing memperkenalkan model abstrak 'mesin Turing' untuk mendefinisikan apa yang dimaksud dengan komputasi secara matematis. Ia membuktikan adanya masalah yang tidak dapat dipecahkan oleh mesin Turing (masalah halting), yang menjadi fondasi teori komputabilitas dan ilmu komputer teoretis.",
     impacts: [
-      "Mengubah arah penelitian dalam logika dan fondasi matematika",
-      "Memengaruhi ilmu komputer teoretis dan teori komputasi",
-      "Menunjukkan batas-batas dari sistem formal"
+      "Menjadi model fundamental bagi seluruh ilmu komputer dan teori bahasa pemrograman",
+      "Menetapkan batas-batas fundamental komputasi yang masih relevan hingga era komputer kuantum"
     ],
     facts: [
-      "Gödel adalah seorang matematikawan Austria-Amerika yang juga dikenal karena karyanya dalam teori relativitas.",
-      "Teorema ini dianggap sebagai salah satu pencapaian intelektual terbesar abad ke-20."
-    ]
-  },
-  {
-    title: "Mesin Turing",
-    year: "1936 - Alan Turing",
-    tag: ["Logika", "Ilmu Komputer"],
-    summary: "Turing memperkenalkan konsep 'mesin Turing', sebuah model matematika abstrak untuk komputasi. Model ini menjadi dasar bagi ilmu komputer teoretis dan membantu memformalkan konsep algoritma, serta membuktikan adanya masalah yang tidak dapat diselesaikan oleh komputer.",
-    impacts: [
-      "Menjadi fondasi bagi desain komputer modern",
-      "Digunakan untuk membuktikan batas-batas komputasi (Masalah Halting)",
-      "Memainkan peran kunci dalam pemecahan kode Enigma selama Perang Dunia II"
-    ],
-    facts: [
-      "Turing adalah seorang matematikawan, ilmuwan komputer, dan filsuf Inggris yang dianggap sebagai bapak ilmu komputer.",
-      "Karyanya tentang mesin Turing ditulis saat ia masih berusia 24 tahun."
+      "Turing membuktikan bahwa masalah halting—menentukan apakah suatu program akan berhenti atau berjalan selamanya—tidak dapat diselesaikan oleh algoritma umum.",
+      "Konsep 'mesin Turing' menjadi dasar definisi 'Turing-complete', yang berarti suatu sistem komputasi mampu melakukan semua yang dapat dilakukan mesin Turing."
     ]
   },
   {
     title: "Teori Informasi",
-    year: "1948 - Claude Shannon",
+    year: "1948 M",
     tag: ["Teori Informasi", "Probabilitas"],
-    summary: "Shannon mengembangkan teori informasi yang mendefinisikan 'bit' sebagai unit informasi dan menetapkan batas fundamental untuk kompresi dan transmisi data. Teori ini mengubah cara kita memahami informasi dan komunikasi secara matematis.",
+    summary: "Claude Shannon menerbitkan 'A Mathematical Theory of Communication' yang mendefinisikan informasi secara kuantitatif melalui entropi, dan menetapkan batas fundamental untuk kompresi dan transmisi data. Teori ini mengubah komunikasi menjadi disiplin matematis.",
     impacts: [
-      "Menjadi dasar bagi komunikasi digital, internet, dan kompresi data",
-      "Memungkinkan pengembangan kode error-correcting dan kriptografi modern",
-      "Mengubah cara kita memahami informasi dan komunikasi"
+      "Menjadi fondasi bagi seluruh sistem komunikasi digital, kompresi data, dan kriptografi modern",
+      "Memperkenalkan konsep 'bit' sebagai unit fundamental informasi"
     ],
     facts: [
-      "Shannon adalah seorang matematikawan dan insinyur listrik Amerika yang juga dikenal karena karyanya dalam teori kode.",
-      "Ia menulis makalahnya yang terkenal, 'A Mathematical Theory of Communication', pada usia 32 tahun."
+      "Shannon mendefinisikan entropi sebagai ukuran ketidakpastian dalam pesan, dengan rumus $H = -\sum p_i \log_2 p_i$.",
+      "Makalahnya yang panjangnya hanya sekitar 50 halaman dianggap sebagai salah satu karya paling berpengaruh dalam sejarah teknik."
     ]
   },
   {
-    title: "Pemrograman Linear (Metode Simpleks)",
-    year: "1947 - George Dantzig",
-    tag: ["Optimasi", "Aljabar Linear"],
-    summary: "Dantzig mengembangkan metode simpleks untuk menyelesaikan masalah pemrograman linear, yaitu masalah optimasi dengan fungsi tujuan dan kendala linear. Metode ini adalah salah satu algoritma paling sukses dalam sejarah ilmu komputer dan riset operasi.",
+    title: "Teori Permainan (Game Theory)",
+    year: "1928–1944",
+    tag: ["Teori Permainan", "Ekonomi Matematika"],
+    summary: "John von Neumann membuktikan teorema minimaks untuk permainan zero-sum pada 1928, dan bersama Oskar Morgenstern menerbitkan 'Theory of Games and Economic Behavior' (1944) yang meletakkan dasar teori permainan modern—analisis matematis tentang interaksi strategis.",
     impacts: [
-      "Digunakan secara luas dalam riset operasi, logistik, dan ekonomi",
-      "Menjadi dasar bagi banyak algoritma optimasi modern",
-      "Memungkinkan pengambilan keputusan yang efisien dalam industri"
+      "Menjadi alat utama dalam ekonomi, ilmu politik, biologi evolusioner, dan ilmu komputer (misalnya desain mekanisme dan lelang)",
+      "Mengubah cara ilmuwan sosial memodelkan perilaku rasional dan konflik"
     ],
     facts: [
-      "Dantzig terlambat datang ke kelas dan mengira dua masalah di papan tulis adalah pekerjaan rumah, lalu menyelesaikannya; ternyata itu adalah dua masalah statistik yang belum terpecahkan.",
-      "Metode simpleks adalah salah satu algoritma paling sukses dalam sejarah ilmu komputer."
-    ]
-  },
-  {
-    title: "Fraktal (Geometri Fraktal)",
-    year: "1975 - Benoît Mandelbrot",
-    tag: ["Geometri", "Analisis"],
-    summary: "Mandelbrot memperkenalkan geometri fraktal untuk menggambarkan bentuk-bentuk alam yang tidak dapat dijelaskan oleh geometri Euklides, seperti awan, gunung, dan garis pantai. Fraktal memiliki sifat self-similarity, di mana bagian terkecilnya menyerupai keseluruhan bentuknya.",
-    impacts: [
-      "Mengubah cara kita memandang dan memodelkan alam",
-      "Digunakan dalam grafik komputer, kompresi gambar, dan seni digital",
-      "Menjadi dasar bagi teori chaos dan sistem dinamik"
-    ],
-    facts: [
-      "Mandelbrot menemukan istilah 'fraktal' dari kata Latin 'fractus', yang berarti 'pecah'.",
-      "Himpunan Mandelbrot, yang visualisasinya sangat ikonik, adalah salah satu objek matematika paling kompleks yang pernah ditemukan."
-    ]
-  },
-  {
-    title: "Teorema Terakhir Fermat",
-    year: "1995 - Andrew Wiles",
-    tag: ["Teori Bilangan", "Aljabar"],
-    summary: "Teorema yang menyatakan bahwa tidak ada bilangan bulat positif $a$, $b$, dan $c$ yang memenuhi $a^n + b^n = c^n$ untuk $n > 2$. Fermat menulis catatan di margin buku bahwa ia memiliki bukti, tetapi tidak pernah menemukannya, menjadikannya salah satu misteri terbesar dalam matematika selama lebih dari 300 tahun.",
-    impacts: [
-      "Menjadi salah satu teorema paling terkenal dalam sejarah matematika",
-      "Mendorong pengembangan teori bilangan dan geometri aljabar",
-      "Menunjukkan kekuatan dan keindahan matematika modern"
-    ],
-    facts: [
-      "Wiles menghabiskan tujuh tahun bekerja secara rahasia di loteng rumahnya untuk membuktikan teorema ini.",
-      "Bukti Wiles sangat kompleks dan menggunakan alat-alat matematika yang jauh lebih maju daripada yang tersedia pada zaman Fermat."
-    ]
-  },
-  {
-    title: "Konjektur Poincaré",
-    year: "2003 - Grigori Perelman",
-    tag: ["Topologi", "Geometri"],
-    summary: "Konjektur Poincaré adalah salah satu masalah paling terkenal dalam topologi. Perelman membuktikannya dengan menggunakan aliran Ricci, yang kemudian memberinya Hadiah Millennium, meskipun ia menolak hadiah tersebut.",
-    impacts: [
-      "Memecahkan salah satu masalah terbuka paling penting dalam matematika",
-      "Membuka jalan bagi pemahaman yang lebih dalam tentang bentuk ruang tiga dimensi",
-      "Menunjukkan kekuatan geometri diferensial dalam menyelesaikan masalah topologi"
-    ],
-    facts: [
-      "Perelman menolak Hadiah Millennium sebesar \\$1 juta dan juga menolak Medali Fields, penghargaan tertinggi dalam matematika.",
-      "Ia dikenal sebagai matematikawan yang sangat tertutup dan meninggalkan dunia matematika setelah membuktikan konjektur tersebut."
-    ]
-  },
-  {
-    title: "Hipotesis Riemann",
-    year: "1859 - Bernhard Riemann",
-    tag: ["Teori Bilangan", "Analisis Kompleks"],
-    summary: "Hipotesis Riemann menyatakan bahwa semua akar non-trivial dari fungsi zeta Riemann memiliki bagian real $\\frac{1}{2}$. Ini adalah salah satu masalah terbuka paling penting dalam matematika, yang jika terbukti akan memberikan pemahaman mendalam tentang distribusi bilangan prima.",
-    impacts: [
-      "Memiliki implikasi mendalam bagi distribusi bilangan prima",
-      "Menjadi salah satu dari Tujuh Masalah Millennium",
-      "Memengaruhi kriptografi dan teori bilangan komputasional"
-    ],
-    facts: [
-      "Hipotesis ini telah diuji secara komputasi untuk triliunan akar dan belum ditemukan penyimpangan.",
-      "Jika hipotesis ini benar, maka distribusi bilangan prima akan sangat teratur, yang memiliki implikasi besar bagi keamanan siber."
-    ]
-  },
-  {
-    title: "Teorema Empat Warna",
-    year: "1976 - Kenneth Appel & Wolfgang Haken",
-    tag: ["Teori Graf", "Kombinatorika"],
-    summary: "Teorema yang menyatakan bahwa setiap peta bidang dapat diwarnai dengan paling banyak empat warna sedemikian rupa sehingga tidak ada dua wilayah yang berbatasan memiliki warna yang sama. Pembuktiannya sangat unik karena melibatkan bantuan komputer.",
-    impacts: [
-      "Memecahkan masalah yang telah terbuka selama lebih dari 100 tahun",
-      "Menjadi teorema besar pertama yang dibuktikan dengan bantuan komputer",
-      "Memengaruhi pengembangan teori graf dan algoritma pewarnaan"
-    ],
-    facts: [
-      "Pembuktiannya sangat kontroversial karena melibatkan pemeriksaan komputer terhadap ratusan kasus, yang memicu perdebatan tentang validitas bukti matematika.",
-      "Teorema ini awalnya diajukan pada tahun 1852 oleh Francis Guthrie."
-    ]
-  },
-  {
-    title: "Aljabar Linear (Matriks & Determinan)",
-    year: "1858 - Arthur Cayley",
-    tag: ["Aljabar Linear", "Matriks"],
-    summary: "Cayley mengembangkan teori matriks sebagai cara untuk merepresentasikan transformasi linear. Ia memperkenalkan operasi matriks, determinan, dan invers matriks, yang kemudian menjadi fondasi bagi aljabar linear modern dan berbagai aplikasi di bidang ilmu komputer.",
-    impacts: [
-      "Menjadi fondasi bagi aljabar linear modern",
-      "Digunakan dalam grafik komputer, pembelajaran mesin, dan fisika kuantum",
-      "Memungkinkan penyelesaian sistem persamaan linear yang kompleks"
-    ],
-    facts: [
-      "Cayley adalah seorang matematikawan Inggris yang juga seorang pengacara.",
-      "Teori matriks awalnya dianggap sebagai objek matematika yang aneh, tetapi sekarang menjadi salah satu alat paling penting dalam ilmu terapan."
-    ]
-  },
-  {
-    title: "Vektor dan Ruang Vektor",
-    year: "1844 - Hermann Grassmann",
-    tag: ["Aljabar Linear", "Geometri"],
-    summary: "Grassmann mengembangkan teori ruang vektor dan aljabar eksterior, yang menjadi dasar bagi aljabar linear modern dan geometri diferensial. Karyanya ini sangat maju pada zamannya dan menjadi fondasi bagi banyak konsep matematika modern.",
-    impacts: [
-      "Menjadi fondasi bagi aljabar linear dan analisis fungsional",
-      "Digunakan dalam fisika, termasuk mekanika kuantum dan relativitas",
-      "Memungkinkan deskripsi matematis yang elegan untuk rotasi dan transformasi"
-    ],
-    facts: [
-      "Karya Grassmann awalnya tidak dihargai karena terlalu maju untuk zamannya.",
-      "Ia juga seorang ahli bahasa dan fisikawan yang membuat kontribusi signifikan di berbagai bidang."
-    ]
-  },
-  {
-    title: "Kalkulus Variasi",
-    year: "1696 - Johann Bernoulli (masalah brachistochrone)",
-    tag: ["Kalkulus", "Optimasi"],
-    summary: "Kalkulus variasi adalah bidang matematika yang mempelajari cara menemukan fungsi yang meminimalkan atau memaksimalkan fungsional (fungsi dari fungsi). Bidang ini lahir dari masalah brachistochrone yang diajukan Johann Bernoulli pada 1696, dan merupakan perluasan dari kalkulus biasa yang mencari nilai ekstrem dari suatu fungsi.",
-    impacts: [
-      "Digunakan dalam fisika untuk menurunkan persamaan gerak (Prinsip Aksi)",
-      "Menjadi dasar bagi teori kontrol optimal dan ekonomi",
-      "Memungkinkan penyelesaian masalah seperti kurva brachistochrone"
-    ],
-    facts: [
-      "Masalah brachistochrone (kurva tercepat) adalah salah satu masalah paling terkenal dalam kalkulus variasi, yang diajukan oleh Johann Bernoulli.",
-      "Kalkulus variasi juga digunakan dalam desain pesawat dan roket."
-    ]
-  },
-  {
-    title: "Persamaan Diferensial",
-    year: "1671 - Isaac Newton & Gottfried Leibniz",
-    tag: ["Kalkulus", "Analisis"],
-    summary: "Persamaan diferensial adalah persamaan yang melibatkan fungsi dan turunannya. Persamaan ini digunakan untuk memodelkan perubahan dalam berbagai fenomena alam, dari gerak planet hingga pertumbuhan populasi, dan menjadi alat utama dalam matematika terapan.",
-    impacts: [
-      "Menjadi alat utama dalam fisika, teknik, dan ekonomi",
-      "Digunakan untuk memodelkan pertumbuhan populasi, pendinginan, dan gerak",
-      "Menjadi dasar bagi analisis sistem dinamis"
-    ],
-    facts: [
-      "Newton mengembangkan persamaan diferensial untuk menyelesaikan masalah gerak planet.",
-      "Leibniz memperkenalkan notasi diferensial yang kita gunakan sekarang, seperti $\\frac{dy}{dx}$."
+      "Teori permainan telah menghasilkan lebih dari delapan Hadiah Nobel, terutama di bidang ekonomi.",
+      "Teorema minimaks von Neumann menyatakan bahwa dalam permainan zero-sum dua pemain, selalu ada strategi campuran optimal bagi kedua pemain."
     ]
   },
   {
     title: "Teori Kekacauan (Chaos Theory)",
-    year: "1963 - Edward Lorenz",
+    year: "1963 M",
     tag: ["Sistem Dinamik", "Analisis"],
-    summary: "Lorenz menemukan bahwa sistem deterministik sederhana dapat menunjukkan perilaku yang sangat kompleks dan tidak dapat diprediksi, yang kemudian dikenal sebagai teori kekacauan. Teori ini menunjukkan bahwa perubahan kecil pada kondisi awal dapat menghasilkan hasil yang sangat berbeda (efek kupu-kupu).",
+    summary: "Edward Lorenz menemukan bahwa sistem persamaan diferensial sederhana untuk konveksi atmosfer menunjukkan perilaku kacau: perbedaan kecil pada kondisi awal menghasilkan perbedaan besar dan tak terprediksi dalam jangka panjang (efek kupu-kupu). Ini menantang pandangan determinisme Laplace.",
     impacts: [
-      "Mengubah pemahaman tentang prediktabilitas dalam sistem dinamis",
-      "Digunakan dalam meteorologi, ekonomi, dan biologi",
-      "Memperkenalkan konsep 'efek kupu-kupu'"
+      "Mengubah pemahaman tentang keterprediksian dalam meteorologi, fisika, biologi, dan ekonomi",
+      "Memperkenalkan konsep 'atraktor aneh' dan sensitivitas terhadap kondisi awal sebagai ciri sistem kacau"
     ],
     facts: [
-      "Lorenz menemukan efek kupu-kupu secara tidak sengaja saat menjalankan simulasi cuaca dengan nilai awal yang sedikit berbeda.",
-      "Ia adalah seorang matematikawan dan meteorolog yang bekerja di MIT."
+      "Lorenz menemukan efek kupu-kupu secara tidak sengaja ketika menjalankan ulang simulasi cuaca dengan data yang dibulatkan.",
+      "Sistem Lorenz, yang awalnya diturunkan dari persamaan konveksi Rayleigh-Bénard, menjadi model standar dalam studi kekacauan deterministik."
     ]
   },
   {
-    title: "Himpunan Fuzzy (Logika Fuzzy)",
-    year: "1965 - Lotfi Zadeh",
-    tag: ["Logika", "Kecerdasan Buatan"],
-    summary: "Zadeh memperkenalkan teori himpunan fuzzy, yang memungkinkan keanggotaan parsial dalam suatu himpunan, bukan hanya ya/tidak. Ini memungkinkan pemodelan ketidakpastian dan kekaburan yang lebih mendekati cara berpikir manusia.",
+    title: "Fraktal dan Himpunan Mandelbrot",
+    year: "1975–1980",
+    tag: ["Geometri", "Sistem Dinamik"],
+    summary: "Benoit Mandelbrot memperkenalkan istilah 'fraktal' untuk objek geometris dengan dimensi fraksional dan pola yang berulang pada skala berbeda. Himpunan Mandelbrot, yang didefinisikan oleh iterasi $z_{n+1} = z_n^2 + c$, menjadi ikon fraktal dan menunjukkan kompleksitas tak terbatas dari aturan sederhana.",
     impacts: [
-      "Digunakan dalam sistem kontrol, kecerdasan buatan, dan pengambilan keputusan",
-      "Memungkinkan mesin untuk menangani informasi yang tidak presisi",
-      "Menjadi dasar bagi banyak aplikasi seperti kamera dan mesin cuci"
+      "Mengubah cara matematikawan dan ilmuwan memandang bentuk dan kompleksitas alam, dari garis pantai hingga jaringan pembuluh darah",
+      "Menjadi alat penting dalam grafika komputer, kompresi gambar, dan pemodelan fenomena alam"
     ],
     facts: [
-      "Zadeh adalah seorang profesor di University of California, Berkeley.",
-      "Teori ini awalnya ditentang oleh banyak matematikawan tradisional, tetapi sekarang diterima secara luas."
+      "Mandelbrot menemukan istilah 'fraktal' dari kata Latin 'fractus', yang berarti 'pecah' atau 'tidak teratur'.",
+      "Himpunan Mandelbrot adalah himpunan bilangan kompleks $c$ yang orbitnya di bawah iterasi $z^2 + c$ tetap terbatas."
     ]
   },
   {
-    title: "Algoritma Genetika",
-    year: "1975 - John Holland",
-    tag: ["Optimasi", "Kecerdasan Buatan"],
-    summary: "Holland mengembangkan algoritma genetika, yang terinspirasi oleh proses evolusi biologis (seleksi alam, mutasi, persilangan), untuk menyelesaikan masalah optimasi dan pencarian. Algoritma ini meniru evolusi untuk menemukan solusi terbaik dari suatu masalah kompleks.",
+    title: "Teori Kompleksitas dan NP-Kelengkapan",
+    year: "1971–1972",
+    tag: ["Ilmu Komputer", "Kombinatorika"],
+    summary: "Stephen Cook (1971) dan Leonid Levin (1973) secara independen mendefinisikan kelas kompleksitas NP dan membuktikan teorema Cook-Levin: masalah SAT (kepuasan Boolean) adalah NP-complete. Richard Karp (1972) kemudian menunjukkan banyak masalah kombinatorial lain yang juga NP-complete.",
     impacts: [
-      "Digunakan dalam pembelajaran mesin, desain teknik, dan riset operasi",
-      "Memungkinkan solusi untuk masalah yang terlalu kompleks untuk metode tradisional",
-      "Menjadi salah satu teknik utama dalam kecerdasan buatan"
+      "Menjadi fondasi teori kompleksitas komputasi dan panduan untuk memahami masalah mana yang secara komputasi 'sulit'",
+      "Pertanyaan P vs NP menjadi salah satu masalah terbuka paling penting dalam matematika dan ilmu komputer"
     ],
     facts: [
-      "Algoritma genetika meniru seleksi alam, mutasi, dan persilangan.",
-      "Holland adalah seorang profesor di University of Michigan."
+      "Masalah P vs NP adalah salah satu dari tujuh Millennium Prize Problems yang masing-masing berhadiah $1 juta.",
+      "NP-complete berarti masalah tersebut termasuk dalam NP dan setiap masalah dalam NP dapat direduksi menjadi masalah tersebut dalam waktu polinomial."
     ]
   },
   {
-    title: "Jaringan Syaraf Tiruan (Neural Networks)",
-    year: "1943 - Warren McCulloch & Walter Pitts",
-    tag: ["Kecerdasan Buatan", "Aljabar Linear"],
-    summary: "McCulloch dan Pitts mengusulkan model matematika pertama untuk neuron biologis, yang menjadi dasar bagi jaringan syaraf tiruan modern. Model ini menyederhanakan cara kerja neuron menjadi fungsi ambang logika yang dapat dihitung secara matematis.",
-    impacts: [
-      "Menjadi fondasi bagi pembelajaran mendalam (deep learning)",
-      "Digunakan dalam pengenalan pola, visi komputer, dan pemrosesan bahasa alami",
-      "Merevolusi bidang kecerdasan buatan"
-    ],
-    facts: [
-      "Model awal ini sangat sederhana dan hanya bisa melakukan operasi logika dasar.",
-      "Jaringan syaraf tiruan modern memiliki jutaan parameter dan dapat mempelajari tugas-tugas yang sangat kompleks."
-    ]
-  },
-  {
-    title: "Teorema Limit Pusat",
-    year: "1733 - Abraham de Moivre",
-    tag: ["Probabilitas", "Statistika"],
-    summary: "Teorema Limit Pusat menyatakan bahwa distribusi sampel mean dari sejumlah besar variabel acak independen akan mendekati distribusi normal, terlepas dari distribusi aslinya. Teorema ini menjadi fondasi bagi statistik inferensial dan pengujian hipotesis.",
-    impacts: [
-      "Menjadi fondasi bagi statistik inferensial",
-      "Digunakan dalam pengujian hipotesis dan estimasi parameter",
-      "Memungkinkan generalisasi dari sampel ke populasi"
-    ],
-    facts: [
-      "De Moivre pertama kali merumuskan teorema ini untuk distribusi binomial.",
-      "Teorema ini sangat penting sehingga sering disebut sebagai 'teorema fundamental statistik'."
-    ]
-  },
-  {
-    title: "Metode Monte Carlo",
-    year: "1940-an - Stanislaw Ulam & John von Neumann",
-    tag: ["Probabilitas", "Komputasi"],
-    summary: "Metode Monte Carlo adalah kelas algoritma komputasi yang menggunakan sampling acak untuk mendapatkan hasil numerik. Metode ini sangat berguna untuk masalah yang sulit atau tidak mungkin diselesaikan secara analitik, seperti perhitungan integral kompleks dan simulasi sistem fisik.",
-    impacts: [
-      "Digunakan dalam simulasi fisika, keuangan, dan rekayasa",
-      "Memungkinkan perhitungan integral kompleks dan optimasi",
-      "Menjadi alat penting dalam pengembangan senjata nuklir dan proyek Manhattan"
-    ],
-    facts: [
-      "Nama 'Monte Carlo' diilhami oleh kasino di Monako, tempat Ulam sering mengunjungi pamannya untuk berjudi.",
-      "Metode ini pertama kali digunakan secara luas dalam pengembangan bom hidrogen."
-    ]
-  },
-  {
-    title: "Pemrograman Dinamis",
-    year: "1950-an - Richard Bellman",
-    tag: ["Optimasi", "Ilmu Komputer"],
-    summary: "Pemrograman dinamis adalah metode untuk memecahkan masalah optimasi kompleks dengan memecahnya menjadi sub-masalah yang lebih sederhana dan menyimpan hasilnya untuk menghindari perhitungan ulang. Ini adalah pendekatan yang sangat efisien dalam menyelesaikan masalah komputasi.",
-    impacts: [
-      "Digunakan dalam riset operasi, bioinformatika, dan teori kontrol",
-      "Menjadi dasar bagi banyak algoritma penting dalam ilmu komputer",
-      "Memungkinkan solusi efisien untuk masalah seperti jalur terpendek dan knapsack"
-    ],
-    facts: [
-      "Bellman menciptakan istilah 'pemrograman dinamis' sebagian untuk menyembunyikan fakta bahwa ia bekerja pada proyek militer.",
-      "Ia adalah seorang matematikawan Amerika yang juga berkontribusi pada teori kontrol dan ekonomi."
-    ]
-  },
-  {
-    title: "Bilangan Imajiner (i)",
-    year: "1545 (Cardano) – 1572 (Bombelli)",
-    tag: ["Aljabar", "Bilangan Kompleks"],
-    summary: "Cardano pertama kali menggunakan akar kuadrat bilangan negatif secara formal dalam 'Ars Magna' (1545), meskipun ia menyebutnya 'tidak mungkin'. Bombelli kemudian memperkenalkan aturan sistematis untuk menangani bilangan imajiner dalam 'L'Algebra' (1572), yang menjadi fondasi bagi bilangan kompleks dalam matematika modern.",
-    impacts: [
-      "Menjadi dasar bagi teori bilangan kompleks",
-      "Digunakan dalam analisis kompleks, fisika kuantum, dan teknik listrik",
-      "Memungkinkan penyelesaian persamaan yang sebelumnya dianggap tidak memiliki solusi"
-    ],
-    facts: [
-      "Istilah 'imajiner' awalnya dianggap sebagai penghinaan oleh René Descartes, tetapi kemudian menjadi istilah standar.",
-      "Bombelli adalah seorang matematikawan Italia yang juga seorang insinyur."
-    ]
-  },
-  {
-    title: "Teorema Dasar Kalkulus",
-    year: "1665–1670-an - Isaac Newton & Gottfried Leibniz",
-    tag: ["Kalkulus", "Analisis"],
-    summary: "Teorema ini menghubungkan dua konsep utama dalam kalkulus: diferensial dan integral. Teorema ini menyatakan bahwa turunan dari integral suatu fungsi adalah fungsi itu sendiri, yang menunjukkan bahwa diferensiasi dan integrasi adalah operasi yang saling berkebalikan.",
-    impacts: [
-      "Menjadi fondasi bagi seluruh kalkulus modern",
-      "Memungkinkan perhitungan integral dengan menggunakan antiturunan",
-      "Menjadi dasar bagi banyak aplikasi dalam fisika dan teknik"
-    ],
-    facts: [
-      "Teorema ini adalah salah satu penemuan paling penting dalam sejarah matematika.",
-      "Newton dan Leibniz mengembangkannya secara independen, yang memicu perdebatan sengit tentang siapa yang pertama."
-    ]
-  },
-  {
-    title: "Rumus Kuadratik (Rumus ABC)",
-    year: "c. 820 M - Al-Khwarizmi (sistematisasi awal)",
-    tag: ["Aljabar", "Persamaan"],
-    summary: "Rumus untuk menemukan akar-akar persamaan kuadratik ($ax^2 + bx + c = 0$). Al-Khwarizmi memberikan solusi sistematis pertama untuk persamaan kuadratik dalam bentuk umum, meskipun ia menjelaskannya dengan kata-kata dan contoh numerik, bukan dengan notasi aljabar modern seperti yang kita gunakan sekarang.",
-    impacts: [
-      "Menjadi alat dasar dalam aljabar dan pendidikan matematika",
-      "Digunakan dalam berbagai bidang seperti fisika, teknik, dan ekonomi",
-      "Memungkinkan penyelesaian persamaan kuadratik dengan cepat dan akurat"
-    ],
-    facts: [
-      "Al-Khwarizmi tidak menggunakan notasi aljabar modern; ia menjelaskan solusinya dengan kata-kata dan contoh numerik.",
-      "Rumus ini sangat penting sehingga sering diajarkan di sekolah menengah di seluruh dunia."
-    ]
-  },
-  {
-    title: "Teorema Binomial",
-    year: "1665 - Isaac Newton (generalisasi)",
-    tag: ["Aljabar", "Kombinatorika"],
-    summary: "Teorema yang memberikan ekspansi dari $(x + y)^n$. Untuk $n$ bilangan bulat positif, teorema ini sudah dikenal sejak Pascal (1654) dan matematikawan Cina kuno. Kontribusi utama Newton adalah memperluas teorema ini untuk eksponen rasional dan negatif, yang menjadi dasar bagi deret tak hingga.",
-    impacts: [
-      "Menjadi dasar bagi banyak perhitungan dalam aljabar dan kombinatorika",
-      "Digunakan dalam teori probabilitas dan statistik",
-      "Memungkinkan perhitungan ekspansi polinomial dengan cepat"
-    ],
-    facts: [
-      "Newton mengembangkan versi umum dari teorema ini saat ia masih berusia 20-an.",
-      "Teorema ini sangat penting dalam kalkulus dan analisis numerik."
-    ]
-  },
-  {
-    title: "Barisan dan Deret Aritmetika",
-    year: "c. 300 SM - Euklides",
-    tag: ["Aritmetika", "Barisan"],
-    summary: "Barisan aritmetika adalah barisan bilangan di mana selisih antara dua suku berurutan selalu konstan. Deret aritmetika adalah jumlah dari suku-suku barisan tersebut. Konsep ini telah dipelajari sejak zaman kuno dan menjadi dasar bagi banyak perhitungan matematika.",
-    impacts: [
-      "Menjadi dasar bagi banyak konsep dalam aljabar dan kalkulus",
-      "Digunakan dalam perhitungan keuangan dan deret waktu",
-      "Memungkinkan perhitungan jumlah suku-suku barisan dengan cepat"
-    ],
-    facts: [
-      "Euklides memberikan salah satu deskripsi tertua tentang barisan aritmetika dalam bukunya 'Elements'.",
-      "Konsep ini juga ditemukan secara independen di berbagai peradaban kuno, termasuk Cina dan India."
-    ]
-  },
-  {
-    title: "Teorema Sisa Cina",
-    year: "c. 300 M - Sun Zi",
+    title: "Teorema Terakhir Fermat (Pembuktian Wiles)",
+    year: "1994 M",
     tag: ["Teori Bilangan", "Aljabar"],
-    summary: "Teorema yang menyatakan bahwa jika kita memiliki sistem kongruensi linear dengan modulus yang saling koprima, maka ada solusi unik modulo hasil kali modulus-modulus tersebut. Teorema ini ditemukan oleh matematikawan Cina kuno Sun Zi.",
+    summary: "Andrew Wiles, dengan bantuan Richard Taylor, membuktikan Teorema Terakhir Fermat yang menyatakan bahwa persamaan $x^n + y^n = z^n$ tidak memiliki solusi bilangan bulat positif untuk $n > 2$. Pembuktian ini menggunakan teknik canggih dari teori bilangan modern, termasuk kurva eliptik dan bentuk modular.",
     impacts: [
-      "Menjadi dasar bagi banyak algoritma dalam kriptografi",
-      "Digunakan dalam perhitungan modular dan teori bilangan",
-      "Memungkinkan penyelesaian sistem kongruensi yang kompleks"
+      "Menyelesaikan salah satu masalah paling terkenal dalam matematika yang telah terbuka selama lebih dari 350 tahun",
+      "Membuka hubungan mendalam antara teori bilangan, geometri aljabar, dan representasi automorfik"
     ],
     facts: [
-      "Teorema ini dinamai 'Sisa Cina' karena ditemukan oleh matematikawan Cina kuno.",
-      "Teorema ini masih digunakan dalam sistem kriptografi modern seperti RSA."
+      "Fermat menuliskan teorema ini di margin buku Diophantus pada 1637, dengan catatan bahwa ia memiliki pembuktian yang luar biasa tetapi marginnya terlalu sempit.",
+      "Wiles mengumumkan pembuktiannya pada 1993, tetapi celah ditemukan; ia berhasil memperbaikinya pada 1994."
     ]
   },
   {
-    title: "Transformasi Fourier",
-    year: "1822 - Joseph Fourier",
-    tag: ["Analisis", "Trigonometri"],
-    summary: "Fourier mengembangkan transformasi matematika yang memecah fungsi kompleks menjadi gelombang sinus dan kosinus yang lebih sederhana. Transformasi ini memungkinkan analisis sinyal dan fungsi dalam domain frekuensi.",
+    title: "Hipotesis Riemann",
+    year: "1859 M",
+    tag: ["Teori Bilangan", "Analisis Kompleks"],
+    summary: "Bernhard Riemann merumuskan hipotesis bahwa semua nol nontrivial dari fungsi zeta Riemann memiliki bagian real 1/2. Hipotesis ini mengkodekan distribusi bilangan prima secara mendalam dan merupakan salah satu masalah terbuka paling penting dalam matematika.",
     impacts: [
-      "Menjadi alat fundamental dalam pemrosesan sinyal, audio, dan gambar",
-      "Digunakan dalam telekomunikasi, kompresi data, dan analisis getaran",
-      "Memungkinkan pengembangan teknologi seperti MP3, JPEG, dan MRI"
+      "Menjadi salah satu dari tujuh Millennium Prize Problems dan masalah paling terkenal dalam teori bilangan",
+      "Jika terbukti, akan memberikan pemahaman yang jauh lebih presisi tentang distribusi bilangan prima"
     ],
     facts: [
-      "Fourier mengembangkan teorinya saat mempelajari konduksi panas.",
-      "Teori ini awalnya ditolak oleh beberapa matematikawan, tetapi sekarang menjadi salah satu alat paling penting dalam matematika terapan."
+      "Hipotesis ini telah diverifikasi secara numerik untuk lebih dari 10 triliun (10¹³) nol pertama, tetapi pembuktian umumnya masih belum ditemukan.",
+      "Riemann mengusulkannya dalam makalahnya pada 1859 yang berjudul 'On the Number of Primes Less Than a Given Magnitude'."
+    ]
+  },
+  {
+    title: "Program Erlangen dan Klasifikasi Geometri",
+    year: "1872 M",
+    tag: ["Geometri", "Aljabar"],
+    summary: "Felix Klein merumuskan 'Program Erlangen' yang mengklasifikasikan geometri berdasarkan grup transformasi yang mengawetkan sifat-sifatnya. Ini menyatukan geometri Euclidean, projektif, afin, dan non-Euclid dalam satu kerangka grup.",
+    impacts: [
+      "Menjadi kerangka konseptual untuk memahami geometri sebagai studi tentang invarian di bawah grup transformasi",
+      "Memengaruhi perkembangan geometri diferensial, topologi, dan fisika teoretis"
+    ],
+    facts: [
+      "Program Erlangen memandang geometri sebagai studi tentang ruang yang dilengkapi dengan grup transformasi, dan sifat-sifat geometris adalah invarian di bawah aksi grup tersebut.",
+      "Klein adalah matematikawan Jerman yang juga berkontribusi pada teori grup, geometri non-Euclid, dan sejarah matematika."
+    ]
+  },
+  {
+    title: "Aljabar Matriks dan Vektor",
+    year: "1843–1858",
+    tag: ["Aljabar", "Geometri"],
+    summary: "Arthur Cayley mengembangkan aljabar matriks sebagai disiplin mandiri, termasuk perkalian matriks dan invers. William Rowan Hamilton memperkenalkan kuaternion (1843), sistem bilangan empat dimensi yang tidak komutatif dan menjadi pendahulu aljabar vektor modern.",
+    impacts: [
+      "Menjadi fondasi bagi aljabar linear, yang kini menjadi bahasa standar fisika kuantum, grafika komputer, dan statistika multivariat",
+      "Memperluas konsep bilangan melampaui bilangan real dan kompleks ke struktur aljabar yang lebih umum"
+    ],
+    facts: [
+      "Hamilton menemukan kuaternion dalam sebuah momen inspirasi saat berjalan di Dublin dan mengukir rumusnya di batu jembatan Brougham.",
+      "Cayley membuktikan teorema Cayley-Hamilton, yang menyatakan bahwa setiap matriks memenuhi polinomial karakteristiknya sendiri."
+    ]
+  },
+  {
+    title: "Teori Bilangan Analitik (Teorema Bilangan Prima)",
+    year: "1896 M",
+    tag: ["Teori Bilangan", "Analisis"],
+    summary: "Jacques Hadamard dan Charles de la Vallée Poussin secara independen membuktikan Teorema Bilangan Prima, yang menyatakan bahwa jumlah bilangan prima kurang dari $x$ asimtotik terhadap $x / \ln x$. Pembuktian ini menggunakan alat analisis kompleks, terutama fungsi zeta Riemann.",
+    impacts: [
+      "Menjadi tonggak teori bilangan analitik dan menunjukkan kekuatan metode analisis kompleks dalam teori bilangan",
+      "Memberikan deskripsi presisi tentang kepadatan bilangan prima di sepanjang garis bilangan"
+    ],
+    facts: [
+      "Teorema ini pertama kali dikonjekturkan oleh Carl Friedrich Gauss dan Adrien-Marie Legendre berdasarkan data numerik.",
+      "Pembuktiannya memerlukan pengembangan teori fungsi zeta dan analisis kompleks yang mendalam."
+    ]
+  },
+  {
+    title: "Teori Ukuran dan Integral Lebesgue",
+    year: "1902 M",
+    tag: ["Analisis", "Teori Ukuran"],
+    summary: "Henri Lebesgue memperkenalkan integral Lebesgue, yang memperluas konsep integral Riemann ke kelas fungsi yang jauh lebih luas dengan menggunakan teori ukuran. Ini memungkinkan integrasi fungsi-fungsi yang sangat tidak teratur dan menjadi dasar analisis fungsional modern.",
+    impacts: [
+      "Menjadi fondasi bagi analisis real modern, teori probabilitas aksiomatik, dan analisis Fourier",
+      "Memungkinkan pengembangan teori ruang L^p dan analisis fungsional"
+    ],
+    facts: [
+      "Integral Lebesgue didefinisikan melalui pendekatan bertahap berdasarkan ukuran himpunan, bukan partisi domain seperti pada integral Riemann.",
+      "Lebesgue juga berkontribusi pada topologi dan teori dimensi."
+    ]
+  },
+  {
+    title: "Teori Kategori",
+    year: "1945 M",
+    tag: ["Aljabar", "Fondasi Matematika"],
+    summary: "Samuel Eilenberg dan Saunders Mac Lane memperkenalkan teori kategori sebagai bahasa universal untuk matematika, dengan objek dan morfisme sebagai konsep primitif. Teori ini menyatukan konstruksi dari berbagai cabang matematika melalui gagasan functor dan natural transformation.",
+    impacts: [
+      "Menjadi bahasa pemersatu dalam matematika modern, digunakan dalam aljabar, topologi, logika, dan ilmu komputer teoretis",
+      "Memungkinkan transfer konsep dan teorema antar cabang matematika melalui kesetaraan kategorikal"
+    ],
+    facts: [
+      "Teori kategori awalnya dikembangkan untuk kebutuhan topologi aljabar, tetapi kemudian menyebar ke hampir semua bidang matematika.",
+      "Konsep 'adjunction' dalam teori kategori menjadi salah satu gagasan paling fundamental dan serbaguna."
+    ]
+  },
+  {
+    title: "Teorema Ketidaklengkapan dan Logika Matematika Modern",
+    year: "1931 M",
+    tag: ["Logika", "Fondasi Matematika"],
+    summary: "Kurt Gödel membuktikan bahwa setiap sistem formal yang konsisten dan cukup kuat untuk aritmetika tidak lengkap—ada pernyataan benar yang tidak dapat dibuktikan di dalam sistem. Ini menghancurkan harapan program Hilbert untuk fondasi matematika yang lengkap dan konsisten secara formal.",
+    impacts: [
+      "Mengubah arah filsafat matematika dan menetapkan batas fundamental dari metode aksiomatik",
+      "Menjadi fondasi bagi teori komputabilitas dan logika matematika modern"
+    ],
+    facts: [
+      "Gödel menggunakan teknik 'penomoran Gödel' untuk mengkodekan pernyataan tentang sistem ke dalam sistem itu sendiri.",
+      "Teorema kedua Gödel menyatakan bahwa sistem semacam itu tidak dapat membuktikan konsistensinya sendiri."
+    ]
+  },
+  {
+    title: "Aljabar Homologis dan Topologi Aljabar",
+    year: "1940-an",
+    tag: ["Topologi", "Aljabar"],
+    summary: "Aljabar homologis berkembang sebagai alat untuk mempelajari invarian topologis ruang melalui barisan kompleks dan homologi. Ini memungkinkan klasifikasi ruang topologi dan menjadi bahasa penting dalam geometri aljabar dan teori bilangan modern.",
+    impacts: [
+      "Menjadi kerangka fundamental dalam topologi aljabar, geometri aljabar, dan teori representasi",
+      "Memungkinkan pembuktian teorema-teorema mendalam tentang ruang dan pemetaan yang tidak dapat diakses dengan metode elementer"
+    ],
+    facts: [
+      "Henri Poincaré meletakkan dasar homologi pada akhir abad ke-19, tetapi formalisasi modernnya terjadi pada 1940-an.",
+      "Aljabar homologis memainkan peran kunci dalam pembuktian Teorema Terakhir Fermat oleh Wiles."
+    ]
+  },
+  {
+    title: "Geometri Diferensial dan Relativitas Umum",
+    year: "1854–1915",
+    tag: ["Geometri", "Fisika Matematika"],
+    summary: "Bernhard Riemann menggeneralisasi geometri ke ruang lengkung berdimensi arbitrer (1854), yang kemudian menjadi kerangka matematis bagi relativitas umum Einstein (1915). Geometri Riemann memungkinkan deskripsi gravitasi sebagai kelengkungan ruang-waktu.",
+    impacts: [
+      "Menjadi fondasi matematis bagi teori relativitas umum dan kosmologi modern",
+      "Membuka cabang geometri diferensial yang kini penting dalam fisika teoretis dan teori medan kuantum"
+    ],
+    facts: [
+      "Riemann mengembangkan geometrinya dalam kuliah habilitasi pada 1854, yang dihadiri oleh Gauss.",
+      "Einstein memerlukan geometri Riemann untuk merumuskan persamaan medan gravitasi yang menjelaskan kelengkungan ruang-waktu oleh massa dan energi."
+    ]
+  },
+  {
+    title: "Algoritma Euclid",
+    year: "c. 300 SM",
+    tag: ["Algoritma", "Teori Bilangan"],
+    summary: "Algoritma Euclid adalah metode sistematis untuk mencari pembagi persekutuan terbesar (FPB) dari dua bilangan bulat dengan pembagian berulang. Ini adalah salah satu algoritma tertua yang masih digunakan hingga kini dan menjadi contoh klasik algoritma efisien.",
+    impacts: [
+      "Menjadi algoritma tertua yang masih digunakan secara luas dalam matematika dan ilmu komputer",
+      "Menjadi dasar bagi aritmetika modular dan kriptografi modern (misalnya RSA)"
+    ],
+    facts: [
+      "Algoritma ini muncul dalam Elemen Euclid (Buku VII) dan telah digunakan selama lebih dari 2.000 tahun.",
+      "Kompleksitas waktunya terkait erat dengan bilangan Fibonacci, dan merupakan salah satu algoritma paling efisien yang diketahui."
+    ]
+  },
+  {
+    title: "Sistem Bilangan Posisional Desimal",
+    year: "c. 500 M",
+    tag: ["Aritmetika", "Notasi"],
+    summary: "Sistem bilangan Hindu-Arab dengan sepuluh digit (0–9) dan nilai tempat dikembangkan di India dan kemudian disempurnakan oleh matematikawan Islam. Sistem ini menggantikan angka Romawi dan memungkinkan operasi aritmetika yang efisien.",
+    impacts: [
+      "Menjadi sistem bilangan standar di seluruh dunia dan fondasi aritmetika modern",
+      "Memungkinkan perkembangan aljabar dan ilmu hitung karena notasi yang ringkas dan operasi yang mudah"
+    ],
+    facts: [
+      "Sistem ini diperkenalkan ke Eropa melalui Liber Abaci Fibonacci pada 1202.",
+      "Kata 'algoritma' berasal dari nama Al-Khwarizmi, yang menulis tentang sistem bilangan Hindu-Arab."
+    ]
+  },
+  {
+    title: "Trigonometri dan Tabel Trigonometri",
+    year: "c. 150 M",
+    tag: ["Trigonometri", "Astronomi"],
+    summary: "Ptolemy dalam Almagest menyusun tabel trigonometri (tabel chord) yang menjadi standar selama berabad-abad. Matematikawan India dan Islam kemudian mengembangkan fungsi sinus, kosinus, dan tangen modern serta identitas trigonometri.",
+    impacts: [
+      "Menjadi alat penting dalam astronomi, navigasi, dan surveying",
+      "Menjadi fondasi bagi analisis Fourier dan fisika gelombang"
+    ],
+    facts: [
+      "Kata 'sinus' berasal dari terjemahan Latin dari kata Arab 'jayb' yang berarti 'lipatan' atau 'bukaan'.",
+      "Matematikawan India seperti Aryabhata mengembangkan tabel sinus yang sangat akurat pada abad ke-5 M."
+    ]
+  },
+  {
+    title: "Kombinatorika dan Segitiga Pascal",
+    year: "1654 M",
+    tag: ["Kombinatorika", "Probabilitas"],
+    summary: "Blaise Pascal mempelajari segitiga aritmetika (segitiga Pascal) yang menunjukkan koefisien binomial dan hubungan kombinatorial. Segitiga ini telah dikenal sebelumnya di Tiongkok dan Persia, tetapi Pascal menggunakannya secara sistematis dalam teori probabilitas.",
+    impacts: [
+      "Menjadi alat fundamental dalam kombinatorika, probabilitas, dan aljabar",
+      "Memperkenalkan metode rekursif untuk menghitung koefisien binomial"
+    ],
+    facts: [
+      "Segitiga Pascal telah muncul dalam karya matematikawan Tiongkok Jia Xian (abad ke-11) dan Persia Omar Khayyam.",
+      "Setiap baris segitiga Pascal menjumlahkan pangkat dua dari baris sebelumnya."
+    ]
+  },
+  {
+    title: "Kalkulus Variasi",
+    year: "1744 M",
+    tag: ["Analisis", "Optimasi"],
+    summary: "Leonhard Euler dan Joseph-Louis Lagrange mengembangkan kalkulus variasi untuk mencari fungsi yang mengoptimalkan suatu fungsional—misalnya, kurva terpendek antara dua titik atau permukaan dengan luas minimum. Persamaan Euler-Lagrange menjadi alat utama.",
+    impacts: [
+      "Menjadi fondasi bagi mekanika analitik, teori medan, dan optimasi modern",
+      "Memungkinkan perumusan prinsip aksi terkecil dalam fisika teoretis"
+    ],
+    facts: [
+      "Kalkulus variasi digunakan untuk membuktikan bahwa lintasan cahaya mengikuti prinsip Fermat (waktu tempuh minimum).",
+      "Persamaan Euler-Lagrange adalah persamaan diferensial yang harus dipenuhi oleh fungsi optimal."
+    ]
+  },
+  {
+    title: "Persamaan Diferensial dan Fisika Matematika",
+    year: "1700-an–1800-an",
+    tag: ["Analisis", "Fisika Matematika"],
+    summary: "Matematikawan seperti Euler, Lagrange, dan Laplace mengembangkan persamaan diferensial sebagai alat untuk memodelkan gerak benda, aliran fluida, dan medan elektromagnetik. Persamaan diferensial parsial seperti persamaan gelombang dan persamaan Laplace menjadi pusat fisika matematika.",
+    impacts: [
+      "Menjadi bahasa utama fisika teoretis dan teknik",
+      "Memungkinkan prediksi fenomena alam melalui model matematis yang dapat dipecahkan"
+    ],
+    facts: [
+      "Persamaan Laplace $\\nabla^2 f = 0$ muncul dalam gravitasi, elektrostatika, dan aliran fluida potensial.",
+      "Joseph Fourier mengembangkan deret Fourier pada 1822 untuk menyelesaikan persamaan panas."
+    ]
+  },
+  {
+    title: "Teori Bilangan Elementer dan Aritmetika Modular",
+    year: "1801 M",
+    tag: ["Teori Bilangan", "Aljabar"],
+    summary: "Carl Friedrich Gauss menerbitkan 'Disquisitiones Arithmeticae' yang menyistematisasi teori bilangan elementer, termasuk kongruensi modular, hukum resiprositas kuadratik, dan teori bentuk kuadratik. Karya ini menjadi fondasi teori bilangan modern.",
+    impacts: [
+      "Menjadi fondasi teori bilangan sebagai disiplin matematika yang mandiri",
+      "Memperkenalkan notasi kongruensi $a \\equiv b \\pmod{n}$ yang masih digunakan hingga kini"
+    ],
+    facts: [
+      "Gauss membuktikan hukum resiprositas kuadratik, yang ia sebut sebagai 'teorema emas'.",
+      "Disquisitiones Arithmeticae ditulis ketika Gauss berusia 21 tahun dan menjadi salah satu karya paling berpengaruh dalam sejarah matematika."
+    ]
+  },
+  {
+    title: "Geometri Projektif",
+    year: "1639 M",
+    tag: ["Geometri"],
+    summary: "Gérard Desargues dan Blaise Pascal mengembangkan geometri projektif, yang mempelajari sifat-sifat bangun yang invarian di bawah transformasi projektif. Teorema Pascal tentang segi enam dalam konik menjadi salah satu hasil paling terkenal.",
+    impacts: [
+      "Menjadi fondasi bagi geometri aljabar dan teori perspektif dalam seni Renaisans",
+      "Memperkenalkan gagasan titik di tak hingga dan garis di tak hingga"
+    ],
+    facts: [
+      "Pascal membuktikan teoremanya pada usia 16 tahun, dan ini merupakan kontribusi awalnya pada matematika.",
+      "Geometri projektif kemudian diformalkan secara aksiomatik pada abad ke-19 dan ke-20."
+    ]
+  },
+  {
+    title: "Analisis Vektor dan Kalkulus Vektor",
+    year: "1880-an",
+    tag: ["Aljabar", "Analisis"],
+    summary: "Josiah Willard Gibbs dan Oliver Heaviside mengembangkan kalkulus vektor—gradien, divergensi, dan curl—sebagai alat untuk fisika medan elektromagnetik. Ini menyederhanakan notasi dan perhitungan dalam elektromagnetisme Maxwell.",
+    impacts: [
+      "Menjadi bahasa standar fisika medan, mekanika fluida, dan elektromagnetisme",
+      "Memungkinkan perumusan ringkas persamaan Maxwell dan hukum-hukum fisika lainnya"
+    ],
+    facts: [
+      "Heaviside menyederhanakan persamaan Maxwell dari 20 persamaan menjadi empat persamaan vektor yang kita kenal sekarang.",
+      "Notasi gradien, divergensi, dan curl yang dikembangkan Gibbs dan Heaviside masih menjadi standar dalam fisika dan teknik."
+    ]
+  },
+  {
+    title: "Teori Kekacauan dan Atraktor Aneh",
+    year: "1963 M",
+    tag: ["Sistem Dinamik", "Fisika Matematika"],
+    summary: "Edward Lorenz menemukan atraktor aneh dalam sistem persamaan diferensial tiga dimensi yang menjadi model klasik kekacauan deterministik. Sistem Lorenz menunjukkan bahwa sistem deterministik sederhana dapat menghasilkan perilaku yang tampak acak dan tidak dapat diprediksi dalam jangka panjang.",
+    impacts: [
+      "Mengubah pemahaman tentang prediktabilitas dalam meteorologi, fisika, dan ilmu-ilmu kompleks",
+      "Menjadi inspirasi bagi studi sistem dinamik nonlinier dan teori kekacauan"
+    ],
+    facts: [
+      "Atraktor Lorenz berbentuk seperti sayap kupu-kupu dan telah menjadi ikon visual teori kekacauan.",
+      "Sistem Lorenz awalnya diturunkan untuk memodelkan konveksi atmosfer, tetapi kemudian menjadi model umum untuk sistem kacau."
+    ]
+  },
+  {
+    title: "Metode Numerik dan Analisis Numerik",
+    year: "1940-an–sekarang",
+    tag: ["Analisis Numerik", "Ilmu Komputer"],
+    summary: "Metode numerik seperti metode Newton, interpolasi, dan metode Runge-Kutta berkembang menjadi disiplin mandiri untuk menyelesaikan masalah matematika secara aproksimatif menggunakan komputer. Analisis numerik mempelajari stabilitas, akurasi, dan efisiensi algoritma numerik.",
+    impacts: [
+      "Memungkinkan solusi praktis untuk masalah matematika yang tidak memiliki solusi analitik",
+      "Menjadi fondasi simulasi komputer dalam fisika, teknik, keuangan, dan ilmu iklim"
+    ],
+    facts: [
+      "Metode Newton untuk mencari akar persamaan telah dikenal sejak abad ke-17, tetapi analisis konvergensinya berkembang pada abad ke-20.",
+      "Analisis numerik modern sangat bergantung pada aritmetika floating-point dan teori galat pembulatan."
+    ]
+  },
+  {
+    title: "Teori Bahasa Formal dan Automata",
+    year: "1950-an",
+    tag: ["Ilmu Komputer", "Logika"],
+    summary: "Noam Chomsky dan lain-lain mengembangkan hierarki bahasa formal (regular, context-free, context-sensitive, recursively enumerable) yang berhubungan dengan model otomata. Ini menjadi fondasi teori bahasa pemrograman dan kompilator.",
+    impacts: [
+      "Menjadi dasar bagi desain bahasa pemrograman, kompilator, dan teori parsing",
+      "Menghubungkan logika matematika dengan ilmu komputer melalui teori automata"
+    ],
+    facts: [
+      "Hierarki Chomsky menghubungkan kelas bahasa formal dengan jenis otomata yang dapat mengenalinya.",
+      "Teori automata juga digunakan dalam verifikasi perangkat keras dan desain sirkuit digital."
+    ]
+  },
+  {
+    title: "Teori Kriptografi Modern",
+    year: "1976–1977",
+    tag: ["Teori Bilangan", "Ilmu Komputer"],
+    summary: "Whitfield Diffie dan Martin Hellman memperkenalkan kriptografi kunci publik (1976), dan Ron Rivest, Adi Shamir, serta Leonard Adleman mengembangkan algoritma RSA (1977). Kriptografi modern didasarkan pada masalah matematika sulit seperti faktorisasi bilangan bulat dan logaritma diskret.",
+    impacts: [
+      "Memungkinkan komunikasi aman melalui internet dan menjadi fondasi keamanan siber modern",
+      "Menghubungkan teori bilangan dengan aplikasi praktis dalam kehidupan sehari-hari"
+    ],
+    facts: [
+      "Keamanan RSA bergantung pada kesulitan memfaktorkan bilangan bulat besar menjadi faktor primanya.",
+      "Kriptografi kunci publik memungkinkan dua pihak yang belum pernah bertemu untuk berkomunikasi secara aman."
+    ]
+  },
+  {
+    title: "Algoritma dan Struktur Data (Ilmu Komputer)",
+    year: "1960-an–sekarang",
+    tag: ["Ilmu Komputer", "Kombinatorika"],
+    summary: "Pengembangan algoritma efisien dan struktur data seperti pohon biner, tabel hash, dan graf menjadi inti ilmu komputer. Analisis asimtotik (notasi Big-O) menjadi alat standar untuk membandingkan efisiensi algoritma.",
+    impacts: [
+      "Menjadi fondasi bagi semua perangkat lunak dan sistem komputer modern",
+      "Memungkinkan solusi efisien untuk masalah skala besar dalam basis data, jaringan, dan kecerdasan buatan"
+    ],
+    facts: [
+      "Notasi Big-O diperkenalkan oleh Paul Bachmann pada 1894 dan dipopulerkan oleh Donald Knuth dalam analisis algoritma.",
+      "Algoritma quicksort, yang dikembangkan oleh Tony Hoare pada 1960, adalah salah satu algoritma pengurutan paling banyak digunakan."
+    ]
+  },
+  {
+    title: "Teori Kategori dan Aljabar Abstrak",
+    year: "1945 M",
+    tag: ["Aljabar", "Fondasi Matematika"],
+    summary: "Samuel Eilenberg dan Saunders Mac Lane memperkenalkan teori kategori sebagai bahasa universal untuk matematika, dengan objek dan morfisme sebagai konsep primitif. Teori ini menyatukan konstruksi dari berbagai cabang matematika melalui functor dan natural transformation.",
+    impacts: [
+      "Menjadi bahasa pemersatu dalam matematika modern, digunakan dalam aljabar, topologi, logika, dan ilmu komputer teoretis",
+      "Memungkinkan transfer konsep dan teorema antar cabang matematika melalui kesetaraan kategorikal"
+    ],
+    facts: [
+      "Teori kategori awalnya dikembangkan untuk kebutuhan topologi aljabar, tetapi kemudian menyebar ke hampir semua bidang matematika.",
+      "Konsep 'adjunction' dalam teori kategori menjadi salah satu gagasan paling fundamental dan serbaguna."
+    ]
+  },
+  {
+    title: "Teori Himpunan Aksiomatik (ZFC)",
+    year: "1908–1922",
+    tag: ["Teori Himpunan", "Logika"],
+    summary: "Ernst Zermelo (1908) dan Abraham Fraenkel (1922) mengembangkan sistem aksioma ZFC (Zermelo-Fraenkel dengan Aksioma Pilihan) yang menjadi fondasi standar teori himpunan modern. Sistem ini menghindari paradoks yang muncul dalam teori himpunan naif Cantor.",
+    impacts: [
+      "Menjadi fondasi standar bagi hampir seluruh matematika modern",
+      "Menyediakan kerangka formal untuk membicarakan himpunan, kardinalitas, dan konstruksi matematis"
+    ],
+    facts: [
+      "Aksioma Pilihan (AC) adalah aksioma yang paling kontroversial dalam ZFC karena konsekuensi non-konstruktifnya.",
+      "Konsistensi relatif ZFC tidak dapat dibuktikan di dalam ZFC sendiri, sesuai dengan teorema ketidaklengkapan Gödel."
+    ]
+  },
+  {
+    title: "Teori Distribusi dan Analisis Fungsional",
+    year: "1940-an–1950-an",
+    tag: ["Analisis", "Fisika Matematika"],
+    summary: "Laurent Schwartz mengembangkan teori distribusi (1950), yang memperluas konsep fungsi untuk mencakup 'fungsi delta' Dirac dan objek singular lainnya. Analisis fungsional berkembang sebagai studi ruang vektor berdimensi tak hingga dan operator linear.",
+    impacts: [
+      "Menjadi fondasi bagi fisika kuantum, teori medan kuantum, dan persamaan diferensial parsial modern",
+      "Memungkinkan perumusan rigor tentang objek matematika yang sebelumnya dianggap tidak formal"
+    ],
+    facts: [
+      "Fungsi delta Dirac, yang diperkenalkan oleh fisikawan Paul Dirac, adalah contoh utama distribusi yang bukan fungsi dalam pengertian klasik.",
+      "Analisis fungsional menjadi kerangka matematis bagi mekanika kuantum, di mana observabel adalah operator pada ruang Hilbert."
+    ]
+  },
+  {
+    title: "Teori Kekacauan dan Sistem Dinamik Nonlinier",
+    year: "1960-an–1970-an",
+    tag: ["Sistem Dinamik", "Analisis"],
+    summary: "Studi tentang sistem dinamik nonlinier mengungkap fenomena seperti bifurkasi, atraktor aneh, dan kekacauan deterministik. Matematikawan seperti Stephen Smale dan lain-lain mengembangkan teori sistem dinamik yang menjelaskan perilaku jangka panjang sistem nonlinier.",
+    impacts: [
+      "Mengubah pemahaman tentang prediktabilitas dalam fisika, biologi, ekonomi, dan ilmu-ilmu kompleks",
+      "Menjadi dasar bagi teori kekacauan dan studi sistem kompleks"
+    ],
+    facts: [
+      "Stephen Smale mengembangkan 'horseshoe map' yang menjadi model kanonik untuk dinamika kacau.",
+      "Teori bifurkasi menjelaskan bagaimana perilaku sistem berubah secara kualitatif ketika parameter diubah."
+    ]
+  },
+  {
+    title: "Aljabar Komutatif dan Geometri Aljabar",
+    year: "1950-an–sekarang",
+    tag: ["Aljabar", "Geometri"],
+    summary: "Aljabar komutatif dan geometri aljabar berkembang sebagai cabang utama matematika modern, mempelajari varietas aljabar melalui ideal, gelanggang, dan skema. Tokoh-tokoh seperti Alexander Grothendieck merevolusi bidang ini dengan konsep skema dan topologi étale.",
+    impacts: [
+      "Menjadi kerangka fundamental dalam teori bilangan modern, termasuk pembuktian Teorema Terakhir Fermat",
+      "Memungkinkan pemahaman geometris tentang persamaan aljabar dan solusinya"
+    ],
+    facts: [
+      "Grothendieck dianggap sebagai salah satu matematikawan paling berpengaruh abad ke-20, meskipun karyanya sangat abstrak dan sulit diakses.",
+      "Skema Grothendieck memperluas konsep varietas aljabar untuk mencakup objek yang lebih umum dan fleksibel."
+    ]
+  },
+  {
+    title: "Teori Knot dan Topologi Dimensi Rendah",
+    year: "1980-an–sekarang",
+    tag: ["Topologi", "Geometri"],
+    summary: "Teori knot mempelajari sifat topologis simpul dalam ruang tiga dimensi, dengan aplikasi dalam kimia, biologi, dan fisika. Vaughan Jones menemukan polinomial knot (1984) yang merevolusi bidang ini dan menghubungkannya dengan aljabar operator dan fisika statistik.",
+    impacts: [
+      "Menjadi jembatan antara topologi, aljabar, dan fisika matematika",
+      "Memungkinkan klasifikasi dan pemahaman knot melalui invarian aljabar"
+    ],
+    facts: [
+      "Polinomial Jones adalah invarian knot yang dapat membedakan banyak knot yang sebelumnya tidak dapat dibedakan oleh invarian klasik.",
+      "Teori knot memiliki aplikasi dalam studi DNA dan protein, di mana rantai polimer dapat terikat dalam simpul."
+    ]
+  },
+  {
+    title: "Teori Bilangan Komputasional dan Kriptografi",
+    year: "1970-an–sekarang",
+    tag: ["Teori Bilangan", "Ilmu Komputer"],
+    summary: "Teori bilangan komputasional menggabungkan teori bilangan dengan algoritma dan kompleksitas komputasi, menghasilkan algoritma efisien untuk uji primalitas, faktorisasi, dan logaritma diskret. Bidang ini menjadi fondasi kriptografi modern dan keamanan informasi.",
+    impacts: [
+      "Memungkinkan komunikasi aman dan tanda tangan digital yang menjadi fondasi ekonomi digital",
+      "Menghubungkan pertanyaan teoretis tentang bilangan dengan aplikasi praktis yang mendalam"
+    ],
+    facts: [
+      "Algoritma AKS (2002) memberikan uji primalitas deterministik dalam waktu polinomial, menyelesaikan masalah terbuka selama berabad-abad.",
+      "Keamanan kriptografi kunci publik bergantung pada asumsi kompleksitas masalah matematika seperti faktorisasi bilangan bulat."
+    ]
+  },
+  {
+    title: "Teori Pembuktian dan Logika Intuisionistik",
+    year: "1930-an–sekarang",
+    tag: ["Logika", "Fondasi Matematika"],
+    summary: "Logika intuisionistik, yang dikembangkan oleh L.E.J. Brouwer dan Arend Heyting, menolak hukum eksklusi tengah dan menekankan konstruktivitas pembuktian. Teori pembuktian modern mempelajari struktur formal pembuktian dan hubungannya dengan komputasi melalui korespondensi Curry-Howard.",
+    impacts: [
+      "Menjadi fondasi bagi matematika konstruktif dan ilmu komputer teoretis",
+      "Korespondensi Curry-Howard menghubungkan pembuktian formal dengan program komputer"
+    ],
+    facts: [
+      "Dalam logika intuisionistik, pernyataan 'P atau tidak P' tidak berlaku umum, karena memerlukan konstruksi eksplisit salah satu disjung.",
+      "Korespondensi Curry-Howard menyatakan bahwa pembuktian dalam logika intuisionistik setara dengan program dalam kalkulus lambda yang bertipe."
+    ]
+  },
+  {
+    title: "Teori Kategori dan Pemrograman Fungsional",
+    year: "1980-an–sekarang",
+    tag: ["Ilmu Komputer", "Aljabar"],
+    summary: "Teori kategori diterapkan dalam ilmu komputer, terutama dalam pemrograman fungsional, melalui konsep functor, monad, dan adjunction. Bahasa seperti Haskell dan OCaml menggunakan konsep kategori untuk desain bahasa dan verifikasi program.",
+    impacts: [
+      "Mengubah cara ilmuwan komputer memahami struktur dan komposisi program",
+      "Menjembatani matematika abstrak dengan rekayasa perangkat lunak yang andal"
+    ],
+    facts: [
+      "Monad, konsep dari teori kategori, menjadi pola desain penting dalam pemrograman fungsional untuk menangani efek samping secara terkontrol.",
+      "Korespondensi Curry-Howard-Lambek menghubungkan logika, kalkulus lambda, dan teori kategori dalam satu kerangka."
+    ]
+  },
+  {
+    title: "Teori Kekacauan dan Fraktal dalam Ilmu Kompleks",
+    year: "1970-an–sekarang",
+    tag: ["Sistem Dinamik", "Geometri"],
+    summary: "Fraktal dan teori kekacauan menjadi fondasi studi sistem kompleks, memungkinkan pemodelan fenomena alam yang memiliki struktur multi-skala dan perilaku nonlinier. Mandelbrot, Lorenz, dan lain-lain mengubah cara ilmuwan memandang kompleksitas.",
+    impacts: [
+      "Menjadi alat penting dalam ilmu iklim, biologi sistem, keuangan, dan ilmu jaringan",
+      "Mengubah pandangan tentang keteraturan dan kompleksitas dalam alam"
+    ],
+    facts: [
+      "Fraktal digunakan untuk memodelkan garis pantai, awan, jaringan pembuluh darah, dan pola pertumbuhan kota.",
+      "Teori kekacauan menunjukkan bahwa sistem deterministik sederhana dapat menghasilkan perilaku yang secara efektif tidak dapat diprediksi."
+    ]
+  },
+  {
+    title: "Teori Optimasi dan Riset Operasi",
+    year: "1940-an–sekarang",
+    tag: ["Optimasi", "Matematika Terapan"],
+    summary: "Riset operasi dan optimasi matematis berkembang selama Perang Dunia II untuk mengelola logistik dan sumber daya secara efisien. Metode seperti pemrograman linear (simplex), pemrograman dinamik, dan teori antrean menjadi alat penting dalam industri dan manajemen.",
+    impacts: [
+      "Menjadi fondasi bagi manajemen rantai pasok, penjadwalan, dan pengambilan keputusan ekonomi",
+      "Memungkinkan solusi efisien untuk masalah alokasi sumber daya yang kompleks"
+    ],
+    facts: [
+      "Metode simplex, yang dikembangkan oleh George Dantzig pada 1947, adalah salah satu algoritma paling sukses dalam sejarah matematika terapan.",
+      "Riset operasi awalnya digunakan untuk mengoptimalkan konvoi dan distribusi logistik selama Perang Dunia II."
+    ]
+  },
+  {
+    title: "Teori Bilangan dan Kurva Eliptik",
+    year: "1950-an–sekarang",
+    tag: ["Teori Bilangan", "Geometri Aljabar"],
+    summary: "Kurva eliptik—kurva aljabar berbentuk $y^2 = x^3 + ax + b$—menjadi pusat teori bilangan modern, menghubungkan teori bilangan elementer dengan geometri aljabar dan bentuk modular. Kurva ini memainkan peran kunci dalam pembuktian Teorema Terakhir Fermat dan kriptografi kurva eliptik.",
+    impacts: [
+      "Menjadi jembatan antara teori bilangan, geometri aljabar, dan fisika matematika",
+      "Memungkinkan kriptografi kurva eliptik yang efisien dan aman untuk komunikasi digital"
+    ],
+    facts: [
+      "Teorema Terakhir Fermat dibuktikan melalui hubungan antara kurva eliptik dan bentuk modular (teorema modularitas).",
+      "Kriptografi kurva eliptik menawarkan tingkat keamanan yang sama dengan RSA tetapi dengan kunci yang jauh lebih pendek."
+    ]
+  },
+  {
+    title: "Teori Pembelajaran Mesin dan Statistik Matematis",
+    year: "1950-an–sekarang",
+    tag: ["Statistika", "Ilmu Komputer"],
+    summary: "Teori pembelajaran mesin dan statistik matematis mengembangkan kerangka formal untuk pembelajaran dari data, termasuk teori VC (Vapnik-Chervonenkis), regularisasi, dan analisis generalisasi. Bidang ini menggabungkan probabilitas, optimasi, dan ilmu komputer.",
+    impacts: [
+      "Menjadi fondasi bagi kecerdasan buatan modern, pengenalan pola, dan analisis data skala besar",
+      "Mengubah cara ilmuwan dan industri memanfaatkan data untuk prediksi dan pengambilan keputusan"
+    ],
+    facts: [
+      "Dimensi VC mengukur kapasitas suatu kelas hipotesis dan menentukan kemampuan generalisasi algoritma pembelajaran.",
+      "Teori pembelajaran statistik memberikan jaminan teoretis tentang kinerja algoritma pembelajaran pada data yang tidak terlihat."
+    ]
+  },
+  {
+    title: "Teori Kuantum dan Matematika Operator",
+    year: "1920-an–sekarang",
+    tag: ["Fisika Matematika", "Analisis Fungsional"],
+    summary: "Matematika mekanika kuantum dikembangkan melalui ruang Hilbert, operator self-adjoint, dan teori spektral. John von Neumann memberikan formulasi aksiomatik mekanika kuantum pada 1932, yang menjadi fondasi bagi fisika matematika modern.",
+    impacts: [
+      "Menjadi fondasi matematis bagi mekanika kuantum dan teori medan kuantum",
+      "Memperkenalkan konsep ruang Hilbert dan operator yang kini digunakan dalam analisis fungsional dan teori probabilitas"
+    ],
+    facts: [
+      "Von Neumann membuktikan bahwa mekanika kuantum dapat dirumuskan secara rigor dalam ruang Hilbert.",
+      "Teori spektral operator self-adjoint menjadi alat utama dalam memahami observabel fisika kuantum."
+    ]
+  },
+  {
+    title: "Teori Kompleksitas Algoritma dan Kelas P vs NP",
+    year: "1971 M",
+    tag: ["Ilmu Komputer", "Kombinatorika"],
+    summary: "Stephen Cook merumuskan pertanyaan P vs NP: apakah setiap masalah yang solusinya dapat diverifikasi dengan cepat juga dapat diselesaikan dengan cepat? Ini menjadi salah satu masalah terbuka paling penting dalam ilmu komputer dan matematika.",
+    impacts: [
+      "Menjadi pertanyaan sentral dalam teori kompleksitas komputasi",
+      "Memengaruhi pemahaman tentang batas-batas komputasi efisien dan keamanan kriptografi"
+    ],
+    facts: [
+      "P vs NP adalah salah satu dari tujuh Millennium Prize Problems.",
+      "Jika P = NP, maka banyak masalah optimasi dan kriptografi akan runtuh, dengan konsekuensi besar bagi keamanan digital."
+    ]
+  },
+  {
+    title: "Teori Bilangan dan Aritmetika Modular dalam Kriptografi",
+    year: "1970-an–sekarang",
+    tag: ["Teori Bilangan", "Ilmu Komputer"],
+    summary: "Aritmetika modular dan teori bilangan menjadi dasar kriptografi kunci publik, termasuk RSA, Diffie-Hellman, dan kriptografi kurva eliptik. Keamanan sistem ini bergantung pada kesulitan masalah matematika seperti faktorisasi bilangan bulat dan logaritma diskret.",
+    impacts: [
+      "Menjadi fondasi keamanan komunikasi digital dan ekonomi internet",
+      "Menunjukkan bagaimana matematika murni dapat memiliki aplikasi praktis yang mendalam"
+    ],
+    facts: [
+      "RSA didasarkan pada kesulitan memfaktorkan bilangan bulat besar, yang dipercaya secara komputasi sulit tetapi belum terbukti.",
+      "Kriptografi kurva eliptik menggunakan struktur grup pada kurva eliptik untuk mencapai keamanan dengan kunci lebih pendek."
+    ]
+  },
+  {
+    title: "Teori Graf dan Jaringan Kompleks",
+    year: "1990-an–sekarang",
+    tag: ["Kombinatorika", "Ilmu Komputer"],
+    summary: "Teori graf berkembang menjadi studi jaringan kompleks, termasuk jaringan skala-bebas, jaringan dunia kecil, dan model pertumbuhan jaringan. Barabási dan Albert menunjukkan bahwa banyak jaringan nyata (internet, jaringan sosial, jaringan biologi) mengikuti distribusi derajat power-law.",
+    impacts: [
+      "Menjadi alat penting untuk memahami internet, jaringan sosial, jaringan biologi, dan sistem kompleks lainnya",
+      "Memungkinkan analisis ketahanan, penyebaran informasi, dan dinamika jaringan"
+    ],
+    facts: [
+      "Model Barabási-Albert menjelaskan pembentukan jaringan skala-bebas melalui mekanisme 'preferential attachment'.",
+      "Jaringan dunia kecil (small-world networks) memiliki jarak rata-rata pendek antara simpul-simpulnya, seperti yang ditemukan dalam eksperimen Milgram."
+    ]
+  },
+  {
+    title: "Teori Kekacauan dan Prediktabilitas dalam Ilmu Iklim",
+    year: "1960-an–sekarang",
+    tag: ["Sistem Dinamik", "Ilmu Iklim"],
+    summary: "Teori kekacauan dan sistem dinamik nonlinier menjadi fondasi pemahaman prediktabilitas iklim. Lorenz menunjukkan bahwa atmosfer bersifat kacau, dengan batas prediktabilitas sekitar dua minggu, yang mengubah cara ilmuwan memandang prakiraan cuaca dan perubahan iklim.",
+    impacts: [
+      "Menjadi fondasi bagi ilmu iklim modern dan pemahaman tentang batas prediktabilitas cuaca",
+      "Memengaruhi kebijakan dan komunikasi tentang ketidakpastian iklim"
+    ],
+    facts: [
+      "Batas prediktabilitas cuaca sekitar dua minggu disebabkan oleh pertumbuhan eksponensial galat kecil dalam sistem kacau.",
+      "Model iklim global menggunakan prinsip-prinsip sistem dinamik dan teori kekacauan untuk memahami perilaku jangka panjang."
+    ]
+  },
+  {
+    title: "Teori Kategori dan Semantik Bahasa Pemrograman",
+    year: "1990-an–sekarang",
+    tag: ["Ilmu Komputer", "Logika"],
+    summary: "Teori kategori menjadi fondasi semantik denotasional bahasa pemrograman, menghubungkan konstruksi bahasa dengan objek matematika. Monad dan functor menjadi konsep kunci dalam pemrograman fungsional dan verifikasi program.",
+    impacts: [
+      "Menjadi kerangka formal untuk memahami makna program dan komposisi perangkat lunak",
+      "Memungkinkan verifikasi formal dan desain bahasa pemrograman yang lebih aman"
+    ],
+    facts: [
+      "Semantik denotasional memetakan program ke objek matematika, memungkinkan pembuktian sifat program melalui aljabar.",
+      "Monad digunakan dalam Haskell untuk menangani efek samping seperti I/O dan state secara murni dan terkontrol."
+    ]
+  },
+  {
+    title: "Teori Optimasi Konveks dan Pembelajaran Mesin",
+    year: "2000-an–sekarang",
+    tag: ["Optimasi", "Statistika"],
+    summary: "Optimasi konveks menjadi alat utama dalam pembelajaran mesin dan statistik modern, memungkinkan solusi efisien untuk masalah regresi, klasifikasi, dan jaringan saraf. Algoritma seperti gradient descent dan metode interior-point menjadi standar.",
+    impacts: [
+      "Menjadi fondasi bagi algoritma pembelajaran mesin yang digunakan dalam kecerdasan buatan modern",
+      "Memungkinkan solusi skala besar untuk masalah optimasi dalam industri dan riset"
+    ],
+    facts: [
+      "Masalah optimasi konveks memiliki minimum global yang unik, sehingga algoritma lokal dapat menemukan solusi optimal.",
+      "Penurunan gradien stokastik, yang dikembangkan untuk jaringan saraf, adalah salah satu algoritma optimasi paling banyak digunakan dalam pembelajaran mesin."
+    ]
+  },
+  {
+    title: "Teori Bilangan dan Hipotesis Riemann (Status Terbuka)",
+    year: "1859–sekarang",
+    tag: ["Teori Bilangan", "Analisis Kompleks"],
+    summary: "Hipotesis Riemann tetap menjadi salah satu masalah terbuka paling penting dalam matematika. Hipotesis ini menyatakan bahwa semua nol nontrivial fungsi zeta Riemann memiliki bagian real 1/2, yang akan memberikan informasi mendalam tentang distribusi bilangan prima.",
+    impacts: [
+      "Menjadi salah satu dari tujuh Millennium Prize Problems",
+      "Memengaruhi teori bilangan, kriptografi, dan pemahaman tentang distribusi bilangan prima"
+    ],
+    facts: [
+      "Hipotesis ini telah diverifikasi untuk lebih dari 10 triliun nol pertama, tetapi pembuktian umumnya masih belum ada.",
+      "Banyak teorema dalam teori bilangan telah dibuktikan dengan asumsi Hipotesis Riemann, sehingga pembuktiannya akan memperkuat banyak hasil sekaligus."
     ]
   }
 ];
