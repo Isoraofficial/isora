@@ -3,11 +3,13 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Beranda</title>
- <meta name="description" content="Isora (Publik Belajar): ruang belajar terbuka tanpa iklan dan tanpa login. Jelajahi materi lintas bidang—kajian, tabel, rumus, hingga game—tanpa distraksi.">
+ <title>Isora — Publik Belajar</title>
+ <meta name="description" content="Isora (Publik Belajar): ruang belajar terbuka lintas bidang, dari kajian hingga game.">
  <link rel="stylesheet" href="/apex/core/base.css">
  <link rel="stylesheet" href="/apex/core/global.css">
  <script src="/apex/core/head.js"></script>
+ <script src="/apex/core/fonts.js"></script>
+ <script src="/apex/icon/icons.js"></script>
  <style>
  .navbar {
  display: flex;
@@ -34,12 +36,12 @@
  padding: 6px;
  margin: auto 0px;
  background: var(--125);
- border: var(--border);
+ border: 1.5px solid var(--250);
  border-radius: 6px;
  transition: border-color .2s, background .2s;}
 .btn-menu-nav:hover {
  background: var(--175);
- border-color: var(--275);}
+ border-color: var(--500);}
 .icon-btn-menu-nav {
  color: var(--900);
  height: 100%;
@@ -77,7 +79,8 @@ body.menu-open { overflow: hidden; }
  right: 0;
  bottom: 0;
  width: 100%;
- background: var(--125);
+ background: color-mix(in srgb, var(--125) 40%, transparent);
+ backdrop-filter: blur(16px);
  z-index: 98;
  overflow-y: auto;
  -webkit-overflow-scrolling: touch;
@@ -97,13 +100,14 @@ body.menu-open { overflow: hidden; }
  padding:5%;}
 .sub-menu{
  display:block;
+ letter-spacing:0.7px;
  font-size:var(--fz-15);
  font-weight:var(--fw-600);
  color:var(--text-primary);}
 .box-menu{
- background:var(--150);
+ background:var(--125);
  border-radius:8px;
- border:0.5px solid var(--175);
+ border:1px solid var(--250);
  margin:8px 0 15px 0;
  padding:15px;}
 .line-menu{
@@ -111,17 +115,30 @@ body.menu-open { overflow: hidden; }
  background:var(--225);
  height:1px;}
 .btn-menu{
- display:block;
- font-size: var(--fz-14);
- font-weight: var(--fw-400);
- color: var(--text-secondary);
- padding:4px 0;
+ display:flex;
+ justify-content:space-between;
+ color: var(--675);
+ padding:6px 0;
  margin:4px 0;
- transition: color .2s ease;}
+ border-bottom:1.5px solid var(--225);
+ transition: color .2s, border-color .2s ease;}
 .btn-menu:nth-child(1){
  margin-top:0px;}
-.btn-menu:nth-child(5){margin-bottom:0px;}
-.btn-menu:hover{color:var(--text-primary);}
+.btn-menu:nth-child(3){margin-bottom:0px;}
+.btn-menu:hover{
+ font-weight:var(--fw-500);
+ color:var(--900);
+ border-color:var(--800);}
+.title-btn-menu{
+ font-size: var(--fz-14);
+ font-weight: var(--fw-400);
+ color:inherit;
+ margin:auto 0;}
+.icon-btn-menu{
+ margin:auto 0;
+ height:22px;
+ width:22px;
+ color:inherit;}
 .item-preferensi{
  display: flex;
  justify-content:space-between;
@@ -143,10 +160,10 @@ body.menu-open { overflow: hidden; }
  color: var(--550);}
 .btn-group-preferensi{
  display: inline-flex;
- border: var(--border);
- border-radius: 12px;
+ border: 1.5px solid var(--250);
+ border-radius: 16px;
  overflow: hidden;
- background: var(--175);
+ background: var(--150);
  width: max-content;
  height:max-content;
  margin: auto 0 auto auto;}
@@ -167,7 +184,7 @@ body.menu-open { overflow: hidden; }
  color: var(--550);
  cursor: not-allowed;}
 .btn-group-preferensi .btn-icon-preferensi + .btn-icon-preferensi {
- border-left: var(--border); }
+ border-left: 1.5px solid var(--250); }
 .btn-group-preferensi .btn-icon-preferensi:focus-visible {
  outline: 2px solid var(--accent);
  outline-offset: -2px; }
@@ -179,9 +196,9 @@ body.menu-open { overflow: hidden; }
  font-size: var(--fz-13);
  font-weight: var(--fw-500);
  color: var(--text-primary);
- background: var(--175);
- border: var(--border);
- border-radius: 12px;
+ background: var(--150);
+ border: 1.5px solid var(--250);
+ border-radius: 16px;
  cursor: pointer;
  transition: background-color .15s ease;
  max-width: max-content;
@@ -198,17 +215,18 @@ main {
 .content {display: block;}
 .line {
  display: block;
- height: 1px;
+ height: 1.5px;
  width: 100%;
  background: var(--200);
  margin: 25px 0;}
 .title-content {
  display: block;
  font-family: var(--font-display);
- font-size: var(--fz-20);
+ font-size: var(--fz-21);
  font-weight: var(--fw-600);
  color:var(--text-primary);}
 .title-content>em {
+ color:var(--700);
  font-weight: var(--fw-400);}
 .menu-topic {
  display: grid;
@@ -217,17 +235,17 @@ main {
  margin: 15px 0px;}
 .btn-menu-topic {
  display: grid;
- gap: 8px;
+ gap: 6px;
  align-content: start;
  background: var(--125);
- border: 1px solid var(--250);
+ border: 1.5px solid var(--250);
  border-radius: 12px;
  padding: 12px 16px;
  width: 100%;
  box-sizing: border-box;
  transition: border-color .2s, transform .2s;}
 .btn-menu-topic:hover {
- border-color: var(--accent);}
+ border-color: var(--900);}
 .btn-menu-topic:active {transform: scale(.99);}
 .box-title-topic{
  display:block;
@@ -238,22 +256,22 @@ main {
 .icon-topic {
  display: block;
  margin: 0 0px;
- height: 36px;
- width: 36px;
- color: var(--accent);}
+ height: 42px;
+ width: 42px;
+ color: var(--900);}
 .title-topic {
  display: block;
  font-family: var(--font-display);
  font-size: var(--fz-14-5);
  font-weight: var(--fw-550);
- margin: 2px 0px 4px 0px;
+ color:var(--900);
  letter-spacing: 0.4px;}
 .sub-topic {
  display: block;
  font-family: var(--font-display);
  font-size: var(--fz-12-5);
  font-weight: var(--fw-400);
- color: var(--500);}
+ color: var(--600);}
 .list-radio {
  list-style: none;
  display: grid;
@@ -281,9 +299,9 @@ main {
  gap: 16px;
  margin: 15px 0;}
 .box-status {
- border: var(--border);
+ border: 1.5px solid var(--250);
  border-radius: 12px;
- padding: 22px;
+ padding: 16px 18px;
  background: var(--125);
  transition: border-color .2s, transform .2s;}
 .box-status:hover { border-color: var(--700);}
@@ -318,9 +336,9 @@ main {
  font-weight: var(--fw-700);
  color: var(--900);}
 .status.soon li::before {
- content: "○";
+ content: "𐄂";
  font-size: var(--fz-18);
- color: var(--500);
+ color: var(--900);
  top: -2px;}
 .status-link{
  display:block;
@@ -340,8 +358,8 @@ footer {display: block;}
  letter-spacing: 0.7px;}
 .footer-menu {
  display: block;
- border-top: 1px solid var(--200);
- border-bottom: 1px solid var(--200);
+ border-top: 1.5px solid var(--200);
+ border-bottom: 1.5px solid var(--200);
  padding: 15px 0;
  margin: 15px 0;}
 .content-footer-menu { display: grid;}
@@ -367,7 +385,7 @@ footer {display: block;}
  font-weight: var(--fw-400);
  color: var(--500);}
  
- @media (min-width: 768px) {
+@media (min-width: 768px) {
  .nav-left {
   margin-left: 5%;
  }
@@ -439,7 +457,7 @@ footer {display: block;}
  
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 
-<symbol id="open-menu" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="icon-open-menu" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
  <path fill-rule="evenodd" clip-rule="evenodd" d="M12.406912 2.911264c-0.25104000000000004 -0.148352 -0.5629120000000001 -0.148352 -0.813968 0l-8.8 5.2c-0.243568 0.14392000000000002 -0.393008 0.40580800000000006 -0.393008 0.688736s0.14944 0.544816 0.393008 0.688736l8.8 5.2c0.251056 0.148352 0.562928 0.148352 0.813968 0l8.799968 -5.2c0.24368 -0.14392000000000002 0.39312 -0.40580800000000006 0.39312 -0.688736s-0.14944 -0.544816 -0.39312 -0.688736l-8.799968 -5.2Zm-0.406976 10.159504L4.772480000000001 8.8l7.227456 -4.270768L19.22736 8.8 11.999936 13.070768000000001Zm-8.393024 0.24049600000000002c-0.38038400000000006 -0.224768 -0.8709440000000002 -0.098624 -1.095728 0.28176 -0.224768 0.38036800000000004 -0.098624 0.8709440000000002 0.28176 1.095712l8.8 5.200064c0.251056 0.14832 0.562928 0.14832 0.813968 0l8.799968 -5.200064c0.38048000000000004 -0.224768 0.50656 -0.715344 0.28176 -1.095712 -0.22480000000000003 -0.38038400000000006 -0.71536 -0.506528 -1.09568 -0.28176L11.999936 18.27072 3.606912 13.311264000000001Z" fill="currentColor" stroke-width="1.6"></path>
 </symbol>
 
@@ -466,9 +484,9 @@ footer {display: block;}
  
 <nav class="navbar">
  <div class="nav-left">
-  <button class="btn-menu-nav" id="open-menu">
+  <button class="btn-menu-nav" id="open-menu" type="button">
    <svg class="icon-btn-menu-nav">
-    <use href="#open-menu" />
+    <use href="#icon-open-menu" />
    </svg>
   </button>
   <a class="brand" href="/">ISORA</a>
@@ -491,12 +509,24 @@ footer {display: block;}
 <div class="content-menu">
  <p class="sub-menu">Utama</p>
  <div class="box-menu">
-  <a class="btn-menu" href="/materi">Materi</a>
-  <div class="line-menu"></div>
-  <a class="btn-menu" href="/game">Game</a>
-  <div class="line-menu"></div>
-  <a class="btn-menu" href="/dukungan-dan-donasi">Dukungan & donasi</a>
-  <div class="line-menu"></div>
+  <a class="btn-menu" href="/materi">
+   <span class="title-btn-menu">Materi</span>
+   <svg class="icon-btn-menu">
+    <use href="#icon-chevron-right"></use>
+   </svg>
+  </a>
+  <a class="btn-menu" href="/game">
+   <span class="title-btn-menu">Game</span>
+   <svg class="icon-btn-menu">
+    <use href="#icon-chevron-right"></use>
+   </svg>
+  </a>
+  <a class="btn-menu" href="/dukungan-dan-donasi">
+   <span class="title-btn-menu">Dukungan & Donasi</span>
+   <svg class="icon-btn-menu">
+    <use href="#icon-chevron-right"></use>
+   </svg>
+  </a>
  </div>
  <p class="sub-menu">Preferensi</p>
  <div class="box-menu">
@@ -573,7 +603,7 @@ footer {display: block;}
    </svg>
    <div class="box-title-topic">
     <p class="title-topic">Game</p>
-    <span class="sub-topic">Main, tantang, dan uji</span>
+    <span class="sub-topic">Tantang dirimu, uji pemahamamu</span>
    </div>
   </a>
  </div>
@@ -583,9 +613,9 @@ footer {display: block;}
 
 <div class="content">
  <h1 class="title-content">Dirancang untuk <em>fokus</em></h1>
- <p class="prose">Antarmuka minimalis tanpa distraksi — tanpa iklan. Hanya kamu dan materi.</p>
+ <p class="prose">Antarmuka minimalis — hanya kamu dan materi.</p>
  <ul class="list-radio">
-  <li>Struktur materi beragam: cabang, tabel, rumus, simbol, dan glossarium</li>
+  <li>Materi terstruktur: kajian, cabang, tabel, hingga glossarium</li>
   <li>Contoh soal dengan pembahasan</li>
   <li>Penerapan dan penemuan</li>
   <li>Game untuk menguji pemahaman</li>
@@ -596,27 +626,26 @@ footer {display: block;}
 <div class="content">
  <h1 class="title-content">Status <em>pengembangan</em></h1>
  <p class="prose">Apa yang sudah tersedia, dan apa yang masih disiapkan.</p>
+<div class="spacer-4"></div>
 <div class="content-status">
  <div class="box-status">
   <p class="title-status">Sudah tersedia</p>
   <ul class="status ready">
-   <li>Referensi lintas bidang: Cabang, Tabel, Rumus/Hukum, Simbol, Penemuan, Penerapan, dan Glossarium</li>
-   <li>Menu khusus bidang: Klasifikasi (Biologi), Algoritma &amp; Komputasi (Informatika), Standar Akuntansi, Logika (Filsafat), serta Grammar &amp; Vocabulary (Bahasa Inggris)</li>
-   <li>Sebagian Kajian Matematika yang sudah dilengkapi contoh soal dan pembahasan</li>
+   <li>Referensi inti lintas bidang: Cabang, Tabel, Simbol, Penemuan, Penerapan, dan Glossarium</li>
+   <li>Menu khusus bidang seperti Hukum, Reaksi, Struktur & Fungsi, Objek Langit, dan Grammar & Vocabulary</li>
    <li>Halaman Dukungan dan Preferensi</li>
   </ul>
  </div>
  <div class="box-status">
   <p class="title-status">Segera hadir</p>
   <ul class="status soon">
-   <li>Penuntasan dan penyeragaman Kajian: Matematika, Fisika, Kimia, Biologi, Astrofisika, dan Informatika</li>
-   <li>Kajian untuk bidang lain: Akuntansi, Filsafat, Psikologi, Sosiologi, Sejarah, dan Sains Kesehatan</li>
-   <li>Perluasan contoh soal, pembahasan, dan game ke lebih banyak topik</li>
-   <li>Lebih banyak latihan dan bacaan tambahan</li>
+   <li>Kajian tiap bidang: Matematika sedang tumbuh, bidang lain masih disiapkan</li>
+   <li>Peninjauan item tertentu: Klasifikasi & Proses (Biologi), Algoritma & Struktur Data dan Teori Komputasi (Informatika), Aliran Filsafat & Logika (Filsafat)</li>
+   <li>Perluasan contoh soal, pembahasan, dan game</li>
   </ul>
  </div>
 </div>
- <a class="status-link" href="peta-status">Peta progres lengkap →</a>
+ <a class="status-link" href="progres-materi">Peta progres lengkap →</a>
 </div>
 
 <div class="line"></div>
@@ -625,7 +654,7 @@ footer {display: block;}
  <div class="footer-top">
   <div class="logo-footer">ISORA</div>
   <p class="prose" style="margin:8px 0px;"><strong>Publik Belajar</strong> adalah proyek belajar terbuka dari Isora — dikembangkan secara bertahap.</p>
-  <p class="prose" style="font-style:italic; color:var(--550);">Kontak: <a style="color:var(--accent)" href="mailto:isorachat@gmail.com">isorachat@gmail.com</a></p>
+  <p class="prose" style="font-style:italic; color:var(--550);">Kontak: <a style="color:var(--800); text-decoration: underline" href="mailto:isorachat@gmail.com">isorachat@gmail.com</a></p>
  </div>
  <div class="footer-menu">
   <div class="content-footer-menu">
@@ -642,75 +671,110 @@ footer {display: block;}
    <a class="btn-menu-footer" href="/kebijakan-privasi">
     Kebijakan Privasi</a>
    <a class="btn-menu-footer" href="/tentang">
-    Tentang Kami</a>
+    Tentang Isora</a>
   </div>
  </div>
  <p class="cr">© 2026 isora • Publik Belajar</p>
 </footer>
 </main>
+
 <script>
-(function() {
- const openBtn = document.getElementById('open-menu');
- const menu = document.getElementById('container-menu');
- 
- if (!openBtn || !menu) return;
- 
- const setMenuState = (isOpen) => {
-  menu.classList.toggle('is-open', isOpen);
-  openBtn.classList.toggle('is-active', isOpen);
-  openBtn.setAttribute('aria-expanded', String(isOpen));
-  document.body.classList.toggle('menu-open', isOpen);
- };
- 
- setMenuState(false);
- 
- openBtn.addEventListener('click', () => {
-  const isOpen = menu.classList.contains('is-open');
-  setMenuState(!isOpen);
- });
- 
- document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+ (function() {
+  const $ = (id) => document.getElementById(id);
+  
+  /* ---------------- MENU ---------------- */
+  const openBtn = document.querySelector('button[id="open-menu"]');
+  const menu = $('container-menu');
+  
+  if (openBtn && menu) {
+   const setMenuState = (isOpen) => {
+    menu.classList.toggle('is-open', isOpen);
+    openBtn.classList.toggle('is-active', isOpen);
+    openBtn.setAttribute('aria-expanded', String(isOpen));
+    document.body.classList.toggle('menu-open', isOpen);
+   };
+   
    setMenuState(false);
-   openBtn.focus();
+   
+   openBtn.addEventListener('click', () => {
+    setMenuState(!menu.classList.contains('is-open'));
+   });
+   
+   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+     setMenuState(false);
+     openBtn.focus();
+    }
+   });
+   
+   menu.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (link) setMenuState(false);
+   });
   }
- });
- 
- menu.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener('click', () => setMenuState(false));
- });
-})();
-
-
-const $ = (id) => document.getElementById(id);
-
-function renderTheme() {
- const t = Isora.getTheme();
- const btn = $('theme-btn');
- btn.textContent = t === 'dark' ? '🌙 Gelap' : '☀️ Terang';
- btn.setAttribute('aria-pressed', String(t === 'light'));
-}
-
-function renderFont() {
- const v = Isora.getFontScale();
- $('font-value').textContent = Math.round(v * 100) + '%';
- $('font-dec').disabled = Isora.fontAtMin();
- $('font-inc').disabled = Isora.fontAtMax();
-}
-
-$('theme-btn').addEventListener('click', () => {
- Isora.toggleTheme();
+  
+  /* ---------------- PREFERENSI ---------------- */
+  if (!window.Isora || !window.Isora.prefs) return;
+  const prefs = window.Isora.prefs;
+  
+  const themeBtn = $('theme-btn');
+  const fontValue = $('font-value');
+  const fontDec = $('font-dec');
+  const fontInc = $('font-inc');
+  const fontReset = $('font-reset');
+  
+  function renderTheme() {
+   if (!themeBtn) return;
+   const t = prefs.get('theme');
+   themeBtn.textContent = t === 'dark' ? '🌙 Gelap' : '☀️ Terang';
+   themeBtn.setAttribute('aria-label', 'Ganti tema');
+  }
+  
+  function renderFont() {
+   if (fontValue) {
+    fontValue.textContent = Math.round(prefs.get('font-scale') * 100) + '%';
+   }
+   if (fontDec) fontDec.disabled = prefs.atMin('font-scale');
+   if (fontInc) fontInc.disabled = prefs.atMax('font-scale');
+  }
+  
+  if (themeBtn) {
+   themeBtn.addEventListener('click', () => {
+    prefs.toggle('theme');
+    renderTheme();
+   });
+  }
+  
+  if (fontDec) {
+   fontDec.addEventListener('click', () => {
+    prefs.step('font-scale', -1);
+    renderFont();
+   });
+  }
+  
+  if (fontInc) {
+   fontInc.addEventListener('click', () => {
+    prefs.step('font-scale', 1);
+    renderFont();
+   });
+  }
+  
+  if (fontReset) {
+   fontReset.addEventListener('click', () => {
+    prefs.reset('font-scale');
+    renderFont();
+   });
+  }
+  
+  window.addEventListener('storage', (e) => {
+   if (e.key !== null && e.key !== 'isora:preferensi') return;
+   renderTheme();
+   renderFont();
+  });
+  
   renderTheme();
-});
-
-$('font-dec').addEventListener('click',  () => { Isora.stepFont(-1); renderFont(); });
-$('font-inc').addEventListener('click',  () => { Isora.stepFont(1);  renderFont(); });
-$('font-reset').addEventListener('click', () => { Isora.resetFont(); renderFont(); });
-
-window.addEventListener('storage', () => { renderTheme(); renderFont(); });
-
-renderTheme();
-renderFont();
+  renderFont();
+ })();
 </script>
 </body>
 </html>
