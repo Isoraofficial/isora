@@ -1,70 +1,94 @@
 (function() {
  const script = document.currentScript;
  
- const NAV_TITLES = {
-  "/404": "Error",
-  "/dukungan-dan-donasi": "Dukungan & Donasi",
-  "/preferensi": "Preferensi",
-  "/tentang": "Tentang Isora",
-  "/syarat-dan-ketentuan": "Syarat & Ketentuan",
-  "/kebijakan-privasi": "Kebijakan & Privasi",
+ const NAV = {
+  "404": { title: "Error", href: "/" },
+  "dukungan-dan-donasi": { title: "Dukungan & Donasi" },
+  "preferensi": { title: "Preferensi" },
+  "tentang": { title: "Tentang Isora" },
+  "syarat-dan-ketentuan": { title: "Syarat & Ketentuan" },
+  "kebijakan-privasi": { title: "Kebijakan & Privasi" },
+  "progres-materi": { title: "Peta Progres" },
   
-  "/game": "Game",
-  "/game/kuis": "Kuis",
-  "/materi": "Materi",
+  "game": {
+   title: "Game",
+   children: {
+    "kuis": { title: "Kuis" },
+   },
+  },
   
-  "/materi/matematika": "Matematika",
-  "/materi/fisika": "Fisika",
-  "/materi/kimia": "Kimia",
-  "/materi/biologi": "Biologi",
-  "/materi/astrofisika": "Astrofisika",
-  "/materi/informatika": "Informatika",
-  "/materi/sains-kesehatan": "Sains Kesehatan",
-  "/materi/psikologi": "Psikologi",
-  "/materi/sosiologi": "Sosiologi",
-  "/materi/sejarah": "Sejarah",
-  "/materi/filsafat": "Filsafat",
-  "/materi/akuntansi": "Akuntansi",
-  "/materi/bahasa-inggris": "Bahasa Inggris"
+  "materi": {
+   title: "Materi",
+   children: {
+    "matematika": { title: "Matematika" },
+    "fisika": { title: "Fisika" },
+    "kimia": { title: "Kimia" },
+    "biologi": { title: "Biologi" },
+    "astrofisika": { title: "Astrofisika" },
+    "informatika": { title: "Informatika" },
+    "sains-kesehatan": { title: "Sains Kesehatan" },
+    "psikologi": { title: "Psikologi" },
+    "sosiologi": { title: "Sosiologi" },
+    "sejarah": { title: "Sejarah" },
+    "filsafat": { title: "Filsafat" },
+    "akuntansi": { title: "Akuntansi" },
+    "bahasa-inggris": { title: "Bahasa Inggris" },
+   },
+  },
  };
  
+ // -----------------------------------------------------------------
+ // Normalisasi path
+ // -----------------------------------------------------------------
  let currentPath = location.pathname;
- 
- if (currentPath.endsWith('/index.html')) {
-  currentPath = currentPath.slice(0, -10);
- } else if (currentPath.endsWith('.html')) {
-  currentPath = currentPath.slice(0, -5);
- }
- 
+ if (currentPath.endsWith('/index.html')) currentPath = currentPath.slice(0, -10);
+ else if (currentPath.endsWith('.html')) currentPath = currentPath.slice(0, -5);
  if (currentPath.length > 1 && currentPath.endsWith('/')) {
   currentPath = currentPath.slice(0, -1);
  }
  
- let title = "";
- 
- const sortedKeys = Object.keys(NAV_TITLES).sort((a, b) => b.length - a.length);
- 
- for (const pathKey of sortedKeys) {
-  if (currentPath === pathKey || currentPath.startsWith(pathKey + '/')) {
-   title = NAV_TITLES[pathKey];
-   break;
+ // -----------------------------------------------------------------
+ // Resolve: title + href
+ // -----------------------------------------------------------------
+ function resolveNav(path) {
+  const segs = path.split('/').filter(Boolean);
+  let node = { children: NAV };
+  let title = '';
+  let href = '/';
+  const acc = [];
+  
+  for (const seg of segs) {
+   const child = node.children && node.children[seg];
+   if (!child) break;
+   acc.push(seg);
+   node = child;
+   if (node.title) {
+    title = node.title;
+    href = node.href || ('/' + acc.join('/') + '/');
+   }
   }
+  return { title, href };
  }
  
- const parentPath = currentPath.slice(0, currentPath.lastIndexOf('/') + 1) || '/';
+ const { title: navTitle, href: titleHref } = resolveNav(currentPath);
+ const title = navTitle || document.title || "Isora";
  
- const backBtnHTML = `
-  <a class="btn-back" href="${parentPath}">
-   <svg class="icon-back" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-  </a>`;
+ const parentPath =
+  currentPath.slice(0, currentPath.lastIndexOf('/') + 1) || '/';
+ const showBack = parentPath !== currentPath;
+ 
+ const backBtnHTML = showBack ?
+  `<a class="btn-back" href="${parentPath}">
+         <svg class="icon-back"><use href="#icon-back"/></svg>
+       </a>` :
+  '';
  
  const nav = document.createElement('nav');
- nav.className = "nav-page";
+ nav.className = 'nav-page';
  nav.innerHTML = `
-  ${backBtnHTML}
-  <a class="title-nav" href="${parentPath}">${title}</a>`;
+    ${backBtnHTML}
+    <a class="title-nav" href="${titleHref}">${title}</a>
+  `;
  
- if (script && script.parentNode) {
-  script.parentNode.insertBefore(nav, script);
- }
+ if (script) script.replaceWith(nav);
 })();
