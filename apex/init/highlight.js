@@ -7,9 +7,6 @@ document.write(`
  window.addEventListener('load', function() {
  if (window.hljs) {
   hljs.highlightAll();
-   console.log("✅ Highlight berhasil dijalankan!");
-  } else {
-   console.warn("❌ File highlight gagal dimuat!");
       }
     });
   <\/script>
