@@ -24,8 +24,8 @@ var data = [
       { symbol: "$\\omega$", meaning: "frekuensi sudut" },
       { symbol: "$t$", meaning: "waktu" }
     ],
-    description: "Transformasi matematika yang memecah sinyal kompleks menjadi gelombang sinus dan kosinus penyusunnya. Fondasi dari seluruh teknologi komunikasi modern, mulai dari kompresi audio MP3, pengolahan citra medis (CT scan dan MRI), hingga teknologi 5G dan radar.",
-    example: "Saat mengambil gambar dengan kamera ponsel, Transformasi Fourier digunakan untuk memfilter noise dan menajamkan detail gambar sebelum disimpan."
+    description: "Transformasi matematika yang memecah sinyal kompleks menjadi gelombang sinus dan kosinus penyusunnya. Fondasi dari seluruh teknologi komunikasi modern, mulai dari kompresi audio MP3, pengolahan citra medis (CT scan dan MRI), hingga teknologi 5G dan radar. Rumus yang ditampilkan adalah Transformasi Fourier 1D kontinu; dalam aplikasi praktis untuk gambar dan MRI, digunakan versi 2D dari transformasi ini (dihitung secara efisien melalui FFT 2D).",
+    example: "Saat mengambil gambar dengan kamera ponsel, Transformasi Fourier 2D digunakan untuk memfilter noise dan menajamkan detail gambar sebelum disimpan."
   },
   {
     name: "Kriptografi Kunci Publik (RSA)",
@@ -84,14 +84,16 @@ var data = [
   {
     name: "Persamaan Maxwell (Elektromagnetik)",
     tag: ["Kalkulus", "Fisika"],
-    formula: "$$\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}, \\quad \\nabla \\times \\mathbf{B} = \\mu_0 \\mathbf{J} + \\mu_0 \\varepsilon_0 \\frac{\\partial \\mathbf{E}}{\\partial t}$$",
+    formula: "$$\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}, \\quad \\nabla \\cdot \\mathbf{B} = 0, \\quad \\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}, \\quad \\nabla \\times \\mathbf{B} = \\mu_0 \\mathbf{J} + \\mu_0 \\varepsilon_0 \\frac{\\partial \\mathbf{E}}{\\partial t}$$",
     variables: [
       { symbol: "$\\mathbf{E}$", meaning: "medan listrik" },
       { symbol: "$\\mathbf{B}$", meaning: "medan magnet" },
       { symbol: "$\\rho$", meaning: "kerapatan muatan" },
-      { symbol: "$\\mathbf{J}$", meaning: "kerapatan arus" }
+      { symbol: "$\\mathbf{J}$", meaning: "kerapatan arus" },
+      { symbol: "$\\varepsilon_0$", meaning: "permitivitas vakum" },
+      { symbol: "$\\mu_0$", meaning: "permeabilitas vakum" }
     ],
-    description: "Persamaan Maxwell, yang dirumuskan menggunakan kalkulus vektor (divergensi dan curl), adalah fondasi dari seluruh teori elektromagnetisme. Menjelaskan bagaimana medan listrik dan magnet dihasilkan dan berinteraksi, menjadi dasar penemuan gelombang radio, radar, dan seluruh teknologi nirkabel modern.",
+    description: "Empat persamaan Maxwell, yang dirumuskan menggunakan kalkulus vektor (divergensi dan curl), adalah fondasi dari seluruh teori elektromagnetisme: (1) hukum Gauss untuk listrik, (2) hukum Gauss untuk magnetisme, (3) hukum Faraday tentang induksi elektromagnetik, dan (4) hukum Ampere-Maxwell. Keempatnya menjelaskan bagaimana medan listrik dan magnet dihasilkan dan berinteraksi, menjadi dasar penemuan gelombang radio, radar, dan seluruh teknologi nirkabel modern.",
     example: "Perancangan antena untuk jaringan Wi-Fi dan 5G bergantung pada penyelesaian persamaan Maxwell untuk memprediksi pola radiasi dan efisiensi transmisi sinyal."
   },
   {
@@ -164,7 +166,7 @@ var data = [
       { symbol: "$x_n$", meaning: "sampel sinyal diskrit ke-n" },
       { symbol: "$N$", meaning: "jumlah sampel" }
     ],
-    description: "FFT adalah algoritma efisien untuk menghitung Transformasi Fourier Diskrit. Dalam pencitraan MRI, FFT digunakan untuk mengubah data sinyal mentah yang diperoleh dari medan magnet menjadi gambar anatomis tubuh manusia yang detail, memungkinkan diagnosis medis tanpa pembedahan.",
+    description: "FFT adalah algoritma efisien untuk menghitung Transformasi Fourier Diskrit (DFT) dalam waktu $O(N \\log N)$, jauh lebih cepat daripada DFT langsung $O(N^2)$. Dalam pencitraan MRI, FFT 2D digunakan untuk mengubah data sinyal mentah yang diperoleh dari medan magnet menjadi gambar anatomis tubuh manusia yang detail, memungkinkan diagnosis medis tanpa pembedahan.",
     example: "Mesin MRI di rumah sakit modern menggunakan FFT untuk merekonstruksi gambar otak dari data sinyal yang dikumpulkan dalam waktu singkat, sehingga pasien tidak perlu berada di dalam tabung terlalu lama."
   },
   {
@@ -200,7 +202,7 @@ var data = [
       { symbol: "$\\rho$", meaning: "kerapatan" },
       { symbol: "$\\nu$", meaning: "viskositas kinematik" }
     ],
-    description: "Persamaan Navier-Stokes dan persamaan diferensial parsial lainnya digunakan untuk memodelkan dinamika atmosfer dan laut. Model iklim global menyelesaikan persamaan-persamaan ini secara numerik pada superkomputer untuk memprediksi perubahan iklim, pola cuaca ekstrem, dan kenaikan permukaan air laut.",
+    description: "Persamaan Navier-Stokes 1D yang ditampilkan merupakan ilustrasi sederhana; model iklim operasional menyelesaikan versi 3D lengkap dari persamaan Navier-Stokes bersama persamaan termodinamika, kontinuitas, dan persamaan keadaan. Model iklim global menyelesaikan sistem persamaan diferensial parsial ini secara numerik pada superkomputer untuk memprediksi perubahan iklim, pola cuaca ekstrem, dan kenaikan permukaan air laut.",
     example: "Lembaga meteorologi dunia menggunakan model ini untuk memprediksi lintasan badai dan memberikan peringatan dini evakuasi kepada jutaan orang."
   },
   {
@@ -304,14 +306,16 @@ var data = [
   {
     name: "Logaritma dalam Skala Desibel (Audio)",
     tag: ["Aljabar", "Akustik"],
-    formula: "$$L_{dB} = 10 \\log_{10} \\left(\\frac{I}{I_0}\\right)$$",
+    formula: "$$L_{dB} = 10 \\log_{10} \\left(\\frac{I}{I_0}\\right), \\quad L_{dB} = 20 \\log_{10} \\left(\\frac{p}{p_0}\\right)$$",
     variables: [
-      { symbol: "$L_{dB}$", meaning: "tingkat intensitas suara dalam desibel" },
-      { symbol: "$I$", meaning: "intensitas suara" },
-      { symbol: "$I_0$", meaning: "intensitas referensi ambang pendengaran" }
+      { symbol: "$L_{dB}$", meaning: "tingkat dalam desibel" },
+      { symbol: "$I$", meaning: "intensitas atau daya suara" },
+      { symbol: "$I_0$", meaning: "intensitas referensi ($10^{-12}$ W/m² untuk suara di udara)" },
+      { symbol: "$p$", meaning: "tekanan atau amplitudo sinyal" },
+      { symbol: "$p_0$", meaning: "tekanan referensi (20 µPa untuk suara di udara)" }
     ],
-    description: "Skala desibel adalah skala logaritmik yang digunakan untuk mengukur intensitas suara, sinyal listrik, dan daya. Karena telinga manusia merespons suara secara logaritmik, penggunaan logaritma memungkinkan representasi rentang intensitas yang sangat luas dalam angka yang mudah dikelola.",
-    example: "Insinyur audio menggunakan skala desibel untuk mencampur musik di studio, memastikan keseimbangan volume antar instrumen yang nyaman didengar oleh telinga manusia."
+    description: "Skala desibel adalah skala logaritmik yang digunakan untuk mengukur intensitas suara, sinyal listrik, dan daya. Karena telinga manusia merespons suara secara logaritmik, penggunaan logaritma memungkinkan representasi rentang intensitas yang sangat luas dalam angka yang mudah dikelola. Untuk besaran daya atau intensitas (misalnya W/m²), digunakan faktor 10; untuk besaran amplitudo atau tekanan (misalnya tegangan, tekanan suara), digunakan faktor 20 karena daya sebanding dengan kuadrat amplitudo.",
+    example: "Insinyur audio menggunakan skala desibel untuk mencampur musik di studio—untuk level tegangan sinyal (dBu, dBFS), digunakan faktor 20—memastikan keseimbangan volume antar instrumen yang nyaman didengar oleh telinga manusia."
   },
   {
     name: "Geometri Diferensial dalam Relativitas Umum",
@@ -321,7 +325,10 @@ var data = [
       { symbol: "$R_{\\mu\\nu}$", meaning: "tensor Ricci" },
       { symbol: "$R$", meaning: "skalar Ricci" },
       { symbol: "$g_{\\mu\\nu}$", meaning: "metrik ruang-waktu" },
-      { symbol: "$T_{\\mu\\nu}$", meaning: "tensor energi-momentum" }
+      { symbol: "$T_{\\mu\\nu}$", meaning: "tensor energi-momentum" },
+      { symbol: "$\\Lambda$", meaning: "konstanta kosmologis" },
+      { symbol: "$G$", meaning: "konstanta gravitasi Newton" },
+      { symbol: "$c$", meaning: "kecepatan cahaya" }
     ],
     description: "Persamaan medan Einstein adalah seperangkat persamaan diferensial parsial yang menghubungkan kelengkungan ruang-waktu dengan distribusi massa dan energi. Geometri diferensial menyediakan bahasa matematika untuk merumuskan relativitas umum, dasar bagi pemahaman lubang hitam, gelombang gravitasi, dan evolusi alam semesta.",
     example: "Deteksi gelombang gravitasi oleh LIGO pada tahun 2015 merupakan konfirmasi langsung dari prediksi persamaan Einstein ini, membuka jendela baru dalam astronomi."
@@ -335,7 +342,7 @@ var data = [
       { symbol: "$\\Delta t$", meaning: "langkah waktu" },
       { symbol: "$\\Delta x$", meaning: "jarak antar grid" }
     ],
-    description: "Analisis numerik adalah cabang matematika yang mengembangkan algoritma untuk mendapatkan solusi aproksimasi dari masalah matematika yang kompleks. Dalam prakiraan cuaca, metode beda hingga digunakan untuk menyelesaikan persamaan atmosfer secara diskrit pada superkomputer, memungkinkan prediksi cuaca harian yang akurat.",
+    description: "Analisis numerik adalah cabang matematika yang mengembangkan algoritma untuk mendapatkan solusi aproksimasi dari masalah matematika yang kompleks. Rumus yang ditampilkan adalah skema FTCS (Forward Time, Central Space) untuk persamaan adveksi 1D sebagai ilustrasi konsep beda hingga; perlu dicatat bahwa skema ini tidak stabil secara numerik untuk persamaan adveksi murni. Model cuaca operasional menggunakan skema yang lebih canggih (misalnya semi-Lagrangian, Runge-Kutta, atau skema dengan stabilitas terbukti) pada persamaan primitif 3D untuk menghasilkan prediksi yang andal.",
     example: "Badan meteorologi dunia menjalankan model numerik setiap beberapa jam untuk memprediksi suhu, curah hujan, dan kecepatan angin, menjadi dasar peringatan dini bencana alam."
   },
   {
